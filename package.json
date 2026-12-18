@@ -6,8 +6,9 @@
   "description": "Independent pure-vector animation production workspace powered by the external VectorFilm Engine (VECTORFILM_HOME).",
   "scripts": {
     "build:snow-white": "node scripts/build-snow-white.mjs",
-    "validate": "node scripts/run-engine.mjs validate projects/snow-white/output/snow-white-commercial-final.json",
-    "preview": "node scripts/run-engine.mjs preview projects/snow-white/output/snow-white-commercial-final.json --port 7878 --backend gpu",
-    "qa": "node scripts/run-qa.mjs projects/snow-white/output/snow-white-commercial-final.json"
+    "build:v3": "node scripts/build-snow-white-v3.mjs",
+    "validate": "node scripts/run-engine.mjs validate projects/snow-white-v3/output/snow-white-v3.json",
+    "preview": "node scripts/run-engine.mjs preview projects/snow-white-v3/output/snow-white-v3.json --port 7878 --backend gpu",
+    "qa": "node scripts/run-qa.mjs projects/snow-white-v3/output/snow-white-v3.json"
   }
 }

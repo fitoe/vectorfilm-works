@@ -144,10 +144,13 @@ export function buildStylizedCharacterSymbol(spec) {
   // Ear (3/4 view: single clean ear on left/back side!)
   add("ear_back", `M -36,${f(hy - 4)} C -46,${f(hy - 6)} -46,${f(hy + 12)} -35,${f(hy + 10)} Z`, solid(shade(skin, 0.92)), 14, { bone: "head" });
 
-  // Stylized Hair Cap & Bangs (cohesive with head_shape!)
+  // Stylized Hair Cap, Glossy Highlight & Bangs (cohesive with head_shape!)
   add("hair_top",
     `M -40,${f(hy - 2)} C -44,${f(hy - 48)} -16,${f(hy - 60)} 8,${f(hy - 56)} C 34,${f(hy - 52)} 42,${f(hy - 26)} 38,${f(hy - 8)} C 24,${f(hy - 26)} 2,${f(hy - 30)} -16,${f(hy - 22)} C -26,${f(hy - 18)} -32,${f(hy - 8)} -40,${f(hy - 2)} Z`,
     linGrad(-36, f(hy - 58), 36, f(hy - 10), shade(hair, 1.18), hair), 24, { bone: "head" });
+  add("hair_sheen",
+    `M -22,${f(hy - 40)} C -8,${f(hy - 48)} 12,${f(hy - 48)} 24,${f(hy - 38)} C 12,${f(hy - 42)} -6,${f(hy - 42)} -22,${f(hy - 40)} Z`,
+    solid([255, 255, 255, 58]), 25, { bone: "head" });
 
   if (spec.hairRibbon) {
     add("hair_ribbon",
@@ -158,6 +161,7 @@ export function buildStylizedCharacterSymbol(spec) {
     add("crown",
       `M -22,${f(hy - 50)} L -26,${f(hy - 78)} L -8,${f(hy - 60)} L 2,${f(hy - 84)} L 12,${f(hy - 60)} L 28,${f(hy - 76)} L 24,${f(hy - 50)} Z`,
       linGrad(0, f(hy - 84), 0, f(hy - 50), [254, 226, 126, 255], [202, 148, 42, 255]), 26, { bone: "head" });
+    add("crown_gem", `M -2,${f(hy - 60)} A 4,4 0 1 0 6,${f(hy - 60)} A 4,4 0 1 0 -2,${f(hy - 60)} Z`, solid([224, 46, 68, 255]), 27, { bone: "head" });
   }
   if (spec.beard) {
     add("beard",
@@ -170,26 +174,29 @@ export function buildStylizedCharacterSymbol(spec) {
       linGrad(-30, f(hy - 88), 30, f(hy - 18), shade(accent, 1.12), shade(accent, 0.78)), 26, { bone: "head" });
   }
 
-  // 3/4 Facial Features (Eyes shifted slightly right toward +X for natural 3/4 look: L=-4, R=+20, Mouth=+8)
+  // 3/4 Facial Features (Cinema v2: sclera + colored iris + twin catchlights + subtle 3/4 nose!)
   const ey = hy + 2;
-  const by = hy - 13;
+  const by = hy - 14;
   const my = hy + 22;
-  // Soft cheek blush
-  add("cheek_l", `M -16,${f(ey + 11)} C -16,${f(ey + 7)} -6,${f(ey + 7)} -6,${f(ey + 11)} C -6,${f(ey + 15)} -16,${f(ey + 15)} -16,${f(ey + 11)} Z`, solid([238, 124, 134, 85]), 16, { bone: "head" });
-  add("cheek_r", `M 22,${f(ey + 11)} C 22,${f(ey + 7)} 32,${f(ey + 7)} 32,${f(ey + 11)} C 32,${f(ey + 15)} 22,${f(ey + 15)} 22,${f(ey + 11)} Z`, solid([238, 124, 134, 85]), 16, { bone: "head" });
+  const iris = spec.iris || [46, 68, 118, 255];
+  // Subtle 3/4 nose & rosy cheeks
+  add("nose_34", `M 8,${f(ey + 4)} Q 12,${f(ey + 9)} 7,${f(ey + 11)}`, null, 17, { bone: "head", stroke: { color: [164, 112, 98, 165], width: 1.7, ink: false } });
+  add("cheek_l", `M -16,${f(ey + 11)} C -16,${f(ey + 7)} -6,${f(ey + 7)} -6,${f(ey + 11)} C -6,${f(ey + 15)} -16,${f(ey + 15)} -16,${f(ey + 11)} Z`, solid([238, 124, 134, 92]), 16, { bone: "head" });
+  add("cheek_r", `M 22,${f(ey + 11)} C 22,${f(ey + 7)} 32,${f(ey + 7)} 32,${f(ey + 11)} C 32,${f(ey + 15)} 22,${f(ey + 15)} 22,${f(ey + 11)} Z`, solid([238, 124, 134, 92]), 16, { bone: "head" });
 
-  // 5 Crystal-Clear, Zero-Glitch Expression Slots (STRICTLY anchored to ey/by/my!)
-  // Neutral
-  add("e_n_l", `M -10,${f(ey)} A 5.2,5.6 0 1 0 0.4,${f(ey)} A 5.2,5.6 0 1 0 -10,${f(ey)} Z`, solid(ink), 18, { bone: "head", slot: "expression", slot_variant: "neutral" });
-  add("e_n_r", `M 14,${f(ey)} A 5.2,5.6 0 1 0 24.4,${f(ey)} A 5.2,5.6 0 1 0 14,${f(ey)} Z`, solid(ink), 18, { bone: "head", slot: "expression", slot_variant: "neutral" });
-  add("e_n_hl", `M -7,${f(ey - 2)} A 1.8,1.8 0 1 0 -3.4,${f(ey - 2)} A 1.8,1.8 0 1 0 -7,${f(ey - 2)} Z M 17,${f(ey - 2)} A 1.8,1.8 0 1 0 20.6,${f(ey - 2)} A 1.8,1.8 0 1 0 17,${f(ey - 2)} Z`, solid(white), 19, { bone: "head", slot: "expression", slot_variant: "neutral" });
-  add("b_n", `M -12,${f(by)} Q -5,${f(by - 4)} 2,${f(by)} M 12,${f(by)} Q 19,${f(by - 4)} 26,${f(by)}`, null, 20, { bone: "head", slot: "expression", slot_variant: "neutral", stroke: { color: hair, width: 2.6, ink: false } });
+  // Neutral (rich sclera + iris + pupil + twin specular catchlights + upper lashes)
+  add("e_n_w", `M -12,${f(ey)} A 7,6.6 0 1 0 2,${f(ey)} A 7,6.6 0 1 0 -12,${f(ey)} Z M 12,${f(ey)} A 7,6.6 0 1 0 26,${f(ey)} A 7,6.6 0 1 0 12,${f(ey)} Z`, solid(white), 18, { bone: "head", slot: "expression", slot_variant: "neutral", stroke: { color: ink, width: 1.5, ink: false } });
+  add("e_n_i", `M -9.2,${f(ey)} A 4.4,4.8 0 1 0 -0.4,${f(ey)} A 4.4,4.8 0 1 0 -9.2,${f(ey)} Z M 14.8,${f(ey)} A 4.4,4.8 0 1 0 23.6,${f(ey)} A 4.4,4.8 0 1 0 14.8,${f(ey)} Z`, solid(iris), 18, { bone: "head", slot: "expression", slot_variant: "neutral" });
+  add("e_n_p", `M -7.4,${f(ey)} A 2.6,2.8 0 1 0 -2.2,${f(ey)} A 2.6,2.8 0 1 0 -7.4,${f(ey)} Z M 16.6,${f(ey)} A 2.6,2.8 0 1 0 21.8,${f(ey)} A 2.6,2.8 0 1 0 16.6,${f(ey)} Z`, solid(ink), 19, { bone: "head", slot: "expression", slot_variant: "neutral" });
+  add("e_n_hl", `M -5.8,${f(ey - 2)} A 1.7,1.7 0 1 0 -2.4,${f(ey - 2)} A 1.7,1.7 0 1 0 -5.8,${f(ey - 2)} Z M 18.2,${f(ey - 2)} A 1.7,1.7 0 1 0 21.6,${f(ey - 2)} A 1.7,1.7 0 1 0 18.2,${f(ey - 2)} Z`, solid(white), 19, { bone: "head", slot: "expression", slot_variant: "neutral" });
+  add("e_n_lash", `M -13,${f(ey - 2)} Q -5,${f(ey - 9)} 3,${f(ey - 2)} M 11,${f(ey - 2)} Q 19,${f(ey - 9)} 27,${f(ey - 2)}`, null, 20, { bone: "head", slot: "expression", slot_variant: "neutral", stroke: { color: ink, width: 2.3, ink: false } });
+  add("b_n", `M -12,${f(by)} Q -5,${f(by - 4)} 2,${f(by)} M 12,${f(by)} Q 19,${f(by - 4)} 26,${f(by)}`, null, 20, { bone: "head", slot: "expression", slot_variant: "neutral", stroke: { color: hair, width: 2.5, ink: false } });
   // Happy
   add("e_h", `M -11,${f(ey + 1)} Q -5,${f(ey - 7)} 1,${f(ey + 1)} M 13,${f(ey + 1)} Q 19,${f(ey - 7)} 25,${f(ey + 1)}`, null, 18, { bone: "head", slot: "expression", slot_variant: "happy", stroke: { color: ink, width: 2.8, ink: false } });
   add("b_h", `M -12,${f(by - 2)} Q -5,${f(by - 6)} 2,${f(by - 2)} M 12,${f(by - 2)} Q 19,${f(by - 6)} 26,${f(by - 2)}`, null, 20, { bone: "head", slot: "expression", slot_variant: "happy", stroke: { color: hair, width: 2.5, ink: false } });
   // Angry
-  add("e_a_l", `M -10,${f(ey + 1)} A 4.8,4.2 0 1 0 -0.4,${f(ey + 1)} A 4.8,4.2 0 1 0 -10,${f(ey + 1)} Z`, solid(ink), 18, { bone: "head", slot: "expression", slot_variant: "angry" });
-  add("e_a_r", `M 14,${f(ey + 1)} A 4.8,4.2 0 1 0 23.6,${f(ey + 1)} A 4.8,4.2 0 1 0 14,${f(ey + 1)} Z`, solid(ink), 18, { bone: "head", slot: "expression", slot_variant: "angry" });
+  add("e_a_w", `M -12,${f(ey + 1)} A 6.8,4.8 0 1 0 1.6,${f(ey + 1)} A 6.8,4.8 0 1 0 -12,${f(ey + 1)} Z M 12.4,${f(ey + 1)} A 6.8,4.8 0 1 0 26,${f(ey + 1)} A 6.8,4.8 0 1 0 12.4,${f(ey + 1)} Z`, solid(white), 18, { bone: "head", slot: "expression", slot_variant: "angry", stroke: { color: ink, width: 1.5, ink: false } });
+  add("e_a_p", `M -8,${f(ey + 1)} A 3.4,3.4 0 1 0 -1.2,${f(ey + 1)} A 3.4,3.4 0 1 0 -8,${f(ey + 1)} Z M 15.2,${f(ey + 1)} A 3.4,3.4 0 1 0 22,${f(ey + 1)} A 3.4,3.4 0 1 0 15.2,${f(ey + 1)} Z`, solid(ink), 19, { bone: "head", slot: "expression", slot_variant: "angry" });
   add("b_a", `M -13,${f(by - 4)} L 4,${f(by + 4)} M 10,${f(by + 4)} L 27,${f(by - 4)}`, null, 20, { bone: "head", slot: "expression", slot_variant: "angry", stroke: { color: hair, width: 3.2, ink: false } });
   // Fear
   add("e_f_w", `M -12,${f(ey)} A 7,7.5 0 1 0 2,${f(ey)} A 7,7.5 0 1 0 -12,${f(ey)} Z M 12,${f(ey)} A 7,7.5 0 1 0 26,${f(ey)} A 7,7.5 0 1 0 12,${f(ey)} Z`, solid(white), 18, { bone: "head", slot: "expression", slot_variant: "fear", stroke: { color: ink, width: 1.8, ink: false } });
@@ -221,6 +228,9 @@ export function buildStylizedCharacterSymbol(spec) {
   addProp("p_app_l", "apple", `M 42,${f(-136)} C 44,${f(-144)} 52,${f(-145)} 54,${f(-139)} Z`, solid([66, 160, 78, 255]), 29);
   addProp("p_swd", "sword", `M 38,${f(-130)} L 98,${f(-152)} L 106,${f(-144)} L 42,${f(-122)} Z`, linGrad(38, f(-152), 106, f(-122), [232, 238, 246, 255], [150, 164, 182, 255]), 28);
   addProp("p_bqt", "bouquet", `M 36,${f(-128)} C 32,${f(-144)} 56,${f(-144)} 52,${f(-128)} Z`, solid([230, 72, 98, 255]), 28);
+  addProp("p_rib", "ribbon", `M 36,${f(-124)} C 52,${f(-134)} 64,${f(-116)} 78,${f(-122)} C 84,${f(-124)} 84,${f(-114)} 76,${f(-112)} C 62,${f(-106)} 50,${f(-120)} 36,${f(-116)} Z`, solid([224, 48, 86, 255]), 28);
+  addProp("p_cmb", "comb", `M 34,${f(-128)} L 66,${f(-128)} L 66,${f(-116)} L 60,${f(-116)} L 60,${f(-108)} L 54,${f(-108)} L 54,${f(-116)} L 48,${f(-116)} L 48,${f(-108)} L 42,${f(-108)} L 42,${f(-116)} L 34,${f(-116)} Z`, solid([238, 192, 68, 255]), 28);
+  addProp("p_lnt", "lantern", `M 34,${f(-124)} L 54,${f(-124)} L 52,${f(-98)} L 36,${f(-98)} Z`, radGrad(44, f(-111), 16, [255, 248, 186, 255], [255, 178, 54, 255]), 28);
 
   return {
     id: spec.id,
