@@ -1,0 +1,326 @@
+{
+  "project": "snow-white-complete-v2",
+  "title": "白雪公主（完整绘本版）",
+  "canvas": { "width": 1280, "height": 720, "background": [18, 22, 34, 255] },
+  "style_profile": { "stroke_scale": 1, "force_ink": false, "default_cel_shade": false, "grain": 0.03, "bloom": 0.12 },
+  "cast": [
+    { "id": "mother_queen", "pack": "packs/storybook-cast/mother_queen.vfpack.json", "speaker": "mother" },
+    { "id": "snow_white", "pack": "packs/storybook-cast/snow_white.vfpack.json", "speaker": "snow_white" },
+    { "id": "evil_queen", "pack": "packs/storybook-cast/evil_queen.vfpack.json", "speaker": "queen" },
+    { "id": "huntsman", "pack": "packs/storybook-cast/huntsman.vfpack.json", "speaker": "huntsman" },
+    { "id": "dwarf", "pack": "packs/storybook-cast/dwarf.vfpack.json", "speaker": "dwarf" },
+    { "id": "peddler", "pack": "packs/storybook-cast/peddler.vfpack.json", "speaker": "queen" },
+    { "id": "prince", "pack": "packs/storybook-cast/prince.vfpack.json", "speaker": "prince" }
+  ],
+  "stages": [
+    {
+      "id": "winter_window",
+      "ground_y": 615,
+      "layers": [
+        { "id": "ww_sky", "vector_shape": { "d": "M 0,0 L 1280,0 L 1280,720 L 0,720 Z", "fill": { "kind": "linear_gradient", "start": [640, 0], "end": [640, 720], "color_start": [24, 34, 62, 255], "color_end": [66, 86, 126, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -30 } },
+        { "id": "ww_snow_hills", "vector_shape": { "d": "M 0,430 Q 320,370 640,420 Q 960,460 1280,400 L 1280,720 L 0,720 Z", "fill": { "kind": "solid", "color": [228, 236, 248, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -24 } },
+        { "id": "ww_wall", "vector_shape": { "d": "M 0,0 L 1280,0 L 1280,720 L 0,720 Z M 380,80 L 900,80 L 900,470 L 380,470 Z", "fill": { "kind": "solid", "color": [34, 28, 38, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -16 } },
+        { "id": "ww_frame", "vector_shape": { "d": "M 370,70 L 910,70 L 910,480 L 370,480 Z M 390,90 L 890,90 L 890,460 L 390,460 Z", "fill": { "kind": "solid", "color": [18, 16, 24, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -14 } },
+        { "id": "ww_floor", "vector_shape": { "d": "M 0,565 L 1280,565 L 1280,720 L 0,720 Z", "fill": { "kind": "solid", "color": [48, 38, 46, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -10 } },
+        { "id": "ww_blood", "vector_shape": { "d": "M 610,466 C 604,474 616,474 610,466 Z M 640,462 C 632,473 648,473 640,462 Z M 672,468 C 666,476 678,476 672,468 Z", "fill": { "kind": "solid", "color": [206, 28, 44, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -8 } },
+        { "id": "ww_snow", "weather": { "kind": "snow", "intensity": 0.45, "wind": -30, "color": [244, 248, 255, 190] }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": 30 } }
+      ]
+    },
+    {
+      "id": "palace_hall",
+      "ground_y": 615,
+      "layers": [
+        { "id": "ph_bg", "vector_shape": { "d": "M 0,0 L 1280,0 L 1280,720 L 0,720 Z", "fill": { "kind": "linear_gradient", "start": [640, 0], "end": [640, 720], "color_start": [26, 16, 44, 255], "color_end": [52, 28, 72, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -30 } },
+        { "id": "ph_arches", "vector_shape": { "d": "M 80,570 L 80,140 Q 200,50 320,140 L 320,570 Z M 960,570 L 960,140 Q 1080,50 1200,140 L 1200,570 Z", "fill": { "kind": "solid", "color": [36, 20, 56, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -22 } },
+        { "id": "ph_floor", "vector_shape": { "d": "M 0,560 L 1280,560 L 1280,720 L 0,720 Z", "fill": { "kind": "solid", "color": [34, 22, 48, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -12 } },
+        { "id": "ph_mirror_frame", "vector_shape": { "d": "M 770,120 C 890,120 960,210 960,330 C 960,440 890,510 770,510 C 650,510 580,440 580,330 C 580,210 650,120 770,120 Z", "fill": { "kind": "linear_gradient", "start": [770, 120], "end": [770, 510], "color_start": [238, 198, 92, 255], "color_end": [146, 102, 28, 255] }, "stroke": { "color": [48, 30, 14, 220], "width": 3, "ink": false } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -8 } },
+        { "id": "ph_mirror_glass", "vector_shape": { "d": "M 770,148 C 870,148 930,224 930,330 C 930,424 870,484 770,484 C 670,484 610,424 610,330 C 610,224 670,148 770,148 Z", "fill": { "kind": "radial_gradient", "center": [770, 310], "radius": 180, "color_inner": [98, 206, 184, 255], "color_outer": [24, 58, 72, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -6 } },
+        { "id": "ph_mirror_spirit", "vector_shape": { "d": "M 730,285 Q 748,272 762,285 Q 748,294 730,285 Z M 778,285 Q 792,272 810,285 Q 792,294 778,285 Z M 742,350 Q 770,372 798,350 Q 770,358 742,350 Z", "fill": { "kind": "solid", "color": [210, 255, 242, 210] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -4 } }
+      ]
+    },
+    {
+      "id": "dark_forest",
+      "ground_y": 615,
+      "layers": [
+        { "id": "df_sky", "vector_shape": { "d": "M 0,0 L 1280,0 L 1280,720 L 0,720 Z", "fill": { "kind": "linear_gradient", "start": [640, 0], "end": [640, 720], "color_start": [12, 20, 38, 255], "color_end": [28, 46, 68, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -30 } },
+        { "id": "df_moon", "vector_shape": { "d": "M 980,140 A 56,56 0 1,0 980,252 A 56,56 0 1,0 980,140 Z", "fill": { "kind": "radial_gradient", "center": [980, 196], "radius": 80, "color_inner": [244, 246, 224, 245], "color_outer": [180, 204, 232, 0] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -26 } },
+        { "id": "df_trees", "vector_shape": { "d": "M 80,580 L 150,180 L 220,580 Z M 300,580 L 390,120 L 480,580 Z M 740,580 L 840,140 L 940,580 Z M 1040,580 L 1140,170 L 1240,580 Z", "fill": { "kind": "solid", "color": [16, 28, 38, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -18 } },
+        { "id": "df_ground", "vector_shape": { "d": "M 0,555 L 1280,555 L 1280,720 L 0,720 Z", "fill": { "kind": "solid", "color": [22, 34, 42, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -10 } }
+      ]
+    },
+    {
+      "id": "cottage_interior",
+      "ground_y": 615,
+      "layers": [
+        { "id": "ci_wall", "vector_shape": { "d": "M 0,0 L 1280,0 L 1280,720 L 0,720 Z", "fill": { "kind": "linear_gradient", "start": [640, 0], "end": [640, 720], "color_start": [92, 58, 36, 255], "color_end": [64, 38, 24, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -30 } },
+        { "id": "ci_window", "vector_shape": { "d": "M 510,120 L 770,120 L 770,340 L 510,340 Z", "fill": { "kind": "radial_gradient", "center": [640, 230], "radius": 180, "color_inner": [255, 224, 148, 255], "color_outer": [216, 148, 66, 255] }, "stroke": { "color": [46, 26, 16, 255], "width": 10, "ink": false } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -22 } },
+        { "id": "ci_table", "vector_shape": { "d": "M 360,470 L 920,470 L 920,498 L 360,498 Z M 400,498 L 424,498 L 424,610 L 400,610 Z M 856,498 L 880,498 L 880,610 L 856,610 Z", "fill": { "kind": "solid", "color": [116, 72, 40, 255] }, "stroke": { "color": [48, 28, 14, 220], "width": 2.5, "ink": false } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -16 } },
+        { "id": "ci_bowls", "vector_shape": { "d": "M 420,456 Q 436,472 452,456 Z M 486,456 Q 502,472 518,456 Z M 552,456 Q 568,472 584,456 Z M 618,456 Q 634,472 650,456 Z M 684,456 Q 700,472 716,456 Z M 750,456 Q 766,472 782,456 Z M 816,456 Q 832,472 848,456 Z", "fill": { "kind": "solid", "color": [238, 214, 174, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -14 } },
+        { "id": "ci_floor", "vector_shape": { "d": "M 0,565 L 1280,565 L 1280,720 L 0,720 Z", "fill": { "kind": "solid", "color": [78, 48, 28, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -10 } }
+      ]
+    },
+    {
+      "id": "mountain_coffin",
+      "ground_y": 615,
+      "layers": [
+        { "id": "mc_sky", "vector_shape": { "d": "M 0,0 L 1280,0 L 1280,720 L 0,720 Z", "fill": { "kind": "linear_gradient", "start": [640, 0], "end": [640, 720], "color_start": [44, 62, 102, 255], "color_end": [238, 188, 136, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -30 } },
+        { "id": "mc_peaks", "vector_shape": { "d": "M 0,560 L 240,290 L 490,560 Z M 760,560 L 1030,260 L 1280,560 Z", "fill": { "kind": "solid", "color": [68, 82, 114, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -22 } },
+        { "id": "mc_ground", "vector_shape": { "d": "M 0,550 L 1280,550 L 1280,720 L 0,720 Z", "fill": { "kind": "solid", "color": [74, 96, 78, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -12 } },
+        { "id": "mc_coffin_base", "vector_shape": { "d": "M 430,520 L 850,520 L 870,585 L 410,585 Z", "fill": { "kind": "solid", "color": [158, 166, 178, 255] }, "stroke": { "color": [72, 78, 92, 220], "width": 2.5, "ink": false } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -6 } },
+        { "id": "mc_coffin_glass", "vector_shape": { "d": "M 445,425 L 835,425 L 850,520 L 430,520 Z", "fill": { "kind": "linear_gradient", "start": [445, 425], "end": [850, 520], "color_start": [210, 242, 255, 110], "color_end": [155, 212, 240, 65] }, "stroke": { "color": [230, 248, 255, 220], "width": 3, "ink": false } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": 24 } }
+      ]
+    },
+    {
+      "id": "wedding_hall",
+      "ground_y": 615,
+      "layers": [
+        { "id": "wh_bg", "vector_shape": { "d": "M 0,0 L 1280,0 L 1280,720 L 0,720 Z", "fill": { "kind": "linear_gradient", "start": [640, 0], "end": [640, 720], "color_start": [254, 244, 216, 255], "color_end": [242, 214, 162, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -30 } },
+        { "id": "wh_rays", "god_rays": { "origin": [640, -120], "count": 6, "spread": 0.8, "length": 960, "width": 95, "color": [255, 244, 198, 65] }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -22 } },
+        { "id": "wh_arch", "vector_shape": { "d": "M 320,565 L 320,180 Q 640,20 960,180 L 960,565 L 920,565 L 920,196 Q 640,60 360,196 L 360,565 Z", "fill": { "kind": "solid", "color": [232, 188, 92, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -16 } },
+        { "id": "wh_floor", "vector_shape": { "d": "M 0,560 L 1280,560 L 1280,720 L 0,720 Z", "fill": { "kind": "solid", "color": [224, 194, 146, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -10 } },
+        { "id": "wh_carpet", "vector_shape": { "d": "M 480,560 L 800,560 L 920,720 L 360,720 Z", "fill": { "kind": "solid", "color": [188, 38, 52, 255] } }, "transform": { "position": [0, 0], "scale": [1, 1], "rotation": 0, "opacity": 1, "z": -8 } }
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01_winter_wish",
+      "stage": "winter_window",
+      "text": "从前，有位王后在冬天缝衣时扎破手指，三滴血落在白雪上。她许愿生下肤如白雪、唇如鲜血、发如乌木的女儿——白雪公主。",
+      "actors": [
+        { "id": "mother_queen", "x": 640, "pose": "hold", "expression": "happy", "action": "talk", "scale": 1.15 }
+      ]
+    },
+    {
+      "id": "b02_new_queen_mirror",
+      "stage": "palace_hall",
+      "framing": "MS",
+      "text": "王后去世后，国王娶了骄傲狠毒的新王后。她每天问魔镜：「魔镜魔镜，谁是世界上最美的女人？」魔镜总回答：「王后，您最美。」",
+      "actors": [
+        {
+          "id": "evil_queen", "x": 460, "scale": 1.18, "speaker": "queen",
+          "look_at": { "dir": "three_quarter", "yaw": 0.65, "pitch": -0.05 },
+          "cues": [
+            { "at": 0.0, "expr": "neutral", "clip": "admire_mirror" },
+            { "at": 0.52, "expr": "happy", "clip": "talk_explain" },
+            { "at": 0.82, "expr": "happy", "clip": "admire_mirror" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b03_sw_grows_up",
+      "stage": "palace_hall",
+      "framing": "MS",
+      "text": "白雪公主一天天长大，愈发美丽。魔镜诚实地说：「王后，您很美，但白雪公主比您美一千倍。」",
+      "actors": [
+        {
+          "id": "evil_queen", "x": 380, "scale": 1.18,
+          "look_at": { "dir": "three_quarter", "yaw": 0.72, "pitch": 0 },
+          "cues": [
+            { "at": 0.0, "expr": "neutral", "clip": "admire_mirror" },
+            { "at": 0.45, "expr": "angry", "clip": "angry_command" }
+          ]
+        },
+        {
+          "id": "snow_white", "x": 960, "scale": 1.08, "flip": true,
+          "look_at": { "dir": "three_quarter", "yaw": 0.55, "pitch": 0 },
+          "action": "enter_right", "expression": "happy"
+        }
+      ]
+    },
+    {
+      "id": "b04_huntsman_spares",
+      "stage": "dark_forest",
+      "framing": "MS",
+      "text": "王后嫉妒极了，命猎人带公主进森林杀掉。但善良的猎人不忍下手，放白雪公主逃进密林，带回小野兽内脏交差。",
+      "actors": [
+        {
+          "id": "huntsman", "x": 400, "scale": 1.18,
+          "look_at": { "dir": "three_quarter", "yaw": 0.65, "pitch": 0.05 },
+          "cues": [
+            { "at": 0.0, "expr": "angry", "clip": "draw_sword_mercy", "loop": false, "prop": "sword" },
+            { "at": 0.55, "expr": "neutral", "clip": "talk_explain", "prop": "none" }
+          ]
+        },
+        {
+          "id": "snow_white", "x": 790, "from_x": 660, "to_x": 1120, "scale": 1.1,
+          "look_at": { "dir": "side", "yaw": 0.8, "pitch": 0 },
+          "expression": "fear", "action": "run_across"
+        }
+      ]
+    },
+    {
+      "id": "b05_forest_run",
+      "stage": "dark_forest",
+      "framing": "WS",
+      "text": "白雪公主在黑暗密林里慌张奔跑，直到天黑，发现了一间亮着暖光的小木屋。",
+      "actors": [
+        {
+          "id": "snow_white", "x": 640, "from_x": 200, "to_x": 1000, "scale": 1.12,
+          "look_at": { "dir": "side", "yaw": 0.82, "pitch": 0.08 },
+          "expression": "fear", "action": "run_across"
+        }
+      ]
+    },
+    {
+      "id": "b06_cottage_sleep",
+      "stage": "cottage_interior",
+      "framing": "MS",
+      "text": "屋里摆着七张小床、七副小碗和七把小椅子。又累又饿的白雪公主吃了一点食物，很快便沉沉睡去。",
+      "actors": [
+        {
+          "id": "snow_white", "x": 640, "from_x": 360, "to_x": 640, "arrive_t": 3.0, "scale": 1.12,
+          "look_at": { "dir": "three_quarter", "yaw": 0.5, "pitch": 0.1 },
+          "cues": [
+            { "at": 0.0, "expr": "neutral", "clip": "walk" },
+            { "at": 0.34, "expr": "happy", "clip": "idle" },
+            { "at": 0.62, "expr": "sleep", "clip": "sleep_lie" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b07_dwarfs_warning",
+      "stage": "cottage_interior",
+      "framing": "WS",
+      "text": "晚上，挖矿归来的七个小矮人收留了她，并叮嘱道：「小心你的继母，千万不要给陌生人开门。」",
+      "actors": [
+        { "id": "snow_white", "x": 430, "expression": "happy", "action": "talk", "scale": 1.12, "look_at": { "dir": "three_quarter", "yaw": 0.6, "pitch": 0.1 } },
+        { "id": "dwarf", "x": 760, "expression": "neutral", "action": "enter_right", "scale": 0.85, "flip": true, "look_at": { "dir": "three_quarter", "yaw": 0.6, "pitch": -0.1 } },
+        { "id": "dwarf", "x": 940, "expression": "happy", "action": "celebrate", "scale": 0.82, "flip": true, "look_at": { "dir": "three_quarter", "yaw": 0.55, "pitch": -0.1 } }
+      ]
+    },
+    {
+      "id": "b08_queen_furious",
+      "stage": "palace_hall",
+      "framing": "CU",
+      "camera_style": "tension",
+      "text": "王后再问魔镜，得知白雪公主还活着并住在小矮人家中。王后气得浑身发抖，决定亲自除掉她。",
+      "actors": [
+        {
+          "id": "evil_queen", "x": 480, "scale": 1.22, "speaker": "queen",
+          "look_at": { "dir": "three_quarter", "yaw": 0.62, "pitch": -0.05 },
+          "cues": [
+            { "at": 0.0, "expr": "fear", "clip": "fear_recoil" },
+            { "at": 0.28, "expr": "angry", "clip": "angry_command" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b09_ribbon_trap",
+      "stage": "cottage_interior",
+      "framing": "MS",
+      "text": "第一次，王后扮成卖丝带的老妇，哄公主开门后狠狠勒住她；幸好小矮人及时赶回救下了公主。",
+      "actors": [
+        {
+          "id": "snow_white", "x": 440, "scale": 1.12,
+          "look_at": { "dir": "three_quarter", "yaw": 0.62, "pitch": 0 },
+          "cues": [
+            { "at": 0.0, "expr": "neutral", "clip": "talk_explain" },
+            { "at": 0.42, "expr": "fear", "clip": "fear_recoil" }
+          ]
+        },
+        {
+          "id": "peddler", "x": 760, "scale": 1.15, "flip": true,
+          "look_at": { "dir": "three_quarter", "yaw": 0.62, "pitch": 0 },
+          "prop": "ribbon", "expression": "angry", "action": "offer"
+        }
+      ]
+    },
+    {
+      "id": "b10_comb_trap",
+      "stage": "cottage_interior",
+      "framing": "MS",
+      "text": "第二次，她伪装成卖梳子的老婆婆，用毒梳子让公主再次昏倒，又被小矮人取下梳子救醒。",
+      "actors": [
+        { "id": "snow_white", "x": 460, "expression": "sleep", "action": "sleep", "scale": 1.12 },
+        { "id": "peddler", "x": 780, "expression": "angry", "action": "offer", "prop": "comb", "scale": 1.12, "flip": true, "look_at": { "dir": "three_quarter", "yaw": 0.6, "pitch": 0.15 } }
+      ]
+    },
+    {
+      "id": "b11_poison_apple",
+      "stage": "cottage_interior",
+      "framing": "MS",
+      "text": "第三次，王后做出一半红一半白的毒苹果，自己先咬下无毒的白半边，哄公主放下防备咬下剧毒红半边——公主立刻昏死过去。",
+      "actors": [
+        {
+          "id": "snow_white", "x": 440, "scale": 1.12,
+          "look_at": { "dir": "three_quarter", "yaw": 0.62, "pitch": 0 },
+          "cues": [
+            { "at": 0.0, "expr": "fear", "clip": "fear_recoil", "prop": "none" },
+            { "at": 0.34, "expr": "neutral", "clip": "reach_and_bite", "loop": false, "prop": "apple" },
+            { "at": 0.62, "expr": "sleep", "clip": "collapse", "loop": false, "prop": "none" }
+          ]
+        },
+        {
+          "id": "peddler", "x": 770, "scale": 1.15, "flip": true,
+          "look_at": { "dir": "three_quarter", "yaw": 0.62, "pitch": 0 },
+          "cues": [
+            { "at": 0.0, "expr": "neutral", "clip": "offer_item", "prop": "apple" },
+            { "at": 0.58, "expr": "angry", "clip": "angry_command", "prop": "none" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12_glass_coffin",
+      "stage": "mountain_coffin",
+      "framing": "WS",
+      "text": "小矮人怎么也唤不醒她，舍不得将她埋入冰冷泥土，便造了一口透明玻璃棺，抬到山巅日夜守护。",
+      "actors": [
+        { "id": "snow_white", "x": 640, "expression": "sleep", "action": "sleep", "scale": 0.95, "ground_offset": -70 },
+        { "id": "dwarf", "x": 310, "expression": "fear", "action": "idle", "scale": 0.85, "look_at": { "dir": "three_quarter", "yaw": 0.6, "pitch": 0.1 } },
+        { "id": "dwarf", "x": 970, "expression": "fear", "action": "idle", "scale": 0.85, "flip": true, "look_at": { "dir": "three_quarter", "yaw": 0.6, "pitch": 0.1 } }
+      ]
+    },
+    {
+      "id": "b13_prince_awakening",
+      "stage": "mountain_coffin",
+      "framing": "MS",
+      "text": "一位王子路过山巅，深深爱上玻璃棺里的公主。抬棺时仆人不小心绊了一下，震落了卡在喉间的毒苹果，白雪公主睁开眼睛活了过来！",
+      "actors": [
+        {
+          "id": "prince", "x": 380, "from_x": 160, "to_x": 410, "arrive_t": 2.8, "scale": 1.18,
+          "look_at": { "dir": "three_quarter", "yaw": 0.62, "pitch": 0 },
+          "cues": [
+            { "at": 0.0, "expr": "neutral", "clip": "walk" },
+            { "at": 0.30, "expr": "happy", "clip": "bow_propose" }
+          ]
+        },
+        {
+          "id": "snow_white", "x": 700, "scale": 1.12, "flip": true,
+          "look_at": { "dir": "three_quarter", "yaw": 0.6, "pitch": 0 },
+          "action": "wake"
+        }
+      ]
+    },
+    {
+      "id": "b14_wedding_iron_shoes",
+      "stage": "wedding_hall",
+      "framing": "WS",
+      "camera_style": "tension",
+      "text": "王子与白雪公主举办盛大婚礼。狠毒的王后惊恐赴宴，被迫穿上烧红的铁鞋，一直跳舞直到倒下。",
+      "actors": [
+        {
+          "id": "evil_queen", "x": 640, "scale": 1.16,
+          "look_at": { "dir": "three_quarter", "yaw": 0.45, "pitch": 0.1 },
+          "expression": "fear", "action": "dance_panic"
+        }
+      ]
+    },
+    {
+      "id": "b15_happily_ever_after",
+      "stage": "wedding_hall",
+      "framing": "WS",
+      "text": "从此，白雪公主和王子在众人的祝福中幸福地生活在一起。",
+      "actors": [
+        { "id": "prince", "x": 490, "expression": "happy", "action": "celebrate", "scale": 1.16, "look_at": { "dir": "three_quarter", "yaw": 0.55, "pitch": 0 } },
+        { "id": "snow_white", "x": 790, "expression": "happy", "action": "celebrate", "prop": "bouquet", "scale": 1.14, "flip": true, "look_at": { "dir": "three_quarter", "yaw": 0.55, "pitch": 0 } },
+        { "id": "dwarf", "x": 240, "expression": "happy", "action": "celebrate", "scale": 0.84, "look_at": { "dir": "three_quarter", "yaw": 0.5, "pitch": -0.1 } },
+        { "id": "dwarf", "x": 1040, "expression": "happy", "action": "celebrate", "scale": 0.84, "flip": true, "look_at": { "dir": "three_quarter", "yaw": 0.5, "pitch": -0.1 } }
+      ]
+    }
+  ]
+}

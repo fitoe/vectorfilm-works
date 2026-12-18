@@ -1,0 +1,6 @@
+node_modules/
+projects/*/batches/audio/
+projects/*/output/audio/
+projects/*/output/*.mp4
+projects/*/output/*.html
+.DS_Store
