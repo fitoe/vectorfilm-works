@@ -47,9 +47,10 @@ export function buildBiomeSDL({ id, name, biome = "gothic_hall", weather = null,
       },
       variants: {
         default_twilight: { description: "Silver moonlit pine clearing.", sky_preset: "twilight_indigo", vignette: 0.24 },
-        emerald_oracle:   { description: "Tense emerald mist.", sky_preset: "midnight_forest", tint: [22, 134, 124, 32], vignette: 0.30 },
-        golden_vision:    { description: "Hopeful golden dawn light.", sky_preset: "golden_dawn", tint: [255, 212, 132, 30], vignette: 0.18 },
-        crimson_wrath:    { description: "Urgent danger tension.", sky_preset: "crimson_wrath", tint: [152, 24, 44, 42], vignette: 0.36 },
+        emerald_oracle:   { description: "Tense emerald mist.", sky_preset: "midnight_forest", tint: [22, 134, 124, 28], vignette: 0.30 },
+        golden_vision:    { description: "Hopeful golden dawn light.", sky_preset: "golden_dawn", tint: [255, 212, 132, 26], vignette: 0.18 },
+        icy_tension:      { description: "Stark cold moonlit suspense.", sky_preset: "icy_tension", tint: [36, 78, 148, 28], vignette: 0.36 },
+        crimson_wrath:    { description: "Stark cold moonlit suspense.", sky_preset: "icy_tension", tint: [36, 78, 148, 28], vignette: 0.36 },
       },
     };
   }

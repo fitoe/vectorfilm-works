@@ -55,7 +55,7 @@ function buildSkeleton(headY = -270, shoulderY = -222, hipY = -126) {
     torso:     [0, hipY - 14],
     cloak:     [-6, shoulderY + 10],
     head:      [0, headY],
-    hair_flow: [-8, headY - 12],
+    hair_flow: [0, headY - 8],
     arm_l:     [-26, shoulderY],
     forearm_l: [-36, shoulderY + 44],
     arm_r:     [26, shoulderY],
@@ -130,71 +130,81 @@ function buildRigV6Face(worldPos, {
   const ink = { color: inkColor, width: 1.8, ink: false };
   const P = (id, d, fill, z, opts = {}) => makePart(worldPos, `${prefix}_${id}`, "head", d, fill, z, opts);
   const L = [
-    // Neck + chin cast shadow
-    P("neck", "M -9,12 L 9,12 L 12,34 L -12,34 Z", linGrad(0, 12, 0, 34, skinBot, shade(skinBot, 0.88)), 12.0, { stroke: ink }),
-    P("neck_shadow", "M -10,12 C -4,21 6,21 10,12 L 10,20 C 4,26 -4,26 -10,20 Z", solid([142, 86, 84, 78]), 12.05),
-    // Sculpted 3/4 oval face
-    P("face", "M -25,-18 C -26,-43 26,-43 27,-16 C 28,9 18,25 2,27 C -15,26 -25,9 -25,-18 Z", linGrad(-20, -34, 20, 26, skinTop, skinBot), 12.2, { stroke: ink }),
-    // Soft cel-shadow on left cheek/jaw + warm rim highlight on right edge
-    P("face_cel_shadow", "M -24,-18 C -25,6 -16,24 0,26 C -11,22 -16,6 -16,-16 C -16,-28 -12,-36 -4,-40 C -18,-38 -24,-30 -24,-18 Z", solid([122, 68, 92, 46]), 12.23),
+    // Deep neck extending solidly into torso collar (zero neck gap on any character!)
+    P("neck", "M -10,12 L 10,12 L 14,46 L -14,46 Z", linGrad(0, 12, 0, 46, skinBot, shade(skinBot, 0.86)), 12.0, { stroke: ink }),
+    P("neck_shadow", "M -10,12 C -4,22 6,22 10,12 L 11,22 C 4,28 -4,28 -11,22 Z", solid([142, 86, 84, 82]), 12.05),
+    // Sculpted 3/4 oval face oriented toward +x facing direction
+    P("face", "M -25,-18 C -26,-43 24,-43 27,-16 C 28,8 19,25 4,27 C -14,26 -25,9 -25,-18 Z", linGrad(-20, -34, 20, 26, skinTop, skinBot), 12.2, { stroke: ink }),
+    // Soft cel-shadow on back cheek/jaw + warm rim highlight on front edge
+    P("face_cel_shadow", "M -24,-18 C -25,6 -16,24 0,26 C -11,22 -16,6 -16,-16 C -16,-28 -12,-36 -4,-40 C -18,-38 -24,-30 -24,-18 Z", solid([122, 68, 92, 48]), 12.23),
     P("face_rim_hi", "M 18,-34 C 26,-26 27,-4 22,12 C 20,18 14,22 8,24 C 16,18 22,6 22,-14 C 22,-24 20,-30 18,-34 Z", solid(rimColor), 12.25),
-    // Ear & cheek blush
+    // Ear on back (-x) side & rosy cheek blush
     P("ear", "M -24,-8 C -31,-10 -31,4 -23,4 Z", solid(skinBot), 12.1, { stroke: ink }),
-    P("blush_l", bezierEllipse(-11, 6, 7.6, 4.2), solid(blush), 12.3),
-    P("blush_r", bezierEllipse(15, 6, 7.0, 4.0), solid(blush), 12.3),
+    P("blush_l", bezierEllipse(-8, 6, 7.6, 4.2), solid(blush), 12.3),
+    P("blush_r", bezierEllipse(17, 6, 6.2, 3.8), solid(blush), 12.3),
   ];
 
   if (eyeShadow) {
     L.push(
-      P("eyeshadow_l", bezierEllipse(-7, -7, 8.8, 5.4), solid(eyeShadow), 12.35),
-      P("eyeshadow_r", bezierEllipse(13, -7, 8.2, 5.2), solid(eyeShadow), 12.35)
+      P("eyeshadow_l", bezierEllipse(-4, -7, 8.8, 5.4), solid(eyeShadow), 12.35),
+      P("eyeshadow_r", bezierEllipse(15, -7, 7.6, 5.0), solid(eyeShadow), 12.35)
     );
   }
 
-  // Layered luminous eyes
+  // Layered luminous 3/4 eyes with gaze shifted +x toward scene partner!
   const addEye = (tag, cx, cy, rx, ry) => {
     L.push(
       P(`sclera_${tag}`, bezierEllipse(cx, cy, rx, ry), solid([255, 255, 255, 255]), 12.4),
-      P(`iris_${tag}`, bezierEllipse(cx + 1.2, cy + 0.4, rx * 0.64, ry * 0.80), radGrad(cx + 1.2, cy + 1.5, rx * 0.75, shade(irisColor, 1.28), shade(irisColor, 0.72)), 12.45),
-      P(`pupil_${tag}`, bezierEllipse(cx + 1.5, cy + 0.5, rx * 0.34, ry * 0.46), solid([20, 16, 28, 255]), 12.5),
-      P(`spark1_${tag}`, bezierEllipse(cx - 0.9, cy - 1.7, 1.9, 1.9), solid([255, 255, 255, 250]), 12.55),
-      P(`spark2_${tag}`, bezierEllipse(cx + 2.7, cy + 1.8, 1.0, 1.0), solid([255, 255, 255, 225]), 12.55),
-      P(`lash_${tag}`, `M ${cx - rx - 1.6},${cy - 0.5} C ${cx - rx * 0.4},${cy - ry - 3.2} ${cx + rx * 0.6},${cy - ry - 2.6} ${cx + rx + 2.4},${cy - 1.2}`, null, 12.6, { stroke: { color: [26, 14, 24, 255], width: 2.5, ink: false } })
+      P(`iris_${tag}`, bezierEllipse(cx + 2.0, cy + 0.3, rx * 0.62, ry * 0.78), radGrad(cx + 2.0, cy + 1.5, rx * 0.75, shade(irisColor, 1.28), shade(irisColor, 0.72)), 12.45),
+      P(`pupil_${tag}`, bezierEllipse(cx + 2.3, cy + 0.4, rx * 0.34, ry * 0.46), solid([20, 16, 28, 255]), 12.5),
+      P(`spark1_${tag}`, bezierEllipse(cx + 0.2, cy - 1.7, 1.9, 1.9), solid([255, 255, 255, 250]), 12.55),
+      P(`spark2_${tag}`, bezierEllipse(cx + 3.2, cy + 1.8, 1.0, 1.0), solid([255, 255, 255, 225]), 12.55),
+      P(`lash_${tag}`, `M ${cx - rx - 1.4},${cy - 0.5} C ${cx - rx * 0.4},${cy - ry - 3.2} ${cx + rx * 0.6},${cy - ry - 2.6} ${cx + rx + 2.2},${cy - 1.2}`, null, 12.6, { stroke: { color: [26, 14, 24, 255], width: 2.5, ink: false } })
     );
   };
-  addEye("l", -7, -5, 6.5, 5.3);
-  addEye("r", 13, -5, 6.1, 5.1);
+  addEye("l", -4, -5, 6.5, 5.3);
+  addEye("r", 15, -5, 5.6, 5.0);
 
-  // 6-State Expression Slots (Eyebrows + Upper Lid Mood)
+  // 6-State Expression Slots (Eyebrows + Upper Lid Mood + Crisp Resting Lips so nobody is mouthless!)
   const browDefs = {
-    neutral: { l: "M -15,-14 C -10,-18 -4,-18 0,-15", r: "M 6,-15 C 11,-18 16,-18 21,-14" },
-    proud:   { l: "M -15,-16 C -9,-21 -3,-17 0,-13", r: "M 6,-13 C 11,-17 16,-21 21,-16" },
-    furious: { l: "M -16,-18 C -9,-17 -3,-12 1,-10", r: "M 5,-10 C 11,-12 16,-17 22,-18" },
-    shocked: { l: "M -15,-18 C -10,-24 -4,-23 0,-18", r: "M 6,-18 C 11,-23 16,-24 21,-18" },
-    gentle:  { l: "M -15,-13 C -10,-18 -4,-18 0,-16", r: "M 6,-16 C 11,-18 16,-18 21,-13" },
-    sorrow:  { l: "M -15,-12 C -10,-14 -4,-18 0,-19", r: "M 6,-19 C 11,-18 16,-14 21,-12" },
+    neutral: { l: "M -12,-14 C -7,-18 -1,-18 3,-15",  r: "M 9,-15 C 14,-18 18,-18 22,-14" },
+    proud:   { l: "M -12,-16 C -6,-21 0,-17 3,-13",   r: "M 9,-13 C 14,-17 18,-21 22,-16" },
+    furious: { l: "M -13,-18 C -6,-17 0,-12 4,-10",   r: "M 8,-10 C 14,-12 18,-17 23,-18" },
+    shocked: { l: "M -12,-18 C -7,-24 -1,-23 3,-18",  r: "M 9,-18 C 14,-23 18,-24 22,-18" },
+    gentle:  { l: "M -12,-13 C -7,-18 -1,-18 3,-16",  r: "M 9,-16 C 14,-18 18,-18 22,-13" },
+    sorrow:  { l: "M -12,-12 C -7,-14 -1,-18 3,-19",  r: "M 9,-19 C 14,-18 18,-14 22,-12" },
+  };
+  const lipDefs = {
+    neutral: { d: "M -1,15 C 4,18 10,18 14,15", fill: null, w: 2.6 },
+    proud:   { d: "M -1,16 C 4,14 10,16 15,13", fill: null, w: 2.8 },
+    furious: { d: "M -2,17 C 4,12 10,12 15,17 C 10,15 4,15 -2,17 Z", fill: solid([112, 20, 38, 255]), w: 2.2 },
+    shocked: { d: bezierEllipse(6, 15, 4.6, 5.4), fill: solid([118, 28, 46, 255]), w: 2.2 },
+    gentle:  { d: "M -1,14 C 3,20 10,20 14,14 C 10,16 3,16 -1,14 Z", fill: solid(lipColor), w: 2.0 },
+    sorrow:  { d: "M 0,17 C 4,13 10,13 13,17", fill: null, w: 2.5 },
   };
   for (const [exprName, bd] of Object.entries(browDefs)) {
+    const ld = lipDefs[exprName];
     L.push(
       P(`brow_l_${exprName}`, bd.l, null, 12.68, { slot: "expression", slot_variant: exprName, stroke: { color: browColor, width: exprName === "furious" ? 2.8 : 2.2, ink: false } }),
-      P(`brow_r_${exprName}`, bd.r, null, 12.68, { slot: "expression", slot_variant: exprName, stroke: { color: browColor, width: exprName === "furious" ? 2.8 : 2.2, ink: false } })
+      P(`brow_r_${exprName}`, bd.r, null, 12.68, { slot: "expression", slot_variant: exprName, stroke: { color: browColor, width: exprName === "furious" ? 2.8 : 2.2, ink: false } }),
+      P(`lips_${exprName}`, ld.d, ld.fill, 12.72, { slot: "expression", slot_variant: exprName, stroke: { color: lipColor, width: ld.w, ink: false } })
     );
   }
   // Dramatic upper shadow lid on furious/proud
   L.push(
-    P("lid_furious", "M -14,-11 L 1,-8 L 1,-12 L -14,-13 Z M 6,-8 L 20,-11 L 20,-13 L 6,-12 Z", solid([72, 24, 48, 145]), 12.62, { slot: "expression", slot_variant: "furious" }),
-    P("lid_proud", "M -14,-10 L 0,-10 L 0,-12 L -14,-12 Z M 7,-10 L 20,-10 L 20,-12 L 7,-12 Z", solid([92, 54, 118, 95]), 12.62, { slot: "expression", slot_variant: "proud" })
+    P("lid_furious", "M -11,-11 L 4,-8 L 4,-12 L -11,-13 Z M 9,-8 L 21,-11 L 21,-13 L 9,-12 Z", solid([72, 24, 48, 145]), 12.62, { slot: "expression", slot_variant: "furious" }),
+    P("lid_proud", "M -11,-10 L 3,-10 L 3,-12 L -11,-12 Z M 10,-10 L 21,-10 L 21,-12 L 10,-12 Z", solid([92, 54, 118, 95]), 12.62, { slot: "expression", slot_variant: "proud" })
   );
 
-  // Delicate nose + live procedural_mouth (with visible default lips)
+  // Sculpted 3/4 nose + live procedural_mouth
   const headWp = worldPos.head;
   L.push(
-    P("nose", "M 3,-1 C 5,3 6,5 2,6", null, 12.52, { stroke: { color: [188, 136, 120, 195], width: 1.5, ink: false } }),
+    P("nose", "M 6,-2 C 9,3 10,6 5,7", null, 12.52, { stroke: { color: [188, 136, 120, 200], width: 1.6, ink: false } }),
     {
       id: `${prefix}_mouth`,
       bone_bind: "head",
       procedural_mouth: {
-        x: headWp[0] + 3,
+        x: headWp[0] + 6,
         y: headWp[1] + 15,
         width: 13,
         lip_color: lipColor,
@@ -203,7 +213,7 @@ function buildRigV6Face(worldPos, {
         stroke_width: 2.2,
       },
       cel_shade: false,
-      transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 12.75 },
+      transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 12.78 },
     }
   );
   return L;
@@ -378,12 +388,14 @@ export function buildRigV6Character({
       // Pelvis tunic skirt bridging torso to legs cleanly
       P("pelvis", "hip", "M -26,-26 L 26,-26 L 36,36 L -36,36 Z", tunicGrad, 6.0, { stroke: ink }),
       P("torso", "torso", "M -28,-92 L 28,-92 L 24,-2 L -24,-2 Z", tunicGrad, 9.0, { stroke: ink }),
+      P("collar_fur", "torso", "M -30,-96 C -16,-106 16,-106 30,-96 L 26,-78 C 12,-70 -12,-70 -26,-78 Z", leatherGrad, 9.2, { stroke: ink }),
       P("torso_shadow", "torso", "M -28,-92 L -8,-92 L -10,-2 L -24,-2 Z", solid([18, 22, 18, 62]), 9.15),
       P("belt", "torso", "M -26,-16 L 26,-16 L 26,-2 L -26,-2 Z", leatherGrad, 9.3),
       P("buckle", "torso", "M -7,-15 L 7,-15 L 7,-3 L -7,-3 Z", goldGrad, 9.4),
       ...buildPoisedArms(worldPos, { prefix: id, upperFill: tunicGrad, forearmFill: isPrince ? tunicGrad : leatherGrad, cuffFill: isPrince ? goldGrad : null, skinFill: skinTop, ink }),
       ...buildRigV6Face(worldPos, { prefix: id, skinTop, skinBot, blush: [212, 134, 122, 65], irisColor: isPrince ? [56, 112, 178, 255] : [72, 98, 62, 255], lipColor: [168, 92, 84, 255], browColor: [60, 38, 24, 255] }),
-      P("hair", "head", "M -27,-16 C -29,-48 29,-48 29,-16 C 18,-29 -16,-29 -27,-16 Z", solid(isPrince ? [42, 32, 48, 255] : [78, 48, 30, 255]), 12.9, { stroke: ink }),
+      P("hair_back", "head", "M -30,-18 C -34,4 -28,24 -16,26 L -12,-6 Z", solid(isPrince ? [36, 26, 44, 255] : [64, 38, 22, 255]), 12.15),
+      P("hair", "head", "M -30,-16 C -34,-54 28,-56 30,-20 C 20,-34 4,-34 -12,-28 C -20,-24 -24,-12 -26,2 C -30,-4 -30,-10 -30,-16 Z", linGrad(0, -54, 0, -4, isPrince ? [56, 42, 66, 255] : [96, 62, 38, 255], isPrince ? [28, 20, 36, 255] : [58, 34, 20, 255]), 12.92, { stroke: ink }),
     ];
 
     return {
@@ -409,8 +421,8 @@ export function buildRigV6Character({
 
   const layers = [
     P("shadow", "root", bezierEllipse(0, -4, 58, 10), radGrad(0, -4, 58, [12, 10, 24, 92], [12, 10, 24, 0]), 0.5),
-    P("hair_back", "hair_flow", "M -28,-12 C -44,10 -44,42 -26,50 C -10,56 24,56 36,44 C 44,28 40,4 28,-12 Z", linGrad(0, -12, 0, 54, [36, 30, 52, 255], [18, 14, 30, 255]), 2.0, {
-      stroke: ink, deforms: [{ kind: "wave", amplitude: 4, frequency: 1.8, speed: 2.0, vertical: false }],
+    P("hair_back", "hair_flow", "M -30,-10 C -44,8 -42,38 -24,44 C -8,48 16,48 28,42 C 42,34 42,8 30,-10 Z", linGrad(0, -12, 0, 50, [36, 30, 52, 255], [18, 14, 30, 255]), 2.0, {
+      stroke: ink, deforms: [{ kind: "wave", amplitude: 3.5, frequency: 1.8, speed: 2.0, vertical: false }],
     }),
     P("cape", "cloak", "M -22,-6 C -52,26 -58,88 -48,134 L 46,134 C 54,88 48,26 22,-6 Z", linGrad(0, 0, 0, 134, [224, 42, 68, 255], [142, 18, 38, 255]), 4.0, {
       stroke: ink, deforms: [{ kind: "wave", amplitude: 5.5, frequency: 1.7, speed: 2.2, vertical: false }],

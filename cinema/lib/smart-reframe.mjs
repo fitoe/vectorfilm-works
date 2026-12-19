@@ -19,7 +19,7 @@ export const ASPECT_PROFILES = {
     height: 720,
     zoomFloor: 1.0,
     portraitMode: false,
-    subtitle: { marginX: 124, boxY: 624, boxH: 80, textY: 664, fontSize: 21, maxWidth: 990 },
+    subtitle: { marginX: 140, boxY: 592, boxH: 76, textY: 618, fontSize: 21, maxWidth: 960 },
   },
   "9:16": {
     id: "9:16",
@@ -28,7 +28,7 @@ export const ASPECT_PROFILES = {
     height: 1280,
     zoomFloor: 1.62,
     portraitMode: true,
-    subtitle: { marginX: 48, boxY: 1080, boxH: 112, textY: 1136, fontSize: 27, maxWidth: 590 },
+    subtitle: { marginX: 48, boxY: 1050, boxH: 112, textY: 1086, fontSize: 26, maxWidth: 590 },
   },
   "1:1": {
     id: "1:1",
@@ -125,35 +125,39 @@ export function reframeCamera({ camera, shot, stage, profile }) {
  */
 export function buildResponsiveSubtitleLayers(shotId, text, profile = ASPECT_PROFILES["16:9"]) {
   const s = profile.subtitle;
+  const lineCount = String(text || "").split("\n").length;
   const x0 = s.marginX;
   const x1 = profile.width - s.marginX;
   const y0 = s.boxY;
   const y1 = s.boxY + s.boxH;
-  const r = 12;
+  const r = 14;
   const d = `M ${x0},${y0 + r} Q ${x0},${y0} ${x0 + r},${y0} L ${x1 - r},${y0} Q ${x1},${y0} ${x1},${y0 + r} L ${x1},${y1 - r} Q ${x1},${y1} ${x1 - r},${y1} L ${x0 + r},${y1} Q ${x0},${y1} ${x0},${y1 - r} Z`;
+  const adjustedTextY = s.boxY + Math.round(s.boxH * 0.50);
 
   return [
     {
       id: `${shotId}_sub_bg`,
       screen_space: true,
-      vector_shape: { d, fill: { kind: "solid", color: [8, 10, 18, 188] } },
+      parallax: 0,
+      vector_shape: { d, fill: { kind: "solid", color: [8, 10, 20, 196] }, stroke: { color: [255, 236, 178, 52], width: 1.5, ink: false } },
       transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 90 },
     },
     {
       id: `${shotId}_sub`,
       screen_space: true,
+      parallax: 0,
       anchor: "center",
       text: {
         content: text,
         font_size: s.fontSize,
         max_width: s.maxWidth,
-        line_height: 1.32,
+        line_height: 1.28,
         color: [255, 252, 245, 255],
         stroke_color: [8, 10, 18, 225],
         stroke_width: 3,
         align: "center",
       },
-      transform: { position: [Math.round(profile.width / 2), s.textY], scale: [1, 1], rotation: 0, opacity: 1, z: 95 },
+      transform: { position: [Math.round(profile.width / 2), adjustedTextY], scale: [1, 1], rotation: 0, opacity: 1, z: 95 },
     },
   ];
 }

@@ -24,6 +24,7 @@ const SKY_PALETTES = {
   twilight_indigo:  { top: [18, 30, 68, 255],   bot: [76, 112, 168, 255], bg: [18, 30, 68, 255] },
   royal_violet:     { top: [34, 18, 62, 255],   bot: [88, 44, 126, 255],  bg: [28, 14, 52, 255] },
   crimson_wrath:    { top: [56, 10, 26, 255],   bot: [148, 28, 48, 255],  bg: [42, 8, 20, 255] },
+  icy_tension:      { top: [8, 16, 40, 255],    bot: [34, 62, 104, 255],  bg: [8, 16, 40, 255] },
   midnight_forest:  { top: [12, 26, 52, 255],   bot: [34, 74, 96, 255],   bg: [12, 26, 52, 255] },
   warm_hearth:      { top: [78, 46, 32, 255],   bot: [146, 92, 54, 255],  bg: [64, 38, 26, 255] },
   golden_dawn:      { top: [92, 66, 128, 255],  bot: [252, 182, 118, 255], bg: [92, 66, 128, 255] },
@@ -67,16 +68,18 @@ function buildSetPieceLayers(piece) {
     out.push(vec(`${id}_cap`, "M -62,-360 L 62,-360 L 54,-324 L -54,-324 Z M -62,318 L 62,318 L 68,360 L -68,360 Z", linGrad(-60, 0, 60, 0, [226, 184, 92, 255], [134, 92, 34, 255]), z + 2, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "magic_mirror") {
     const mc = glow_color || [112, 255, 224, 240];
-    out.push(vec(`${id}_aura`, "M -260,0 C -260,-150 -145,-270 0,-270 C 145,-270 260,-150 260,0 C 260,150 145,270 0,270 C -145,270 -260,150 -260,0 Z", radGrad(0, 0, 260, [mc[0], mc[1], mc[2], 130], [mc[0], mc[1], mc[2], 0]), z - 2, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "pulse", amp: 8, freq: 1.6 }, blend_mode: "screen" }));
+    out.push(vec(`${id}_aura`, "M -260,0 C -260,-150 -145,-270 0,-270 C 145,-270 260,-150 260,0 C 260,150 145,270 0,270 C -145,270 -260,150 -260,0 Z", radGrad(0, 0, 260, [mc[0], mc[1], mc[2], 95], [mc[0], mc[1], mc[2], 0]), z - 2, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "pulse", amp: 8, freq: 1.6 } }));
     out.push({ id: `${id}_rings`, fx: { kind: "magic_rings", x, y, radius: Math.round(195 * scale), color: [mc[0], mc[1], mc[2], 210] }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: z - 1 } });
-    out.push(vec(`${id}_frame_outer`, "M -154,-206 C -154,-284 154,-284 154,-206 L 154,196 C 154,258 -154,258 -154,196 Z", linGrad(-150, -250, 150, 240, [254, 220, 114, 255], [146, 94, 26, 255]), z, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [255, 244, 186, 220], width: 2.5, ink: false } }));
-    out.push(vec(`${id}_crown_crest`, "M -58,-254 L -36,-296 L -12,-266 L 0,-312 L 12,-266 L 36,-296 L 58,-254 Z", linGrad(0, -312, 0, -254, [255, 232, 134, 255], [182, 122, 34, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_frame_outer`, "M -156,-206 C -156,-286 156,-286 156,-206 L 156,196 C 156,260 -156,260 -156,196 Z", linGrad(-150, -250, 150, 240, [254, 224, 122, 255], [142, 90, 24, 255]), z, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [255, 244, 186, 225], width: 2.5, ink: false } }));
+    out.push(vec(`${id}_filigree_inner`, "M -140,-194 C -140,-260 140,-260 140,-194 L 140,186 C 140,242 -140,242 -140,186 Z", null, z + 0.5, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [126, 76, 20, 185], width: 3.0, ink: false } }));
+    out.push(vec(`${id}_crown_crest`, "M -62,-252 L -42,-298 L -16,-266 L 0,-318 L 16,-266 L 42,-298 L 62,-252 Z", linGrad(0, -318, 0, -252, [255, 236, 142, 255], [178, 118, 32, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [255, 246, 198, 195], width: 1.8, ink: false } }));
+    out.push(vec(`${id}_crest_gem`, "M 0,-288 C 7,-288 12,-280 12,-272 C 12,-264 7,-258 0,-258 C -7,-258 -12,-264 -12,-272 C -12,-280 -7,-288 0,-288 Z", radGrad(0, -274, 12, [164, 255, 238, 255], [22, 148, 138, 255]), z + 1.2, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_glass`, "M -126,-184 C -126,-238 126,-238 126,-184 L 126,176 C 126,226 -126,226 -126,176 Z", radGrad(0, -14, 215, mc, [18, 56, 74, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_sheen`, "M -96,-142 L -46,-176 L -96,-48 Z M 46,84 L 96,42 L 96,126 Z", solid([255, 255, 255, 58]), z + 2, { pos: [x, y], scale: sc, parallax: px }));
     out.push({ id: `${id}_sparks`, particles: { seed: 333, rate: 22, lifetime: 3.4, spread: [250, 340], velocity: [0, -34], velocity_jitter: [22, 16], gravity: [0, 0], color: [164, 255, 234, 235], size: 3.4, scale_range: [0.5, 1.4] }, transform: { position: [x, y], scale: [1, 1], rotation: 0, opacity: 1, z: z + 4 } });
   } else if (type === "candle_sconce") {
     const fc = glow_color || [255, 210, 108, 255];
-    out.push(vec(`${id}_halo`, "M -90,-40 C -90,-90 -50,-130 0,-130 C 50,-130 90,-90 90,-40 C 90,10 50,50 0,50 C -50,50 -90,10 -90,-40 Z", radGrad(0, -40, 90, [fc[0], fc[1], fc[2], 145], [fc[0], fc[1], fc[2], 0]), z, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "flicker", freq: 3.2 }, blend_mode: "screen" }));
+    out.push(vec(`${id}_halo`, "M -90,-40 C -90,-90 -50,-130 0,-130 C 50,-130 90,-90 90,-40 C 90,10 50,50 0,50 C -50,50 -90,10 -90,-40 Z", radGrad(0, -40, 90, [fc[0], fc[1], fc[2], 115], [fc[0], fc[1], fc[2], 0]), z, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "flicker", freq: 3.2 } }));
     out.push(vec(`${id}_bracket`, "M -28,10 L 28,10 L 18,30 L 6,30 L 6,72 L -6,72 L -6,30 L -18,30 Z", solid([184, 136, 48, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_wax`, "M -8,-30 L 8,-30 L 8,10 L -8,10 Z", solid([250, 242, 224, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_flame`, "M 0,-64 C 12,-46 12,-32 0,-28 C -12,-32 -12,-46 0,-64 Z", radGrad(0, -44, 18, [255, 252, 214, 255], [255, 146, 42, 255]), z + 2, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "pulse", amp: 10, freq: 5.0 } }));
@@ -84,12 +87,20 @@ function buildSetPieceLayers(piece) {
     out.push(vec(`${id}_cloth`, "M -36,-140 L 36,-140 L 36,120 L 0,162 L -36,120 Z", linGrad(0, -140, 0, 162, [148, 26, 56, 255], [76, 12, 32, 255]), z, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [232, 186, 82, 210], width: 2.5, ink: false } }));
     out.push(vec(`${id}_crest`, "M 0,-54 L 14,-24 L 0,6 L -14,-24 Z", solid([246, 206, 98, 235]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "pine_grove") {
-    const pine = (ox, h, w) => `M ${ox},${-h} L ${ox + w * 0.3},${-h * 0.72} L ${ox + w * 0.14},${-h * 0.72} L ${ox + w * 0.44},${-h * 0.4} L ${ox + w * 0.22},${-h * 0.4} L ${ox + w * 0.54},0 L ${ox - w * 0.54},0 L ${ox - w * 0.22},${-h * 0.4} L ${ox - w * 0.44},${-h * 0.4} L ${ox - w * 0.14},${-h * 0.72} L ${ox - w * 0.3},${-h * 0.72} Z`;
-    out.push(vec(`${id}_trees`, `${pine(-140, 260, 128)} ${pine(0, 320, 152)} ${pine(145, 240, 122)}`, linGrad(0, -320, 0, 0, [28, 62, 74, 255], [14, 30, 44, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    const pine = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.16},${-h * 0.82} ${ox + w * 0.24},${-h * 0.74} ${ox + w * 0.34},${-h * 0.70} L ${ox + w * 0.16},${-h * 0.70} C ${ox + w * 0.28},${-h * 0.56} ${ox + w * 0.38},${-h * 0.45} ${ox + w * 0.48},${-h * 0.38} L ${ox + w * 0.24},${-h * 0.38} C ${ox + w * 0.38},${-h * 0.22} ${ox + w * 0.48},${-h * 0.10} ${ox + w * 0.58},0 L ${ox - w * 0.58},0 C ${ox - w * 0.48},${-h * 0.10} ${ox - w * 0.38},${-h * 0.22} ${ox - w * 0.24},${-h * 0.38} L ${ox - w * 0.48},${-h * 0.38} C ${ox - w * 0.38},${-h * 0.45} ${ox - w * 0.28},${-h * 0.56} ${ox - w * 0.16},${-h * 0.70} L ${ox - w * 0.34},${-h * 0.70} C ${ox - w * 0.24},${-h * 0.74} ${ox - w * 0.16},${-h * 0.82} ${ox},${-h} Z`;
+    const snowRim = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.14},${-h * 0.84} ${ox + w * 0.22},${-h * 0.76} ${ox + w * 0.32},${-h * 0.71} L ${ox + w * 0.14},${-h * 0.72} Z M ${ox + w * 0.16},${-h * 0.68} C ${ox + w * 0.28},${-h * 0.54} ${ox + w * 0.38},${-h * 0.44} ${ox + w * 0.46},${-h * 0.39} L ${ox + w * 0.24},${-h * 0.40} Z`;
+    const trunks = "M -150,0 L -130,0 L -128,46 L -152,46 Z M -12,0 L 12,0 L 14,46 L -14,46 Z M 136,0 L 154,0 L 156,46 L 134,46 Z";
+    out.push(vec(`${id}_trunks`, trunks, solid([26, 22, 32, 255]), z - 0.5, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_trees`, `${pine(-140, 265, 134)} ${pine(0, 330, 158)} ${pine(145, 248, 128)}`, linGrad(0, -330, 0, 0, [30, 68, 82, 255], [14, 32, 46, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_snow_rim`, `${snowRim(-140, 265, 134)} ${snowRim(0, 330, 158)} ${snowRim(145, 248, 128)}`, solid([198, 228, 252, 135]), z + 0.5, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "distant_castle") {
     out.push(vec(`${id}_castle`, "M -130,0 L -130,-128 L -102,-196 L -74,-128 L -74,-96 L -32,-96 L -32,-176 L 0,-252 L 32,-176 L 32,-104 L 76,-104 L 76,-148 L 104,-208 L 132,-148 L 132,0 Z", linGrad(0, -252, 0, 0, [56, 74, 126, 255], [24, 34, 68, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "mountain_range") {
-    out.push(vec(`${id}_peaks`, "M -760,0 L -480,-210 L -240,-86 L 40,-254 L 320,-112 L 590,-232 L 820,-42 L 820,240 L -760,240 Z", linGrad(0, -254, 0, 120, [74, 102, 156, 255], [32, 46, 86, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    // 3 atmospheric layered mountain ridges with moonlit snow caps (zero flat-triangle look!)
+    out.push(vec(`${id}_far_ridge`, "M -780,0 C -620,-120 -520,-210 -410,-230 C -290,-250 -180,-120 -60,-150 C 80,-185 180,-275 310,-260 C 440,-245 580,-140 820,-190 L 820,240 L -780,240 Z", linGrad(0, -275, 0, 120, [86, 118, 174, 230], [42, 62, 108, 240]), z - 2, { pos: [x, y], scale: sc, parallax: px * 0.78 }));
+    out.push(vec(`${id}_mid_ridge`, "M -780,20 C -580,-90 -440,-186 -310,-168 C -170,-148 -60,-234 70,-212 C 210,-188 330,-112 490,-182 C 620,-238 720,-130 820,-60 L 820,240 L -780,240 Z", linGrad(0, -234, 0, 140, [62, 90, 142, 255], [26, 40, 76, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_snow_caps`, "M -310,-168 C -270,-162 -238,-146 -212,-128 C -256,-132 -284,-138 -310,-168 Z M 70,-212 C 118,-204 156,-184 188,-160 C 134,-166 96,-178 70,-212 Z M 490,-182 C 534,-202 572,-188 602,-162 C 556,-162 520,-168 490,-182 Z", solid([206, 232, 255, 130]), z + 0.5, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_valley_mist`, "M -780,-40 L 820,-40 L 820,160 L -780,160 Z", linGrad(0, -40, 0, 140, [132, 172, 224, 0], [112, 152, 206, 82]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "fg_arch_frame") {
     // Cinematic foreground dark framing columns/arch at extreme edges (parallax 1.38)
     out.push(vec(`${id}_frame`, "M -720,-420 L 720,-420 L 720,420 L 585,420 L 585,-220 C 585,-340 -585,-340 -585,-220 L -585,420 L -720,420 Z", solid([18, 10, 32, 155]), z, { pos: [x, y], scale: sc, parallax: px }));
@@ -159,7 +170,7 @@ export function compileSemanticStage(sdl) {
     layers.push({ id: "sdl_god_rays", god_rays: { origin: [gx, gy], ray_count: 7, length: 920, angle_deg: 108, spread_deg: 56, color: [232, 240, 255, 58] }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: -8 } });
   }
   if (atm.weather === "snow" || atm.weather === "snow_gentle") {
-    layers.push({ id: "sdl_weather", weather: { kind: "snow", intensity: 0.72, wind: -46, color: [248, 252, 255, 220] }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 24 } });
+    layers.push({ id: "sdl_weather", particles: { seed: 707, rate: 26, lifetime: 5.0, spread: [1320, 120], velocity: [-22, 54], velocity_jitter: [18, 16], gravity: [0, 6], color: [242, 250, 255, 165], size: 2.2, scale_range: [0.4, 1.1] }, transform: { position: [640, 20], scale: [1, 1], rotation: 0, opacity: 1, z: 24 } });
   } else if (atm.weather === "dust_motes" || atm.weather === "gold_dust") {
     layers.push({ id: "sdl_weather", particles: { seed: 414, rate: 22, lifetime: 4.2, spread: [1120, 480], velocity: [4, -14], velocity_jitter: [18, 12], gravity: [0, 0], color: [255, 232, 168, 195], size: 3.0, scale_range: [0.5, 1.4] }, transform: { position: [640, 340], scale: [1, 1], rotation: 0, opacity: 1, z: 22 } });
   } else if (atm.weather === "embers") {

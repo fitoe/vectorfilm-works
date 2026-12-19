@@ -306,6 +306,12 @@ function solveShotForBeat(beat, scene, loc, shotNum, prevShot) {
 
 export async function runLayoutDepartment(ctx) {
   const bible = JSON.parse(fs.readFileSync(ctx.paths.storyBible, "utf8"));
+  const existingBeats = fs.existsSync(ctx.paths.beats)
+    ? JSON.parse(fs.readFileSync(ctx.paths.beats, "utf8"))
+    : null;
+  const calibratedDur = new Map(
+    (existingBeats?.beats || []).map((b) => [b.id, Number(b.duration || 0)])
+  );
   const rigPathAbs = path.join(WORKS_ROOT, "studio", "assets", "rig-v6", "master-rig.mjs");
   const castPackRel = path.relative(ctx.dirs.layout, rigPathAbs).replace(/\\/g, "/");
 
@@ -330,7 +336,10 @@ export async function runLayoutDepartment(ctx) {
     const loc = bible.locations.find((l) => l.id === sc.location_id);
     for (const beat of sc.beats) {
       const prev = shots.length ? shots[shots.length - 1] : null;
-      shots.push(solveShotForBeat(beat, sc, loc, shotNum++, prev));
+      const effBeat = calibratedDur.get(beat.id) > beat.duration
+        ? { ...beat, duration: calibratedDur.get(beat.id) }
+        : beat;
+      shots.push(solveShotForBeat(effBeat, sc, loc, shotNum++, prev));
     }
   }
 

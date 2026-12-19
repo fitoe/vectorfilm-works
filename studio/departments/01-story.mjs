@@ -84,7 +84,7 @@ function buildStoryBibleFromPrompt(prompt, project, customTitle = null) {
         { id: bid(0, "forest_est"), kind: "action_silent", dramatic_role: "establish", action_note: "清冷月光穿透高耸松林，细雪无声飘落林间空地。", mood: "moonlit_suspense", variant: "default_twilight", actors: [], duration: 3.2 },
         { id: bid(1, "forest_enter"), kind: "action_silent", dramatic_role: "entrance", action_note: "白雪公主轻步走入林间，猎人沉默立于月影之下。", mood: "uneasy_quiet", variant: "default_twilight", actors: ["snow_white", "huntsman"], duration: 3.2 },
         { id: bid(2, "huntsman_confess"), kind: "dialogue", dramatic_role: "confession", speaker: "huntsman", text: "公主殿下，王后命我在此结果您的性命，但我实在下不了手。", mood: "conflicted_mercy", variant: "emerald_oracle", actors: ["snow_white", "huntsman"], duration: 4.8 },
-        { id: bid(3, "sw_shock"), kind: "action_silent", dramatic_role: "reaction_shock", action_note: "白雪公主惊愕后退半步，望向满怀愧疚的猎人。", mood: "startled_fear", variant: "crimson_wrath", actors: ["snow_white"], duration: 2.5 },
+        { id: bid(3, "sw_shock"), kind: "action_silent", dramatic_role: "reaction_shock", action_note: "白雪公主惊愕后退半步，望向满怀愧疚的猎人。", mood: "startled_fear", variant: "icy_tension", actors: ["snow_white"], duration: 2.5 },
         { id: bid(4, "huntsman_urge"), kind: "dialogue", dramatic_role: "verdict", speaker: "huntsman", text: "快往密林深处逃吧，永远别再回宫殿！", mood: "urgent_hope", variant: "golden_vision", actors: ["snow_white", "huntsman"], duration: 3.6 },
         { id: bid(5, "sw_escape"), kind: "action_silent", dramatic_role: "escape", action_note: "白雪公主转身奔入月色深林，留下一片飘雪。", mood: "bittersweet_hope", variant: "default_twilight", actors: ["snow_white"], duration: 3.5 },
       ],

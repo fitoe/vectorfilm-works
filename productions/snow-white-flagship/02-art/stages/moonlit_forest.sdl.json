@@ -164,7 +164,7 @@
         22,
         134,
         124,
-        32
+        28
       ],
       "vignette": 0.3
     },
@@ -175,18 +175,29 @@
         255,
         212,
         132,
-        30
+        26
       ],
       "vignette": 0.18
     },
-    "crimson_wrath": {
-      "description": "Urgent danger tension.",
-      "sky_preset": "crimson_wrath",
+    "icy_tension": {
+      "description": "Stark cold moonlit suspense.",
+      "sky_preset": "icy_tension",
       "tint": [
-        152,
-        24,
-        44,
-        42
+        36,
+        78,
+        148,
+        28
+      ],
+      "vignette": 0.36
+    },
+    "crimson_wrath": {
+      "description": "Stark cold moonlit suspense.",
+      "sky_preset": "icy_tension",
+      "tint": [
+        36,
+        78,
+        148,
+        28
       ],
       "vignette": 0.36
     }

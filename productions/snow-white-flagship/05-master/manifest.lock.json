@@ -2,7 +2,7 @@
   "schema": "vf-cinema.manifest-lock/v1",
   "project": "snow-white-flagship",
   "shoot": "productions/snow-white-flagship/03-layout/shoot.json",
-  "generated_at": "2026-12-19T05:31:45.266Z",
+  "generated_at": "2026-12-19T06:16:10.157Z",
   "asset_count": 15,
   "assets": {
     "../01-story/beats.json": {
@@ -31,7 +31,7 @@
       "version": "latest",
       "path": "productions/snow-white-flagship/02-art/stages/moonlit_forest.sdl.json",
       "exists": true,
-      "sha256": "3950db3e5e4905df"
+      "sha256": "4114fd69d819dda6"
     },
     "../04-audio/bgm_score.mp3": {
       "kind": "audio",
@@ -116,7 +116,7 @@
       "stage": "mirror_hall",
       "variant": "default_twilight",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json"
       ]
@@ -125,7 +125,7 @@
       "stage": "mirror_hall",
       "variant": "default_twilight",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json",
         "cast://queen_v6"
@@ -135,7 +135,7 @@
       "stage": "mirror_hall",
       "variant": "default_twilight",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json",
         "cast://queen_v6"
@@ -145,7 +145,7 @@
       "stage": "mirror_hall",
       "variant": "emerald_oracle",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json",
         "cast://mirror_spirit_v6"
@@ -155,7 +155,7 @@
       "stage": "mirror_hall",
       "variant": "emerald_oracle",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json",
         "cast://queen_v6",
@@ -166,7 +166,7 @@
       "stage": "mirror_hall",
       "variant": "golden_vision",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json",
         "cast://princess_v6"
@@ -176,7 +176,7 @@
       "stage": "mirror_hall",
       "variant": "crimson_wrath",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json",
         "cast://queen_v6"
@@ -186,7 +186,7 @@
       "stage": "mirror_hall",
       "variant": "crimson_wrath",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/mirror_hall.sdl.json",
         "cast://queen_v6"
@@ -196,7 +196,7 @@
       "stage": "moonlit_forest",
       "variant": "default_twilight",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/moonlit_forest.sdl.json"
       ]
@@ -205,7 +205,7 @@
       "stage": "moonlit_forest",
       "variant": "default_twilight",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/moonlit_forest.sdl.json",
         "cast://princess_v6",
@@ -216,7 +216,7 @@
       "stage": "moonlit_forest",
       "variant": "emerald_oracle",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/moonlit_forest.sdl.json",
         "cast://princess_v6",
@@ -227,7 +227,7 @@
       "stage": "moonlit_forest",
       "variant": "crimson_wrath",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/moonlit_forest.sdl.json",
         "cast://princess_v6"
@@ -237,7 +237,7 @@
       "stage": "moonlit_forest",
       "variant": "golden_vision",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/moonlit_forest.sdl.json",
         "cast://princess_v6",
@@ -248,7 +248,7 @@
       "stage": "moonlit_forest",
       "variant": "default_twilight",
       "look": "twilight_intrigue",
-      "aspect": "16:9",
+      "aspect": "9:16",
       "deps": [
         "../02-art/stages/moonlit_forest.sdl.json",
         "cast://princess_v6"
