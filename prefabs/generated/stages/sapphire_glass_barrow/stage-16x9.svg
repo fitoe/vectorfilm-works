@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0e224d" />
+      <stop offset="100%" stop-color="#1c6b8c" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#ffe680" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#ffe680" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.11)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="48" fill="#ffe680" />
+  
+  <path id="far_islands" data-z="1.3" data-parallax="0.38" d="M -200,455 C 60,390 260,440 480,455 L -200,455 Z" fill="#164e70" />
+  <path id="sea_wave_1" data-z="1.8" data-parallax="0.56" data-deform="wave_soft" d="M -280,455 L 1560,455 L 1560,575 L -280,575 Z" fill="#0f80a6" />
+  <rect id="mast_main" data-z="2.3" data-parallax="0.78" x="260" y="40" width="22" height="536" fill="#4a2f1d" />
+  <path id="sail_billow" data-z="2.4" data-parallax="0.78" data-deform="wind_gentle" d="M 282,85 C 455,135 465,285 282,345 Z" fill="#f5efe2" />
+  <rect id="deck_rail" data-z="2.8" data-parallax="0.88" x="-160" y="495" width="1600" height="16" fill="#593822" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="#0c4170" />
+  <path id="fg_bush_l" data-z="32" data-parallax="1.36" data-blur="2.6" d="M -120,740 L -120,470 C -20,470 55,565 65,740 Z" fill="#071a38" />
+  <path id="fg_bush_r" data-z="32" data-parallax="1.36" data-blur="2.6" d="M 1400,740 L 1400,455 C 1295,465 1220,565 1210,740 Z" fill="#071a38" />
+</svg>

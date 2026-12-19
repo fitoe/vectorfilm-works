@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "mode": "fast",
+  "story_id": "sneewittchen-v5",
+  "audited_at": "2026-12-19T16:50:52.499Z",
+  "summary": {
+    "aspects": [
+      "16:9"
+    ],
+    "framesRendered": 1,
+    "mouthChecksTotal": 0,
+    "mouthChecksPassed": 0,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "sneewittchen-v5.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 55.9,
+            "stdDevLuma": 38.12
+          },
+          "focal_face_roi": {
+            "meanLuma": 86.91,
+            "stdDevLuma": 26.09,
+            "samples": 400
+          },
+          "frames": [
+            "16x9_S01_mid.png"
+          ]
+        }
+      ]
+    }
+  }
+}

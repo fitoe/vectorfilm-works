@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#472c1c" />
+      <stop offset="100%" stop-color="#6e442b" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#ffcc70" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#ffcc70" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.11)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="48" fill="#ffcc70" />
+  
+  <rect id="back_wall" data-z="1.2" data-parallax="0.55" x="-180" y="-40" width="1640" height="616" fill="#472c1c" />
+  <rect id="shelf_l" data-z="1.8" data-parallax="0.68" x="70" y="130" width="230" height="440" fill="#382114" />
+  <rect id="books_l1" data-z="1.9" data-parallax="0.68" x="92" y="175" width="186" height="38" fill="#ffaa4c" />
+  <rect id="books_l2" data-z="1.9" data-parallax="0.68" x="92" y="255" width="165" height="38" fill="#5c3923" />
+  <rect id="books_l3" data-z="1.9" data-parallax="0.68" x="92" y="335" width="180" height="38" fill="#ffcc70" />
+  <path id="study_win" data-z="2.0" data-parallax="0.72" d="M 540,445 L 540,195 C 540,115 740,115 740,195 L 740,445 Z" fill="#1e3a5f" stroke="#5c3923" stroke-width="10" />
+  <rect id="hearth_frame" data-z="2.1" data-parallax="0.74" x="960" y="330" width="220" height="246" rx="12" fill="#382114" />
+  <path id="hearth_fire" data-z="2.2" data-parallax="0.74" data-deform="flame_flicker" d="M 1030,566 C 1020,500 1055,465 1070,435 C 1090,468 1120,500 1110,566 Z" fill="#ffaa4c" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="#3d2517" />
+  <rect id="fg_occ_l" data-z="32" data-parallax="1.36" data-blur="2.4" x="-110" y="-80" width="142" height="820" fill="#21120a" />
+  <rect id="fg_occ_r" data-z="32" data-parallax="1.36" data-blur="2.4" x="1248" y="-80" width="142" height="820" fill="#21120a" />
+</svg>

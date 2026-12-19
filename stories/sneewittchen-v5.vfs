@@ -1,0 +1,76 @@
+---
+id: sneewittchen-v5
+title: 白雪公主（VF5 全新原创格林版）
+style: storybook
+cast:
+  empress: 善良王后 | empress_seamstress (palette=cobalt_ivory, archetype=female_regal) | female_gentle
+  queen: 恶毒王后 | obsidian_sovereign (palette=violet_obsidian, archetype=female_regal, disguise=veiled_apothecary) | female_regal
+  oracle: 魔镜之灵 | verdict_mirror (palette=teal_silver, archetype=mirror_spirit) | male_deep
+  maiden: 白雪公主 | sneewittchen_maiden (palette=crimson_gold, archetype=female_gentle) | female_gentle
+  ranger: 皇家猎人 | mercy_ranger (palette=forest_ochre, archetype=male_deep) | male_deep
+  miner: 山中矮人 | lantern_miner (palette=navy_brass, archetype=male_bright) | male_bright
+  cavalier: 王子 | dawn_cavalier (palette=crimson_gold, archetype=male_bright) | male_bright
+---
+
+# sc1_ebony_wish [ebony_atelier_snow] (cold, gentle, fade)
+> cast: empress@slot_left(seated, gentle)
+旁白 (0.42, vfx=petal_wind): 隆冬时节，鹅毛大雪纷纷飘落。善良的王后坐在漆黑的乌木窗框旁缝衣，不慎刺破手指。
+[insert: crimson_snow_needle] 旁白 (gentle, 0.52): 三滴鲜血落入窗外雪地，红、白、黑交映成世间最动人的色彩。
+empress (hold_light, warm, 0.56): 但愿我的女儿，皮肤白如瑞雪，双唇红如鲜血，长发黑如乌木。
+旁白 (sorrow, 0.46, vfx=teardrops): 不久，白雪公主降生了，而善良的王后却悄然离世。一年后，国王迎娶了一位高傲善妒的新王后。
+
+# sc2_oracle_verdict [obsidian_oracle_hall] (ominous, fade)
+> cast: queen@entry_left->slot_left, oracle@slot_right
+旁白 (0.50): 新王后有一面只能说真话的魔镜。白雪公主七岁那年，容貌已如晨曦般耀眼。
+queen (raise_high, fury, 0.65): 魔镜啊魔镜，墙上的魔镜，谁是这个国家最美的女人？
+oracle (gesture, ominous, 0.72, vision=maiden, vfx=magic_burst): 王后陛下，您在这里固然最美，可白雪公主比您还要美上一千倍！
+queen (recoil, fury, 0.88, vfx=lightning, +ranger@entry_right->slot_right(kneel)): 可恶！猎人，立刻带她去荒凉密林深处，把她的肺和肝带回来作证！
+
+# sc3_mercy_in_woods [bramble_ravine_night] (cold, sorrow, fade)
+> cast: ranger@slot_left(lean_over, ominous), maiden@slot_right(recoil, sorrow)
+旁白 (0.60, vfx=petal_wind): 荆棘密林寒风凛冽，猎人抽出短刀，年幼的公主顿时惊恐落泪。
+maiden (kneel, weep, 0.76, vfx=teardrops): 好心的猎人，请饶我一命！我发誓逃进深山，永远不再回宫殿。
+ranger (gesture, gentle, 0.60): 可怜的孩子，快逃吧，野兽很快会放过你的，我实在下不了手。
+旁白 (0.50): 猎人猎杀一头小野猪交差；而白雪公主翻过七座大山，披星戴月向前奔逃。
+
+# sc4_hearth_shelter [heather_miner_hearth] (warm, gentle, dissolve)
+> cast: maiden@entry_left->slot_left(idle, wonder), miner@slot_right(hold_light, warm)
+旁白 (0.42): 天黑时，她在山谷发现一座亮着七盏小灯的木屋，吃过小餐盘的晚饭便沉沉睡去。七个采矿归来的小矮人被她的美貌惊住了。
+miner (gesture, warm, 0.64): 如果你愿意替我们打理家务，就安心住下吧，什么也不会缺少！
+maiden (gesture, joy, 0.60): 我愿意！谢谢你们收留我。
+miner (raise_high, ominous, 0.68): 但千万记住，狠毒的继母很快就会找到这里——白天绝对不要给陌生人开门！
+
+# sc5_secret_alchemy [cauldron_vault_cellar] (poison, ominous, fade)
+> cast: queen@entry_left->slot_left(raise_high, fury), oracle@slot_right
+旁白 (0.66): 回到宫中的王后再次询问魔镜，得知公主仍在七座山外活着。
+queen (fury, 0.88, vfx=fire_sparks): 竟敢愚弄我！这次我要亲手让她永远沉睡！
+[insert: silk_corset_comb] 旁白 (poison, 0.72, vfx=poison_mist): 她先后伪装成货郎，用紧身彩带和剧毒发梳两次行凶，却都被及时赶回的小矮人一一救醒。
+queen (hold_light, poison, 0.84, form=disguise, vfx=magic_burst): 那就尝尝这颗半红半白的毒苹果吧，这一次，任谁也救不了她！
+
+# sc6_apple_deception [pine_cottage_porch] (ominous, dissolve)
+> cast: maiden@slot_left(idle, sorrow), queen@entry_right->slot_right(hold_light, poison, form=disguise)
+旁白 (0.58): 第三次，王后涂黑面容，伪装成佝偻老妇，提着苹果篮敲响了木屋门扉。
+maiden (gesture, sorrow, 0.56): 小矮人不准我放任何人进来。
+queen (lean_over, poison, 0.70, form=disguise): 好吧，那就不进屋。我先吃白的一半，最红最甜的一半送给你尝尝！
+[insert: crimson_ivory_apple] 旁白 (poison, 0.80, vfx=poison_mist): 见老妇咬下白色那半，白雪公主放下戒心，伸手接过致命的红苹果，轻轻咬了一口。
+maiden (recoil, sorrow, 0.86, vfx=shockwave): 啊——！
+旁白 (sorrow, 0.78, vfx=teardrops): 话音未落，毒发倒地。小矮人们归来后用尽办法，再也无法唤醒她。
+
+# sc7_glass_vigil [sapphire_glass_barrow] (vigil, cold, fade)
+> setpiece: bier=gilded_glass_bier@center
+> cast: maiden@center(lying_supine, sorrow), miner@slot_left(weep, sorrow), cavalier@entry_right->slot_right(gentle)
+旁白 (0.48, vfx=petal_wind): 小矮人们不忍将她埋入泥土，便造了一口透明水晶棺，刻上金字日夜守望。
+旁白 (wonder, 0.58): 岁月流转，公主依旧洁白红润。直到一位王子骑马经过林间，被深深打动。
+cavalier (kneel, gentle, 0.68): 没有她我无法活下去，请把水晶棺交给我，我愿用一生珍爱守护她！
+miner (gesture, sorrow, 0.56): 见您如此赤诚，就把公主托付给您吧。
+
+# sc8_jolt_awakening [starlit_root_trail] (radiant, wonder, iris)
+> cast: cavalier@slot_left(gesture, wonder), maiden@slot_right(recoil, wonder)
+旁白 (0.72, vfx=shatter_burst): 随从抬起水晶棺时被树根猛然绊倒，剧烈晃动竟让卡在喉间的毒苹果碎片滑落出来！
+maiden (raise_high, wonder, 0.78, vfx=magic_burst): 天啊……我在哪里？
+cavalier (gesture, joy, 0.86): 你安全地和我在一起了！我爱你胜过世间万物，随我回宫做我的王后吧！
+
+# sc9_iron_shoes_finale [golden_coronation_summit] (dawn, joy, fade)
+> cast: cavalier@slot_left(gesture, joy), maiden@slot_right(gesture, joy)
+[insert: iron_ember_slippers] 旁白 (fury, 0.76, vfx=fire_sparks): 恶毒王后受邀参加婚礼，惊恐地认出新王后正是白雪公主——在格林原版结局里，怒火化作烧红的铁鞋，令她得到了应有的惩罚。
+[finale] 旁白 (dawn, 0.74, vfx=petal_wind): 从此，善良的白雪公主与王子携手治理王国，黎明的暖光洒满整片宁静而自由的土地。

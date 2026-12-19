@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#17132b" />
+      <stop offset="100%" stop-color="#2d234d" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#7fffe9" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#7fffe9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.11)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="48" fill="#7fffe9" />
+  
+  <rect id="hall_col_1" data-z="1.9" data-parallax="0.70" x="150" y="-40" width="64" height="616" fill="#231b3d" />
+  <rect id="hall_col_2" data-z="1.9" data-parallax="0.70" x="390" y="-40" width="52" height="616" fill="#231b3d" />
+  <rect id="hall_col_3" data-z="1.9" data-parallax="0.70" x="838" y="-40" width="52" height="616" fill="#231b3d" />
+  <rect id="hall_col_4" data-z="1.9" data-parallax="0.70" x="1066" y="-40" width="64" height="616" fill="#231b3d" />
+  <path id="lancet_win" data-z="2.1" data-parallax="0.74" d="M 545,495 L 545,210 C 545,120 735,120 735,210 L 735,495 Z" fill="#7b61b8" stroke="#3b2e5c" stroke-width="10" />
+  <polygon id="drape_l" data-z="2.4" data-parallax="0.78" data-deform="wind_gentle" points="160,0 222,0 206,360 168,330" fill="#3b2e5c" />
+  <polygon id="drape_r" data-z="2.4" data-parallax="0.78" data-deform="wind_gentle" points="1058,0 1120,0 1112,330 1074,360" fill="#3b2e5c" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="#2a203d" />
+  <rect id="fg_occ_l" data-z="32" data-parallax="1.36" data-blur="2.4" x="-110" y="-80" width="142" height="820" fill="#0e0b1c" />
+  <rect id="fg_occ_r" data-z="32" data-parallax="1.36" data-blur="2.4" x="1248" y="-80" width="142" height="820" fill="#0e0b1c" />
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0e1933" />
+      <stop offset="100%" stop-color="#27416b" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#fff7d9" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#fff7d9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.11)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="48" fill="#fff7d9" />
+  
+  <polygon id="house_l_roof" data-z="1.6" data-parallax="0.58" points="-60,340 160,175 380,340" fill="#6582ab" />
+  <rect id="house_l_wall" data-z="1.7" data-parallax="0.58" x="-20" y="340" width="350" height="236" fill="#2b3954" />
+  <rect id="win_glow_l1" data-z="1.8" data-parallax="0.58" x="95" y="385" width="54" height="68" rx="6" fill="#ffb85c" />
+  <rect id="win_glow_l2" data-z="1.8" data-parallax="0.58" x="185" y="385" width="54" height="68" rx="6" fill="#ffb85c" />
+  <polygon id="house_r_roof" data-z="1.6" data-parallax="0.62" points="890,320 1105,150 1320,320" fill="#6582ab" />
+  <rect id="house_r_wall" data-z="1.7" data-parallax="0.62" x="930" y="320" width="340" height="256" fill="#2b3954" />
+  <rect id="win_glow_r1" data-z="1.8" data-parallax="0.62" x="1015" y="370" width="60" height="76" rx="6" fill="#ffb85c" />
+  <rect id="lamp_post" data-z="2.5" data-parallax="0.82" x="342" y="270" width="12" height="306" fill="#0d162b" />
+  <circle id="lamp_head" data-z="2.6" data-parallax="0.82" cx="348" cy="268" r="14" fill="#fff7d9" />
+  <polygon id="lamp_cone" data-z="2.55" data-parallax="0.82" data-parent="lamp_head" data-light-beam="true" points="338,278 358,278 445,576 250,576" fill="rgba(255,235,175,0.14)" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="#bfd2eb" />
+  <path id="fg_bush_l" data-z="32" data-parallax="1.36" data-blur="2.6" d="M -120,740 L -120,470 C -20,470 55,565 65,740 Z" fill="#0d162b" />
+  <path id="fg_bush_r" data-z="32" data-parallax="1.36" data-blur="2.6" d="M 1400,740 L 1400,455 C 1295,465 1220,565 1210,740 Z" fill="#0d162b" />
+</svg>

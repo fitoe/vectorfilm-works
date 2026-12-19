@@ -1,0 +1,15 @@
+{
+  "schema": "vf-prefab.setpiece/v1",
+  "id": "gilded_glass_bier",
+  "style": "storybook",
+  "back_svg": "back.svg",
+  "front_svg": "front.svg",
+  "mount": {
+    "offset": [
+      0,
+      -42
+    ],
+    "occupant_scale": 0.94,
+    "required_posture": "lying_supine"
+  }
+}

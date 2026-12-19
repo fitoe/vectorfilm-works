@@ -1,0 +1,5355 @@
+{
+  "schema": "vf-qa-manifest/v1",
+  "story_id": "sneewittchen-v5",
+  "title": "白雪公主（VF5 全新原创格林版）",
+  "style": "storybook",
+  "mode": "standard",
+  "built_at": "2026-12-19T16:50:51.725Z",
+  "masters": {
+    "16:9": {
+      "scene_file": "sneewittchen-v5.json",
+      "cover_file": "cover-16x9.png",
+      "project": "sneewittchen-v5",
+      "aspect": "16:9",
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "total_duration": 263.3,
+      "shots": [
+        {
+          "shot_id": "S01",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "CRANE_DOWN",
+          "primary_subject": "empress",
+          "global_start": 2.6,
+          "duration": 8.74,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              -73.27
+            ],
+            "end_pos": [
+              0,
+              2.88
+            ],
+            "start_zoom": 1.1,
+            "end_zoom": 1.04,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "empress",
+              "form": "default",
+              "prefab_id": "empress_seamstress",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 383.06,
+                "x1": 486.94,
+                "y0": 331.12,
+                "y1": 572.2,
+                "focus_x": 435,
+                "head_top_y": 331.12,
+                "chest_y": 431.08,
+                "feet_y": 572.2,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S02",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "crimson_snow_needle",
+          "global_start": 11.34,
+          "duration": 7.26,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.12,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S03",
+          "shot_type": "dialogue",
+          "shot_size": "MS",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "empress",
+          "global_start": 18.6,
+          "duration": 3.56,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              66.47
+            ],
+            "end_pos": [
+              -205,
+              66.28
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.44,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "empress",
+              "form": "default",
+              "prefab_id": "empress_seamstress",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 383.06,
+                "x1": 486.94,
+                "y0": 331.12,
+                "y1": 572.2,
+                "focus_x": 435,
+                "head_top_y": 331.12,
+                "chest_y": 431.08,
+                "feet_y": 572.2,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "empress",
+          "global_start": 22.16,
+          "duration": 3.57,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              26.61
+            ],
+            "end_pos": [
+              -205,
+              26.37
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.91,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "empress",
+              "form": "default",
+              "prefab_id": "empress_seamstress",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.06,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 383.06,
+                "x1": 486.94,
+                "y0": 331.12,
+                "y1": 572.2,
+                "focus_x": 435,
+                "head_top_y": 331.12,
+                "chest_y": 431.08,
+                "feet_y": 572.2,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "shot_type": "narrative_action",
+          "shot_size": "WS",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "empress",
+          "global_start": 25.73,
+          "duration": 9.63,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -102.5,
+              94.44
+            ],
+            "end_pos": [
+              -102.5,
+              94.2
+            ],
+            "start_zoom": 1.08,
+            "end_zoom": 1.18,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "empress",
+              "form": "default",
+              "prefab_id": "empress_seamstress",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 383.06,
+                "x1": 486.94,
+                "y0": 331.12,
+                "y1": 572.2,
+                "focus_x": 435,
+                "head_top_y": 331.12,
+                "chest_y": 431.08,
+                "feet_y": 572.2,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S06",
+          "shot_type": "tracking_move",
+          "shot_size": "ELS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "queen",
+          "global_start": 35.36,
+          "duration": 3.62,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -160.6,
+              2.88
+            ],
+            "mid_time": 1.91,
+            "mid_pos": [
+              0,
+              2.86
+            ],
+            "mid_zoom": 1.05,
+            "end_pos": [
+              0,
+              2.7
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.11,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 1.79,
+              "start_pos": [
+                175,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S07",
+          "shot_type": "arrival_reveal",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "queen",
+          "global_start": 38.98,
+          "duration": 4.58,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "queen",
+          "global_start": 43.56,
+          "duration": 5.69,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -59,
+              43.34
+            ],
+            "end_pos": [
+              -105,
+              43.17
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "oracle",
+          "global_start": 49.25,
+          "duration": 7.07,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              49,
+              49.93
+            ],
+            "end_pos": [
+              95,
+              49.75
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S10",
+          "shot_type": "narrative_action",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "queen",
+          "global_start": 56.32,
+          "duration": 15.38,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S11",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "CRANE_DOWN",
+          "primary_subject": "ranger",
+          "global_start": 71.7,
+          "duration": 3.96,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              -73.27
+            ],
+            "end_pos": [
+              0,
+              2.88
+            ],
+            "start_zoom": 1.1,
+            "end_zoom": 1.04,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S12",
+          "shot_type": "narrative_montage",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "ranger",
+          "global_start": 75.66,
+          "duration": 2.97,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S13",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "maiden",
+          "global_start": 78.63,
+          "duration": 3.2,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.705,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S14",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "ranger",
+          "global_start": 81.83,
+          "duration": 4.26,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              -7.1
+            ],
+            "mid_time": 0.72,
+            "mid_pos": [
+              -131.75,
+              -7.13
+            ],
+            "mid_zoom": 1.68,
+            "end_pos": [
+              -131.75,
+              -7.34
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.91,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.06,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S15",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "ranger",
+          "global_start": 86.09,
+          "duration": 6.65,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -59,
+              43.34
+            ],
+            "end_pos": [
+              -105,
+              43.17
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S16",
+          "shot_type": "narrative_montage",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "ranger",
+          "global_start": 92.74,
+          "duration": 2.96,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S17",
+          "shot_type": "narrative_montage",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "ranger",
+          "global_start": 95.7,
+          "duration": 2.96,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -59,
+              43.34
+            ],
+            "end_pos": [
+              -105,
+              43.17
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S18",
+          "shot_type": "narrative_montage",
+          "shot_size": "MCU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "ranger",
+          "global_start": 98.66,
+          "duration": 2.21,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -121.71,
+              14.13
+            ],
+            "end_pos": [
+              -121.71,
+              13.97
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.59,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "ranger",
+              "form": "default",
+              "prefab_id": "mercy_ranger",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S19",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "maiden",
+          "global_start": 100.87,
+          "duration": 12.87,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -263,
+              69.56
+            ],
+            "mid_time": 1.91,
+            "mid_pos": [
+              8.41,
+              69.54
+            ],
+            "mid_zoom": 1.21,
+            "end_pos": [
+              8.41,
+              69.4
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.28,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 1.79,
+              "start_pos": [
+                175,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 763.09,
+                "x1": 906.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  828.88,
+                  354.54
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S20",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "miner",
+          "global_start": 113.74,
+          "duration": 6.16,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -37.19,
+              69.56
+            ],
+            "end_pos": [
+              38.81,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 763.09,
+                "x1": 906.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  828.88,
+                  354.54
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S21",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "maiden",
+          "global_start": 119.9,
+          "duration": 3.79,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -59,
+              49.93
+            ],
+            "end_pos": [
+              -105,
+              49.75
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 763.09,
+                "x1": 906.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  828.88,
+                  354.54
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S22",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "miner",
+          "global_start": 123.69,
+          "duration": 1.6,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              111.71,
+              14.13
+            ],
+            "end_pos": [
+              111.71,
+              13.97
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.59,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 763.09,
+                "x1": 906.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  828.88,
+                  354.54
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S23",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "maiden",
+          "global_start": 125.29,
+          "duration": 6.35,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              1.6
+            ],
+            "end_pos": [
+              -131.75,
+              1.36
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.91,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.205,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 763.09,
+                "x1": 906.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  828.88,
+                  354.54
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S24",
+          "shot_type": "tracking_move",
+          "shot_size": "ELS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "queen",
+          "global_start": 131.64,
+          "duration": 3.21,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -160.6,
+              2.88
+            ],
+            "mid_time": 1.91,
+            "mid_pos": [
+              0,
+              2.86
+            ],
+            "mid_zoom": 1.05,
+            "end_pos": [
+              0,
+              2.7
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.11,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 1.79,
+              "start_pos": [
+                175,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S25",
+          "shot_type": "arrival_reveal",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "queen",
+          "global_start": 134.85,
+          "duration": 2.99,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S26",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "DUTCH_MENACE",
+          "primary_subject": "queen",
+          "global_start": 137.84,
+          "duration": 1.91,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -93,
+              43.34
+            ],
+            "end_pos": [
+              -93,
+              43.11
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.47,
+            "start_roll": -2.4,
+            "end_roll": -4.2
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S27",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "CU",
+          "camera_rig": "IMPACT_SHAKE",
+          "primary_subject": "oracle",
+          "global_start": 139.75,
+          "duration": 4.15,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              121.75,
+              1.6
+            ],
+            "end_pos": [
+              121.75,
+              1.38
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.89,
+            "start_roll": 0,
+            "end_roll": -1.8
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "default",
+              "prefab_id": "obsidian_sovereign",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.06,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S28",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DUTCH_MENACE",
+          "primary_subject": "silk_corset_comb",
+          "global_start": 143.9,
+          "duration": 8.82,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.14,
+            "start_roll": -2.8,
+            "end_roll": -4.2
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S29",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "camera_rig": "DUTCH_MENACE",
+          "primary_subject": "queen",
+          "global_start": 152.72,
+          "duration": 4.03,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -121.71,
+              43.24
+            ],
+            "end_pos": [
+              -121.71,
+              43.04
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.62,
+            "start_roll": -2.4,
+            "end_roll": -4.2
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.87,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 379.32,
+                "x1": 490.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.22,
+                  387.99
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S30",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "IMPACT_SHAKE",
+          "primary_subject": "queen",
+          "global_start": 156.75,
+          "duration": 3.03,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              25.53
+            ],
+            "end_pos": [
+              -131.75,
+              25.31
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.89,
+            "start_roll": 0,
+            "end_roll": -1.8
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.87,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.195,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 379.32,
+                "x1": 490.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.22,
+                  387.99
+                ]
+              }
+            },
+            {
+              "actor_id": "oracle",
+              "form": "default",
+              "prefab_id": "verdict_mirror",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S31",
+          "shot_type": "tracking_move",
+          "shot_size": "ELS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "queen",
+          "global_start": 159.78,
+          "duration": 4.51,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -160.6,
+              2.88
+            ],
+            "mid_time": 3.37,
+            "mid_pos": [
+              0,
+              2.86
+            ],
+            "mid_zoom": 1.05,
+            "end_pos": [
+              0,
+              2.7
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.11,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.87,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 3.25,
+              "start_pos": [
+                175,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 779.32,
+                "x1": 890.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  840.22,
+                  387.99
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S32",
+          "shot_type": "arrival_reveal",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "queen",
+          "global_start": 164.29,
+          "duration": 3.08,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -45.3,
+              75.44
+            ],
+            "end_pos": [
+              30.7,
+              75.32
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.87,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 779.32,
+                "x1": 890.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.78,
+                  387.99
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S33",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "maiden",
+          "global_start": 167.37,
+          "duration": 3.74,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -45.3,
+              75.44
+            ],
+            "end_pos": [
+              30.7,
+              75.32
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.485,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.87,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 779.32,
+                "x1": 890.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.78,
+                  387.99
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S34",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "queen",
+          "global_start": 171.11,
+          "duration": 7.85,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              49,
+              68.04
+            ],
+            "end_pos": [
+              95,
+              67.86
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.87,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 779.32,
+                "x1": 890.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.78,
+                  387.99
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S35",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DUTCH_MENACE",
+          "primary_subject": "fallen_apple_macro",
+          "global_start": 178.96,
+          "duration": 7.75,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.14,
+            "start_roll": -2.8,
+            "end_roll": -4.2
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S36",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "maiden",
+          "global_start": 186.71,
+          "duration": 2.2,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              1.6
+            ],
+            "end_pos": [
+              -131.75,
+              1.36
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.91,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.87,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 779.32,
+                "x1": 890.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.78,
+                  387.99
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S37",
+          "shot_type": "narrative_montage",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "maiden",
+          "global_start": 188.91,
+          "duration": 4.95,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -45.3,
+              75.44
+            ],
+            "end_pos": [
+              30.7,
+              75.32
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.87,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 779.32,
+                "x1": 890.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.78,
+                  387.99
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S38",
+          "shot_type": "narrative_montage",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "maiden",
+          "global_start": 193.86,
+          "duration": 1.8,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -59,
+              49.93
+            ],
+            "end_pos": [
+              -105,
+              49.75
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "queen",
+              "form": "disguise",
+              "prefab_id": "veiled_apothecary",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.87,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 779.32,
+                "x1": 890.68,
+                "y0": 326.22,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 326.22,
+                "chest_y": 425.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.78,
+                  387.99
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S39",
+          "shot_type": "tracking_move",
+          "shot_size": "ELS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "cavalier",
+          "global_start": 195.66,
+          "duration": 2.78,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -160.6,
+              2.88
+            ],
+            "end_pos": [
+              0,
+              2.7
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.11,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "bier",
+              "prefab_id": "gilded_glass_bier",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                582
+              ],
+              "end_pos": [
+                640,
+                582
+              ],
+              "world_box": {
+                "x0": 594.92,
+                "x1": 685.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 640,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  645.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 2,
+              "start_pos": [
+                175,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  840.88,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S40",
+          "shot_type": "arrival_reveal",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "cavalier",
+          "global_start": 198.44,
+          "duration": 4.28,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "bier",
+              "prefab_id": "gilded_glass_bier",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                582
+              ],
+              "end_pos": [
+                640,
+                582
+              ],
+              "world_box": {
+                "x0": 594.92,
+                "x1": 685.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 640,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  645.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S41",
+          "shot_type": "narrative_action",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "maiden",
+          "global_start": 202.72,
+          "duration": 7.65,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "bier",
+              "prefab_id": "gilded_glass_bier",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                582
+              ],
+              "end_pos": [
+                640,
+                582
+              ],
+              "world_box": {
+                "x0": 594.92,
+                "x1": 685.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 640,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  634.12,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S42",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "cavalier",
+          "global_start": 210.37,
+          "duration": 6.92,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -64.01,
+              69.56
+            ],
+            "end_pos": [
+              11.99,
+              69.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "bier",
+              "prefab_id": "gilded_glass_bier",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                582
+              ],
+              "end_pos": [
+                640,
+                582
+              ],
+              "world_box": {
+                "x0": 594.92,
+                "x1": 685.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 640,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  645.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 327.2,
+                "y1": 576.12,
+                "focus_x": 835,
+                "head_top_y": 327.2,
+                "chest_y": 429.12,
+                "feet_y": 576.12,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S43",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "OTS_RACK_PAN",
+          "primary_subject": "miner",
+          "global_start": 217.29,
+          "duration": 4.72,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -113.6,
+              43.34
+            ],
+            "end_pos": [
+              -159.6,
+              43.17
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.43,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "bier",
+              "prefab_id": "gilded_glass_bier",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                582
+              ],
+              "end_pos": [
+                640,
+                582
+              ],
+              "world_box": {
+                "x0": 594.92,
+                "x1": 685.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 640,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  634.12,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "miner",
+              "form": "default",
+              "prefab_id": "lantern_miner",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 363.09,
+                "x1": 506.91,
+                "y0": 282.12,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 282.12,
+                "chest_y": 398.4,
+                "feet_y": 582,
+                "mouth_center": [
+                  441.12,
+                  354.54
+                ]
+              }
+            },
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 327.2,
+                "y1": 576.12,
+                "focus_x": 835,
+                "head_top_y": 327.2,
+                "chest_y": 429.12,
+                "feet_y": 576.12,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S44",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "cavalier",
+          "global_start": 222.01,
+          "duration": 3.53,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -45.6,
+              2.86
+            ],
+            "end_pos": [
+              30.4,
+              2.73
+            ],
+            "start_zoom": 1.05,
+            "end_zoom": 1.1,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S45",
+          "shot_type": "narrative_montage",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "cavalier",
+          "global_start": 225.54,
+          "duration": 4.64,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -50.6,
+              75.44
+            ],
+            "end_pos": [
+              25.4,
+              75.32
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S46",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "maiden",
+          "global_start": 230.18,
+          "duration": 2.9,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -50.6,
+              75.44
+            ],
+            "end_pos": [
+              25.4,
+              75.32
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.26,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S47",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "cavalier",
+          "global_start": 233.08,
+          "duration": 4.64,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -121.71,
+              21.9
+            ],
+            "mid_time": 0.72,
+            "mid_pos": [
+              -121.71,
+              21.87
+            ],
+            "mid_zoom": 1.48,
+            "end_pos": [
+              -121.71,
+              21.63
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.68,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.54,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S48",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "cavalier",
+          "global_start": 237.72,
+          "duration": 2.43,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              1.6
+            ],
+            "end_pos": [
+              -131.75,
+              1.36
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.91,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.19,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S49",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DUTCH_MENACE",
+          "primary_subject": "iron_ember_slippers",
+          "global_start": 240.15,
+          "duration": 11.53,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.14,
+            "start_roll": -2.8,
+            "end_roll": -4.2
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S50",
+          "shot_type": "narrative_action",
+          "shot_size": "ELS",
+          "camera_rig": "CRANE_UP_FINALE",
+          "primary_subject": "cavalier",
+          "global_start": 251.68,
+          "duration": 9,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              2.59
+            ],
+            "end_pos": [
+              0,
+              -85
+            ],
+            "start_zoom": 1.16,
+            "end_zoom": 1,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "cavalier",
+              "form": "default",
+              "prefab_id": "dawn_cavalier",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 389.92,
+                "x1": 480.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  363.46
+                ]
+              }
+            },
+            {
+              "actor_id": "maiden",
+              "form": "default",
+              "prefab_id": "sneewittchen_maiden",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 789.92,
+                "x1": 880.08,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 293.88,
+                "chest_y": 405.6,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

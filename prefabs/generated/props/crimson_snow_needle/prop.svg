@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -170 440 340">
+  <defs>
+    <radialGradient id="propGlow" cx="0" cy="0" r="175">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle id="halo" data-z="1" cx="0" cy="0" r="170" fill="url(#propGlow)" />
+  
+  <circle id="orb_outer" data-z="2" cx="0" cy="0" r="82" fill="#38bdf8" stroke="#bae6fd" stroke-width="5" />
+  <path id="orb_facet" data-z="3" d="M -42,-48 C -22,-68 18,-68 38,-48 C 12,-42 -18,-22 -42,-48 Z" fill="rgba(255,255,255,0.55)" />
+</svg>
