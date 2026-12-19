@@ -28,5 +28,14 @@
     "mouth": "X",
     "eyes": "open",
     "expression": "neutral"
-  }
+  },
+  "tags": [
+    "mirror",
+    "oracle",
+    "verdict",
+    "spirit",
+    "魔镜",
+    "镜灵",
+    "神谕"
+  ]
 }

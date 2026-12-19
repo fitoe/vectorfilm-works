@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -170 440 340">
+  <defs>
+    <radialGradient id="propGlow" cx="0" cy="0" r="175">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle id="halo" data-z="1" cx="0" cy="0" r="170" fill="url(#propGlow)" />
+  
+  <ellipse id="hearth_coals" data-z="2" cx="0" cy="68" rx="142" ry="30" fill="#291518" />
+  <path id="shoe_l" data-z="4" d="M -118,32 C -98,32 -78,-8 -62,-22 L -36,-14 C -32,22 -22,36 8,42 L 10,60 L -118,60 Z" fill="#ea580c" stroke="#fef08a" stroke-width="3.5" />
+  <path id="shoe_r" data-z="5" d="M -8,42 C 16,42 36,2 54,-14 L 82,-6 C 86,30 98,44 128,50 L 130,68 L -8,68 Z" fill="#f97316" stroke="#fef9c3" stroke-width="3.8" />
+  <circle id="ember_1" data-z="6" cx="-46" cy="-48" r="6" fill="#fde047" />
+  <circle id="ember_2" data-z="6" cx="32" cy="-58" r="7.5" fill="#fb923c" />
+  <circle id="ember_3" data-z="6" cx="76" cy="-38" r="5" fill="#fef08a" />
+</svg>

@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-125 -325 250 345">
+  <defs>
+    <linearGradient id="kbPri" x1="0" y1="-206" x2="0" y2="-115">
+      <stop offset="0%" stop-color="#2b5399" />
+      <stop offset="100%" stop-color="#172e5c" />
+    </linearGradient>
+    <linearGradient id="kbSec" x1="0" y1="-135" x2="0" y2="-12">
+      <stop offset="0%" stop-color="#f4efe6" />
+      <stop offset="100%" stop-color="#c7beb0" />
+    </linearGradient>
+    <linearGradient id="kbSkin" x1="-18" y1="-272" x2="20" y2="-210">
+      <stop offset="0%" stop-color="#fff4eb" />
+      <stop offset="100%" stop-color="#eac6b3" />
+    </linearGradient>
+  </defs>
+
+  <ellipse id="shadow" data-role="shadow" cx="0" cy="0" rx="46" ry="8.5" fill="rgba(10,12,24,0.42)" />
+  
+  <path id="back_hair" data-role="back_hair" data-deform="wind_gentle"
+        d="M -27,-258 C -40,-212 -42,-154 -28,-126 L 28,-126 C 42,-154 40,-212 27,-258 Z" fill="#3d2b1f" />
+
+  <g data-slot="pose" data-variant="idle" data-role="legs">
+    <rect id="lg_idle_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
+    <rect id="lg_idle_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
+    <ellipse id="sh_idle_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
+    <ellipse id="sh_idle_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="legs">
+    <rect id="lg_gesture_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
+    <rect id="lg_gesture_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
+    <ellipse id="sh_gesture_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
+    <ellipse id="sh_gesture_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+  </g>
+  <g data-slot="pose" data-variant="hold_light" data-role="legs">
+    <rect id="lg_hold_light_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
+    <rect id="lg_hold_light_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
+    <ellipse id="sh_hold_light_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
+    <ellipse id="sh_hold_light_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+  </g>
+  <g data-slot="pose" data-variant="recoil" data-role="legs">
+    <rect id="lg_recoil_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
+    <rect id="lg_recoil_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
+    <ellipse id="sh_recoil_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
+    <ellipse id="sh_recoil_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+  </g>
+  <g data-slot="pose" data-variant="weep" data-role="legs">
+    <rect id="lg_weep_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
+    <rect id="lg_weep_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
+    <ellipse id="sh_weep_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
+    <ellipse id="sh_weep_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+  </g>
+  <g data-slot="pose" data-variant="lean_over" data-role="legs">
+    <rect id="lg_lean_over_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
+    <rect id="lg_lean_over_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
+    <ellipse id="sh_lean_over_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
+    <ellipse id="sh_lean_over_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+  </g>
+  <g data-slot="pose" data-variant="raise_high" data-role="legs">
+    <rect id="lg_raise_high_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
+    <rect id="lg_raise_high_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
+    <ellipse id="sh_raise_high_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
+    <ellipse id="sh_raise_high_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="legs">
+    <path id="lg_wa_l" d="M -15,-82 L -3,-82 L -24,-4 L -35,-7 Z" fill="#2c2536" />
+    <path id="lg_wa_r" d="M 3,-82 L 15,-82 L 28,-4 L 17,-1 Z" fill="#221c2b" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="legs">
+    <path id="lg_wb_l" d="M -14,-82 L -2,-82 L 12,-4 L 1,-4 Z" fill="#2c2536" />
+    <path id="lg_wb_r" d="M 2,-82 L 14,-82 L -10,-4 L -20,-6 Z" fill="#221c2b" />
+  </g>
+  <g data-slot="pose" data-variant="kneel" data-role="legs">
+    <path id="lg_kn_b" d="M -18,-82 L -4,-82 L -10,-16 L -42,-16 L -42,-28 L -20,-28 Z" fill="#221c2b" />
+    <path id="lg_kn_f" d="M 2,-82 L 16,-82 L 32,-44 L 32,-12 L 18,-12 L 18,-38 Z" fill="#2c2536" />
+  </g>
+  <g data-slot="pose" data-variant="seated" data-role="legs">
+    <path id="lg_st_l" d="M -14,-86 L 20,-86 L 30,-66 L 28,-14 L 15,-14 L 15,-64 L -14,-68 Z" fill="#221c2b" />
+    <path id="lg_st_r" d="M -6,-84 L 30,-84 L 40,-64 L 38,-12 L 25,-12 L 25,-62 L -6,-66 Z" fill="#2c2536" />
+    <ellipse id="sh_st_l" cx="22" cy="-12" rx="9" ry="4" fill="#2e1d12" />
+    <ellipse id="sh_st_r" cx="33" cy="-10" rx="9.5" ry="4.2" fill="#3b2618" />
+  </g>
+
+  <path id="skirt" data-role="lower_garment" data-deform="wind_gentle" d="M -19,-130 L 19,-130 C 41,-88 47,-46 43,-14 L -43,-14 C -47,-46 -41,-88 -19,-130 Z" fill="url(#kbSec)" />
+         <path id="skirt_fold" data-role="lower_garment" d="M -12,-128 L -2,-128 L -10,-14 L -26,-14 Z" fill="rgba(20,14,32,0.18)" />
+  <path id="neck" data-role="neck" d="M -7,-222 L 8,-222 L 9,-194 L -8,-194 Z" fill="url(#kbSkin)" />
+  <path id="bodice" data-role="torso_garment" d="M -21,-200 L 21,-200 L 17,-126 L -17,-126 Z" fill="url(#kbPri)" />
+  <path id="collar" data-role="collar_front" d="M -20,-200 C -8,-184 8,-184 20,-200 L 16,-188 C 6,-176 -6,-176 -16,-188 Z" fill="#f4efe6" />
+
+  <path id="head_base" data-role="head_base"
+        d="M -21,-264 C -23,-242 -19,-222 -8,-214 C 0,-208 11,-208 18,-215 C 24,-225 25,-244 21,-263 C 14,-276 -14,-276 -21,-264 Z" fill="url(#kbSkin)" />
+  <ellipse id="blush_l" data-role="face_shading" cx="-7" cy="-232" rx="5.8" ry="3.2" fill="rgba(236,118,136,0.36)" />
+  <ellipse id="blush_r" data-role="face_shading" cx="15" cy="-232" rx="5.0" ry="3.0" fill="rgba(236,118,136,0.36)" />
+
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <path id="ey_l" d="M -12,-244 C -8,-250 0,-250 4,-244 C 0,-239 -8,-239 -12,-244 Z" fill="#ffffff" />
+    <path id="ey_r" d="M 8,-244 C 12,-250 19,-250 21,-244 C 19,-239 12,-239 8,-244 Z" fill="#ffffff" />
+    <circle id="ir_l" cx="-3.5" cy="-244" r="4.0" fill="#274472" />
+    <circle id="ir_r" cx="15.0" cy="-244" r="3.8" fill="#274472" />
+    <circle id="ct_l" cx="-4.8" cy="-245.5" r="1.4" fill="#ffffff" />
+    <circle id="ct_r" cx="13.8" cy="-245.5" r="1.3" fill="#ffffff" />
+    <path id="ls_l" d="M -13,-245 C -8,-251 0,-251 5,-245" fill="none" stroke="#1b1424" stroke-width="2.2" />
+    <path id="ls_r" d="M 7,-245 C 12,-251 19,-251 22,-245" fill="none" stroke="#1b1424" stroke-width="2.2" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="bk_l" d="M -12,-243 C -8,-239 0,-239 4,-243" fill="none" stroke="#1b1424" stroke-width="2.3" />
+    <path id="bk_r" d="M 8,-243 C 12,-239 19,-239 21,-243" fill="none" stroke="#1b1424" stroke-width="2.3" />
+  </g>
+
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="bn_l" d="M -12,-257 C -7,-260 -1,-260 3,-257" fill="none" stroke="#3d2b1f" stroke-width="1.9" />
+    <path id="bn_r" d="M 9,-257 C 13,-260 18,-260 21,-257" fill="none" stroke="#3d2b1f" stroke-width="1.9" />
+  </g>
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="bg_l" d="M -12,-257 C -7,-261 -1,-261 3,-258" fill="none" stroke="#3d2b1f" stroke-width="1.9" />
+    <path id="bg_r" d="M 9,-258 C 13,-261 18,-261 21,-257" fill="none" stroke="#3d2b1f" stroke-width="1.9" />
+  </g>
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="bj_l" d="M -12,-259 C -7,-264 -1,-263 3,-259" fill="none" stroke="#3d2b1f" stroke-width="1.9" />
+    <path id="bj_r" d="M 9,-259 C 13,-263 18,-264 21,-259" fill="none" stroke="#3d2b1f" stroke-width="1.9" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="bs_l" d="M -12,-254 L 3,-262" fill="none" stroke="#3d2b1f" stroke-width="2.2" />
+    <path id="bs_r" d="M 9,-262 L 21,-254" fill="none" stroke="#3d2b1f" stroke-width="2.2" />
+    <circle id="tear_l" cx="-10" cy="-237" r="2.2" fill="rgba(125,211,252,0.85)" />
+  </g>
+  <g data-slot="expression" data-variant="fury" data-role="brows">
+    <path id="bf_l" d="M -13,-263 L 4,-253" fill="none" stroke="#3d2b1f" stroke-width="2.6" />
+    <path id="bf_r" d="M 8,-253 L 22,-263" fill="none" stroke="#3d2b1f" stroke-width="2.6" />
+  </g>
+
+  
+  
+  <g transform="translate(5,-224)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth" d="M -6.11,0.28 C -1.88,0.85 2.82,0.85 7.05,0.28" fill="none" stroke="#c43654" stroke-width="2.07" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth" d="M -6.11,0.38 L 7.05,0.38" fill="none" stroke="#c43654" stroke-width="2.44" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -6.58,-1.41 C -1.88,-3.01 2.82,-3.01 7.52,-1.41 C 6.58,4.51 -5.64,4.51 -6.58,-1.41 Z" fill="#521024" stroke="#c43654" stroke-width="1.88" />
+      <rect id="mouth_B_t" x="-4.7" y="-1.22" width="10.34" height="2.16" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -7.52,-2.16 C -1.88,-4.32 3.76,-4.32 8.46,-2.16 C 7.52,7.71 -6.58,7.71 -7.52,-2.16 Z" fill="#470c1f" stroke="#c43654" stroke-width="1.97" />
+      <rect id="mouth_C_t" x="-5.17" y="-1.97" width="11.28" height="2.73" fill="#ffffff" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -8.46,-2.91 C -1.88,-5.83 3.76,-5.83 9.4,-2.91 C 8.84,11.47 -7.9,11.47 -8.46,-2.91 Z" fill="#3b0818" stroke="#c43654" stroke-width="2.16" />
+      <rect id="mouth_D_t" x="-5.64" y="-2.73" width="12.22" height="3.1" fill="#ffffff" />
+      <ellipse id="mouth_D_tg" cx="0.47" cy="7.14" rx="4.89" ry="2.73" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.47" cy="2.44" rx="5.26" ry="5.83" fill="#400a1b" stroke="#c43654" stroke-width="2.07" />
+      <ellipse id="mouth_E_tg" cx="0.47" cy="5.45" rx="3.29" ry="1.97" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -7.05,-1.13 L 7.99,-1.13 C 6.58,3.76 -5.64,3.76 -7.05,-1.13 Z" fill="#4a0d21" stroke="#c43654" stroke-width="1.79" />
+      <rect id="mouth_F_t" x="-5.17" y="-0.94" width="11.28" height="2.44" fill="#ffffff" />
+    </g>
+  </g>
+  <path id="front_hair" data-role="front_hair"
+          d="M -25,-250 C -26,-282 26,-282 26,-250 C 18,-264 6,-266 -6,-260 C -14,-264 -20,-260 -25,-250 Z" fill="#3d2b1f" />
+  <path id="crown" data-role="headgear" d="M -21,-274 L -17,-300 L -7,-284 L 0,-310 L 7,-284 L 17,-300 L 21,-274 Z" fill="#f4efe6" stroke="#c7beb0" stroke-width="1.4" />
+
+  <g data-slot="pose" data-variant="idle" data-role="arm_back">
+    <path id="ab_i_l" d="M -19,-190 C -23,-166 -18,-146 -10,-142 L -4,-147 C -10,-153 -14,-168 -14,-190 Z" fill="#172e5c" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_back">
+    <path id="ab_wa_l" d="M -17,-190 L -32,-150 L -24,-146 L -12,-188 Z" fill="#172e5c" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_back">
+    <path id="ab_wb_l" d="M -17,-190 L 10,-150 L 18,-146 L -10,-188 Z" fill="#172e5c" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_back">
+    <path id="ab_g_l" d="M -19,-190 C -21,-168 -18,-152 -11,-146 L -5,-150 C -11,-156 -14,-170 -14,-190 Z" fill="#172e5c" />
+  </g>
+  <g data-slot="pose" data-variant="recoil" data-role="arm_back">
+    <path id="ab_rc_l" d="M -19,-190 L -28,-212 L -20,-218 L -10,-192 Z" fill="#172e5c" />
+  </g>
+  <g data-slot="pose" data-variant="weep" data-role="arm_back">
+    <path id="ab_wp_l" d="M -17,-190 L -8,-222 L 0,-218 L -10,-186 Z" fill="#172e5c" />
+  </g>
+
+  <g data-slot="pose" data-variant="idle" data-role="arm_front">
+    <path id="ar_i_r" d="M 18,-190 C 19,-166 16,-146 6,-140 L 0,-146 C 8,-152 13,-168 13,-190 Z" fill="#2b5399" />
+    <circle id="hd_i" cx="3" cy="-143" r="5.2" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_front">
+    <path id="ar_wa_r" d="M 18,-190 L 34,-150 L 26,-146 L 12,-188 Z" fill="#2b5399" />
+    <circle id="hd_wa_r" cx="31" cy="-148" r="4.8" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_front">
+    <path id="ar_wb_r" d="M 18,-190 L -10,-150 L -2,-146 L 13,-188 Z" fill="#2b5399" />
+    <circle id="hd_wb_r" cx="-6" cy="-148" r="4.8" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_front">
+    <path id="ar_g_r" d="M 17,-190 L 46,-168 L 40,-160 L 12,-182 Z" fill="#2b5399" />
+    <circle id="hd_g_r" cx="45" cy="-164" r="5.4" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="hold_light" data-role="arm_front">
+    <path id="ar_h_r" d="M 16,-190 L 46,-160 L 40,-152 L 12,-182 Z" fill="#2b5399" />
+    <circle id="hd_h_r" cx="46" cy="-156" r="5.5" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="kneel" data-role="arm_front">
+    <path id="ar_kn" d="M 16,-188 L 36,-156 L 30,-148 L 10,-180 Z" fill="#2b5399" />
+    <circle id="hd_kn" cx="35" cy="-152" r="5.4" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="seated" data-role="arm_front">
+    <path id="ar_st" d="M 16,-188 L 32,-148 L 24,-143 L 10,-182 Z" fill="#2b5399" />
+    <circle id="hd_st" cx="30" cy="-145" r="5.2" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="recoil" data-role="arm_front">
+    <path id="ar_rc_r" d="M 17,-190 L 30,-214 L 22,-220 L 10,-192 Z" fill="#2b5399" />
+    <circle id="hd_rc_r" cx="27" cy="-218" r="5.0" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="weep" data-role="arm_front">
+    <path id="ar_wp_r" d="M 17,-190 L 16,-224 L 8,-220 L 11,-186 Z" fill="#2b5399" />
+    <circle id="hd_wp_r" cx="12" cy="-224" r="5.2" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="lean_over" data-role="arm_front">
+    <path id="ar_ln" d="M 17,-188 L 50,-148 L 42,-142 L 12,-180 Z" fill="#2b5399" />
+    <circle id="hd_ln" cx="48" cy="-144" r="5.4" fill="#fff4eb" />
+  </g>
+  <g data-slot="pose" data-variant="raise_high" data-role="arm_front">
+    <path id="ar_rh" d="M 17,-192 L 40,-254 L 31,-258 L 12,-194 Z" fill="#2b5399" />
+    <circle id="hd_rh" cx="36" cy="-258" r="5.6" fill="#fff4eb" />
+  </g>
+</svg>

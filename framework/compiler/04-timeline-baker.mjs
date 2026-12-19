@@ -110,22 +110,124 @@ function buildPoseKeyframes(actorPlacement, shotDuration) {
   return targetHold;
 }
 
+function restingMouthForMood(mood, vitality = "awake") {
+  if (vitality && vitality !== "awake") return "A";
+  const m = String(mood || "").toLowerCase();
+  if (/sorrow|sad|fury|angry|rage|ominous|poison|cold|vigil|fear/.test(m)) return "A";
+  return "X";
+}
+
+function buildHeldPropHandLayers(shotId, pa, actorLayerId, actorDef) {
+  if (!pa.held_item || pa.vitality !== "awake" || pa.posture === "lying_supine") return [];
+  const item = String(pa.held_item).toLowerCase();
+  const chestY = actorDef?.bounds?.chest_y ?? -175;
+  const hx = 44;
+  const hy = r2(chestY + 22);
+  const baseTf = { position: [hx, hy], scale: [1, 1], rotation: 0, opacity: 1, z: 0.08 };
+
+  if (/苹果|apple|果/.test(item)) {
+    return [
+      {
+        id: `${shotId}_held_${pa.actor_id}_apple_l`,
+        parent: actorLayerId,
+        vector_shape: {
+          d: "M 0,-11 C -11,-14 -18,-5 -15,7 C -13,16 -6,19 0,16 Z",
+          fill: { kind: "solid", color: [132, 204, 22, 255] },
+        },
+        transform: baseTf,
+      },
+      {
+        id: `${shotId}_held_${pa.actor_id}_apple_r`,
+        parent: actorLayerId,
+        vector_shape: {
+          d: "M 0,-11 C 11,-14 18,-5 15,7 C 13,16 6,19 0,16 Z",
+          fill: { kind: "solid", color: [220, 38, 38, 255] },
+        },
+        transform: { ...baseTf, z: 0.085 },
+      },
+      {
+        id: `${shotId}_held_${pa.actor_id}_apple_leaf`,
+        parent: actorLayerId,
+        vector_shape: {
+          d: "M 0,-12 C 5,-19 13,-17 11,-11 C 7,-10 3,-11 0,-12 Z",
+          fill: { kind: "solid", color: [77, 124, 15, 255] },
+        },
+        transform: { ...baseTf, z: 0.09 },
+      },
+    ];
+  }
+  if (/灯|火|烛|lantern|match|flame/.test(item)) {
+    return [
+      {
+        id: `${shotId}_held_${pa.actor_id}_lantern`,
+        parent: actorLayerId,
+        vector_shape: {
+          d: "M -9,-12 L 9,-12 L 11,14 L -11,14 Z",
+          fill: { kind: "solid", color: [255, 198, 72, 235] },
+          stroke: { color: [72, 48, 32, 255], width: 2.2, ink: false },
+        },
+        transform: baseTf,
+      },
+    ];
+  }
+  if (/信|书|卷轴|scroll|letter/.test(item)) {
+    return [
+      {
+        id: `${shotId}_held_${pa.actor_id}_scroll`,
+        parent: actorLayerId,
+        vector_shape: {
+          d: "M -16,-6 L 16,-6 L 16,6 L -16,6 Z",
+          fill: { kind: "solid", color: [247, 235, 210, 255] },
+          stroke: { color: [168, 32, 50, 255], width: 2.0, ink: false },
+        },
+        transform: { ...baseTf, rotation: -18 },
+      },
+    ];
+  }
+  if (/剑|刀|匕首|sword|dagger|blade/.test(item)) {
+    return [
+      {
+        id: `${shotId}_held_${pa.actor_id}_blade`,
+        parent: actorLayerId,
+        vector_shape: {
+          d: "M -4,8 L 0,-28 L 4,8 Z",
+          fill: { kind: "solid", color: [226, 232, 240, 255] },
+          stroke: { color: [100, 116, 139, 255], width: 1.5, ink: false },
+        },
+        transform: { ...baseTf, rotation: 22 },
+      },
+    ];
+  }
+  return [
+    {
+      id: `${shotId}_held_${pa.actor_id}_token`,
+      parent: actorLayerId,
+      vector_shape: {
+        d: "M 0,-10 C 6,-10 10,-6 10,0 C 10,6 6,10 0,10 C -6,10 -10,6 -10,0 C -10,-6 -6,-10 0,-10 Z",
+        fill: { kind: "solid", color: [250, 204, 21, 245] },
+      },
+      transform: baseTf,
+    },
+  ];
+}
+
 /**
  * Slices continuous beat-level waveform visemes onto `[0 .. shotDur]` for multi-shot L-cuts & reactions!
  */
-function sliceAudioVisemesForShot(audioMeta, audioOffsetInShot, shotDur) {
+function sliceAudioVisemesForShot(audioMeta, audioOffsetInShot, shotDur, restCode = "X") {
+  const mapRest = (c) => (c === "X" ? restCode : c);
   const visemes = audioMeta?.visemes;
   if (!Array.isArray(visemes) || visemes.length <= 1) {
-    return { mouthSlot: "X", peakSpeechLocalTime: null };
+    return { mouthSlot: restCode, peakSpeechLocalTime: null };
   }
 
   const audioDur = audioMeta.duration || 0;
   // Determine initial mouth state at shot local t = 0
-  let initCode = "X";
+  let initCode = restCode;
   const audioTimeAtShotZero = -audioOffsetInShot;
   if (audioTimeAtShotZero > 0 && audioTimeAtShotZero < audioDur) {
-    for (const [vt, code] of visemes) {
-      if (vt <= audioTimeAtShotZero) initCode = code;
+    for (const [vt, rawCode] of visemes) {
+      if (vt <= audioTimeAtShotZero) initCode = mapRest(rawCode);
       else break;
     }
   }
@@ -133,7 +235,8 @@ function sliceAudioVisemesForShot(audioMeta, audioOffsetInShot, shotDur) {
   const shifted = [[0, initCode]];
   let peakSpeechLocalTime = (initCode === "D" || initCode === "C" || initCode === "E") ? 0.06 : null;
 
-  for (const [vt, code] of visemes) {
+  for (const [vt, rawCode] of visemes) {
+    const code = mapRest(rawCode);
     const localT = r3(audioOffsetInShot + vt);
     if (localT > 0.015 && localT < shotDur - 0.04) {
       if (shifted[shifted.length - 1][1] !== code) {
@@ -147,15 +250,15 @@ function sliceAudioVisemesForShot(audioMeta, audioOffsetInShot, shotDur) {
 
   const audioEndLocal = r3(audioOffsetInShot + audioDur + 0.02);
   if (audioEndLocal > 0.02 && audioEndLocal < shotDur - 0.03) {
-    if (shifted[shifted.length - 1][1] !== "X") {
-      shifted.push([audioEndLocal, "X"]);
+    if (shifted[shifted.length - 1][1] !== restCode) {
+      shifted.push([audioEndLocal, restCode]);
     }
-  } else if (shifted[shifted.length - 1][1] !== "X" && shotDur > 0.25) {
-    shifted.push([r3(shotDur - 0.04), "X"]);
+  } else if (shifted[shifted.length - 1][1] !== restCode && shotDur > 0.25) {
+    shifted.push([r3(shotDur - 0.04), restCode]);
   }
 
-  if (shifted.length === 1 && shifted[0][1] === "X") {
-    return { mouthSlot: "X", peakSpeechLocalTime: null };
+  if (shifted.length === 1 && shifted[0][1] === restCode) {
+    return { mouthSlot: restCode, peakSpeechLocalTime: null };
   }
   return { mouthSlot: { keyframes: shifted }, peakSpeechLocalTime };
 }
@@ -542,11 +645,12 @@ export function bakeVfMaster({
     for (let aIdx = 0; aIdx < sh.placed_actors.length; aIdx++) {
       const pa = sh.placed_actors[aIdx];
       const isActiveSpeaker = Boolean(sh.audio_ref && sh.speaker === pa.actor_id && !pa.mouth_locked);
+      const restCode = restingMouthForMood(pa.mood, pa.vitality);
 
-      let mouthSlot = pa.mouth_locked || "X";
+      let mouthSlot = pa.mouth_locked || restCode;
       let peakSpeechLocalTime = null;
       if (isActiveSpeaker) {
-        const sliced = sliceAudioVisemesForShot(sh.audio_ref, sh.audio_offset_in_shot ?? 0.22, dur);
+        const sliced = sliceAudioVisemesForShot(sh.audio_ref, sh.audio_offset_in_shot ?? 0.22, dur, restCode);
         mouthSlot = sliced.mouthSlot;
         peakSpeechLocalTime = sliced.peakSpeechLocalTime;
       }
@@ -579,13 +683,14 @@ export function bakeVfMaster({
 
       const actorDefForExpr = prefabRegistry.actors.get(pa.prefab_id);
       const hasFuryExpr = Boolean(
-        actorDefForExpr?.symbol?.layers?.some((l) => l.slot === "expression" && l.variant === "fury")
+        actorDefForExpr?.symbol?.layers?.some((l) => l.slot === "expression" && l.slot_variant === "fury")
       );
       const subPlayback = actorDefForExpr?.articulated
         ? buildArticulatedInstancePlayback(pa, dur, { isActiveSpeaker, seedIdx: sIdx + aIdx })
         : {};
+      const actorLayerId = `${sh.id}_act_${pa.actor_id}`;
       layers.push({
-        id: `${sh.id}_act_${pa.actor_id}`,
+        id: actorLayerId,
         ...(rimFilters.length > 0 ? { filters: rimFilters } : {}),
         symbol_instance: {
           symbol: pa.symbol,
@@ -605,6 +710,10 @@ export function bakeVfMaster({
           z: pa.z,
         },
       });
+      const heldLayers = buildHeldPropHandLayers(sh.id, pa, actorLayerId, actorDefForExpr);
+      if (heldLayers.length > 0) {
+        layers.push(...heldLayers);
+      }
 
       actorQaMeta.push({
         actor_id: pa.actor_id,

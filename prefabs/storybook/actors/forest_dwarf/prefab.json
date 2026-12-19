@@ -30,5 +30,12 @@
     "mouth": "X",
     "eyes": "open",
     "expression": "gentle"
-  }
+  },
+  "tags": [
+    "dwarf",
+    "miner",
+    "artisan",
+    "矮人",
+    "矿工"
+  ]
 }

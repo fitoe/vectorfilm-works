@@ -30,5 +30,13 @@
     "mouth": "X",
     "eyes": "open",
     "expression": "sorrow"
-  }
+  },
+  "tags": [
+    "hunter",
+    "huntsman",
+    "ranger",
+    "guard",
+    "猎人",
+    "游侠"
+  ]
 }

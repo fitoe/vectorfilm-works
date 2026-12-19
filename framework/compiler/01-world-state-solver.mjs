@@ -17,19 +17,19 @@
  * 100% Zero character-name or story-name hardcoding.
  */
 
-const RE_DISGUISE_ON = /乔装|伪装|化身.{0,6}(老妇|农妇|老婆婆|商贩|乞丐|旅人)|扮作|扮成/;
+const RE_DISGUISE_ON = /乔装|伪装|化身.{0,6}(老妇|农妇|老婆婆|商贩|货郎|乞丐|旅人)|扮作|扮成/;
 const RE_DISGUISE_OFF = /恢复真身|脱下伪装|显出原形|回到.{0,5}(王宫|魔镜殿|大殿)/;
-const RE_COLLAPSE_SLEEP = /(倒在|陷入|坠入).{0,8}(沉睡|昏迷|梦境|地面|草地|雪地)|中毒倒|闭上双眼.{0,8}(倒|沉睡)|昏死过去|长眠不醒/;
-const RE_CONTAINER_MOUNT = /安置在.{0,8}(水晶棺|玻璃棺|石榻|床榻|灵柩)|躺在.{0,8}(水晶棺|玻璃棺|床榻|石榻|病床)|水晶棺中|玻璃棺里/;
-const RE_SEATED_MOUNT = /坐在.{0,6}(书桌|木桌|小船|木船|长椅|王座|窗前)|乘着.{0,4}(小船|木舟)|端坐在/;
-const RE_KNEEL_ON = /单膝跪|跪在|跪倒|跪下|屈膝请命/;
+const RE_COLLAPSE_SLEEP = /(倒在|陷入|坠入).{0,8}(沉睡|昏迷|梦境|地面|草地|雪地)|中毒倒|毒发倒地|倒地不起|倒在地上|昏迷不醒|昏倒在地|失去知觉|气绝倒地|再也无法唤醒|闭上双眼.{0,8}(倒|沉睡)|昏死过去|长眠不醒/;
+const RE_CONTAINER_MOUNT = /(安置在|躺在|造了|打造|放进|装入|躺进|置于|守着|安放).{0,12}(水晶棺|玻璃棺|石榻|床榻|灵柩)|水晶棺中|玻璃棺里|透明水晶棺/;
+const RE_SEATED_MOUNT = /坐在.{0,8}(书桌|木桌|小船|木船|长椅|王座|窗前|窗框|窗边|椅)|乘着.{0,4}(小船|木舟)|端坐在/;
+const RE_KNEEL_ON = /单膝跪|跪在|跪倒|跪下|跪求|跪请|屈膝请命/;
 const RE_STAND_UP = /站起身|起身|重新站起|一跃而起/;
-const RE_AWAKEN_NARRATOR = /(缓缓|慢慢|终于|渐渐|猛然)?(睁开.{0,4}双眼|苏醒过来|醒了过来|坐起身|破除.{0,4}魔咒.{0,6}醒)/;
-const RE_AWAKEN_SELF = /我听见了|魔咒.{0,4}(消散|解除)了|我醒了|睡了好久/;
+const RE_AWAKEN_NARRATOR = /(缓缓|慢慢|终于|渐渐|猛然)?(睁开.{0,6}双眼|苏醒过来|醒了过来|坐起身|破除.{0,4}魔咒.{0,6}醒|恢复了呼吸|重新睁开眼)|毒.{0,8}(滑落|吐出|震出|咳出)/;
+const RE_AWAKEN_SELF = /我听见了|魔咒.{0,4}(消散|解除)了|我醒了|睡了好久|这是在哪里|我在哪|这里是哪/;
 
-const RE_ITEM_ACQUIRE = /(?:提着|握着|捧着|手持|拿起|取出|挎着)([\u4e00-\u9fa5]{1,5}(?:灯|剑|信|怀表|钥匙|苹果|果篮|魔药|星盘|火柴|卷轴|宝石))/;
-const RE_ITEM_HANDOFF = /(递给|交给|送给|传给|塞进.{0,4}手里)/;
-const RE_ITEM_DROP = /(滚落|滑落|掉落|摔落|放下.{0,4}手中|松开手指)/;
+const RE_ITEM_ACQUIRE = /(?:提着|握着|捧着|手持|拿起|取出|挎着|尝尝这.{0,5}|刚摘的|递来.{0,4})([\u4e00-\u9fa5]{0,4}(?:灯|剑|信|怀表|钥匙|苹果|果篮|魔药|星盘|火柴|卷轴|宝石|发梳|彩带))/;
+const RE_ITEM_HANDOFF = /(递给|交给|送给|传给|递进|递过|递向|塞进.{0,4}手里)/;
+const RE_ITEM_DROP = /(滚落|滑落|掉落|摔落|吐出|震出|放下.{0,4}手中|松开手指)/;
 
 const RE_POSE_WEEP = /掩面.{0,3}泣|痛哭|抽泣|泪如雨下|失声哭/;
 const RE_POSE_RECOIL = /吓得后退|惊恐后退|惊退|倒吸.{0,4}凉气|大惊失色|骇然失色/;
@@ -49,12 +49,12 @@ function inferSceneTimeProgression(sceneText, prevTimeOfDay) {
  * (preventing multi-character compound sentences like "A sits in the boat, B hurries over"
  * from mounting B into the boat too!).
  */
-function matchesActorClause(fullText, actorName, actionRegex, allCastNames = [], isSoloActor = false) {
+function matchesActorClause(fullText, actorName, actionRegex, allCastNames = [], isSoloActor = false, prevSpeakerName = null) {
   if (!actionRegex.test(fullText)) return false;
   if (isSoloActor) return true;
   if (!actorName) return false;
   const clauses = String(fullText).split(/[，。；！？\n]/).filter(Boolean);
-  let lastMentioned = null;
+  let lastMentioned = prevSpeakerName || null;
   for (const cl of clauses) {
     for (const nm of allCastNames) {
       if (nm && cl.includes(nm)) {
@@ -111,6 +111,8 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
     );
 
     const enrichedBeats = [];
+    const sceneRecentActors = [];
+    let prevSpeakerName = null;
 
     for (const beat of scene.beats || []) {
       const text = String(beat.text || "");
@@ -130,6 +132,12 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
       }));
 
       const rawActorSpecs = (beat.actors || []).map((a) => (typeof a === "string" ? { id: a } : { ...a }));
+      for (const a of rawActorSpecs) {
+        if (a.id && !sceneRecentActors.includes(a.id)) sceneRecentActors.push(a.id);
+      }
+      const handoffCandidates = rawActorSpecs.length >= 2
+        ? rawActorSpecs.map((a) => a.id)
+        : sceneRecentActors;
       const allCastNames = [...castDefs.values()].map((c) => c.name).filter(Boolean);
       const isSoloBeat = rawActorSpecs.length === 1;
       const occupiedSetpiecesInBeat = new Set(
@@ -139,7 +147,7 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
       );
       const beatTransitions = [];
 
-      // 0. Held-Item Handoff Inference (`A 把<物>递给 B` or explicit `beat.handoff`)
+      // 0. Held-Item Handoff Inference (`A 把<物>递给/递进 B` or explicit `beat.handoff`, even across cutaway inserts!)
       if (beat.handoff && beat.handoff.from && beat.handoff.to) {
         const fromSt = actorStates.get(beat.handoff.from);
         const toSt = actorStates.get(beat.handoff.to);
@@ -147,16 +155,16 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
         if (fromSt) fromSt.held_item = null;
         if (toSt) toSt.held_item = item;
         beatTransitions.push({ kind: "handoff", from: beat.handoff.from, to: beat.handoff.to, item });
-      } else if (rawActorSpecs.length >= 2 && RE_ITEM_HANDOFF.test(text)) {
-        const holder = rawActorSpecs.find((a) => actorStates.get(a.id)?.held_item) || rawActorSpecs[0];
-        const receiver = rawActorSpecs.find((a) => a.id !== holder.id);
-        if (holder && receiver) {
-          const hSt = actorStates.get(holder.id);
-          const rSt = actorStates.get(receiver.id);
-          const item = hSt?.held_item || (text.match(RE_ITEM_ACQUIRE)?.[1] ?? "prop");
+      } else if (handoffCandidates.length >= 2 && RE_ITEM_HANDOFF.test(text)) {
+        const holderId = handoffCandidates.find((id) => actorStates.get(id)?.held_item) || handoffCandidates[0];
+        const receiverId = handoffCandidates.find((id) => id !== holderId);
+        if (holderId && receiverId) {
+          const hSt = actorStates.get(holderId);
+          const rSt = actorStates.get(receiverId);
+          const item = hSt?.held_item || (text.match(RE_ITEM_ACQUIRE)?.[1] ?? (/苹果/.test(text) ? "苹果" : "prop"));
           if (hSt) hSt.held_item = null;
           if (rSt) rSt.held_item = item;
-          beatTransitions.push({ kind: "handoff", from: holder.id, to: receiver.id, item });
+          beatTransitions.push({ kind: "handoff", from: holderId, to: receiverId, item });
         }
       }
 
@@ -226,7 +234,12 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
           }
           st.vitality = nextVitality;
         }
-        if (nextPosture) st.posture = nextPosture;
+        if (nextPosture) {
+          st.posture = nextPosture;
+          if (nextPosture === "lying_supine" && !explicitAwake && !semanticAwake && st.vitality === "awake") {
+            st.vitality = nextVitality || "unconscious";
+          }
+        }
         if (nextMount !== undefined) st.mounted_on = nextMount;
         if (spec.holds !== undefined) st.held_item = spec.holds;
 
@@ -240,7 +253,7 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
 
         // D. Natural-language Collapse / Container Mount / Kneel / Sit / Item Acquisition Inference
         if (!explicitAwake && !semanticAwake) {
-          if (isNarrator && matchesActorClause(text, cDef.name, RE_COLLAPSE_SLEEP, allCastNames, isSoloBeat)) {
+          if (isNarrator && matchesActorClause(text, cDef.name, RE_COLLAPSE_SLEEP, allCastNames, isSoloBeat, prevSpeakerName)) {
             if (st.vitality === "awake") {
               const prevBeforeCollapse = st.prefab_id;
               st.vitality = "unconscious";
@@ -255,7 +268,7 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
             }
           }
 
-          if (activeSetpieces.length > 0 && (RE_CONTAINER_MOUNT.test(text) || st.vitality !== "awake")) {
+          if (activeSetpieces.length > 0 && (RE_CONTAINER_MOUNT.test(text) || st.vitality !== "awake" || st.posture === "lying_supine")) {
             const matchingSp = activeSetpieces.find(
               (sp) =>
                 sp.prefabDef?.mount?.required_posture === "lying_supine" &&
@@ -264,12 +277,13 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
             if (
               matchingSp &&
               (st.vitality !== "awake" ||
+                st.posture === "lying_supine" ||
                 (isNarrator && matchesActorClause(text, cDef.name, RE_CONTAINER_MOUNT, allCastNames, isSoloBeat)))
             ) {
               st.mounted_on = matchingSp.id;
               occupiedSetpiecesInBeat.add(matchingSp.id);
               st.posture = matchingSp.prefabDef.mount.required_posture || "lying_supine";
-              if (st.vitality === "awake" && RE_CONTAINER_MOUNT.test(text)) {
+              if (st.vitality === "awake") {
                 st.vitality = "unconscious";
               }
             }
@@ -280,15 +294,35 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
             if (spec.pose === "kneel" || matchesActorClause(text, cDef.name, RE_KNEEL_ON, allCastNames, isSoloBeat)) {
               st.posture = "kneeling";
             } else if (
+              st.posture === "seated" ||
               spec.pose === "seated" ||
               matchesActorClause(text, cDef.name, RE_SEATED_MOUNT, allCastNames, isSoloBeat)
             ) {
               st.posture = "seated";
-              const seatedSp = activeSetpieces.find(
+              let seatedSp = activeSetpieces.find(
                 (sp) =>
                   sp.prefabDef?.mount?.required_posture === "seated" &&
                   (!occupiedSetpiecesInBeat.has(sp.id) || st.mounted_on === sp.id)
               );
+              if (!seatedSp) {
+                // Auto-provide a non-boat seat setpiece from registry so no actor ever sits floating on empty air!
+                const fallbackSeatDef = [...prefabRegistry.setpieces.values()].find(
+                  (def) => def.mount?.required_posture === "seated" && !/boat|ship|canoe/i.test(def.id)
+                );
+                if (fallbackSeatDef) {
+                  const autoSpId = `auto_seat_${spec.id}`;
+                  seatedSp = {
+                    id: autoSpId,
+                    prefab: fallbackSeatDef.id,
+                    anchor: spec.anchor || "slot_left",
+                    prefabDef: fallbackSeatDef,
+                  };
+                  activeSetpieces.push(seatedSp);
+                } else {
+                  // No chair/bench available -> stand cleanly rather than float amputated legs in mid-air
+                  st.posture = "standing";
+                }
+              }
               if (seatedSp) {
                 st.mounted_on = seatedSp.id;
                 occupiedSetpiecesInBeat.add(seatedSp.id);
@@ -298,7 +332,11 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
 
           // Held-item acquisition / drop
           if (st.vitality === "awake") {
-            if (matchesActorClause(text, cDef.name, RE_ITEM_ACQUIRE, allCastNames, isSoloBeat) && !RE_ITEM_HANDOFF.test(text)) {
+            if (
+              (speaker === spec.id || matchesActorClause(text, cDef.name, RE_ITEM_ACQUIRE, allCastNames, isSoloBeat)) &&
+              RE_ITEM_ACQUIRE.test(text) &&
+              !RE_ITEM_HANDOFF.test(text)
+            ) {
               const acq = text.match(RE_ITEM_ACQUIRE);
               if (acq) st.held_item = acq[1];
             }
@@ -377,10 +415,14 @@ export function solveWorldStateTimeline(story, prefabRegistry) {
           held_item: st.held_item,
           pose: effectivePose,
           eyes_locked: isUnconscious ? "blink" : null,
-          mouth_locked: isUnconscious ? "X" : null,
+          mouth_locked: isUnconscious ? "A" : null,
           mood: resolvedMood,
         };
       });
+
+      if (!isNarrator && castDefs.get(speaker)?.name) {
+        prevSpeakerName = castDefs.get(speaker).name;
+      }
 
       enrichedBeats.push({
         ...beat,

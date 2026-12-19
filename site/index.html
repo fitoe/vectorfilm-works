@@ -3,166 +3,274 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VF-Framework v5 — 纯矢量电影生产线</title>
-  <meta name="description" content="由 Rust + WebGPU 驱动的纯矢量动画编译框架。极简 .vfs 剧本，确定性输出电影级动画与广播级 MP4 / .vf 母带。" />
+  <title>VF-Framework — 纯矢量电影生产线</title>
+  <meta name="description" content="由 Rust + WebGPU 驱动的纯矢量动画编译框架。用极简 .vfs 剧本，确定性输出电影级纯矢量动画与广播级 MP4 / .vf 母带。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
 
-  <header class="nav">
+  <!-- Floating Minimal Navigation -->
+  <header class="nav" id="site-nav">
     <div class="nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>VF-FRAMEWORK v5</span>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>VF-FRAMEWORK</span>
+        <span class="brand-ver">v5</span>
       </a>
-      <nav class="nav-links">
-        <a href="#works">作品</a>
-        <a href="#engine">架构</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#screening">展映</a>
+        <a href="#worlds">世界</a>
+        <a href="#compiler">流程</a>
         <a href="#start">开始</a>
       </nav>
-      <a class="nav-gh" href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="nav-gh" href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <main id="top" class="wrap">
+  <main id="top">
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="eyebrow">Rust + WebGPU · Pure-Vector Film Compiler</div>
-      <h1>写剧本，直接编译电影。</h1>
-      <p>零抽卡、零硬编码。任意大模型用极简 <code>.vfs</code> 剧本，确定性输出纯矢量动画成片。</p>
-      <div class="hero-cta">
-        <a href="#works" class="btn btn-primary">浏览作品</a>
-        <a href="#start" class="btn btn-ghost">3 行命令上手</a>
+    <!-- FULL-BLEED CINEMATIC HERO -->
+    <section class="hero" aria-label="首屏展映">
+      <div class="hero-media">
+        <img id="hero-img" src="./assets/art/bg_winter_kingdom.png" alt="冬日王国场景美术" />
+        <div class="hero-scrim"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
       </div>
 
-      <div class="stage-frame">
-        <img id="hero-img" src="./assets/showcase/snow-white-cover.png" alt="VF-Framework v5 纯矢量实拍" />
-        <div class="reframe-mask" id="reframe-mask">
-          <div class="side"></div>
-          <div class="side r"></div>
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Rust + WebGPU · Pure-Vector Film Compiler
+          </p>
+          <h1>写下剧本，<br />直接编译一部电影。</h1>
+          <p class="hero-lead">告别抽卡与逐帧苦力。用极简 <code>.vfs</code> 剧本驱动世界状态、镜头语言与骨骼表演，确定性输出纯矢量动画成片。</p>
+          <div class="hero-actions">
+            <a href="#screening" class="btn btn-ivory">进入展映厅</a>
+            <a href="#start" class="btn btn-outline">快速开始</a>
+          </div>
         </div>
-      </div>
 
-      <div class="stage-controls">
-        <div class="pill-group" id="scene-tabs">
-          <button class="pill active" type="button" data-idx="0">白雪公主</button>
-          <button class="pill" type="button" data-idx="1">魔镜对峙</button>
-          <button class="pill" type="button" data-idx="2">水晶棺</button>
-          <button class="pill" type="button" data-idx="3">卖火柴女孩</button>
-          <button class="pill" type="button" data-idx="4">一滴水科普</button>
-        </div>
-        <div class="aspect-toggle" role="group" aria-label="画幅">
-          <button class="active" type="button" data-aspect="16:9">16:9</button>
-          <button type="button" data-aspect="9:16">9:16</button>
+        <div class="hero-rail">
+          <div class="hero-caption">
+            <span class="hero-tag" id="hero-tag">场景氛围 · CONCEPT ART</span>
+            <strong id="hero-title">冬日王国 · 乌木窗前</strong>
+          </div>
+          <div class="hero-switcher" id="hero-switcher" role="tablist" aria-label="切换首屏场景">
+            <button class="switch-item active" type="button" data-idx="0" role="tab" aria-selected="true">01 冬日王国</button>
+            <button class="switch-item" type="button" data-idx="1" role="tab" aria-selected="false">02 魔镜大殿</button>
+            <button class="switch-item" type="button" data-idx="2" role="tab" aria-selected="false">03 暗夜密林</button>
+            <button class="switch-item" type="button" data-idx="3" role="tab" aria-selected="false">04 暖炉木屋</button>
+            <button class="switch-item" type="button" data-idx="4" role="tab" aria-selected="false">05 极光圣坛</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4 PROOF METRICS -->
-    <section class="stats" aria-label="核心性能指标">
-      <div class="stat">
-        <strong>0.14s</strong>
+    <!-- QUIET EDITORIAL METRICS LEDGER -->
+    <section class="ledger container reveal" aria-label="核心指标">
+      <div class="ledger-item">
+        <strong>0.14<small>s</small></strong>
         <span>42 镜全片离线预演</span>
       </div>
-      <div class="stat">
-        <strong>-83%</strong>
-        <span>.vfs 语法 Token 削减</span>
+      <div class="ledger-item">
+        <strong>−83<small>%</small></strong>
+        <span>.vfs 剧本 Token 消耗</span>
       </div>
-      <div class="stat">
-        <strong>95ms</strong>
+      <div class="ledger-item">
+        <strong>95<small>ms</small></strong>
         <span>单镜头原位热补丁</span>
       </div>
-      <div class="stat">
-        <strong>6x 并发</strong>
-        <span>SHA-256 音频口型缓存</span>
+      <div class="ledger-item">
+        <strong>6×</strong>
+        <span>并发语音与口型缓存</span>
       </div>
     </section>
 
-    <!-- WORKS -->
-    <section id="works" class="sec">
-      <div class="sec-title">
-        <h2>实拍作品</h2>
-        <span>WebGPU 实时矢量渲染</span>
+    <!-- SCREENING ROOM: REAL WEBGPU RENDERED WORKS -->
+    <section id="screening" class="section container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-eyebrow">01 · Screening Room</span>
+          <h2>实渲作品展映</h2>
+        </div>
+        <p class="section-note">全部帧由 VectorFilm WebGPU 引擎实时矢量光栅化输出，无后期贴图拼凑。</p>
       </div>
-      <div class="works-grid" id="live-works-grid"></div>
+
+      <div class="screening-grid reveal" id="live-works-grid"></div>
     </section>
 
-    <!-- SCRIPT -> ENGINE -->
-    <section id="engine" class="sec">
-      <div class="sec-title">
-        <h2>极简输入，工业级输出</h2>
-        <span>.vfs DSL → 5-Stage Compiler</span>
+    <!-- ART WORLDS GALLERY -->
+    <section id="worlds" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">02 · Concept &amp; Stage Worlds</span>
+            <h2>美术世界观</h2>
+          </div>
+          <p class="section-note">支持多风格统一色板与分层视差舞台，点击任意画面可放大检视。</p>
+        </div>
+
+        <div class="worlds-grid reveal">
+          <figure class="world-card world-wide" data-lightbox="./assets/art/bg_mirror_hall.png" data-caption="魔镜大殿 — 哥特拱顶与幽绿圣光">
+            <img src="./assets/art/bg_mirror_hall.png" alt="魔镜大殿场景美术" loading="lazy" />
+            <figcaption>
+              <strong>魔镜大殿</strong>
+              <span>Gothic Mirror Hall</span>
+            </figcaption>
+          </figure>
+
+          <figure class="world-card" data-lightbox="./assets/art/bg_cottage_interior.png" data-caption="暖炉木屋 — 体积光斜射与木梁肌理">
+            <img src="./assets/art/bg_cottage_interior.png" alt="暖炉木屋场景美术" loading="lazy" />
+            <figcaption>
+              <strong>暖炉木屋</strong>
+              <span>Hearth Interior</span>
+            </figcaption>
+          </figure>
+
+          <figure class="world-card" data-lightbox="./assets/art/bg_dark_forest.png" data-caption="暗夜密林 — 银月丁达尔光束与景深层次">
+            <img src="./assets/art/bg_dark_forest.png" alt="暗夜密林场景美术" loading="lazy" />
+            <figcaption>
+              <strong>暗夜密林</strong>
+              <span>Moonlit Woods</span>
+            </figcaption>
+          </figure>
+
+          <figure class="world-card" data-lightbox="./assets/art/bg_starlit_summit.png" data-caption="极光圣坛 — 远山层次与流光极光">
+            <img src="./assets/art/bg_starlit_summit.png" alt="极光圣坛场景美术" loading="lazy" />
+            <figcaption>
+              <strong>极光圣坛</strong>
+              <span>Starlit Summit</span>
+            </figcaption>
+          </figure>
+
+          <figure class="world-card" data-lightbox="./assets/art/bg_winter_kingdom.png" data-caption="冬日王国 — 乌木雕花拱窗与雪原极光">
+            <img src="./assets/art/bg_winter_kingdom.png" alt="冬日王国场景美术" loading="lazy" />
+            <figcaption>
+              <strong>冬日王国</strong>
+              <span>Winter Kingdom</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRIPT TO COMPILER ARCHITECTURE -->
+    <section id="compiler" class="section container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-eyebrow">03 · Script to Cinema</span>
+          <h2>从剧本到母带</h2>
+        </div>
+        <p class="section-note">极简 .vfs 输入，五阶段确定性编译管线，任意大模型均可稳定驱动。</p>
       </div>
 
-      <div class="split">
-        <div class="code-box">
-          <div class="code-bar">
-            <span>bamboo-pavilion.vfs</span>
-            <em>自动拼装 · 三级容错自愈</em>
+      <div class="compiler-split reveal">
+        <div class="script-frame">
+          <div class="script-tabs" id="script-tabs" role="tablist" aria-label="剧本示例">
+            <button class="s-tab active" type="button" data-script="guofeng" role="tab" aria-selected="true">国风叙事</button>
+            <button class="s-tab" type="button" data-script="fairy" role="tab" aria-selected="false">童话电影</button>
+            <button class="s-tab" type="button" data-script="science" role="tab" aria-selected="false">科普图表</button>
           </div>
-          <pre>---
-id: bamboo-pavilion
-title: 听雨亭剑影录
-style: storybook
-cast:
-  scholar: 青衫书生 | guofeng_scholar | solar_warm
-  crane: 云间白鹤 | cloud_crane | child_gentle
----
-# sc1 [bamboo_mist_valley] (gentle, fade)
-&gt; cast: scholar@slot_left, crane@slot_right
-旁白 (vfx=petal_wind): 水墨竹林深处，书生手持折扇驻足溪畔。
-scholar (gesture, 0.78): 听闻亭台藏着古卷，随白鹤一探究竟！
-[chart: bar | 串行=72s, 并发=11s, 热缓=1.4s] 旁白: 原生支持动态矢量图表。</pre>
+          <div class="script-meta">
+            <span id="script-filename">bamboo-pavilion.vfs</span>
+            <em>VF-DSL v5</em>
+          </div>
+          <pre id="script-code"></pre>
         </div>
 
-        <div class="spec-list">
-          <div class="spec-item">
-            <strong>多题材自动拼装 + 局部关节</strong>
-            <span>古典 / 现代 / 国风 / 四足与飞鸟骨架；内置颈部点头、肩部摆臂与 90ms 瞳孔微扫视。</span>
-          </div>
-          <div class="spec-item">
-            <strong>世界状态与电影镜头语法</strong>
-            <span>昏迷躺姿、容器遮挡、道具交接自动推断；180° 正反打留白、L-Cut 剪辑与 8 类纯矢量 VFX。</span>
-          </div>
-          <div class="spec-item">
-            <strong>全模型容错 + 防穿帮 GPU 门禁</strong>
-            <span>自动修复脏 JSON 与资产幻觉；拦截削头、面部重叠、背身对白与口型静止。</span>
-          </div>
-          <div class="spec-item">
-            <strong>广播级音画闭环交付</strong>
-            <span>情绪韵律语音、配乐自动人声闪避，一键导出 -16 LUFS 软字幕 MP4 与单文件 .vf。</span>
-          </div>
-        </div>
+        <ol class="pipeline-list">
+          <li>
+            <span class="step-num">01</span>
+            <div>
+              <strong>语义解析与三级自愈</strong>
+              <p>兼容任意大模型输出，修复嵌套语法与资产幻觉，严格保持零硬编码与角色/场景语义对齐。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <div>
+              <strong>世界状态与物理事实求解</strong>
+              <p>跨镜头追踪昏迷躺姿、容器夹层遮挡、座椅挂载与手持道具交接，杜绝站着睡觉与悬空穿帮。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <div>
+              <strong>电影蒙太奇与镜头语言</strong>
+              <p>按戏剧节拍自动拆镜，支持 180° 正反打留白、L-Cut 剪辑、推拉摇移与 8 类纯矢量 VFX。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">04</span>
+            <div>
+              <strong>骨骼微动与口型音频烘焙</strong>
+              <p>驱动颈部点头、肩部摆臂、镜像翻转矩阵修正与波形级口型同步，配乐自动人声闪避。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">05</span>
+            <div>
+              <strong>WebGPU 门禁与双格式母带</strong>
+              <p>自动执行 GPU 实渲质检，一键导出 -16 LUFS 广播级 MP4 与单文件无损 <code>.vf</code> 工程母带。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- QUICKSTART -->
-    <section id="start" class="sec">
-      <div class="sec-title">
-        <h2>快速开始</h2>
-        <span>内置 AGENTS.md &amp; Agent Skill</span>
-      </div>
-      <div class="cli-strip">
-        <button class="copy-btn" id="copy-cli-btn" type="button">复制</button>
-        <pre id="cli-block">npm run film:catalog
-node framework/cli/vf-film.mjs build stories/snow-white.story.json --jobs 6
-node framework/cli/vf-film.mjs export outputs/snow-white --format both --fps 24</pre>
+    <section id="start" class="section section-cta container reveal">
+      <div class="cta-inner">
+        <div>
+          <span class="section-eyebrow">04 · Quick Start</span>
+          <h2>三行命令，开始制片。</h2>
+          <p>仓库内置 <code>AGENTS.md</code> 与 <code>vf-film-director</code> 技能规范，接入任意 Coding Agent 即可自主完成编剧、编译与验收。</p>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <button class="copy-btn" id="copy-cli-btn" type="button">复制命令</button>
+          </div>
+          <pre id="cli-block">node framework/cli/vf-film.mjs catalog
+node framework/cli/vf-film.mjs build stories/sneewittchen-v5.vfs --jobs 6
+node framework/cli/vf-film.mjs export outputs/sneewittchen-v5 --format both --fps 24</pre>
+        </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <span>VF-Framework v5 · Powered by VectorFilm</span>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>VF-FRAMEWORK v5</span>
+      </div>
+      <p>Powered by Rust &amp; WebGPU · VectorFilm Engine</p>
       <div class="footer-links">
         <a href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://fitoe.github.io/vectorfilm/" target="_blank" rel="noopener">VectorFilm 引擎</a>
+        <a href="https://fitoe.github.io/vectorfilm/" target="_blank" rel="noopener">Engine</a>
       </div>
-    </footer>
+    </div>
+  </footer>
 
-  </main>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画面预览" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-body">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭预览">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox-links" id="lightbox-links"></div>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="./app.js"></script>
 </body>

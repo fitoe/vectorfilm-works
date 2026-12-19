@@ -364,6 +364,7 @@ export function loadPrefabRegistry(prefabsRootDir) {
   for (const manifestPath of walkJsonManifests(prefabsRootDir)) {
     const baseDir = path.dirname(manifestPath);
     const meta = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    meta.is_generated = Boolean(meta.is_generated || /[\\/]generated[\\/]/.test(manifestPath));
 
     if (meta.schema === "vf-prefab.actor/v1") {
       const svgPath = path.join(baseDir, meta.svg || "actor.svg");

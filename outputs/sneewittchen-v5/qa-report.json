@@ -2,7 +2,7 @@
   "ok": true,
   "mode": "fast",
   "story_id": "sneewittchen-v5",
-  "audited_at": "2026-12-19T16:50:52.499Z",
+  "audited_at": "2026-12-19T17:35:38.566Z",
   "summary": {
     "aspects": [
       "16:9"
@@ -24,12 +24,12 @@
         {
           "shot_id": "S01",
           "frame_luma": {
-            "meanLuma": 55.9,
-            "stdDevLuma": 38.12
+            "meanLuma": 52.49,
+            "stdDevLuma": 46.7
           },
           "focal_face_roi": {
-            "meanLuma": 86.91,
-            "stdDevLuma": 26.09,
+            "meanLuma": 171.59,
+            "stdDevLuma": 68.11,
             "samples": 400
           },
           "frames": [

@@ -30,5 +30,13 @@
     "mouth": "X",
     "eyes": "open",
     "expression": "gentle"
-  }
+  },
+  "tags": [
+    "prince",
+    "cavalier",
+    "hero",
+    "youth",
+    "王子",
+    "骑士"
+  ]
 }

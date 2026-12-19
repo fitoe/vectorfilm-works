@@ -30,5 +30,13 @@
     "mouth": "X",
     "eyes": "open",
     "expression": "neutral"
-  }
+  },
+  "tags": [
+    "queen",
+    "monarch",
+    "sovereign",
+    "empress",
+    "王后",
+    "女王"
+  ]
 }

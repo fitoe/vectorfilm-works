@@ -674,11 +674,15 @@ export function solveCinemaShots(story, audioLineMap) {
           ? [isFirstInScene ? "ELS" : "TWO_SHOT", hasHandDetail ? "DETAIL_HANDS" : (actorIds.length >= 2 ? "TWO_SHOT" : "MS"), collapseTr ? "WS" : "MCU"]
           : [isFirstInScene ? "ELS" : (hasHandDetail ? "DETAIL_HANDS" : (actorIds.length >= 2 ? "TWO_SHOT" : "WS")), collapseTr ? "WS" : (actorIds.length >= 2 ? "TWO_SHOT" : "MS")];
 
+        const foundCollapseSeg = collapseTr
+          ? segs.findIndex((sg) => /倒|昏|沉睡|毒发|失去知觉/.test(sg.text))
+          : -1;
+        const collapseSegIdx = foundCollapseSeg >= 0 ? foundCollapseSeg : segs.length - 1;
+
         for (let k = 0; k < segs.length; k++) {
           const sSize = enforce30DegreeProgression(sizeProg[k], subj, prevShot());
-          // If collapse happens on the final segment of this beat, keep actor standing during segment 0 (bite/action)
-          // and collapsed supine on final segment!
-          const segActors = (collapseTr && k < segs.length - 1)
+          // Keep actor standing only on pre-collapse segments; once the collapse clause arrives, lay supine!
+          const segActors = (collapseTr && k < collapseSegIdx)
             ? actorSpecs.map((a) =>
                 a.id === collapseTr.actor_id
                   ? {

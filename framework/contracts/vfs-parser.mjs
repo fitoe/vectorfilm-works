@@ -20,8 +20,9 @@ const KNOWN_PACING = new Set(["contemplative", "measured", "brisk", "urgent"]);
 const KNOWN_KINDS = new Set(["narration", "dialogue", "enter", "insert", "chart", "finale", "action"]);
 const KNOWN_POSES = new Set([
   "idle", "gesture", "hold_light", "walk_a", "walk_b", "lying_supine",
-  "kneel", "seated", "recoil", "weep", "lean_over", "raise_high",
+  "kneel", "seated", "recoil", "weep", "lean_over", "raise_high", "plead",
   "talk", "speak", "stand", "hold", "sleep", "sit", "cry", "cheer", "bow",
+  "unconscious", "asleep",
 ]);
 const KNOWN_MOODS = new Set([
   "neutral", "gentle", "warm", "joy", "sorrow", "fury", "ominous", "poison",
@@ -230,7 +231,7 @@ function parseFrontmatter(fmText) {
 function parseActorPlacementToken(token) {
   let core = token.trim();
   let parenStr = "";
-  const pm = core.match(/^([^(]+)\(([^)]*)\)$/);
+  const pm = core.match(/^([^(]+)\((.*)\)$/);
   if (pm) {
     core = pm[1].trim();
     parenStr = pm[2].trim();
@@ -286,8 +287,14 @@ function parseActorPlacementToken(token) {
         } else {
           spec.anchor = loc;
         }
+      } else if (item === "lying_supine" || item === "sleep" || item === "unconscious" || item === "asleep") {
+        spec.posture = "lying_supine";
+        spec.vitality = (item === "sleep" || item === "asleep") ? "asleep" : "unconscious";
+        spec.pose = "lying_supine";
       } else if (KNOWN_POSES.has(item)) {
-        spec.pose = item;
+        spec.pose = item === "plead" ? "weep" : item;
+        if (item === "seated" || item === "sit") spec.posture = "seated";
+        if (item === "kneel") spec.posture = "kneeling";
       } else if (KNOWN_MOODS.has(item)) {
         spec.mood = item;
       } else if (item === "disguise" || item === "default") {
@@ -499,9 +506,11 @@ export function parseVfsScreenplay(rawText, options = {}) {
           if (spec.mood) baseState.mood = spec.mood;
           if (spec.form) baseState.form = spec.form;
           if (spec.mounted_on) baseState.mounted_on = spec.mounted_on;
+          if (spec.posture) baseState.posture = spec.posture;
+          if (spec.vitality) baseState.vitality = spec.vitality;
           curSceneCtx.stageActors.set(cid, baseState);
 
-          if (spec.from || spec.move_to || spec.pose) {
+          if (spec.from || spec.move_to || spec.pose || spec.posture || spec.vitality) {
             curSceneCtx.pendingActorMoves.set(cid, spec);
           }
         });
@@ -582,9 +591,21 @@ export function parseVfsScreenplay(rawText, options = {}) {
       }
     }
 
-    const colonMatch = workLine.match(/^([^:：]{1,64})[:：]\s*(.+)$/);
-    const lhsRaw = colonMatch ? colonMatch[1].trim() : "narrator";
-    const spokenText = (colonMatch ? colonMatch[2].trim() : workLine).replace(/^["“「]|["”」]$/g, "").trim();
+    let colonSplit = null;
+    {
+      let depth = 0;
+      for (let i = 0; i < workLine.length && i < 240; i++) {
+        const ch = workLine[i];
+        if (ch === "(" || ch === "[") depth++;
+        else if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
+        else if ((ch === ":" || ch === "：") && depth === 0) {
+          colonSplit = { lhs: workLine.slice(0, i).trim(), rhs: workLine.slice(i + 1).trim() };
+          break;
+        }
+      }
+    }
+    const lhsRaw = colonSplit ? colonSplit.lhs : "narrator";
+    const spokenText = (colonSplit ? colonSplit.rhs : workLine).replace(/^["“「]|["”」]$/g, "").trim();
     if (!spokenText) continue;
 
     beatCounter++;
@@ -684,7 +705,18 @@ export function parseVfsScreenplay(rawText, options = {}) {
           ensureOverride(speakerId)[k] = v;
         }
       } else if (KNOWN_POSES.has(mLower)) {
-        if (!isNarrator) ensureOverride(speakerId).pose = mLower;
+        if (!isNarrator) {
+          const mappedPose = mLower === "plead" ? "weep" : mLower;
+          ensureOverride(speakerId).pose = mappedPose;
+          if (mLower === "lying_supine" || mLower === "sleep" || mLower === "unconscious" || mLower === "asleep") {
+            ensureOverride(speakerId).posture = "lying_supine";
+            ensureOverride(speakerId).vitality = (mLower === "sleep" || mLower === "asleep") ? "asleep" : "unconscious";
+          } else if (mLower === "seated" || mLower === "sit") {
+            ensureOverride(speakerId).posture = "seated";
+          } else if (mLower === "kneel") {
+            ensureOverride(speakerId).posture = "kneeling";
+          }
+        }
       } else if (KNOWN_MOODS.has(mLower)) {
         beatMood = mLower;
         if (!isNarrator) ensureOverride(speakerId).mood = mLower;
@@ -735,6 +767,8 @@ export function parseVfsScreenplay(rawText, options = {}) {
         }
         if (ov.form || base.form) actorEntry.form = ov.form || base.form;
         if (ov.mounted_on || base.mounted_on) actorEntry.mounted_on = ov.mounted_on || base.mounted_on;
+        if (ov.posture || base.posture) actorEntry.posture = ov.posture || base.posture;
+        if (ov.vitality || base.vitality) actorEntry.vitality = ov.vitality || base.vitality;
 
         beatActors.push(actorEntry);
 
@@ -745,6 +779,8 @@ export function parseVfsScreenplay(rawText, options = {}) {
         if (ov.mood) nextStageState.mood = ov.mood;
         if (ov.form) nextStageState.form = ov.form;
         if (ov.mounted_on) nextStageState.mounted_on = ov.mounted_on;
+        if (ov.posture) nextStageState.posture = ov.posture;
+        if (ov.vitality) nextStageState.vitality = ov.vitality;
         curSceneCtx.stageActors.set(aid, nextStageState);
       }
     }

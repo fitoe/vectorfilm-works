@@ -46,7 +46,7 @@ function buildVisemeGroup(mx, my, lipHex = "#c43654", scale = 1.0) {
   const w = (v) => Number((v * scale).toFixed(2));
   return `
   <g transform="translate(${mx},${my})">
-    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth" d="M ${w(-7)},0 C ${w(-2)},${w(2.5)} ${w(3)},${w(2.5)} ${w(8)},0" fill="none" stroke="${lipHex}" stroke-width="${w(2.3)}" />
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth" d="M ${w(-6.5)},${w(0.3)} C ${w(-2)},${w(0.9)} ${w(3)},${w(0.9)} ${w(7.5)},${w(0.3)}" fill="none" stroke="${lipHex}" stroke-width="${w(2.2)}" />
     <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth" d="M ${w(-6.5)},${w(0.4)} L ${w(7.5)},${w(0.4)}" fill="none" stroke="${lipHex}" stroke-width="${w(2.6)}" />
     <g data-slot="mouth" data-variant="B" data-role="mouth">
       <path id="mouth_B_in" d="M ${w(-7)},${w(-1.5)} C ${w(-2)},${w(-3.2)} ${w(3)},${w(-3.2)} ${w(8)},${w(-1.5)} C ${w(7)},${w(4.8)} ${w(-6)},${w(4.8)} ${w(-7)},${w(-1.5)} Z" fill="#521024" stroke="${lipHex}" stroke-width="${w(2.0)}" />
@@ -312,7 +312,66 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
     return [id];
   }
 
-  // Non-humanoid creature rigs (`quadruped` / `avian`)
+  // Non-humanoid creature & enchanted object rigs (`magic_mirror` / `quadruped` / `avian`)
+  if (recipe.creature === "magic_mirror" || archetype === "magic_mirror") {
+    const outDir = path.join(prefabsRootDir, "generated", "actors", id);
+    const mirrorSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -180 220 200">
+  <defs>
+    <radialGradient id="mirGlass" cx="0" cy="-86" r="78">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
+      <stop offset="65%" stop-color="#1e293b" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </radialGradient>
+  </defs>
+  <ellipse id="frame_outer" data-role="back_cloak" cx="0" cy="-86" rx="68" ry="86" fill="#d4a347" stroke="#785214" stroke-width="5" />
+  <ellipse id="frame_glass" data-role="torso_garment" cx="0" cy="-86" rx="56" ry="74" fill="url(#mirGlass)" stroke="#7dd3fc" stroke-width="2.5" />
+  <ellipse id="mask_face" data-role="head_base" cx="0" cy="-88" rx="34" ry="44" fill="rgba(186,230,253,0.28)" stroke="#bae6fd" stroke-width="1.8" />
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <ellipse id="me_l" cx="-13" cy="-96" rx="7" ry="4.5" fill="#e0f2fe" />
+    <ellipse id="me_r" cx="13" cy="-96" rx="7" ry="4.5" fill="#e0f2fe" />
+    <circle id="ir_l" cx="-13" cy="-96" r="2.8" fill="#0284c7" />
+    <circle id="ir_r" cx="13" cy="-96" r="2.8" fill="#0284c7" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="mb_l" d="M -20,-96 L -6,-96" fill="none" stroke="#bae6fd" stroke-width="2.4" />
+    <path id="mb_r" d="M 6,-96 L 20,-96" fill="none" stroke="#bae6fd" stroke-width="2.4" />
+  </g>
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="mbr_n1" d="M -21,-106 L -6,-104" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+    <path id="mbr_n2" d="M 6,-104 L 21,-106" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="mbr_g1" d="M -21,-106 C -15,-110 -10,-110 -6,-106" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+    <path id="mbr_g2" d="M 6,-106 C 10,-110 15,-110 21,-106" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="fury" data-role="brows">
+    <path id="mbr_f1" d="M -21,-110 L -5,-103" fill="none" stroke="#bae6fd" stroke-width="2.6" />
+    <path id="mbr_f2" d="M 5,-103 L 21,-110" fill="none" stroke="#bae6fd" stroke-width="2.6" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="mbr_s1" d="M -21,-103 L -6,-109" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+    <path id="mbr_s2" d="M 6,-109 L 21,-103" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+  </g>
+  ${buildVisemeGroup(0, -68, "#7dd3fc", 1.1)}
+  <g data-slot="pose" data-variant="idle" data-role="arm_front">
+    <circle id="aura_i" cx="0" cy="-168" r="5" fill="#fde68a" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_front">
+    <circle id="aura_g" cx="0" cy="-168" r="8" fill="#fef08a" />
+  </g>
+</svg>`;
+    writePrefabFiles(outDir, {
+      schema: "vf-prefab.actor/v1",
+      id,
+      style: "storybook",
+      svg: "actor.svg",
+      traits: { locomotion: "none", mount_anchor: "pedestal" },
+      bounds: { width: 136, height: 172, head_top_y: -172, chest_y: -86, focus_x: 0, mouth_box: [-16, -80, 16, -54] },
+      poses: ["idle", "gesture"],
+      default_slots: { pose: "idle", mouth: "X", eyes: "open", expression: "neutral" },
+    }, { "actor.svg": mirrorSvg });
+    return [id];
+  }
   if (recipe.creature === "quadruped" || archetype === "quadruped" || archetype === "animal_fox") {
     return buildNonHumanoidActor(id, "quadruped", pal, isImmobile, prefabsRootDir);
   }
@@ -321,22 +380,31 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
   }
 
   // ============================================================================
-  // Combinatorial Storybook Humanoid Rig (6 Physiques x 5 Hairs x 5 Outfits x 7 Headgears x 11 Theatrical Poses!)
+  // Combinatorial Storybook Humanoid Rig (7 Physiques x 5 Hairs x 5 Outfits x 7 Headgears x 11 Theatrical Poses!)
   // ============================================================================
   const physique = recipe.physique || (
     archetype === "child" ? "petite_child"
     : archetype === "elder" ? "stooped_elder"
     : archetype === "guardian" ? "broad"
-    : archetype === "artisan" ? "stocky"
+    : archetype === "artisan" ? "dwarf_stocky"
     : archetype === "maiden" ? "slender"
+    : archetype === "noble_youth" ? "standard"
     : ["standard", "slender", "broad", "stocky"][hashInt(`${id}_phy`, 4)]
   );
 
-  const hScale = physique === "petite_child" ? 0.82 : physique === "stocky" ? 0.89 : physique === "broad" ? 1.04 : 1.0;
-  const tw = physique === "broad" ? 32 : physique === "stocky" ? 29 : physique === "slender" ? 21 : 24;
-  const hw = physique === "broad" ? 23 : physique === "petite_child" ? 23 : 21;
+  const hScale =
+    physique === "dwarf_stocky" ? 0.75
+    : physique === "petite_child" ? 0.80
+    : physique === "stocky" ? 0.89
+    : physique === "broad" ? 1.04
+    : 1.0;
+  const tw = (physique === "broad" || physique === "dwarf_stocky") ? 31 : physique === "stocky" ? 29 : physique === "slender" ? 21 : 24;
+  const hw = (physique === "broad" || physique === "dwarf_stocky" || physique === "petite_child") ? 23 : 21;
 
-  const hairStyles = ["short_swept", "long_flowing", "twin_braids", "scholar_bun", "wavy_bob"];
+  const isMasculineArchetype = ["guardian", "artisan", "noble_youth", "modern_pro", "modern_casual"].includes(archetype);
+  const hairStyles = isMasculineArchetype
+    ? ["short_swept", "wavy_bob"]
+    : ["short_swept", "long_flowing", "twin_braids", "scholar_bun", "wavy_bob"];
   const hairStyle = recipe.hair || (
     archetype === "maiden" || archetype === "monarch"
       ? ["long_flowing", "twin_braids", "scholar_bun"][hashInt(`${id}_hr`, 3)]
@@ -350,6 +418,7 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
     : archetype === "eastern_scholar" || archetype === "eastern_noble" ? "hanfu"
     : archetype === "elder" ? "robe"
     : archetype === "guardian" ? "armor"
+    : isMasculineArchetype ? (hashInt(`${id}_out`, 2) === 0 ? "coat" : "tunic")
     : ["tunic", "coat", "robe"][hashInt(`${id}_out`, 3)]
   );
 
@@ -503,7 +572,10 @@ ${standingLegVariants}
     <path id="lg_kn_f" d="M 2,-82 L 16,-82 L 32,-44 L 32,-12 L 18,-12 L 18,-38 Z" fill="#2c2536" />
   </g>
   <g data-slot="pose" data-variant="seated" data-role="legs">
-    <path id="lg_st_1" d="M -14,-84 L 26,-84 L 38,-68 L 36,-20 L 22,-20 L 22,-66 L -14,-66 Z" fill="#2c2536" />
+    <path id="lg_st_l" d="M -14,-86 L 20,-86 L 30,-66 L 28,-14 L 15,-14 L 15,-64 L -14,-68 Z" fill="#221c2b" />
+    <path id="lg_st_r" d="M -6,-84 L 30,-84 L 40,-64 L 38,-12 L 25,-12 L 25,-62 L -6,-66 Z" fill="#2c2536" />
+    <ellipse id="sh_st_l" cx="22" cy="-12" rx="9" ry="4" fill="#2e1d12" />
+    <ellipse id="sh_st_r" cx="33" cy="-10" rx="9.5" ry="4.2" fill="#3b2618" />
   </g>
 
   ${lowerGarmentSvg}
@@ -544,12 +616,13 @@ ${standingLegVariants}
     <path id="bj_r" d="M 9,-259 C 13,-263 18,-264 21,-259" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
   </g>
   <g data-slot="expression" data-variant="sorrow" data-role="brows">
-    <path id="bs_l" d="M -12,-255 L 3,-261" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
-    <path id="bs_r" d="M 9,-261 L 21,-255" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
+    <path id="bs_l" d="M -12,-254 L 3,-262" fill="none" stroke="${pal.hair}" stroke-width="2.2" />
+    <path id="bs_r" d="M 9,-262 L 21,-254" fill="none" stroke="${pal.hair}" stroke-width="2.2" />
+    <circle id="tear_l" cx="-10" cy="-237" r="2.2" fill="rgba(125,211,252,0.85)" />
   </g>
   <g data-slot="expression" data-variant="fury" data-role="brows">
-    <path id="bf_l" d="M -13,-262 L 4,-254" fill="none" stroke="${pal.hair}" stroke-width="2.4" />
-    <path id="bf_r" d="M 8,-254 L 22,-262" fill="none" stroke="${pal.hair}" stroke-width="2.4" />
+    <path id="bf_l" d="M -13,-263 L 4,-253" fill="none" stroke="${pal.hair}" stroke-width="2.6" />
+    <path id="bf_r" d="M 8,-253 L 22,-263" fill="none" stroke="${pal.hair}" stroke-width="2.6" />
   </g>
 
   ${facialSvg}
@@ -557,58 +630,68 @@ ${standingLegVariants}
   ${frontHairSvg}
   ${headgearSvg}
 
+  <g data-slot="pose" data-variant="idle" data-role="arm_back">
+    <path id="ab_i_l" d="M ${-tw + 2},-190 C ${-tw - 2},-166 -18,-146 -10,-142 L -4,-147 C -10,-153 -14,-168 -14,-190 Z" fill="${pal.primaryDark}" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_back">
+    <path id="ab_wa_l" d="M ${-tw + 4},-190 L -32,-150 L -24,-146 L -12,-188 Z" fill="${pal.primaryDark}" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_back">
+    <path id="ab_wb_l" d="M ${-tw + 4},-190 L 10,-150 L 18,-146 L -10,-188 Z" fill="${pal.primaryDark}" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_back">
+    <path id="ab_g_l" d="M ${-tw + 2},-190 C ${-tw},-168 -18,-152 -11,-146 L -5,-150 C -11,-156 -14,-170 -14,-190 Z" fill="${pal.primaryDark}" />
+  </g>
+  <g data-slot="pose" data-variant="recoil" data-role="arm_back">
+    <path id="ab_rc_l" d="M ${-tw + 2},-190 L -28,-212 L -20,-218 L -10,-192 Z" fill="${pal.primaryDark}" />
+  </g>
+  <g data-slot="pose" data-variant="weep" data-role="arm_back">
+    <path id="ab_wp_l" d="M ${-tw + 4},-190 L -8,-222 L 0,-218 L -10,-186 Z" fill="${pal.primaryDark}" />
+  </g>
+
   <g data-slot="pose" data-variant="idle" data-role="arm_front">
-    <path id="ar_i_l" d="M ${-tw},-192 C ${-tw},-166 -16,-146 -6,-140 L 0,-146 C -8,-152 -14,-168 -15,-192 Z" fill="${pal.primary}" />
-    <path id="ar_i_r" d="M ${tw},-192 C ${tw},-166 16,-146 6,-140 L 0,-146 C 8,-152 14,-168 15,-192 Z" fill="${pal.primary}" />
-    <circle id="hd_i" cx="0" cy="-142" r="5.5" fill="${pal.skin0}" />
+    <path id="ar_i_r" d="M ${tw - 3},-190 C ${tw - 2},-166 16,-146 6,-140 L 0,-146 C 8,-152 13,-168 13,-190 Z" fill="${pal.primary}" />
+    <circle id="hd_i" cx="3" cy="-143" r="5.2" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="walk_a" data-role="arm_front">
-    <path id="ar_wa_l" d="M ${-tw + 2},-192 L -38,-148 L -29,-144 L -14,-190 Z" fill="${pal.primary}" />
-    <circle id="hd_wa_l" cx="-34" cy="-146" r="4.8" fill="${pal.skin0}" />
-    <path id="ar_wa_r" d="M ${tw - 2},-192 L 38,-150 L 29,-146 L 14,-190 Z" fill="${pal.primary}" />
-    <circle id="hd_wa_r" cx="34" cy="-148" r="4.8" fill="${pal.skin0}" />
+    <path id="ar_wa_r" d="M ${tw - 3},-190 L 34,-150 L 26,-146 L 12,-188 Z" fill="${pal.primary}" />
+    <circle id="hd_wa_r" cx="31" cy="-148" r="4.8" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="walk_b" data-role="arm_front">
-    <path id="ar_wb_l" d="M ${-tw + 4},-192 L -8,-148 L -17,-144 L -28,-190 Z" fill="${pal.primary}" />
-    <path id="ar_wb_r" d="M ${tw - 4},-192 L 8,-150 L 17,-146 L 28,-190 Z" fill="${pal.primary}" />
+    <path id="ar_wb_r" d="M ${tw - 3},-190 L -10,-150 L -2,-146 L 13,-188 Z" fill="${pal.primary}" />
+    <circle id="hd_wb_r" cx="-6" cy="-148" r="4.8" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="gesture" data-role="arm_front">
-    <path id="ar_g_l" d="M ${-tw + 2},-192 C ${-tw + 2},-168 -16,-152 -9,-146 L -3,-150 C -9,-156 -14,-170 -14,-192 Z" fill="${pal.primary}" />
-    <circle id="hd_g_l" cx="-6" cy="-148" r="4.8" fill="${pal.skin0}" />
-    <path id="ar_g_r" d="M ${tw - 4},-190 L 50,-168 L 44,-160 L 14,-182 Z" fill="${pal.primary}" />
-    <circle id="hd_g_r" cx="50" cy="-164" r="5.5" fill="${pal.skin0}" />
+    <path id="ar_g_r" d="M ${tw - 4},-190 L 46,-168 L 40,-160 L 12,-182 Z" fill="${pal.primary}" />
+    <circle id="hd_g_r" cx="45" cy="-164" r="5.4" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="hold_light" data-role="arm_front">
-    <path id="ar_h_r" d="M ${tw - 6},-190 L 48,-160 L 42,-152 L 12,-182 Z" fill="${pal.primary}" />
-    <circle id="hd_h_r" cx="48" cy="-156" r="6" fill="${pal.secondary}" />
+    <path id="ar_h_r" d="M ${tw - 5},-190 L 46,-160 L 40,-152 L 12,-182 Z" fill="${pal.primary}" />
+    <circle id="hd_h_r" cx="46" cy="-156" r="5.5" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="kneel" data-role="arm_front">
-    <path id="ar_kn" d="M ${tw - 6},-188 L 36,-156 L 30,-148 L 10,-180 Z" fill="${pal.primary}" />
-    <circle id="hd_kn" cx="35" cy="-152" r="5.5" fill="${pal.skin0}" />
+    <path id="ar_kn" d="M ${tw - 5},-188 L 36,-156 L 30,-148 L 10,-180 Z" fill="${pal.primary}" />
+    <circle id="hd_kn" cx="35" cy="-152" r="5.4" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="seated" data-role="arm_front">
-    <path id="ar_st" d="M ${tw - 6},-188 L 34,-146 L 26,-142 L 10,-182 Z" fill="${pal.primary}" />
-    <circle id="hd_st" cx="32" cy="-143" r="5.2" fill="${pal.skin0}" />
+    <path id="ar_st" d="M ${tw - 5},-188 L 32,-148 L 24,-143 L 10,-182 Z" fill="${pal.primary}" />
+    <circle id="hd_st" cx="30" cy="-145" r="5.2" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="recoil" data-role="arm_front">
-    <path id="ar_rc_l" d="M ${-tw},-192 L -36,-218 L -28,-224 L -12,-194 Z" fill="${pal.primary}" />
-    <path id="ar_rc_r" d="M ${tw - 4},-192 L 32,-216 L 24,-222 L 10,-194 Z" fill="${pal.primary}" />
-    <circle id="hd_rc_l" cx="-34" cy="-222" r="5" fill="${pal.skin0}" />
-    <circle id="hd_rc_r" cx="30" cy="-220" r="5" fill="${pal.skin0}" />
+    <path id="ar_rc_r" d="M ${tw - 4},-190 L 30,-214 L 22,-220 L 10,-192 Z" fill="${pal.primary}" />
+    <circle id="hd_rc_r" cx="27" cy="-218" r="5.0" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="weep" data-role="arm_front">
-    <path id="ar_wp_l" d="M ${-tw + 2},-190 L -10,-228 L -2,-224 L -12,-186 Z" fill="${pal.primary}" />
-    <path id="ar_wp_r" d="M ${tw - 2},-190 L 16,-228 L 8,-224 L 12,-186 Z" fill="${pal.primary}" />
-    <circle id="hd_wp_l" cx="-6" cy="-230" r="5.2" fill="${pal.skin0}" />
-    <circle id="hd_wp_r" cx="12" cy="-230" r="5.2" fill="${pal.skin0}" />
+    <path id="ar_wp_r" d="M ${tw - 4},-190 L 16,-224 L 8,-220 L 11,-186 Z" fill="${pal.primary}" />
+    <circle id="hd_wp_r" cx="12" cy="-224" r="5.2" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="lean_over" data-role="arm_front">
-    <path id="ar_ln" d="M ${tw - 4},-188 L 54,-146 L 46,-140 L 12,-180 Z" fill="${pal.primary}" />
-    <circle id="hd_ln" cx="52" cy="-142" r="5.5" fill="${pal.skin0}" />
+    <path id="ar_ln" d="M ${tw - 4},-188 L 50,-148 L 42,-142 L 12,-180 Z" fill="${pal.primary}" />
+    <circle id="hd_ln" cx="48" cy="-144" r="5.4" fill="${pal.skin0}" />
   </g>
   <g data-slot="pose" data-variant="raise_high" data-role="arm_front">
-    <path id="ar_rh" d="M ${tw - 4},-194 L 46,-266 L 36,-270 L 12,-196 Z" fill="${pal.primary}" />
-    <circle id="hd_rh" cx="42" cy="-270" r="5.8" fill="${pal.secondary}" />
+    <path id="ar_rh" d="M ${tw - 4},-192 L 40,-254 L 31,-258 L 12,-194 Z" fill="${pal.primary}" />
+    <circle id="hd_rh" cx="36" cy="-258" r="5.6" fill="${pal.skin0}" />
   </g>
 </svg>`;
 
@@ -648,7 +731,17 @@ ${standingLegVariants}
     },
     scale_default: hScale,
     posture_forms: { lying_supine: supineId },
-    bounds: { width: Math.round(tw * 4.4), height: 294, head_top_y: -294, chest_y: -180, mouth_box: [-6, -234, 18, -212] },
+    bounds: {
+      width: Math.round(tw * 4.4),
+      height: 294,
+      head_top_y: -294,
+      chest_y: -180,
+      neck_x: 0,
+      neck_y: -206,
+      shoulder_x: tw - 5,
+      shoulder_y: -190,
+      mouth_box: [-6, -234, 18, -212],
+    },
     posture_bounds: {
       kneeling: { width: Math.round(tw * 4.4), height: 256, head_top_y: -260, bottom_y: -6, chest_y: -156, mouth_box: [-6, -234, 18, -212] },
       seated: { width: Math.round(tw * 4.4), height: 250, head_top_y: -256, bottom_y: -10, chest_y: -154, mouth_box: [-6, -234, 18, -212] },
@@ -778,6 +871,22 @@ function buildStageMidground16x9(layoutKind, t) {
   <rect id="bam_2" data-z="2.1" data-parallax="0.76" x="215" y="-40" width="14" height="616" fill="${t.accent}" />
   <rect id="bam_3" data-z="2.0" data-parallax="0.72" x="1065" y="-40" width="18" height="616" fill="${t.mid}" />
   <rect id="bam_4" data-z="2.1" data-parallax="0.76" x="1125" y="-40" width="14" height="616" fill="${t.accent}" />`;
+    case "cottage_clearing":
+      return `
+  <path id="pine_ridge" data-z="1.3" data-parallax="0.38" d="M -260,510 C 60,360 410,440 760,340 C 1060,260 1320,420 1580,340 L 1580,580 L -260,580 Z" fill="${t.far}" />
+  <polygon id="cabin_roof" data-z="1.9" data-parallax="0.68" points="20,315 260,145 500,315" fill="#5c3422" />
+  <rect id="cabin_wall" data-z="2.0" data-parallax="0.68" x="65" y="315" width="390" height="261" fill="#7c4d32" />
+  <rect id="cabin_door" data-z="2.1" data-parallax="0.68" x="285" y="385" width="96" height="191" rx="8" fill="#422617" />
+  <rect id="cabin_win" data-z="2.1" data-parallax="0.68" x="125" y="375" width="95" height="86" rx="8" fill="#ffd27d" stroke="#422617" stroke-width="6" />
+  <polygon id="pine_r1" data-z="2.2" data-parallax="0.76" points="955,566 1065,180 1175,566" fill="${t.mid}" />
+  <polygon id="pine_r2" data-z="2.3" data-parallax="0.80" points="1090,566 1190,235 1290,566" fill="${t.far}" />`;
+    case "glade_sanctuary":
+      return `
+  <path id="glade_hills" data-z="1.3" data-parallax="0.36" d="M -260,515 C 90,375 430,455 790,365 C 1070,300 1320,435 1560,365 L 1560,580 L -260,580 Z" fill="${t.far}" />
+  <rect id="tree_pillar_l" data-z="2.0" data-parallax="0.72" x="110" y="-40" width="76" height="616" fill="#182b29" />
+  <rect id="tree_pillar_r" data-z="2.0" data-parallax="0.72" x="1094" y="-40" width="76" height="616" fill="#182b29" />
+  <ellipse id="altar_dais" data-z="2.4" data-parallax="0.84" cx="640" cy="568" rx="285" ry="26" fill="#3a4f59" />
+  <polygon id="moon_shaft" data-z="2.5" data-parallax="0.84" data-light-beam="true" points="540,-40 740,-40 860,572 420,572" fill="rgba(210,242,255,0.12)" />`;
     case "woodland_stream":
     default:
       return `
@@ -908,7 +1017,73 @@ export function kitbashPropPrefab(recipe, prefabsRootDir) {
   const hint = `${id} ${recipe.kind || ""}`.toLowerCase();
 
   let motifSvg;
-  if (/phone|chat|mobile|message|手机|短信|消息|屏幕/.test(hint)) {
+  if (/needle|blood|embroidery|sewing|绣针|鲜血|血滴|雪地/.test(hint)) {
+    motifSvg = `
+  <rect id="ebony_frame" data-z="2" x="-176" y="-128" width="352" height="256" rx="14" fill="#17141f" stroke="#362f47" stroke-width="8" />
+  <path id="snow_drift" data-z="3" d="M -160,18 C -95,-18 -20,28 55,-6 C 105,-24 142,4 160,16 L 160,112 L -160,112 Z" fill="#f4f8ff" />
+  <path id="snow_shade" data-z="3.2" d="M -160,64 C -75,44 35,82 160,52 L 160,112 L -160,112 Z" fill="#dbeafe" />
+  <path id="crimson_thread" data-z="4" d="M -112,-76 C -72,-32 -18,-92 26,-52" fill="none" stroke="#be123c" stroke-width="3.2" />
+  <line id="silver_needle" data-z="5" x1="-32" y1="-84" x2="72" y2="-16" stroke="#e2e8f0" stroke-width="4.5" />
+  <circle id="blood_drop_1" data-z="6" cx="-46" cy="46" r="18" fill="#be123c" />
+  <circle id="blood_drop_2" data-z="6" cx="12" cy="64" r="24" fill="#9f1239" />
+  <circle id="blood_drop_3" data-z="6" cx="68" cy="42" r="15" fill="#e11d48" />
+  <circle id="drop_spec_1" data-z="7" cx="-52" cy="40" r="4.5" fill="#fecdd3" />
+  <circle id="drop_spec_2" data-z="7" cx="4" cy="56" r="6" fill="#fecdd3" />`;
+  } else if (/corset|comb|ribbon|lace|bodice|彩带|发梳|丝带|束衣/.test(hint)) {
+    motifSvg = `
+  <path id="silk_ribbon_1" data-z="2" d="M -146,42 C -88,-46 -12,78 68,-18 C 108,-64 142,-24 156,12" fill="none" stroke="#ec4899" stroke-width="18" />
+  <path id="silk_ribbon_2" data-z="2.5" d="M -132,62 C -74,-18 2,92 82,4" fill="none" stroke="#f472b6" stroke-width="7" />
+  <path id="comb_spine" data-z="4" d="M -78,-68 C -28,-96 42,-96 86,-64 L 74,-38 L -66,-40 Z" fill="#6d28d9" stroke="#fcd34d" stroke-width="3.5" />
+  <rect id="tooth_1" data-z="3.5" x="-56" y="-40" width="9" height="58" rx="4" fill="#ddd6fe" />
+  <rect id="tooth_2" data-z="3.5" x="-34" y="-40" width="9" height="62" rx="4" fill="#ddd6fe" />
+  <rect id="tooth_3" data-z="3.5" x="-12" y="-40" width="9" height="64" rx="4" fill="#ddd6fe" />
+  <rect id="tooth_4" data-z="3.5" x="10" y="-40" width="9" height="64" rx="4" fill="#ddd6fe" />
+  <rect id="tooth_5" data-z="3.5" x="32" y="-40" width="9" height="62" rx="4" fill="#ddd6fe" />
+  <rect id="tooth_6" data-z="3.5" x="54" y="-40" width="9" height="58" rx="4" fill="#ddd6fe" />
+  <circle id="venom_drop" data-z="6" cx="14" cy="34" r="9" fill="#4ade80" />`;
+  } else if (/slipper|shoe|boot|iron|ember|铁鞋|红铁|舞鞋|靴/.test(hint)) {
+    motifSvg = `
+  <ellipse id="hearth_coals" data-z="2" cx="0" cy="68" rx="142" ry="30" fill="#291518" />
+  <path id="shoe_l" data-z="4" d="M -118,32 C -98,32 -78,-8 -62,-22 L -36,-14 C -32,22 -22,36 8,42 L 10,60 L -118,60 Z" fill="#ea580c" stroke="#fef08a" stroke-width="3.5" />
+  <path id="shoe_r" data-z="5" d="M -8,42 C 16,42 36,2 54,-14 L 82,-6 C 86,30 98,44 128,50 L 130,68 L -8,68 Z" fill="#f97316" stroke="#fef9c3" stroke-width="3.8" />
+  <circle id="ember_1" data-z="6" cx="-46" cy="-48" r="6" fill="#fde047" />
+  <circle id="ember_2" data-z="6" cx="32" cy="-58" r="7.5" fill="#fb923c" />
+  <circle id="ember_3" data-z="6" cx="76" cy="-38" r="5" fill="#fef08a" />`;
+  } else if (/apple|fruit|berry|peach|苹果|毒果|果实/.test(hint)) {
+    motifSvg = `
+  <path id="apple_left_green" data-z="3" d="M 0,-56 C -52,-76 -92,-28 -82,32 C -74,78 -32,96 0,84 Z" fill="#84cc16" />
+  <path id="apple_right_red" data-z="4" d="M 0,-56 C 52,-76 92,-28 82,32 C 74,78 32,96 0,84 Z" fill="#dc2626" />
+  <rect id="apple_stem" data-z="5" x="-5" y="-92" width="10" height="38" rx="4" fill="#5c3a21" />
+  <path id="apple_leaf" data-z="5" d="M 4,-80 C 32,-98 58,-82 46,-58 C 28,-54 12,-64 4,-80 Z" fill="#4d7c0f" />
+  <ellipse id="apple_gloss" data-z="6" cx="36" cy="-16" rx="12" ry="26" fill="rgba(255,255,255,0.42)" />`;
+  } else if (/crown|tiara|gem|jewel|diamond|皇冠|王冠|宝石|钻/.test(hint)) {
+    motifSvg = `
+  <path id="crown_body" data-z="3" d="M -98,46 L -82,-54 L -36,4 L 0,-78 L 36,4 L 82,-54 L 98,46 Z" fill="#facc15" stroke="#a16207" stroke-width="5" />
+  <rect id="crown_band" data-z="4" x="-98" y="34" width="196" height="26" rx="6" fill="#eab308" stroke="#854d0e" stroke-width="4" />
+  <circle id="crown_ruby" data-z="5" cx="0" cy="14" r="14" fill="#e11d48" />
+  <circle id="crown_sap_l" data-z="5" cx="-54" cy="22" r="9" fill="#38bdf8" />
+  <circle id="crown_sap_r" data-z="5" cx="54" cy="22" r="9" fill="#38bdf8" />`;
+  } else if (/mirror|glass|镜/.test(hint)) {
+    motifSvg = `
+  <ellipse id="mir_frame" data-z="3" cx="0" cy="-16" rx="74" ry="92" fill="#eab308" stroke="#854d0e" stroke-width="6" />
+  <ellipse id="mir_pane" data-z="4" cx="0" cy="-16" rx="58" ry="76" fill="#38bdf8" />
+  <path id="mir_gleam" data-z="5" d="M -32,-64 L -12,-64 L 28,28 L 8,28 Z" fill="rgba(255,255,255,0.52)" />
+  <rect id="mir_handle" data-z="3" x="-12" y="74" width="24" height="58" rx="8" fill="#ca8a04" />`;
+  } else if (/dagger|sword|blade|knife|spear|剑|刀|匕首|刃/.test(hint)) {
+    motifSvg = `
+  <polygon id="blade_main" data-z="4" points="-14,34 0,-112 14,34" fill="#e2e8f0" stroke="#64748b" stroke-width="3" />
+  <rect id="crossguard" data-z="5" x="-48" y="28" width="96" height="14" rx="5" fill="#d97706" />
+  <rect id="hilt_grip" data-z="4" x="-9" y="42" width="18" height="52" rx="4" fill="#5c2d16" />
+  <circle id="pommel" data-z="5" cx="0" cy="98" r="13" fill="#f59e0b" />`;
+  } else if (/flower|rose|lotus|petal|herb|花|玫瑰|莲/.test(hint)) {
+    motifSvg = `
+  <rect id="fl_stem" data-z="2" x="-4" y="18" width="8" height="96" rx="3" fill="#15803d" />
+  <circle id="fl_p1" data-z="3" cx="-28" cy="-18" r="32" fill="#e11d48" />
+  <circle id="fl_p2" data-z="3" cx="28" cy="-18" r="32" fill="#e11d48" />
+  <circle id="fl_p3" data-z="4" cx="0" cy="-42" r="34" fill="#f43f5e" />
+  <circle id="fl_p4" data-z="4" cx="0" cy="4" r="30" fill="#be123c" />
+  <circle id="fl_core" data-z="5" cx="0" cy="-16" r="14" fill="#fde047" />`;
+  } else if (/phone|chat|mobile|message|手机|短信|消息|屏幕/.test(hint)) {
     motifSvg = `
   <rect id="ph_body" data-z="2" x="-64" y="-118" width="128" height="236" rx="18" fill="#1e293b" stroke="#94a3b8" stroke-width="4" />
   <rect id="ph_scr" data-z="3" x="-54" y="-96" width="108" height="192" rx="8" fill="#0f172a" />
@@ -954,9 +1129,12 @@ export function kitbashPropPrefab(recipe, prefabsRootDir) {
   <path id="lan_flame" data-z="4" data-deform="flame_flicker" d="M 0,-42 C 22,-12 20,26 0,34 C -20,26 -22,-12 0,-42 Z" fill="#ffbe3b" />
   <rect id="lan_base" data-z="3" x="-48" y="52" width="96" height="20" rx="6" fill="#362c3b" />`;
   } else {
+    // Rich gilded heraldic star-crest medallion fallback (never a plain flat blue circle!)
     motifSvg = `
-  <circle id="orb_outer" data-z="2" cx="0" cy="0" r="82" fill="#38bdf8" stroke="#bae6fd" stroke-width="5" />
-  <path id="orb_facet" data-z="3" d="M -42,-48 C -22,-68 18,-68 38,-48 C 12,-42 -18,-22 -42,-48 Z" fill="rgba(255,255,255,0.55)" />`;
+  <circle id="crest_ring" data-z="2" cx="0" cy="0" r="88" fill="#1e293b" stroke="#eab308" stroke-width="7" />
+  <circle id="crest_inner" data-z="3" cx="0" cy="0" r="68" fill="#312e81" stroke="#fcd34d" stroke-width="2.5" />
+  <polygon id="crest_star" data-z="4" points="0,-54 15,-16 54,-16 22,8 34,48 0,24 -34,48 -22,8 -54,-16 -15,-16" fill="#fde047" />
+  <circle id="crest_gem" data-z="5" cx="0" cy="0" r="13" fill="#f43f5e" />`;
   }
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -170 440 340">
@@ -1000,6 +1178,17 @@ export function kitbashSetpiecePrefab(recipe, prefabsRootDir) {
     frontSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -120 440 140">
   <path id="boat_hull" data-z="2" d="M -196,-44 C -140,-34 140,-34 196,-44 L 152,14 L -152,14 Z" fill="#6e4226" stroke="#472915" stroke-width="4" />
 </svg>`;
+  } else if (/bench|chair|seat|throne|stool|window_seat|椅|凳|王座|窗座/.test(hint)) {
+    mount = { offset: [0, -8], occupant_scale: 0.96, required_posture: "seated" };
+    backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -170 280 185">
+  <rect id="ch_back" data-z="0" x="-52" y="-158" width="92" height="148" rx="12" fill="#2c1d27" stroke="#6e4b3a" stroke-width="4" />
+  <rect id="ch_cushion" data-z="1" x="-56" y="-58" width="112" height="18" rx="6" fill="#7f1d1d" />
+  <rect id="ch_leg_l" data-z="0" x="-50" y="-42" width="12" height="44" fill="#1f141b" />
+  <rect id="ch_leg_r" data-z="0" x="40" y="-42" width="12" height="44" fill="#1f141b" />
+</svg>`;
+    frontSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -170 280 185">
+  <path id="ch_arm" data-z="2" d="M -48,-84 L 46,-84 L 46,-42 L 34,-42 L 34,-72 L -48,-72 Z" fill="#3d2735" />
+</svg>`;
   } else if (/desk|table|counter|podium|桌|台|案/.test(hint)) {
     mount = { offset: [0, -4], occupant_scale: 0.95, required_posture: "seated" };
     backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -150 360 165">
@@ -1039,13 +1228,14 @@ export function kitbashSetpiecePrefab(recipe, prefabsRootDir) {
 export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRegistry) {
   let generatedCount = 0;
   for (const c of story.cast || []) {
-    if (!existingRegistry.actors.has(c.prefab) && c.kitbash) {
+    if ((!existingRegistry.actors.has(c.prefab) || c._forceRematerialize) && c.kitbash) {
       kitbashActorPrefab({ id: c.prefab, style: story.style, ...c.kitbash }, prefabsRootDir);
+      delete c._forceRematerialize;
       generatedCount++;
     }
     if (Array.isArray(c._extraKitbashForms)) {
       for (const formRecipe of c._extraKitbashForms) {
-        if (!existingRegistry.actors.has(formRecipe.id)) {
+        if (!existingRegistry.actors.has(formRecipe.id) || formRecipe._forceRematerialize !== false) {
           kitbashActorPrefab({ style: story.style, ...formRecipe }, prefabsRootDir);
           generatedCount++;
         }
@@ -1054,10 +1244,27 @@ export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRe
     }
   }
   for (const loc of story.locations || []) {
-    if (!existingRegistry.stages.has(loc.prefab) && loc.kitbash) {
+    if ((!existingRegistry.stages.has(loc.prefab) || loc._forceRematerialize) && loc.kitbash) {
       kitbashStagePrefab({ id: loc.prefab, style: story.style, ...loc.kitbash }, prefabsRootDir);
+      delete loc._forceRematerialize;
       generatedCount++;
     }
+  }
+
+  // Ensure a carved chair/bench setpiece exists whenever any beat in the story has a seated character!
+  const hasNonBoatSeat = [...existingRegistry.setpieces.values()].some(
+    (def) => def.mount?.required_posture === "seated" && !/boat|ship|canoe/i.test(def.id)
+  );
+  const storyUsesSeated = (story.scenes || []).some((sc) =>
+    (sc.beats || []).some(
+      (b) =>
+        /坐在|端坐/.test(b.text || "") ||
+        (b.actors || []).some((a) => a.posture === "seated" || a.pose === "seated")
+    )
+  );
+  if (storyUsesSeated && !hasNonBoatSeat) {
+    kitbashSetpiecePrefab({ id: "carved_window_bench", kind: "bench", style: story.style }, prefabsRootDir);
+    generatedCount++;
   }
 
   // Materialize missing Macro Props & Sandwich Setpieces referenced across scenes/beats!
@@ -1066,15 +1273,18 @@ export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRe
   for (const sc of story.scenes || []) {
     for (const sp of sc.setpieces || []) {
       const spId = typeof sp === "string" ? sp : sp.prefab;
-      if (spId && !existingRegistry.setpieces.has(spId) && !seenSetpieces.has(spId) && sp._autoKitbash !== false) {
+      const forceSp = typeof sp === "object" && sp._forceRematerialize;
+      if (spId && (!existingRegistry.setpieces.has(spId) || forceSp) && !seenSetpieces.has(spId) && sp._autoKitbash !== false) {
         kitbashSetpiecePrefab({ id: spId, style: story.style }, prefabsRootDir);
+        if (typeof sp === "object") delete sp._forceRematerialize;
         seenSetpieces.add(spId);
         generatedCount++;
       }
     }
     for (const b of sc.beats || []) {
-      if (b.prop && !existingRegistry.props.has(b.prop) && !seenProps.has(b.prop) && b._autoKitbashProp !== false) {
+      if (b.prop && (!existingRegistry.props.has(b.prop) || b._forceRematerializeProp) && !seenProps.has(b.prop) && b._autoKitbashProp !== false) {
         kitbashPropPrefab({ id: b.prop, style: story.style }, prefabsRootDir);
+        delete b._forceRematerializeProp;
         seenProps.add(b.prop);
         generatedCount++;
       }

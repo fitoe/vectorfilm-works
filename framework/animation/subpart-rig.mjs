@@ -73,11 +73,11 @@ export function injectArticulatedSubRig(svgLayers, meta) {
   const focusX = bounds.focus_x ?? 0;
   const chestY = bounds.chest_y ?? -180;
 
-  // Joint pivots in local symbol coordinates
-  const neckX = focusX;
-  const neckY = isKg ? chestY - 12 : chestY - 22;
-  const shoulderX = focusX + (isKg ? 0 : 12);
-  const shoulderY = chestY - 8;
+  // Joint pivots in local symbol coordinates (respect explicit bounds.neck_y / shoulder_x / shoulder_y if provided)
+  const neckX = bounds.neck_x ?? focusX;
+  const neckY = bounds.neck_y ?? (isKg ? chestY - 12 : chestY - 22);
+  const shoulderX = bounds.shoulder_x ?? (focusX + (isKg ? 0 : 14));
+  const shoulderY = bounds.shoulder_y ?? (chestY - 8);
 
   const headBoneId = `${idPrefix}___bone_head`;
   const pupilBoneId = `${idPrefix}___bone_pupils`;
@@ -241,11 +241,13 @@ export function injectArticulatedSubRig(svgLayers, meta) {
         (HEAD_ROLES.has(role) || copy.slot === "eyes" || copy.slot === "expression" || copy.slot === "mouth")
       ) {
         copy.parent = headBoneId;
-      } else if (role === "arm_front" || role === "prop_hand" || copy.slot === "pose") {
-        // Only bind arm layers (not legs!) to shoulder arm bone
-        if (role !== "legs" && !/_lg_|_leg/i.test(copy.id)) {
-          copy.parent = armBoneId;
-        }
+      } else if (
+        role === "arm_front" ||
+        role === "prop_hand" ||
+        (copy.slot === "pose" && role !== "legs" && role !== "arm_back" && !/_lg_|_leg|_ab_/i.test(copy.id))
+      ) {
+        // Bind only leading arm & held-prop layers (never legs or back arm!) to shoulder arm bone
+        copy.parent = armBoneId;
       }
     }
     outLayers.push(copy);

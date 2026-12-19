@@ -310,25 +310,34 @@ const TRANSITION_SYNONYMS = Object.freeze({
 
 // Generic bilingual concept clusters for dynamic semantic prefab matching (zero hardcoded asset IDs!)
 const SEMANTIC_CONCEPTS = [
-  ["winter", "snow", "frost", "cold", "ice", "雪", "冬", "冰", "寒"],
-  ["castle", "palace", "royal", "hall", "throne", "court", "宫", "殿", "城堡", "王"],
-  ["mirror", "spirit", "portal", "statue", "pedestal", "镜", "灵", "雕像", "石柱"],
-  ["forest", "woods", "thorn", "pine", "tree", "jungle", "林", "森", "树", "荆棘"],
-  ["cottage", "cabin", "room", "interior", "hearth", "home", "fireplace", "屋", "室", "炉", "家"],
-  ["door", "porch", "clearing", "yard", "village", "street", "门", "院", "村", "街"],
-  ["dungeon", "alchemy", "cellar", "cave", "poison", "dark", "牢", "密室", "炼金", "毒", "洞"],
-  ["glade", "altar", "sanctuary", "moon", "vigil", "coffin", "bier", "月", "祭坛", "棺", "林间空地"],
-  ["dawn", "hill", "summit", "sunrise", "mountain", "horizon", "山", "黎明", "破晓", "朝阳"],
-  ["ocean", "sea", "water", "cloud", "sky", "droplet", "海", "云", "水", "天空"],
-  ["space", "cosmic", "star", "galaxy", "planet", "星", "宇宙", "太空"],
-  ["maiden", "princess", "girl", "lady", "公主", "少女", "姑娘"],
-  ["queen", "monarch", "empress", "king", "王后", "女王", "国王"],
-  ["crone", "hag", "witch", "elder", "peddler", "老妇", "婆婆", "巫", "老者"],
-  ["hunter", "huntsman", "guard", "knight", "ranger", "猎人", "骑士", "卫兵"],
-  ["dwarf", "miner", "villager", "artisan", "矮人", "工匠", "村民"],
-  ["prince", "hero", "traveler", "youth", "王子", "少年", "旅人", "勇者"],
-  ["child", "waif", "kid", "orphan", "女孩", "孩童", "小孩"],
-  ["apple", "fruit", "chalice", "lantern", "match", "flame", "苹果", "果", "火柴", "灯"],
+  ["winter", "snow", "snowy", "frost", "blizzard", "icicle", "雪", "隆冬", "寒冬", "冰霜", "风雪"],
+  ["window", "sill", "atelier", "ebony", "sewing", "窗", "窗框", "乌木", "绣"],
+  ["castle", "palace", "royal", "hall", "throne", "court", "王宫", "皇宫", "宫殿", "大殿", "城堡"],
+  ["mirror", "oracle", "verdict", "spirit", "portal", "statue", "pedestal", "魔镜", "神谕", "镜灵", "雕像", "石柱"],
+  ["forest", "woods", "thorn", "bramble", "ravine", "pine", "tree", "jungle", "森林", "密林", "树林", "荆棘", "深山"],
+  ["cottage", "cabin", "room", "interior", "hearth", "fireplace", "木屋", "小屋", "室内", "壁炉"],
+  ["door", "doorstep", "porch", "clearing", "yard", "门前", "门口", "木屋门", "院子", "空地"],
+  ["street", "alley", "town", "village", "长街", "街道", "街角", "小镇", "村落"],
+  ["dungeon", "alchemy", "alchemist", "cellar", "cauldron", "poison", "地牢", "密室", "炼金", "酒窖", "毒药"],
+  ["glade", "altar", "fern", "moon", "moonlit", "vigil", "月光", "祭坛", "林间"],
+  ["coffin", "bier", "barrow", "crystal", "glass", "sapphire", "水晶棺", "玻璃棺", "灵柩"],
+  ["sanctuary", "vision", "dream", "圣所", "幻境"],
+  ["dawn", "sunrise", "morning", "hill", "summit", "citadel", "terrace", "kingdom", "horizon", "黎明", "破晓", "朝阳", "日出", "山巅", "王城", "王国"],
+  ["ocean", "sea", "harbor", "ship", "droplet", "atmosphere", "大海", "海洋", "海面", "水滴", "港口"],
+  ["space", "cosmic", "star", "galaxy", "planet", "宇宙", "星空", "太空"],
+  ["maiden", "princess", "heroine", "girl", "lady", "公主", "少女", "姑娘"],
+  ["queen", "monarch", "empress", "sovereign", "king", "王后", "女王", "国王", "陛下"],
+  ["crone", "hag", "witch", "peddler", "apothecary", "veiled", "disguise", "老妇", "老婆婆", "巫婆", "货郎", "药婆"],
+  ["elder", "grandma", "grandmother", "sage", "老者", "奶奶", "外婆", "长老"],
+  ["hunter", "huntsman", "ranger", "guard", "knight", "warrior", "猎人", "骑士", "卫兵", "游侠"],
+  ["dwarf", "miner", "artisan", "smith", "矮人", "矿工", "铁匠", "工匠"],
+  ["prince", "cavalier", "hero", "traveler", "youth", "王子", "少年", "旅人", "勇者"],
+  ["child", "waif", "kid", "orphan", "孩童", "小女孩", "小孩", "孤儿"],
+  ["apple", "poisoned_apple", "crimson_ivory", "苹果", "毒苹果"],
+  ["match", "candle", "torch", "火柴", "烛火"],
+  ["needle", "blood", "embroidery", "绣针", "鲜血", "血滴"],
+  ["corset", "comb", "ribbon", "lace", "彩带", "发梳", "束衣"],
+  ["slipper", "shoe", "iron", "ember", "铁鞋", "红铁", "舞鞋"],
   ["bird", "owl", "raven", "crow", "eagle", "swallow", "avian", "鸟", "鸮", "鹰", "鸦", "燕", "鹤"],
   ["fox", "wolf", "dog", "hound", "cat", "deer", "rabbit", "horse", "狐", "狼", "犬", "狗", "猫", "鹿", "兔", "马"],
 ];
@@ -465,11 +474,26 @@ export function parseTolerantJson(rawInput) {
 
 function extractTokensAndConcepts(text) {
   const lower = String(text || "").toLowerCase();
-  const rawTokens = new Set(lower.split(/[^a-z0-9\u4e00-\u9fa5]+/).filter((t) => t.length >= 2 || /[\u4e00-\u9fa5]/.test(t)));
+  const rawTokens = new Set(
+    lower
+      .split(/[^a-z0-9\u4e00-\u9fa5]+/)
+      .filter((t) => t.length >= 2 || /[\u4e00-\u9fa5]/.test(t))
+  );
+  const tokenArr = [...rawTokens];
   const concepts = new Set();
   SEMANTIC_CONCEPTS.forEach((cluster, idx) => {
     for (const kw of cluster) {
-      if (lower.includes(kw)) {
+      if (/^[a-z0-9_]+$/.test(kw)) {
+        const parts = kw.split("_");
+        const matched = parts.length > 1
+          ? parts.every((p) => rawTokens.has(p))
+          : (rawTokens.has(kw) ||
+            (kw.length >= 4 && tokenArr.some((t) => t.length >= 4 && (t.startsWith(kw) || kw.startsWith(t)))));
+        if (matched) {
+          concepts.add(`c_${idx}`);
+          break;
+        }
+      } else if (lower.includes(kw)) {
         concepts.add(`c_${idx}`);
         break;
       }
@@ -480,15 +504,19 @@ function extractTokensAndConcepts(text) {
 
 /**
  * Dynamically finds the closest prefab in a registry map (`actors`, `stages`, `props`, `setpieces`)
- * without any hardcoded prefab names.
+ * without any hardcoded prefab names. Prioritizes curated (`!is_generated`) high-art prefabs.
  */
-export function findClosestPrefab(queryText, registryMap, preferredStyle = null) {
+export function findClosestPrefab(queryText, registryMap, preferredStyle = null, options = {}) {
   if (!registryMap || registryMap.size === 0 || !queryText) return { bestId: null, score: 0, candidates: [] };
+  const { curatedOnly = false, excludeIds = null } = options;
   const q = extractTokensAndConcepts(queryText);
   const qKind = detectEntityKind(queryText);
+  const qTokenArr = [...q.rawTokens];
   const scored = [];
 
   for (const [candId, def] of registryMap.entries()) {
+    if (curatedOnly && def?.is_generated) continue;
+    if (excludeIds && excludeIds.has(candId)) continue;
     if (/_supine$/.test(candId) && !/supine|sleep|躺|卧/.test(q.lower)) continue;
 
     const metaText = [
@@ -504,35 +532,48 @@ export function findClosestPrefab(queryText, registryMap, preferredStyle = null)
     if (qKind !== cKind) continue;
 
     const c = extractTokensAndConcepts(metaText);
+    const cTokenArr = [...c.rawTokens];
 
     let score = 0;
     if (candId.toLowerCase() === q.lower) {
       score = 1.0;
     } else {
-      const idLower = candId.toLowerCase();
-      const firstQToken = String(queryText).trim().split(/\s+/)[0].toLowerCase();
-      if (idLower.includes(firstQToken) || firstQToken.includes(idLower)) {
-        score += 0.45;
-      }
       let tokHits = 0;
-      for (const t of q.rawTokens) {
-        if (c.rawTokens.has(t)) tokHits++;
+      for (const qt of qTokenArr) {
+        if (
+          c.rawTokens.has(qt) ||
+          (qt.length >= 4 && cTokenArr.some((ct) => ct.length >= 4 && (ct.startsWith(qt) || qt.startsWith(ct))))
+        ) {
+          tokHits++;
+        }
       }
-      const denomTok = Math.max(1, Math.max(q.rawTokens.size, c.rawTokens.size));
-      score += 0.45 * (tokHits / denomTok);
+      const denomTok = Math.max(1, Math.min(q.rawTokens.size, Math.max(1, c.rawTokens.size)));
+      const tokScore = q.rawTokens.size > 0 ? Math.min(1, tokHits / denomTok) : 0;
 
       let conceptHits = 0;
       for (const cid of q.concepts) {
         if (c.concepts.has(cid)) conceptHits++;
       }
-      const denomCon = Math.max(1, Math.max(q.concepts.size, c.concepts.size));
-      if (q.concepts.size > 0) {
-        score += 0.50 * (conceptHits / denomCon);
+      let conceptF1 = 0;
+      if (q.concepts.size > 0 && c.concepts.size > 0 && conceptHits > 0) {
+        const prec = conceptHits / q.concepts.size;
+        const rec = conceptHits / c.concepts.size;
+        conceptF1 = (2 * prec * rec) / (prec + rec);
       }
+
+      score =
+        0.68 * conceptF1 +
+        0.22 * tokScore +
+        (conceptHits >= 2 ? 0.14 : 0) +
+        (tokHits >= 1 ? 0.08 : 0);
+      score = Math.min(0.98, score);
     }
 
+    if (def?.is_generated) {
+      score *= 0.42;
+    }
     if (preferredStyle && def?.style && def.style !== preferredStyle) {
-      score *= 0.65;
+      score *= 0.55;
     }
     scored.push({ id: candId, score });
   }
@@ -545,91 +586,224 @@ export function findClosestPrefab(queryText, registryMap, preferredStyle = null)
   };
 }
 
-function inferKitbashActorRecipe(castEntry, style, index = 0) {
-  const hint = `${castEntry.id || ""} ${castEntry.name || ""} ${castEntry.prefab || ""}`.toLowerCase();
+/**
+ * Normalizes free-form LLM `archetype` values (including voice names like `female_regal`, `male_deep`, `mirror_spirit`)
+ * into canonical, gender- & silhouette-safe Kitbash recipes.
+ */
+export function normalizeKitbashActorRecipe(castEntry, style, index = 0) {
+  const existing = castEntry.kitbash && typeof castEntry.kitbash === "object" ? { ...castEntry.kitbash } : {};
+  const rawArch = String(existing.archetype || "").toLowerCase();
+  const hint = `${castEntry.id || ""} ${castEntry.name || ""} ${castEntry.prefab || ""} ${rawArch} ${castEntry.voice || ""}`.toLowerCase();
   const mgPalettes = ["cyan_neon_mg", "solar_coral_mg"];
-  const sbPalettes = ["cobalt_ivory", "crimson_gold", "forest_ochre", "amber_fox", "teal_silver", "violet_obsidian"];
-  const palette = style === "kurzgesagt"
-    ? mgPalettes[index % mgPalettes.length]
-    : (/queen|monarch|royal|crimson|王后|国王|红/.test(hint) ? "crimson_gold"
-      : /witch|hag|dark|shadow|mirror|spirit|巫|魔|暗|老妇/.test(hint) ? "violet_obsidian"
-      : /hunt|forest|wood|ranger|dwarf|猎|林|矮/.test(hint) ? "forest_ochre"
-      : /fox|child|warm|sun|狐|童|暖/.test(hint) ? "amber_fox"
-      : /ice|snow|silver|moon|雪|银|冰/.test(hint) ? "teal_silver"
-      : sbPalettes[index % sbPalettes.length]);
+  const sbPalettes = ["cobalt_ivory", "crimson_gold", "forest_ochre", "amber_fox", "teal_silver", "violet_obsidian", "navy_brass", "burgundy_slate"];
+
+  const palette = (existing.palette && KITBASH_PALETTES[existing.palette])
+    ? existing.palette
+    : style === "kurzgesagt"
+      ? mgPalettes[index % mgPalettes.length]
+      : (/obsidian|witch|hag|dark|shadow|evil|恶毒|巫|魔|暗/.test(hint) ? "violet_obsidian"
+        : /queen|monarch|royal|crimson|王后|国王|红/.test(hint) ? "crimson_gold"
+        : /hunt|forest|wood|ranger|猎|林|游侠/.test(hint) ? "forest_ochre"
+        : /dwarf|miner|smith|矮人|矿工|铁匠/.test(hint) ? "navy_brass"
+        : /fox|child|warm|sun|狐|童|暖/.test(hint) ? "amber_fox"
+        : /ice|snow|silver|moon|mirror|雪|银|冰|镜/.test(hint) ? "teal_silver"
+        : sbPalettes[index % sbPalettes.length]);
 
   if (style === "kurzgesagt") {
-    return { palette, archetype: "orb" };
+    return { ...existing, palette, archetype: "orb" };
   }
-  if (/statue|mirror|spirit|pillar|雕像|魔镜|石柱/.test(hint)) {
-    return { palette, archetype: "pedestal_statue", locomotion: "none" };
+  if (/mirror_spirit|magic_mirror|oracle|mirror|魔镜|镜灵|神谕/.test(hint)) {
+    return { ...existing, palette, archetype: "magic_mirror", creature: "magic_mirror", locomotion: "none" };
   }
-  if (/bird|owl|raven|crow|eagle|swallow|phoenix|鸟|鹰|鸦|鸮|燕|鸽|鹤/.test(hint)) {
-    return { palette, archetype: "avian", creature: "avian" };
+  if (/pedestal_statue|statue|pillar|monument|雕像|石柱/.test(hint)) {
+    return { ...existing, palette, archetype: "pedestal_statue", locomotion: "none", physique: "standard", outfit: "coat", headgear: "crown" };
   }
-  if (/fox|cat|rabbit|deer|wolf|dog|horse|bear|狐|猫|兔|鹿|狼|犬|狗|马/.test(hint)) {
-    return { palette, archetype: "quadruped", creature: "quadruped" };
+  if (/bird|owl|raven|crow|eagle|swallow|phoenix|avian|鸟|鹰|鸦|鸮|燕|鸽|鹤/.test(hint)) {
+    return { ...existing, palette, archetype: "avian", creature: "avian" };
   }
-  if (/hanfu|ancient|guofeng|scholar_east|wuxia|immortal|汉服|古风|书生|侠客|公子|仙|道长|将军/.test(hint)) {
-    return { palette, archetype: "eastern_scholar", outfit: "hanfu", headgear: "hairpin_bun" };
+  if (/fox|cat|rabbit|deer|wolf|dog|horse|bear|quadruped|狐|猫|兔|鹿|狼|犬|狗|马/.test(hint)) {
+    return { ...existing, palette, archetype: "quadruped", creature: "quadruped" };
   }
-  if (/office|ceo|manager|lawyer|doctor|colleague|职场|总监|经理|白领|律师|医生|同事|西装/.test(hint)) {
-    return { palette, archetype: "modern_pro", outfit: "suit" };
+  if (/hanfu|ancient|guofeng|scholar_east|wuxia|immortal|eastern_|汉服|古风|书生|侠客|公子|仙|道长|将军/.test(hint)) {
+    return { ...existing, palette, archetype: "eastern_scholar", outfit: existing.outfit || "hanfu", headgear: existing.headgear || "hairpin_bun" };
   }
-  if (/student|coder|developer|youth|teen|gamer|程序员|学生|设计师|青年|少年|耳机|卫衣/.test(hint)) {
-    return { palette, archetype: "modern_casual", outfit: "hoodie" };
+  if (/modern_pro|office|ceo|manager|lawyer|doctor|colleague|职场|总监|经理|白领|律师|医生|同事|西装/.test(hint)) {
+    return { ...existing, palette, archetype: "modern_pro", outfit: existing.outfit || "suit", headgear: "none" };
   }
-  if (/knight|guard|soldier|captain|warrior|hunter|huntsman|骑士|卫兵|船长|战士|猎人/.test(hint)) {
-    return { palette, archetype: "guardian", physique: "broad" };
+  if (/modern_casual|student|coder|developer|gamer|程序员|学生|设计师|耳机|卫衣/.test(hint)) {
+    return { ...existing, palette, archetype: "modern_casual", outfit: existing.outfit || "hoodie" };
   }
-  if (/smith|dwarf|miner|cook|innkeeper|artisan|铁匠|矮人|矿工|掌柜|工匠/.test(hint)) {
-    return { palette, archetype: "artisan", physique: "stocky" };
+  if (/crone|hag|witch|apothecary|peddler|female_crone|female_elder|老妇|老婆婆|巫|药婆|货郎/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "elder",
+      physique: "stooped_elder",
+      hair: existing.hair || "scholar_bun",
+      facial: "none",
+      headgear: existing.headgear || "hood",
+      outfit: existing.outfit || "gown",
+    };
   }
-  if (/queen|king|monarch|empress|王后|国王|女王|陛下/.test(hint)) {
-    return { palette, archetype: "monarch", headgear: "crown", outfit: "gown" };
+  if (/queen|empress|female_regal|王后|女王|太后|王妃/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "monarch",
+      physique: "slender",
+      hair: existing.hair || "long_flowing",
+      facial: "none",
+      headgear: existing.headgear || "crown",
+      outfit: existing.outfit || "gown",
+    };
   }
-  if (/hag|witch|crone|hood|elder|老妇|婆婆|巫|长老/.test(hint)) {
-    return { palette, archetype: "elder", headgear: "hood", outfit: "gown" };
+  if (/king|emperor|国王|皇帝|君主/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "monarch",
+      physique: "broad",
+      hair: existing.hair || "short_swept",
+      facial: existing.facial || "beard",
+      headgear: existing.headgear || "crown",
+      outfit: existing.outfit || "coat",
+    };
   }
-  if (/princess|maiden|lady|girl|公主|少女|姑娘/.test(hint)) {
-    return { palette, archetype: "maiden", outfit: "gown" };
+  if (/dwarf|miner|smith|artisan|矮人|矿工|铁匠|工匠/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "artisan",
+      physique: "dwarf_stocky",
+      hair: existing.hair || "short_swept",
+      facial: existing.facial || "beard",
+      headgear: existing.headgear || "hood",
+      outfit: existing.outfit || "tunic",
+    };
   }
-  if (/child|kid|waif|boy|孩|童|小/.test(hint)) {
-    return { palette, archetype: "child" };
+  if (/knight|guard|soldier|captain|warrior|hunter|huntsman|ranger|guardian|骑士|卫兵|船长|战士|猎人|游侠/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "guardian",
+      physique: "broad",
+      hair: existing.hair || "short_swept",
+      facial: existing.facial || "none",
+      headgear: existing.headgear || "feather_cap",
+      outfit: existing.outfit || "tunic",
+    };
   }
-  return { palette, archetype: "hero" };
+  if (/princess|maiden|heroine|lady|girl|female_gentle|female|公主|少女|姑娘|小姐/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "maiden",
+      physique: "slender",
+      hair: existing.hair || "long_flowing",
+      facial: "none",
+      headgear: existing.headgear || "ribbon",
+      outfit: existing.outfit || "gown",
+    };
+  }
+  if (/child|kid|waif|boy|orphan|child_gentle|孩|童|孤儿/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "child",
+      physique: "petite_child",
+      facial: "none",
+      headgear: existing.headgear || "none",
+      outfit: existing.outfit || "tunic",
+    };
+  }
+  if (/prince|cavalier|hero|youth|traveler|male_bright|male_deep|solar_warm|王子|少年|青年|旅人|勇者/.test(hint)) {
+    return {
+      ...existing,
+      palette,
+      archetype: "noble_youth",
+      physique: "standard",
+      hair: existing.hair || "short_swept",
+      facial: "none",
+      headgear: existing.headgear || (/prince|王子/.test(hint) ? "crown" : "none"),
+      outfit: existing.outfit || "coat",
+    };
+  }
+  return {
+    ...existing,
+    palette,
+    archetype: "noble_youth",
+    physique: existing.physique || "standard",
+    hair: existing.hair || "short_swept",
+    facial: existing.facial || "none",
+    headgear: existing.headgear || "none",
+    outfit: existing.outfit || "coat",
+  };
 }
 
 function inferKitbashStageRecipe(locEntry, sceneTextHint, needsPedestal = false, index = 0) {
-  const hint = `${locEntry.id || ""} ${locEntry.prefab || ""} ${sceneTextHint || ""}`.toLowerCase();
+  const idHint = `${locEntry.id || ""} ${locEntry.prefab || ""}`.toLowerCase();
+  const textHint = String(sceneTextHint || "").toLowerCase();
+  const fullHint = `${idHint} ${textHint}`;
   let biome = "forest_woods";
   let layout = undefined;
-  if (/subway|metro|train|地铁|车厢|列车/.test(hint)) {
+
+  // Match primarily on explicit location ID/prefab tokens and multi-char environmental phrases (never single-char '雪'/'水' inside character names!)
+  if (/subway|metro|train|地铁|车厢|列车/.test(fullHint)) {
     biome = "modern_city";
     layout = "subway_cabin";
-  } else if (/office|company|desk|meeting|skyscraper|办公室|写字楼|工位|会议室|公司/.test(hint)) {
+  } else if (/office|company|desk|meeting|skyscraper|办公室|写字楼|工位|会议室|公司/.test(fullHint)) {
     biome = "modern_city";
     layout = "modern_office";
-  } else if (/cafe|coffee|bistro|urban_street|咖啡|街角|奶茶|餐厅/.test(hint)) {
+  } else if (/cafe|coffee|bistro|urban_street|咖啡|街角|奶茶|餐厅/.test(fullHint)) {
     biome = "modern_cafe";
     layout = "cafe_street";
-  } else if (/bamboo|wuxia|ink|竹林|竹海|水墨|幽谷/.test(hint)) {
+  } else if (/bamboo|wuxia|ink|竹林|竹海|水墨|幽谷/.test(fullHint)) {
     biome = "eastern_bamboo";
     layout = "bamboo_mist";
-  } else if (/pavilion|courtyard|pagoda|han|palace_east|亭|阁|楼台|庭院|江南|长街|灯会/.test(hint)) {
+  } else if (/pavilion|courtyard|pagoda|palace_east|亭|阁|楼台|庭院|江南|灯会/.test(fullHint)) {
     biome = "eastern_pavilion";
     layout = "pavilion_courtyard";
-  } else if (/snow|winter|ice|frost|street|雪|冬|寒|冰/.test(hint)) biome = "snow_village";
-  else if (/castle|palace|hall|throne|dungeon|mirror|宫|殿|堡|室|牢|镜/.test(hint)) biome = "castle_hall";
-  else if (/cottage|room|interior|hearth|cabin|home|屋|炉|房|家/.test(hint)) biome = "cozy_interior";
-  else if (/ocean|sea|water|island|coast|harbor|dock|海|洋|水|岛|港|船/.test(hint)) biome = "ocean_horizon";
-  else if (/space|cosmic|star|galaxy|planet|宇|星|太空/.test(hint)) biome = "cosmic_space";
-  else if (/hill|summit|dawn|mountain|sunrise|山|巅|黎明|破晓|朝阳/.test(hint)) biome = "mountain_summit";
-  else if (index % 4 === 1) biome = "cozy_interior";
+  } else if (/window|atelier|ebony|乌木窗|窗框/.test(idHint) || (/snow|winter/.test(idHint) && !/street|alley|village/.test(idHint))) {
+    biome = "castle_hall";
+    layout = "grand_hall";
+  } else if (/street|alley|village|长街|街道|小镇/.test(idHint) || /鹅毛大雪.{0,12}街|风雪长街/.test(textHint)) {
+    biome = "snow_village";
+    layout = "village_alley";
+  } else if (/castle|palace|hall|throne|dungeon|cellar|alchemy|mirror|oracle|宫|殿|堡|密室|地牢|炼金|魔镜/.test(idHint)) {
+    biome = "castle_hall";
+    layout = "grand_hall";
+  } else if (/cottage|cabin|room|interior|hearth|木屋|小屋|室内|壁炉/.test(idHint)) {
+    biome = "cozy_interior";
+    layout = "study_workshop";
+  } else if (/glade|sanctuary|fern|altar|coffin|bier|moonlit|水晶棺|祭坛|林间/.test(idHint)) {
+    biome = "forest_woods";
+    layout = "glade_sanctuary";
+  } else if (/hill|summit|dawn|sunrise|citadel|terrace|mountain|山巅|黎明|破晓|朝阳|王城/.test(idHint)) {
+    biome = "mountain_summit";
+    layout = "summit_observatory";
+  } else if (/ocean|sea|island|coast|harbor|dock|ship|大海|海洋|海面|港口|甲板/.test(idHint) || /大海|海面|港口|甲板|航行/.test(textHint)) {
+    biome = "ocean_horizon";
+    layout = "ship_harbor";
+  } else if (/space|cosmic|galaxy|planet|宇宙|星空|太空/.test(idHint)) {
+    biome = "cosmic_space";
+    layout = "summit_observatory";
+  } else if (/porch|doorstep|clearing|门前|空地/.test(idHint)) {
+    biome = "forest_woods";
+    layout = "cottage_clearing";
+  } else if (/forest|woods|bramble|thorn|ravine|pine|森林|密林|荆棘/.test(idHint)) {
+    biome = "forest_woods";
+    layout = "woodland_stream";
+  } else if (index % 4 === 1) {
+    biome = "cozy_interior";
+    layout = "study_workshop";
+  }
+
+  const weather = /snow|winter|frost|鹅毛大雪|风雪|隆冬/.test(`${idHint} ${textHint.slice(0, 60)}`) ? "snow" : undefined;
 
   return {
     biome,
     ...(layout ? { layout } : {}),
+    ...(weather ? { weather } : {}),
     ...(needsPedestal ? { hasPedestal: true } : {}),
   };
 }
@@ -1011,17 +1185,49 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
     }
   });
 
-  // 4. Tier-2 Dynamic Registry Match & Tier-3 Automatic Kitbash Recipe Synthesis
+  // 4. Tier-2 Dynamic Registry Match (Curated-First, Collision-Free) & Tier-3 Normalized Kitbash Synthesis
   if (prefabRegistry) {
-    let castIdx = 0;
+    const isCurated = (map, key) => map.has(key) && !map.get(key)?.is_generated;
+
+    // Rank cast by scene/beat presence so major characters claim shared curated archetypes first (e.g. main Queen vs Prologue Queen)
+    const castPresence = new Map();
+    for (const sc of scenes) {
+      for (const b of sc.beats || []) {
+        if (b.speaker && b.speaker !== "narrator") {
+          castPresence.set(b.speaker, (castPresence.get(b.speaker) || 0) + 2);
+        }
+        for (const a of b.actors || []) {
+          const aid = typeof a === "string" ? a : a.id;
+          if (aid) castPresence.set(aid, (castPresence.get(aid) || 0) + 1);
+        }
+      }
+    }
+
+    const claimedCuratedActors = new Set();
     for (const c of castById.values()) {
-      if (!prefabRegistry.actors.has(c.prefab) && !c.kitbash) {
-        const match = findClosestPrefab(`${c.prefab} ${c.name}`, prefabRegistry.actors, style);
-        if (match.bestId && match.score >= 0.66) {
-          healNotes.push(`cast '${c.id}': mapped prefab '${c.prefab}' -> '${match.bestId}'`);
+      if (isCurated(prefabRegistry.actors, c.prefab)) {
+        claimedCuratedActors.add(c.prefab);
+      }
+    }
+
+    const orderedCast = [...castById.values()].sort(
+      (a, b) => (castPresence.get(b.id) || 0) - (castPresence.get(a.id) || 0)
+    );
+
+    let castIdx = 0;
+    for (const c of orderedCast) {
+      if (!isCurated(prefabRegistry.actors, c.prefab)) {
+        const match = findClosestPrefab(`${c.prefab} ${c.name}`, prefabRegistry.actors, style, {
+          curatedOnly: true,
+          excludeIds: claimedCuratedActors,
+        });
+        if (match.bestId && match.score >= 0.45) {
+          healNotes.push(`cast '${c.id}': mapped prefab '${c.prefab}' -> curated '${match.bestId}'`);
           if (c.forms?.default === c.prefab) c.forms.default = match.bestId;
           c.prefab = match.bestId;
-        } else if (strict) {
+          delete c.kitbash;
+          claimedCuratedActors.add(match.bestId);
+        } else if (strict && !prefabRegistry.actors.has(c.prefab)) {
           throw new VfDiagnosticError({
             code: "UNKNOWN_ACTOR_PREFAB",
             field: `cast.${c.id}.prefab`,
@@ -1032,20 +1238,26 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
               : `Run 'node framework/cli/vf-film.mjs catalog' or omit --strict to auto-kitbash.`,
           });
         } else {
-          c.kitbash = inferKitbashActorRecipe(c, style, castIdx);
-          healNotes.push(`cast '${c.id}': auto-kitbashing unseen actor prefab '${c.prefab}' (${c.kitbash.archetype}/${c.kitbash.palette})`);
+          c.kitbash = normalizeKitbashActorRecipe(c, style, castIdx);
+          c._forceRematerialize = true;
+          healNotes.push(`cast '${c.id}': synthesized kitbash recipe for '${c.prefab}' (${c.kitbash.archetype}/${c.kitbash.palette})`);
         }
       }
 
       // Also verify or heal alternate `forms` (e.g. `disguise`)
       if (c.forms && typeof c.forms === "object") {
         for (const [fKey, fPrefab] of Object.entries(c.forms)) {
-          if (!prefabRegistry.actors.has(fPrefab)) {
-            const fm = findClosestPrefab(`${fPrefab} ${fKey}`, prefabRegistry.actors, style);
-            if (fm.bestId && fm.score >= 0.66) {
-              healNotes.push(`cast '${c.id}'.forms.${fKey}: mapped '${fPrefab}' -> '${fm.bestId}'`);
+          if (fKey === "default" && c.forms[fKey] === c.prefab) continue;
+          if (!isCurated(prefabRegistry.actors, fPrefab)) {
+            const fm = findClosestPrefab(`${fPrefab} ${fKey}`, prefabRegistry.actors, style, {
+              curatedOnly: true,
+              excludeIds: claimedCuratedActors,
+            });
+            if (fm.bestId && fm.score >= 0.52) {
+              healNotes.push(`cast '${c.id}'.forms.${fKey}: mapped '${fPrefab}' -> curated '${fm.bestId}'`);
               c.forms[fKey] = fm.bestId;
-            } else if (strict) {
+              claimedCuratedActors.add(fm.bestId);
+            } else if (strict && !prefabRegistry.actors.has(fPrefab)) {
               throw new VfDiagnosticError({
                 code: "UNKNOWN_FORM_PREFAB",
                 field: `cast.${c.id}.forms.${fKey}`,
@@ -1053,13 +1265,12 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
                 candidates: fm.candidates,
               });
             } else {
-              // Queue companion disguise actor for automatic Kitbashing via hidden helper list
               c._extraKitbashForms = c._extraKitbashForms || [];
               c._extraKitbashForms.push({
                 id: fPrefab,
-                ...inferKitbashActorRecipe({ id: fPrefab, name: fKey, prefab: fPrefab }, style, castIdx + 3),
+                ...normalizeKitbashActorRecipe({ id: fPrefab, name: fKey, prefab: fPrefab }, style, castIdx + 3),
               });
-              healNotes.push(`cast '${c.id}'.forms.${fKey}: auto-kitbashing form prefab '${fPrefab}'`);
+              healNotes.push(`cast '${c.id}'.forms.${fKey}: synthesized kitbash form '${fPrefab}'`);
             }
           }
         }
@@ -1067,14 +1278,26 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
       castIdx++;
     }
 
+    const claimedCuratedStages = new Set();
+    for (const loc of locationsById.values()) {
+      if (isCurated(prefabRegistry.stages, loc.prefab)) {
+        claimedCuratedStages.add(loc.prefab);
+      }
+    }
+
     let locIdx = 0;
     for (const loc of locationsById.values()) {
-      if (!prefabRegistry.stages.has(loc.prefab) && !loc.kitbash) {
-        const match = findClosestPrefab(loc.prefab, prefabRegistry.stages, style);
-        if (match.bestId && match.score >= 0.66) {
-          healNotes.push(`location '${loc.id}': mapped stage '${loc.prefab}' -> '${match.bestId}'`);
+      if (!isCurated(prefabRegistry.stages, loc.prefab)) {
+        const match = findClosestPrefab(`${loc.prefab} ${loc.id}`, prefabRegistry.stages, style, {
+          curatedOnly: true,
+          excludeIds: claimedCuratedStages,
+        });
+        if (match.bestId && match.score >= 0.44) {
+          healNotes.push(`location '${loc.id}': mapped stage '${loc.prefab}' -> curated '${match.bestId}'`);
           loc.prefab = match.bestId;
-        } else if (strict) {
+          delete loc.kitbash;
+          claimedCuratedStages.add(match.bestId);
+        } else if (strict && !prefabRegistry.stages.has(loc.prefab)) {
           throw new VfDiagnosticError({
             code: "UNKNOWN_STAGE_PREFAB",
             field: `locations.${loc.id}.prefab`,
@@ -1085,28 +1308,39 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
               : `Run 'node framework/cli/vf-film.mjs catalog' or omit --strict to auto-kitbash.`,
           });
         } else {
-          loc.kitbash = inferKitbashStageRecipe(
-            loc,
-            sceneTextHintsByLoc.get(loc.id) || "",
-            locNeedsPedestal.has(loc.id),
-            locIdx
-          );
-          healNotes.push(`location '${loc.id}': auto-kitbashing unseen stage '${loc.prefab}' (biome=${loc.kitbash.biome})`);
+          loc.kitbash = {
+            ...inferKitbashStageRecipe(
+              loc,
+              sceneTextHintsByLoc.get(loc.id) || "",
+              locNeedsPedestal.has(loc.id),
+              locIdx
+            ),
+            ...(loc.kitbash || {}),
+          };
+          loc._forceRematerialize = true;
+          healNotes.push(`location '${loc.id}': synthesized kitbash stage '${loc.prefab}' (biome=${loc.kitbash.biome}, layout=${loc.kitbash.layout || "auto"})`);
         }
       }
       locIdx++;
     }
 
-    // Also run Tier-2 fuzzy match on Props & Setpieces BEFORE Kitbash materialization
+    // Also run Tier-2 curated match on Props & Setpieces BEFORE Kitbash materialization, and heal seasonal VFX mismatches
     for (const sc of scenes) {
+      const resolvedLoc = locationsById.get(sc.location);
+      const stageDef = resolvedLoc ? prefabRegistry.stages.get(resolvedLoc.prefab) : null;
+      const isWinterSnowStage =
+        stageDef?.weather === "snow" ||
+        resolvedLoc?.kitbash?.weather === "snow" ||
+        /winter|snow|隆冬|鹅毛大雪|风雪/.test(`${sc.location} ${resolvedLoc?.prefab || ""}`);
+
       for (const sp of sc.setpieces || []) {
         const spObj = typeof sp === "string" ? { id: sp, prefab: sp } : sp;
-        if (spObj.prefab && !prefabRegistry.setpieces.has(spObj.prefab)) {
-          const m = findClosestPrefab(spObj.prefab, prefabRegistry.setpieces, style);
-          if (m.bestId && m.score >= 0.64) {
-            healNotes.push(`scene '${sc.id}': mapped setpiece '${spObj.prefab}' -> '${m.bestId}'`);
+        if (spObj.prefab && !isCurated(prefabRegistry.setpieces, spObj.prefab)) {
+          const m = findClosestPrefab(spObj.prefab, prefabRegistry.setpieces, style, { curatedOnly: true });
+          if (m.bestId && m.score >= 0.50) {
+            healNotes.push(`scene '${sc.id}': mapped setpiece '${spObj.prefab}' -> curated '${m.bestId}'`);
             spObj.prefab = m.bestId;
-          } else if (strict) {
+          } else if (strict && !prefabRegistry.setpieces.has(spObj.prefab)) {
             throw new VfDiagnosticError({
               code: "UNKNOWN_SETPIECE_PREFAB",
               field: `scenes.${sc.id}.setpieces`,
@@ -1114,17 +1348,24 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
               candidates: m.candidates,
             });
           } else {
-            healNotes.push(`scene '${sc.id}': auto-kitbashing unseen setpiece '${spObj.prefab}'`);
+            spObj._forceRematerialize = true;
+            healNotes.push(`scene '${sc.id}': queued custom setpiece kitbash '${spObj.prefab}'`);
           }
         }
       }
       for (const beat of sc.beats || []) {
-        if (beat.prop && !prefabRegistry.props.has(beat.prop)) {
-          const pm = findClosestPrefab(beat.prop, prefabRegistry.props, style);
-          if (pm.bestId && pm.score >= 0.64) {
-            healNotes.push(`beat '${beat.id}': mapped prop '${beat.prop}' -> '${pm.bestId}'`);
+        // Prevent pink spring cherry-blossom petals (`petal_wind`) from blowing during winter snowstorms or cold dark woods!
+        if (beat.vfx === "petal_wind" && (isWinterSnowStage || beat.mood === "cold" || /雪|寒风|冰/.test(beat.text || ""))) {
+          delete beat.vfx;
+          healNotes.push(`beat '${beat.id}': removed spring 'petal_wind' VFX from winter/cold shot`);
+        }
+
+        if (beat.prop && !isCurated(prefabRegistry.props, beat.prop)) {
+          const pm = findClosestPrefab(beat.prop, prefabRegistry.props, style, { curatedOnly: true });
+          if (pm.bestId && pm.score >= 0.56) {
+            healNotes.push(`beat '${beat.id}': mapped prop '${beat.prop}' -> curated '${pm.bestId}'`);
             beat.prop = pm.bestId;
-          } else if (strict) {
+          } else if (strict && !prefabRegistry.props.has(beat.prop)) {
             throw new VfDiagnosticError({
               code: "UNKNOWN_PROP_PREFAB",
               field: `beats.${beat.id}.prop`,
@@ -1132,7 +1373,8 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
               candidates: pm.candidates,
             });
           } else {
-            healNotes.push(`beat '${beat.id}': auto-kitbashing unseen macro prop '${beat.prop}'`);
+            beat._forceRematerializeProp = true;
+            healNotes.push(`beat '${beat.id}': queued custom macro prop kitbash '${beat.prop}'`);
           }
         }
       }
@@ -1221,11 +1463,18 @@ export function healPhysicalAndPropConstraints(story, prefabRegistry, { strict =
           }
         }
 
-        // 2. Pedestal requirement fallback if stage has no `pedestal_top`
-        const effAnchor = act.anchor || c.def.traits?.mount_anchor;
-        if ((effAnchor === "pedestal" || effAnchor === "pedestal_top") && !anchors16.pedestal_top) {
-          act.anchor = anchors16.slot_right ? "slot_right" : "center";
-          healNotes.push(`beat '${beat.id}': stage '${sc.location}' lacks 'pedestal_top'; placed '${act.id}' at '${act.anchor}'`);
+        // 2. Pedestal mounting alignment: snap pedestal-mounted immobile actors (e.g. magic mirror / statue) onto `pedestal_top` when available!
+        if (c.def.traits?.mount_anchor === "pedestal" && anchors16.pedestal_top && act.anchor !== "pedestal_top") {
+          act.anchor = "pedestal_top";
+          delete act.move_to;
+          delete act.from;
+          healNotes.push(`beat '${beat.id}': mounted pedestal actor '${act.id}' onto 'pedestal_top'`);
+        } else {
+          const effAnchor = act.anchor || c.def.traits?.mount_anchor;
+          if ((effAnchor === "pedestal" || effAnchor === "pedestal_top") && !anchors16.pedestal_top) {
+            act.anchor = anchors16.slot_right ? "slot_right" : "center";
+            healNotes.push(`beat '${beat.id}': stage '${sc.location}' lacks 'pedestal_top'; placed '${act.id}' at '${act.anchor}'`);
+          }
         }
 
         // 3. Pose compatibility check against prefab's declared `poses[]`

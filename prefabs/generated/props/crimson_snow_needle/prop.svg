@@ -7,6 +7,14 @@
   </defs>
   <circle id="halo" data-z="1" cx="0" cy="0" r="170" fill="url(#propGlow)" />
   
-  <circle id="orb_outer" data-z="2" cx="0" cy="0" r="82" fill="#38bdf8" stroke="#bae6fd" stroke-width="5" />
-  <path id="orb_facet" data-z="3" d="M -42,-48 C -22,-68 18,-68 38,-48 C 12,-42 -18,-22 -42,-48 Z" fill="rgba(255,255,255,0.55)" />
+  <rect id="ebony_frame" data-z="2" x="-176" y="-128" width="352" height="256" rx="14" fill="#17141f" stroke="#362f47" stroke-width="8" />
+  <path id="snow_drift" data-z="3" d="M -160,18 C -95,-18 -20,28 55,-6 C 105,-24 142,4 160,16 L 160,112 L -160,112 Z" fill="#f4f8ff" />
+  <path id="snow_shade" data-z="3.2" d="M -160,64 C -75,44 35,82 160,52 L 160,112 L -160,112 Z" fill="#dbeafe" />
+  <path id="crimson_thread" data-z="4" d="M -112,-76 C -72,-32 -18,-92 26,-52" fill="none" stroke="#be123c" stroke-width="3.2" />
+  <line id="silver_needle" data-z="5" x1="-32" y1="-84" x2="72" y2="-16" stroke="#e2e8f0" stroke-width="4.5" />
+  <circle id="blood_drop_1" data-z="6" cx="-46" cy="46" r="18" fill="#be123c" />
+  <circle id="blood_drop_2" data-z="6" cx="12" cy="64" r="24" fill="#9f1239" />
+  <circle id="blood_drop_3" data-z="6" cx="68" cy="42" r="15" fill="#e11d48" />
+  <circle id="drop_spec_1" data-z="7" cx="-52" cy="40" r="4.5" fill="#fecdd3" />
+  <circle id="drop_spec_2" data-z="7" cx="4" cy="56" r="6" fill="#fecdd3" />
 </svg>

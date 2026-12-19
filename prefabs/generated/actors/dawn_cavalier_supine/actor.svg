@@ -15,7 +15,7 @@
   </g>
   
   <g transform="translate(-74,-44)">
-    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth" d="M -4.76,0 C -1.36,1.7 2.04,1.7 5.44,0" fill="none" stroke="#c43654" stroke-width="1.56" />
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth" d="M -4.42,0.2 C -1.36,0.61 2.04,0.61 5.1,0.2" fill="none" stroke="#c43654" stroke-width="1.5" />
     <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth" d="M -4.42,0.27 L 5.1,0.27" fill="none" stroke="#c43654" stroke-width="1.77" />
     <g data-slot="mouth" data-variant="B" data-role="mouth">
       <path id="mouth_B_in" d="M -4.76,-1.02 C -1.36,-2.18 2.04,-2.18 5.44,-1.02 C 4.76,3.26 -4.08,3.26 -4.76,-1.02 Z" fill="#521024" stroke="#c43654" stroke-width="1.36" />

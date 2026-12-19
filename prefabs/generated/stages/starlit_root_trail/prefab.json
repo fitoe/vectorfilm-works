@@ -2,13 +2,13 @@
   "schema": "vf-prefab.stage/v1",
   "id": "starlit_root_trail",
   "style": "storybook",
-  "layout_archetype": "grand_hall",
-  "environment": "indoor",
+  "layout_archetype": "woodland_stream",
+  "environment": "outdoor",
   "weather": "gold_dust",
   "background": [
-    23,
-    19,
-    43,
+    13,
+    34,
+    51,
     255
   ],
   "layouts": {

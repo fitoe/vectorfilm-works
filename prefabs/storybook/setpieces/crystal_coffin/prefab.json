@@ -15,5 +15,14 @@
     ],
     "required_posture": "lying_supine",
     "occupant_scale": 0.96
-  }
+  },
+  "tags": [
+    "coffin",
+    "bier",
+    "glass",
+    "crystal",
+    "水晶棺",
+    "玻璃棺",
+    "灵柩"
+  ]
 }
