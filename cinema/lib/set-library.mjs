@@ -65,9 +65,16 @@ function buildSetPieceLayers(piece) {
 
   if (type === "stained_glass_arch") {
     const gc = glow_color || [136, 186, 255, 210];
-    out.push(vec(`${id}_frame`, "M -76,220 L -76,-120 C -76,-220 76,-220 76,-120 L 76,220 Z", linGrad(0, -220, 0, 220, [52, 34, 82, 255], [28, 18, 48, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_glass`, "M -62,210 L -62,-116 C -62,-198 62,-198 62,-116 L 62,210 Z", linGrad(0, -198, 0, 210, gc, [58, 76, 148, 225]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_mullion`, "M 0,-198 L 0,210 M -62,-40 L 62,-40 M -62,65 L 62,65 M -42,-142 C -20,-168 20,-168 42,-142", null, z + 2, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [42, 26, 66, 235], width: 4, ink: false } }));
+    // Gothic pointed stone arch + stained-glass jewel rosette + diagonal moonlight shaft
+    out.push(vec(`${id}_beam`, "M -52,-100 L 62,-100 L 165,250 L -120,250 Z", linGrad(0, -100, 30, 250, [gc[0], gc[1], gc[2], 38], [gc[0], gc[1], gc[2], 0]), z - 0.5, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_stone_outer`, "M -84,224 L -84,-116 C -84,-184 -42,-234 0,-252 C 42,-234 84,-184 84,-116 L 84,224 Z", linGrad(-84, -252, 84, 224, [72, 48, 108, 255], [30, 18, 52, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_frame`, "M -72,216 L -72,-112 C -72,-172 -34,-216 0,-234 C 34,-216 72,-172 72,-112 L 72,216 Z", linGrad(0, -234, 0, 216, [44, 26, 72, 255], [22, 12, 40, 255]), z + 0.4, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_glass`, "M -60,208 L -60,-108 C -60,-162 -28,-200 0,-216 C 28,-200 60,-162 60,-108 L 60,208 Z", linGrad(0, -216, 0, 208, gc, [54, 72, 146, 230]), z + 0.9, { pos: [x, y], scale: sc, parallax: px }));
+    // Jewel-toned stained-glass rose medallion + accent panes
+    out.push(vec(`${id}_rose_outer`, "M 0,-182 C 20,-182 36,-166 36,-146 C 36,-126 20,-110 0,-110 C -20,-110 -36,-126 -36,-146 C -36,-166 -20,-182 0,-182 Z", radGrad(0, -146, 36, [255, 224, 134, 215], [148, 84, 216, 175]), z + 1.2, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_jewels`, "M -46,-68 L -14,-68 L -14,26 L -46,26 Z M 14,-68 L 46,-68 L 46,26 L 14,26 Z", solid([134, 96, 208, 65]), z + 1.3, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_mullion`, "M 0,-216 L 0,208 M -60,-78 L 60,-78 M -60,34 L 60,34 M -60,124 L 60,124 M -36,-146 L 36,-146 M -26,-172 L 26,-120 M 26,-172 L -26,-120", null, z + 2, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [38, 22, 62, 235], width: 3.2, ink: false } }));
+    out.push(vec(`${id}_sill`, "M -92,216 L 92,216 L 86,232 L -86,232 Z", linGrad(0, 216, 0, 232, [96, 68, 134, 255], [44, 28, 72, 255]), z + 2.2, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "stone_pillar") {
     out.push(vec(`${id}_shaft`, "M -46,-360 L 46,-360 L 52,360 L -52,360 Z", linGrad(-48, 0, 48, 0, [86, 58, 126, 255], [32, 20, 54, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_flutes`, "M -22,-340 L -22,340 M 0,-340 L 0,340 M 22,-340 L 22,340", null, z + 1, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [24, 14, 42, 130], width: 3, ink: false } }));
@@ -140,23 +147,30 @@ function buildSetPieceLayers(piece) {
       ],
     }));
   } else if (type === "royal_banner") {
-    out.push(vec(`${id}_cloth`, "M -36,-140 L 36,-140 L 36,120 L 0,162 L -36,120 Z", linGrad(0, -140, 0, 162, [148, 26, 56, 255], [76, 12, 32, 255]), z, {
+    const bWind = [{ kind: "wind_flow", strength: 9, speed: 1.8, anchor_y: -140, span: 300 }];
+    out.push(vec(`${id}_rod`, "M -48,-146 L 48,-146 L 48,-136 L -48,-136 Z", linGrad(-48, 0, 48, 0, [252, 224, 122, 255], [156, 102, 28, 255]), z + 1.4, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_cloth`, "M -38,-138 L 38,-138 L 38,122 L 0,166 L -38,122 Z", linGrad(0, -138, 0, 166, [156, 26, 58, 255], [72, 10, 30, 255]), z, {
       pos: [x, y], scale: sc, parallax: px,
-      stroke: { color: [232, 186, 82, 210], width: 2.5, ink: false },
-      deforms: [{ kind: "wind_flow", strength: 10, speed: 1.8, anchor_y: -140, span: 300 }],
+      stroke: { color: [238, 192, 86, 220], width: 2.5, ink: false },
+      deforms: bWind,
     }));
-    out.push(vec(`${id}_crest`, "M 0,-54 L 14,-24 L 0,6 L -14,-24 Z", solid([246, 206, 98, 235]), z + 1, {
-      pos: [x, y], scale: sc, parallax: px,
-      deforms: [{ kind: "wind_flow", strength: 10, speed: 1.8, anchor_y: -140, span: 300 }],
-    }));
+    out.push(vec(`${id}_fold_l`, "M -32,-134 L -16,-134 L -18,126 L -32,118 Z", solid([54, 8, 24, 95]), z + 0.4, { pos: [x, y], scale: sc, parallax: px, deforms: bWind }));
+    out.push(vec(`${id}_fold_r`, "M 12,-134 L 28,-134 L 26,120 L 14,132 Z", solid([224, 62, 92, 65]), z + 0.4, { pos: [x, y], scale: sc, parallax: px, deforms: bWind }));
+    out.push(vec(`${id}_crest`, "M 0,-64 L 18,-28 L 0,8 L -18,-28 Z", linGrad(0, -64, 0, 8, [255, 232, 128, 245], [186, 126, 36, 235]), z + 1, { pos: [x, y], scale: sc, parallax: px, deforms: bWind }));
+    out.push(vec(`${id}_crest_in`, "M 0,-46 L 8,-28 L 0,-10 L -8,-28 Z", solid([148, 24, 54, 255]), z + 1.1, { pos: [x, y], scale: sc, parallax: px, deforms: bWind }));
   } else if (type === "pine_grove") {
-    const pine = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.16},${-h * 0.82} ${ox + w * 0.24},${-h * 0.74} ${ox + w * 0.34},${-h * 0.70} L ${ox + w * 0.16},${-h * 0.70} C ${ox + w * 0.28},${-h * 0.56} ${ox + w * 0.38},${-h * 0.45} ${ox + w * 0.48},${-h * 0.38} L ${ox + w * 0.24},${-h * 0.38} C ${ox + w * 0.38},${-h * 0.22} ${ox + w * 0.48},${-h * 0.10} ${ox + w * 0.58},0 L ${ox - w * 0.58},0 C ${ox - w * 0.48},${-h * 0.10} ${ox - w * 0.38},${-h * 0.22} ${ox - w * 0.24},${-h * 0.38} L ${ox - w * 0.48},${-h * 0.38} C ${ox - w * 0.38},${-h * 0.45} ${ox - w * 0.28},${-h * 0.56} ${ox - w * 0.16},${-h * 0.70} L ${ox - w * 0.34},${-h * 0.70} C ${ox - w * 0.24},${-h * 0.74} ${ox - w * 0.16},${-h * 0.82} ${ox},${-h} Z`;
-    const snowRim = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.14},${-h * 0.84} ${ox + w * 0.22},${-h * 0.76} ${ox + w * 0.32},${-h * 0.71} L ${ox + w * 0.14},${-h * 0.72} Z M ${ox + w * 0.16},${-h * 0.68} C ${ox + w * 0.28},${-h * 0.54} ${ox + w * 0.38},${-h * 0.44} ${ox + w * 0.46},${-h * 0.39} L ${ox + w * 0.24},${-h * 0.40} Z`;
-    const trunks = "M -150,0 L -130,0 L -128,46 L -152,46 Z M -12,0 L 12,0 L 14,46 L -14,46 Z M 136,0 L 154,0 L 156,46 L 134,46 Z";
-    const pineWind = [{ kind: "wind_flow", strength: 13, speed: 1.35, anchor_y: 0, span: 320 }];
-    out.push(vec(`${id}_trunks`, trunks, solid([26, 22, 32, 255]), z - 0.5, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_trees`, `${pine(-140, 265, 134)} ${pine(0, 330, 158)} ${pine(145, 248, 128)}`, linGrad(0, -330, 0, 0, [30, 68, 82, 255], [14, 32, 46, 255]), z, { pos: [x, y], scale: sc, parallax: px, deforms: pineWind }));
-    out.push(vec(`${id}_snow_rim`, `${snowRim(-140, 265, 134)} ${snowRim(0, 330, 158)} ${snowRim(145, 248, 128)}`, solid([198, 228, 252, 135]), z + 0.5, { pos: [x, y], scale: sc, parallax: px, deforms: pineWind }));
+    // Eyvind Earle multi-tiered storybook pines (separate non-overlapping depth layers for crisp silhouettes!)
+    const pine = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.12},${-h * 0.84} ${ox + w * 0.24},${-h * 0.78} ${ox + w * 0.32},${-h * 0.72} C ${ox + w * 0.22},${-h * 0.70} ${ox + w * 0.16},${-h * 0.70} ${ox + w * 0.14},${-h * 0.70} C ${ox + w * 0.24},${-h * 0.56} ${ox + w * 0.36},${-h * 0.48} ${ox + w * 0.46},${-h * 0.42} C ${ox + w * 0.32},${-h * 0.40} ${ox + w * 0.24},${-h * 0.40} ${ox + w * 0.20},${-h * 0.40} C ${ox + w * 0.34},${-h * 0.24} ${ox + w * 0.46},${-h * 0.14} ${ox + w * 0.56},-4 C ${ox + w * 0.22},4 ${ox - w * 0.22},4 ${ox - w * 0.56},-4 C ${ox - w * 0.46},${-h * 0.14} ${ox - w * 0.34},${-h * 0.24} ${ox - w * 0.20},${-h * 0.40} C ${ox - w * 0.24},${-h * 0.40} ${ox - w * 0.32},${-h * 0.40} ${ox - w * 0.46},${-h * 0.42} C ${ox - w * 0.36},${-h * 0.48} ${ox - w * 0.24},${-h * 0.56} ${ox - w * 0.14},${-h * 0.70} C ${ox - w * 0.16},${-h * 0.70} ${ox - w * 0.22},${-h * 0.70} ${ox - w * 0.32},${-h * 0.72} C ${ox - w * 0.24},${-h * 0.78} ${ox - w * 0.12},${-h * 0.84} ${ox},${-h} Z`;
+    const snowCap = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.12},${-h * 0.85} ${ox + w * 0.22},${-h * 0.78} ${ox + w * 0.30},${-h * 0.73} C ${ox + w * 0.16},${-h * 0.76} ${ox + w * 0.04},${-h * 0.82} ${ox},${-h} Z M ${ox + w * 0.14},${-h * 0.69} C ${ox + w * 0.26},${-h * 0.56} ${ox + w * 0.36},${-h * 0.48} ${ox + w * 0.44},${-h * 0.43} C ${ox + w * 0.28},${-h * 0.46} ${ox + w * 0.18},${-h * 0.54} ${ox + w * 0.14},${-h * 0.69} Z`;
+    const pineWind = [{ kind: "wind_flow", strength: 11, speed: 1.3, anchor_y: 0, span: 340 }];
+    // Back grove silhouette layer
+    out.push(vec(`${id}_back_trees`, `${pine(-205, 228, 118)} ${pine(72, 260, 126)}`, linGrad(0, -260, 0, 0, [34, 64, 96, 225], [16, 32, 54, 240]), z - 1.2, { pos: [x, y], scale: sc, parallax: px * 0.9 }));
+    // Bark trunks
+    out.push(vec(`${id}_trunks`, "M -148,-4 L -130,-4 L -126,52 L -152,52 Z M -10,-4 L 12,-4 L 16,52 L -14,52 Z M 136,-4 L 154,-4 L 158,52 L 132,52 Z", solid([24, 20, 32, 255]), z - 0.5, { pos: [x, y], scale: sc, parallax: px }));
+    // Main hero pines + snow caps + mossy ground drift
+    out.push(vec(`${id}_trees`, `${pine(-138, 282, 140)} ${pine(0, 348, 166)} ${pine(146, 266, 134)}`, linGrad(0, -348, 0, 0, [28, 72, 84, 255], [10, 28, 42, 255]), z, { pos: [x, y], scale: sc, parallax: px, deforms: pineWind }));
+    out.push(vec(`${id}_snow_rim`, `${snowCap(-138, 282, 140)} ${snowCap(0, 348, 166)} ${snowCap(146, 266, 134)}`, solid([214, 236, 255, 155]), z + 0.5, { pos: [x, y], scale: sc, parallax: px, deforms: pineWind }));
+    out.push(vec(`${id}_snow_drift`, "M -220,38 C -140,12 -60,22 20,16 C 100,10 170,22 230,42 L 230,68 L -220,68 Z", linGrad(0, 10, 0, 68, [168, 204, 238, 105], [42, 68, 92, 0]), z + 0.8, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "distant_castle") {
     out.push(vec(`${id}_castle`, "M -130,0 L -130,-128 L -102,-196 L -74,-128 L -74,-96 L -32,-96 L -32,-176 L 0,-252 L 32,-176 L 32,-104 L 76,-104 L 76,-148 L 104,-208 L 132,-148 L 132,0 Z", linGrad(0, -252, 0, 0, [56, 74, 126, 255], [24, 34, 68, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "mountain_range") {
@@ -173,10 +187,63 @@ function buildSetPieceLayers(piece) {
     out.push(vec(`${id}_boughs_l`, "M -700,-380 L -430,-380 C -490,-270 -540,-160 -570,-40 L -605,390 L -700,390 Z", solid([10, 22, 34, 170]), z, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_boughs_r`, "M 700,-380 L 430,-380 C 490,-270 540,-160 570,-40 L 605,390 L 700,390 Z", solid([10, 22, 34, 170]), z, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "hearth_fireplace") {
-    out.push(vec(`${id}_chimney`, "M -130,-260 L 130,-260 L 145,160 L -145,160 Z", linGrad(0, -260, 0, 160, [118, 82, 62, 255], [68, 44, 34, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_firebox`, "M -76,160 L -76,22 C -76,-34 76,-34 76,22 L 76,160 Z", solid([32, 16, 14, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_glow`, "M -180,80 C -180,-40 -100,-120 0,-120 C 100,-120 180,-40 180,80 C 180,180 100,240 0,240 C -100,240 -180,180 -180,80 Z", radGrad(0, 80, 180, [255, 178, 72, 140], [255, 118, 32, 0]), z + 2, { pos: [x, y], scale: sc, parallax: px, blend_mode: "screen", ambient: { kind: "flicker", freq: 3.6 } }));
-    out.push(vec(`${id}_flames`, "M -36,154 C -44,96 -16,58 0,26 C 18,62 46,96 36,154 Z", linGrad(0, 26, 0, 154, [255, 248, 176, 255], [244, 108, 32, 255]), z + 3, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "pulse", amp: 8, freq: 4.8 } }));
+    // Warm hearth stone chimney + timber mantel + glowing ember bed + layered flickering flames + floor light pool
+    out.push(vec(`${id}_chimney`, "M -138,-268 L 138,-268 L 154,162 L -154,162 Z", linGrad(0, -268, 0, 162, [126, 86, 62, 255], [74, 48, 34, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_bricks`, "M -112,-210 L -42,-210 L -42,-188 L -112,-188 Z M 18,-210 L 96,-210 L 96,-188 L 18,-188 Z M -78,-154 L 6,-154 L 6,-132 L -78,-132 Z M 38,-154 L 112,-154 L 112,-132 L 38,-132 Z", solid([96, 62, 44, 145]), z + 0.3, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_mantel`, "M -166,-44 L 166,-44 L 160,-18 L -160,-18 Z", linGrad(0, -44, 0, -18, [162, 102, 56, 255], [98, 56, 30, 255]), z + 0.6, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_kettle`, "M -118,-44 C -124,-64 -108,-78 -92,-78 C -76,-78 -60,-64 -66,-44 Z", linGrad(-92, -78, -92, -44, [242, 198, 108, 255], [168, 114, 42, 255]), z + 0.7, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_vase`, "M 76,-44 L 84,-76 L 106,-76 L 114,-44 Z", linGrad(95, -76, 95, -44, [218, 92, 74, 255], [136, 44, 42, 255]), z + 0.7, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_firebox`, "M -84,162 L -84,26 C -84,-30 84,-30 84,26 L 84,162 Z", solid([34, 16, 12, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_logs`, "M -58,154 L 58,142 L 62,158 L -56,162 Z", solid([72, 38, 22, 255]), z + 1.4, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_floor_pool`, "M -240,175 C -240,145 -132,126 0,126 C 132,126 240,145 240,175 C 240,205 132,226 0,226 C -132,226 -240,205 -240,175 Z", radGrad(0, 175, 235, [255, 194, 88, 118], [255, 132, 42, 0]), z + 1.8, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_glow`, "M -195,84 C -195,-44 -108,-126 0,-126 C 108,-126 195,-44 195,84 C 195,186 108,248 0,248 C -108,248 -195,186 -195,84 Z", radGrad(0, 84, 195, [255, 196, 92, 125], [255, 118, 32, 0]), z + 2, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "flicker", freq: 3.6 } }));
+    out.push(vec(`${id}_flames_outer`, "M -48,154 C -58,90 -20,46 0,14 C 22,50 58,90 48,154 Z", linGrad(0, 14, 0, 154, [255, 226, 112, 255], [238, 86, 26, 255]), z + 2.8, { pos: [x, y], scale: sc, parallax: px, deforms: [{ kind: "bend", angle_deg: { keyframes: [[0, -6], [0.55, 7, "ease_in_out"], [1.1, -6]] }, pivot: [0, 154], span: 140 }] }));
+    out.push(vec(`${id}_flames`, "M -26,154 C -32,106 -12,72 0,48 C 12,72 32,106 26,154 Z", linGrad(0, 48, 0, 154, [255, 252, 206, 255], [255, 168, 52, 255]), z + 3.2, { pos: [x, y], scale: sc, parallax: px, deforms: [{ kind: "squash_stretch", amount: { keyframes: [[0, 0.94], [0.42, 1.09, "ease_in_out"], [0.85, 0.94]] }, pivot: [0, 154] }] }));
+  } else if (type === "cottage_beams") {
+    // Cozy timber ceiling rafters framing the top of the cottage (never occludes windows!)
+    out.push(vec(`${id}_top_beam`, "M -740,-380 L 740,-380 L 740,-312 L -740,-312 Z", linGrad(0, -380, 0, -312, [74, 42, 24, 255], [46, 24, 14, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_brace_l`, "M -640,-312 L -560,-312 L -640,-212 Z", solid([58, 32, 18, 255]), z + 0.2, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_brace_r`, "M 640,-312 L 560,-312 L 640,-212 Z", solid([58, 32, 18, 255]), z + 0.2, { pos: [x, y], scale: sc, parallax: px }));
+  } else if (type === "cottage_table") {
+    // Cozy wooden dwarf table + woven rug + ceramic bowls + steaming soup + stool
+    out.push(vec(`${id}_rug`, "M -195,72 C -195,44 -108,28 0,28 C 108,28 195,44 195,72 C 195,100 108,118 0,118 C -108,118 -195,100 -195,72 Z", linGrad(-195, 72, 195, 72, [172, 46, 56, 225], [116, 26, 36, 225]), z - 1, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [242, 198, 96, 180], width: 3, ink: false } }));
+    out.push(vec(`${id}_leg_l`, "M -92,-12 L -74,-12 L -80,66 L -98,66 Z", solid([88, 52, 28, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_leg_r`, "M 74,-12 L 92,-12 L 98,66 L 80,66 Z", solid([88, 52, 28, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_top`, "M -130,-28 L 130,-28 L 118,-8 L -118,-8 Z", linGrad(0, -28, 0, -8, [168, 108, 62, 255], [104, 60, 34, 255]), z + 0.4, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_bowl`, "M -52,-28 C -52,-50 -10,-50 -10,-28 Z", solid([242, 186, 78, 255]), z + 0.6, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_mug`, "M 26,-28 L 30,-56 L 54,-56 L 58,-28 Z", solid([224, 92, 74, 255]), z + 0.6, { pos: [x, y], scale: sc, parallax: px }));
+  } else if (type === "cottage_bookshelf") {
+    // Storybook timber bookshelf packed with colorful illustrated book spines & hanging herbs
+    out.push(vec(`${id}_case`, "M -74,-146 L 74,-146 L 78,124 L -78,124 Z", linGrad(-74, -146, 74, 124, [118, 72, 42, 255], [68, 40, 22, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_in_1`, "M -62,-126 L 62,-126 L 62,-62 L -62,-62 Z", solid([46, 26, 16, 255]), z + 0.2, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_in_2`, "M -62,-44 L 62,-44 L 62,22 L -62,22 Z", solid([46, 26, 16, 255]), z + 0.2, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_in_3`, "M -62,40 L 62,40 L 62,106 L -62,106 Z", solid([46, 26, 16, 255]), z + 0.2, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_books_red`, "M -54,-114 L -38,-114 L -38,-62 L -54,-62 Z M 10,-32 L 26,-32 L 26,22 L 10,22 Z M -48,54 L -30,54 L -30,106 L -48,106 Z", solid([198, 56, 68, 255]), z + 0.4, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_books_blue`, "M -36,-106 L -20,-106 L -20,-62 L -36,-62 Z M -54,-36 L -34,-36 L -34,22 L -54,22 Z M 22,48 L 42,48 L 42,106 L 22,106 Z", solid([58, 108, 178, 255]), z + 0.4, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_books_gold`, "M -18,-118 L -2,-118 L -2,-62 L -18,-62 Z M -30,-28 L -14,-28 L -14,22 L -30,22 Z M -26,60 L -8,60 L -8,106 L -26,106 Z", solid([236, 184, 72, 255]), z + 0.4, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_books_green`, "M 2,-110 L 22,-110 L 22,-62 L 2,-62 Z M 30,-38 L 48,-38 L 48,22 L 30,22 Z M -4,52 L 16,52 L 16,106 L -4,106 Z", solid([54, 148, 104, 255]), z + 0.4, { pos: [x, y], scale: sc, parallax: px }));
+  } else if (type === "glass_coffin") {
+    // Luminous faceted Crystal Glass Coffin resting on a stone-and-blossom summit bier
+    out.push(vec(`${id}_glow`, "M -240,10 C -240,-90 -132,-160 0,-160 C 132,-160 240,-90 240,10 C 240,95 132,145 0,145 C -132,145 -240,95 -240,10 Z", radGrad(0, 0, 235, [186, 242, 255, 118], [134, 212, 255, 0]), z - 0.8, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_bier_base`, "M -215,54 L 215,54 L 235,108 L -235,108 Z", linGrad(0, 54, 0, 108, [122, 136, 168, 255], [64, 74, 104, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_bier_gold`, "M -205,46 L 205,46 L 215,58 L -215,58 Z", linGrad(-200, 0, 200, 0, [252, 224, 128, 255], [168, 114, 34, 255]), z + 0.3, { pos: [x, y], scale: sc, parallax: px }));
+    // Resting cushion inside the crystal coffin
+    out.push(vec(`${id}_pillow`, "M -178,44 L 178,44 L 166,18 L -166,18 Z", linGrad(0, 18, 0, 44, [242, 236, 248, 235], [186, 198, 228, 235]), z + 0.5, { pos: [x, y], scale: sc, parallax: px }));
+    // Sleeping Snow White silhouette softly visible inside the crystal coffin
+    out.push(vec(`${id}_sw_dress`, "M -132,36 C -80,8 40,8 128,36 L 128,44 L -132,44 Z", linGrad(-132, 18, 128, 36, [255, 224, 108, 230], [52, 108, 212, 230]), z + 0.7, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_sw_head`, "M -138,16 C -152,16 -160,26 -156,36 C -144,40 -128,38 -124,26 C -124,18 -130,16 -138,16 Z", solid([254, 238, 228, 245]), z + 0.8, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_sw_hair`, "M -154,14 C -166,18 -168,34 -154,40 C -146,34 -146,20 -154,14 Z", solid([24, 20, 44, 255]), z + 0.85, { pos: [x, y], scale: sc, parallax: px }));
+    // Transparent faceted crystal glass lid + golden filigree frame + diagonal specular reflections
+    out.push(vec(`${id}_glass_body`, "M -196,46 L -164,-34 L 164,-34 L 196,46 Z", linGrad(0, -34, 0, 46, [214, 248, 255, 110], [128, 198, 246, 85]), z + 1.2, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [242, 252, 255, 225], width: 3.0, ink: false } }));
+    out.push(vec(`${id}_glass_facet`, "M -140,-30 L -86,-30 L -118,44 L -166,44 Z M 42,-30 L 82,-30 L 52,44 L 18,44 Z", solid([255, 255, 255, 78]), z + 1.5, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_gold_rim`, "M -164,-34 L 164,-34", null, z + 1.6, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [255, 228, 132, 225], width: 3.5, ink: false } }));
+  } else if (type === "glass_coffin_open") {
+    // Empty, open Crystal Glass Coffin after Snow White has awakened (ZERO double-Snow-White bug!)
+    out.push(vec(`${id}_glow`, "M -240,10 C -240,-90 -132,-160 0,-160 C 132,-160 240,-90 240,10 C 240,95 132,145 0,145 C -132,145 -240,95 -240,10 Z", radGrad(0, 0, 235, [255, 236, 168, 110], [255, 198, 96, 0]), z - 0.8, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_bier_base`, "M -215,54 L 215,54 L 235,108 L -235,108 Z", linGrad(0, 54, 0, 108, [122, 136, 168, 255], [64, 74, 104, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_bier_gold`, "M -205,46 L 205,46 L 215,58 L -215,58 Z", linGrad(-200, 0, 200, 0, [252, 224, 128, 255], [168, 114, 34, 255]), z + 0.3, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_pillow`, "M -178,44 L 178,44 L 166,18 L -166,18 Z", linGrad(0, 18, 0, 44, [242, 236, 248, 235], [186, 198, 228, 235]), z + 0.5, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_glass_empty`, "M -196,46 L -178,4 L 178,4 L 196,46 Z", linGrad(0, 4, 0, 46, [214, 248, 255, 85], [128, 198, 246, 65]), z + 1.2, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [242, 252, 255, 215], width: 2.8, ink: false } }));
   } else if (type === "moonlit_path") {
     out.push(vec(`${id}_path`, "M -90,0 L 90,0 L 290,190 L -290,190 Z", linGrad(0, 0, 0, 190, [92, 128, 158, 145], [24, 44, 62, 180]), z, { pos: [x, y], scale: sc, parallax: px }));
   }
@@ -204,7 +271,7 @@ export function compileSemanticStage(sdl) {
       layers.push(vec("sdl_cel_disc", `M ${cx - 54},${cy} C ${cx - 54},${cy - 30} ${cx - 30},${cy - 54} ${cx},${cy - 54} C ${cx + 30},${cy - 54} ${cx + 54},${cy - 30} ${cx + 54},${cy} C ${cx + 54},${cy + 30} ${cx + 30},${cy + 54} ${cx},${cy + 54} C ${cx - 30},${cy + 54} ${cx - 54},${cy + 30} ${cx - 54},${cy} Z`, solid([255, 252, 236, 255]), -34, { parallax: 0.16 }));
     }
     if (atm.celestial === "aurora") {
-      layers.push(vec("sdl_aurora", "M -140,160 Q 260,54 640,144 T 1440,104 L 1440,264 Q 980,186 640,250 T -140,240 Z", linGrad(0, 70, 1280, 260, [92, 236, 224, 78], [174, 126, 248, 62]), -36, { parallax: 0.15, ambient: { kind: "drift", amp: 14 }, blend_mode: "screen" }));
+      layers.push(vec("sdl_aurora", "M -140,160 Q 260,54 640,144 T 1440,104 L 1440,264 Q 980,186 640,250 T -140,240 Z", linGrad(0, 70, 1280, 260, [92, 236, 224, 72], [174, 126, 248, 56]), -36, { parallax: 0.15, ambient: { kind: "drift", amp: 14 } }));
     }
   }
 
@@ -253,7 +320,8 @@ export function compileSemanticStage(sdl) {
     }
     const vWash = vSpec.mood_wash || vSpec.tint;
     if (vWash) {
-      vOut.extra_layers.push(vec(`wash_${vName}`, "M -260,-120 L 1540,-120 L 1540,840 L -260,840 Z", solid(vWash), 20, { blend_mode: "screen" }));
+      const safeWash = [vWash[0], vWash[1], vWash[2], Math.min(vWash[3] ?? 26, 28)];
+      vOut.extra_layers.push(vec(`wash_${vName}`, "M -260,-120 L 1540,-120 L 1540,840 L -260,840 Z", solid(safeWash), 20));
     }
     if (vSpec.post_process) vOut.post_process = vSpec.post_process;
     else if (vSpec.vignette !== undefined) vOut.post_process = { vignette: vSpec.vignette };

@@ -1,0 +1,884 @@
+{
+  "schema": "vf-cinema.continuity-ledger/v1",
+  "project": "snow-white-complete",
+  "shots_audited": 36,
+  "issues": [],
+  "ledger": [
+    {
+      "shot": "S01",
+      "scene_id": "sc01_winter_birth",
+      "time_of_day": "NIGHT",
+      "stage": "winter_kingdom",
+      "variant": "default_twilight",
+      "actors": []
+    },
+    {
+      "shot": "S02",
+      "scene_id": "sc01_winter_birth",
+      "time_of_day": "NIGHT",
+      "stage": "winter_kingdom",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "center_stage",
+          "status": "present",
+          "last_shot": "S02",
+          "last_scene": "sc01_winter_birth"
+        }
+      ]
+    },
+    {
+      "shot": "S03",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "actors": []
+    },
+    {
+      "shot": "S04",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "none",
+          "expr": "proud",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S04",
+          "last_scene": "sc02_mirror_hall"
+        }
+      ]
+    },
+    {
+      "shot": "S05",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "none",
+          "expr": "proud",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S05",
+          "last_scene": "sc02_mirror_hall"
+        }
+      ]
+    },
+    {
+      "shot": "S06",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "actors": [
+        {
+          "actor": "mirror",
+          "prop": "none",
+          "expr": "neutral",
+          "mark": "mirror_center",
+          "status": "present",
+          "last_shot": "S06",
+          "last_scene": "sc02_mirror_hall"
+        }
+      ]
+    },
+    {
+      "shot": "S07",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "none",
+          "expr": "proud",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S07",
+          "last_scene": "sc02_mirror_hall"
+        },
+        {
+          "actor": "mirror",
+          "prop": "none",
+          "expr": "neutral",
+          "mark": "mirror_center",
+          "status": "present",
+          "last_shot": "S07",
+          "last_scene": "sc02_mirror_hall"
+        }
+      ]
+    },
+    {
+      "shot": "S08",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "vision_stage",
+          "status": "present",
+          "last_shot": "S08",
+          "last_scene": "sc02_mirror_hall"
+        }
+      ]
+    },
+    {
+      "shot": "S09",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "none",
+          "expr": "furious",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S09",
+          "last_scene": "sc02_mirror_hall"
+        },
+        {
+          "actor": "huntsman",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S09",
+          "last_scene": "sc02_mirror_hall"
+        }
+      ]
+    },
+    {
+      "shot": "S10",
+      "scene_id": "sc02_mirror_hall",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "none",
+          "expr": "furious",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S10",
+          "last_scene": "sc02_mirror_hall"
+        }
+      ]
+    },
+    {
+      "shot": "S11",
+      "scene_id": "sc03_moonlit_forest",
+      "time_of_day": "NIGHT",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "actors": []
+    },
+    {
+      "shot": "S12",
+      "scene_id": "sc03_moonlit_forest",
+      "time_of_day": "NIGHT",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S12",
+          "last_scene": "sc03_moonlit_forest"
+        },
+        {
+          "actor": "huntsman",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S12",
+          "last_scene": "sc03_moonlit_forest"
+        }
+      ]
+    },
+    {
+      "shot": "S13",
+      "scene_id": "sc03_moonlit_forest",
+      "time_of_day": "NIGHT",
+      "stage": "moonlit_forest",
+      "variant": "icy_tension",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S13",
+          "last_scene": "sc03_moonlit_forest"
+        },
+        {
+          "actor": "huntsman",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S13",
+          "last_scene": "sc03_moonlit_forest"
+        }
+      ]
+    },
+    {
+      "shot": "S14",
+      "scene_id": "sc03_moonlit_forest",
+      "time_of_day": "NIGHT",
+      "stage": "moonlit_forest",
+      "variant": "emerald_oracle",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S14",
+          "last_scene": "sc03_moonlit_forest"
+        },
+        {
+          "actor": "huntsman",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S14",
+          "last_scene": "sc03_moonlit_forest"
+        }
+      ]
+    },
+    {
+      "shot": "S15",
+      "scene_id": "sc03_moonlit_forest",
+      "time_of_day": "NIGHT",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "shocked",
+          "mark": "exit_right",
+          "status": "present",
+          "last_shot": "S15",
+          "last_scene": "sc03_moonlit_forest"
+        }
+      ]
+    },
+    {
+      "shot": "S16",
+      "scene_id": "sc04_warm_cottage",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "actors": []
+    },
+    {
+      "shot": "S17",
+      "scene_id": "sc04_warm_cottage",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S17",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S17",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf_blue",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_l",
+          "status": "present",
+          "last_shot": "S17",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf_gold",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_r",
+          "status": "present",
+          "last_shot": "S17",
+          "last_scene": "sc04_warm_cottage"
+        }
+      ]
+    },
+    {
+      "shot": "S18",
+      "scene_id": "sc04_warm_cottage",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S18",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S18",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf_blue",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_l",
+          "status": "present",
+          "last_shot": "S18",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf_gold",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_r",
+          "status": "present",
+          "last_shot": "S18",
+          "last_scene": "sc04_warm_cottage"
+        }
+      ]
+    },
+    {
+      "shot": "S19",
+      "scene_id": "sc04_warm_cottage",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S19",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S19",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf_blue",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_l",
+          "status": "present",
+          "last_shot": "S19",
+          "last_scene": "sc04_warm_cottage"
+        },
+        {
+          "actor": "dwarf_gold",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_r",
+          "status": "present",
+          "last_shot": "S19",
+          "last_scene": "sc04_warm_cottage"
+        }
+      ]
+    },
+    {
+      "shot": "S20",
+      "scene_id": "sc04_warm_cottage",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "center_stage",
+          "status": "present",
+          "last_shot": "S20",
+          "last_scene": "sc04_warm_cottage"
+        }
+      ]
+    },
+    {
+      "shot": "S21",
+      "scene_id": "sc05_poison_plot",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "none",
+          "expr": "proud",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S21",
+          "last_scene": "sc05_poison_plot"
+        },
+        {
+          "actor": "mirror",
+          "prop": "none",
+          "expr": "neutral",
+          "mark": "mirror_center",
+          "status": "present",
+          "last_shot": "S21",
+          "last_scene": "sc05_poison_plot"
+        }
+      ]
+    },
+    {
+      "shot": "S22",
+      "scene_id": "sc05_poison_plot",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "poison_apple",
+          "expr": "furious",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S22",
+          "last_scene": "sc05_poison_plot"
+        }
+      ]
+    },
+    {
+      "shot": "S23",
+      "scene_id": "sc06_apple_tragedy",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "peddler",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S23",
+          "last_scene": "sc06_apple_tragedy"
+        },
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S23",
+          "last_scene": "sc06_apple_tragedy"
+        }
+      ]
+    },
+    {
+      "shot": "S24",
+      "scene_id": "sc06_apple_tragedy",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "neutral",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S24",
+          "last_scene": "sc06_apple_tragedy"
+        },
+        {
+          "actor": "peddler",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S24",
+          "last_scene": "sc06_apple_tragedy"
+        }
+      ]
+    },
+    {
+      "shot": "S25",
+      "scene_id": "sc06_apple_tragedy",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "crimson_wrath",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S25",
+          "last_scene": "sc06_apple_tragedy"
+        },
+        {
+          "actor": "peddler",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S25",
+          "last_scene": "sc06_apple_tragedy"
+        }
+      ]
+    },
+    {
+      "shot": "S26",
+      "scene_id": "sc06_apple_tragedy",
+      "time_of_day": "EVENING",
+      "stage": "warm_cottage",
+      "variant": "crimson_wrath",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S26",
+          "last_scene": "sc06_apple_tragedy"
+        }
+      ]
+    },
+    {
+      "shot": "S27",
+      "scene_id": "sc07_crystal_vigil",
+      "time_of_day": "NIGHT",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "actors": []
+    },
+    {
+      "shot": "S28",
+      "scene_id": "sc07_crystal_vigil",
+      "time_of_day": "NIGHT",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "prince",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S28",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S28",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf_blue",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_l",
+          "status": "present",
+          "last_shot": "S28",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf_gold",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_r",
+          "status": "present",
+          "last_shot": "S28",
+          "last_scene": "sc07_crystal_vigil"
+        }
+      ]
+    },
+    {
+      "shot": "S29",
+      "scene_id": "sc07_crystal_vigil",
+      "time_of_day": "NIGHT",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "prince",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S29",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S29",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf_blue",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "ensemble_l",
+          "status": "present",
+          "last_shot": "S29",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf_gold",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "ensemble_r",
+          "status": "present",
+          "last_shot": "S29",
+          "last_scene": "sc07_crystal_vigil"
+        }
+      ]
+    },
+    {
+      "shot": "S30",
+      "scene_id": "sc07_crystal_vigil",
+      "time_of_day": "NIGHT",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "actors": [
+        {
+          "actor": "prince",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S30",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S30",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf_blue",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "ensemble_l",
+          "status": "present",
+          "last_shot": "S30",
+          "last_scene": "sc07_crystal_vigil"
+        },
+        {
+          "actor": "dwarf_gold",
+          "prop": "none",
+          "expr": "sorrow",
+          "mark": "ensemble_r",
+          "status": "present",
+          "last_shot": "S30",
+          "last_scene": "sc07_crystal_vigil"
+        }
+      ]
+    },
+    {
+      "shot": "S31",
+      "scene_id": "sc08_crystal_awakening",
+      "time_of_day": "DAWN",
+      "stage": "crystal_summit_open",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "center_stage",
+          "status": "present",
+          "last_shot": "S31",
+          "last_scene": "sc08_crystal_awakening"
+        }
+      ]
+    },
+    {
+      "shot": "S32",
+      "scene_id": "sc08_crystal_awakening",
+      "time_of_day": "DAWN",
+      "stage": "crystal_summit_open",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S32",
+          "last_scene": "sc08_crystal_awakening"
+        },
+        {
+          "actor": "prince",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S32",
+          "last_scene": "sc08_crystal_awakening"
+        }
+      ]
+    },
+    {
+      "shot": "S33",
+      "scene_id": "sc09_queen_defeat",
+      "time_of_day": "NIGHT",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "actors": [
+        {
+          "actor": "queen",
+          "prop": "none",
+          "expr": "furious",
+          "mark": "queen_confront",
+          "status": "present",
+          "last_shot": "S33",
+          "last_scene": "sc09_queen_defeat"
+        },
+        {
+          "actor": "mirror",
+          "prop": "none",
+          "expr": "neutral",
+          "mark": "mirror_center",
+          "status": "present",
+          "last_shot": "S33",
+          "last_scene": "sc09_queen_defeat"
+        }
+      ]
+    },
+    {
+      "shot": "S34",
+      "scene_id": "sc10_dawn_wedding",
+      "time_of_day": "DAWN",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "actors": []
+    },
+    {
+      "shot": "S35",
+      "scene_id": "sc10_dawn_wedding",
+      "time_of_day": "DAWN",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_left",
+          "status": "present",
+          "last_shot": "S35",
+          "last_scene": "sc10_dawn_wedding"
+        },
+        {
+          "actor": "prince",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "clearing_right",
+          "status": "present",
+          "last_shot": "S35",
+          "last_scene": "sc10_dawn_wedding"
+        },
+        {
+          "actor": "dwarf_blue",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_l",
+          "status": "present",
+          "last_shot": "S35",
+          "last_scene": "sc10_dawn_wedding"
+        },
+        {
+          "actor": "dwarf_gold",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "ensemble_r",
+          "status": "present",
+          "last_shot": "S35",
+          "last_scene": "sc10_dawn_wedding"
+        }
+      ]
+    },
+    {
+      "shot": "S36",
+      "scene_id": "sc10_dawn_wedding",
+      "time_of_day": "DAWN",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "actors": [
+        {
+          "actor": "snow_white",
+          "prop": "none",
+          "expr": "gentle",
+          "mark": "center_stage",
+          "status": "present",
+          "last_shot": "S36",
+          "last_scene": "sc10_dawn_wedding"
+        }
+      ]
+    }
+  ]
+}

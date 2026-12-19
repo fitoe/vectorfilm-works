@@ -30,7 +30,7 @@ export async function runSoundDepartment(ctx) {
       (beat.kind === "dialogue" || beat.kind === "narration") &&
       beat.text &&
       beat.text.trim().length > 0;
-    const mappedSpeaker = beat.speaker === "huntsman" ? "prince" : beat.speaker || "narrator";
+    const mappedSpeaker = beat.speaker || "narrator";
     helperShots.push({
       id: beat.id,
       start: Number(tCursor.toFixed(2)),
@@ -84,8 +84,8 @@ export async function runSoundDepartment(ctx) {
         source: relFromBeats(bgmFile),
         start: 0,
         duration: Number(bgmEntry.duration || tCursor),
-        volume: 0.36,
-        duck_volume: 0.14,
+        volume: 0.26,
+        duck_volume: 0.10,
         duck_attack: 0.2,
         duck_release: 0.45,
       },

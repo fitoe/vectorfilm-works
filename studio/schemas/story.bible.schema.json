@@ -21,7 +21,7 @@
         "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
-          "archetype": { "enum": ["queen", "princess", "mirror_spirit", "huntsman", "prince", "traveler"] },
+          "archetype": { "enum": ["queen", "princess", "mirror_spirit", "huntsman", "prince", "dwarf", "dwarf_blue", "dwarf_gold", "peddler", "traveler"] },
           "voice": { "type": "string" },
           "palette": { "type": "object" },
           "height": { "type": "number" },
@@ -38,7 +38,7 @@
         "properties": {
           "id": { "type": "string" },
           "name": { "type": "string" },
-          "biome": { "enum": ["gothic_hall", "moonlit_forest", "warm_cottage", "winter_kingdom", "sunlit_cathedral"] },
+          "biome": { "enum": ["gothic_hall", "moonlit_forest", "warm_cottage", "winter_kingdom", "sunlit_cathedral", "crystal_summit", "crystal_summit_open"] },
           "int_ext": { "enum": ["INT", "EXT", "INT/EXT"] },
           "time_of_day": { "type": "string" },
           "weather": { "type": "string" }

@@ -1,0 +1,288 @@
+{
+  "schema": "vf-cinema.sdl/v1",
+  "id": "mirror_hall",
+  "name": "哥特魔镜大殿",
+  "description": "4-plane Gothic Mirror Hall biome for snow-white-complete.",
+  "atmosphere": {
+    "sky_preset": "royal_violet",
+    "celestial": "none",
+    "weather": "gold_dust",
+    "fog": {
+      "color": [
+        48,
+        26,
+        86,
+        130
+      ],
+      "opacity": 0.42
+    }
+  },
+  "floor": {
+    "kind": "marble_carpet",
+    "y": 558
+  },
+  "lighting_rig": {
+    "key_color": [
+      255,
+      214,
+      128,
+      255
+    ],
+    "rim_color": [
+      112,
+      248,
+      224,
+      255
+    ],
+    "ambient_intensity": 0.88
+  },
+  "set_pieces": [
+    {
+      "id": "arch_left",
+      "type": "stained_glass_arch",
+      "x": 245,
+      "y": 318,
+      "depth": "far_bg",
+      "scale": 0.92,
+      "glow_color": [
+        148,
+        192,
+        255,
+        225
+      ]
+    },
+    {
+      "id": "arch_right",
+      "type": "stained_glass_arch",
+      "x": 1035,
+      "y": 318,
+      "depth": "far_bg",
+      "scale": 0.92,
+      "glow_color": [
+        148,
+        192,
+        255,
+        225
+      ]
+    },
+    {
+      "id": "pillar_far_l",
+      "type": "stone_pillar",
+      "x": 118,
+      "y": 360,
+      "depth": "mid_bg",
+      "scale": 1
+    },
+    {
+      "id": "pillar_far_r",
+      "type": "stone_pillar",
+      "x": 1162,
+      "y": 360,
+      "depth": "mid_bg",
+      "scale": 1
+    },
+    {
+      "id": "banner_l",
+      "type": "royal_banner",
+      "x": 405,
+      "y": 265,
+      "depth": "mid_bg",
+      "scale": 0.85
+    },
+    {
+      "id": "banner_r",
+      "type": "royal_banner",
+      "x": 875,
+      "y": 265,
+      "depth": "mid_bg",
+      "scale": 0.85
+    },
+    {
+      "id": "sconce_l",
+      "type": "candle_sconce",
+      "x": 355,
+      "y": 360,
+      "depth": "play_plane",
+      "scale": 0.88,
+      "glow_color": [
+        255,
+        210,
+        108,
+        255
+      ]
+    },
+    {
+      "id": "sconce_r",
+      "type": "candle_sconce",
+      "x": 925,
+      "y": 360,
+      "depth": "play_plane",
+      "scale": 0.88,
+      "glow_color": [
+        255,
+        210,
+        108,
+        255
+      ]
+    },
+    {
+      "id": "magic_mirror",
+      "type": "magic_mirror",
+      "x": 640,
+      "y": 312,
+      "depth": "play_plane",
+      "scale": 1,
+      "glow_color": [
+        108,
+        255,
+        226,
+        240
+      ]
+    },
+    {
+      "id": "fg_arch",
+      "type": "fg_arch_frame",
+      "x": 640,
+      "y": 360,
+      "depth": "fg_occluder",
+      "scale": 1
+    }
+  ],
+  "marks": {
+    "entry_left": {
+      "pos": [
+        175,
+        592
+      ],
+      "z": 12,
+      "scale": 0.92,
+      "facing": "right"
+    },
+    "queen_confront": {
+      "pos": [
+        415,
+        592
+      ],
+      "z": 12,
+      "scale": 0.95,
+      "facing": "right"
+    },
+    "clearing_right": {
+      "pos": [
+        885,
+        592
+      ],
+      "z": 12,
+      "scale": 0.94,
+      "facing": "left"
+    },
+    "mirror_center": {
+      "pos": [
+        640,
+        488
+      ],
+      "z": 6,
+      "scale": 0.86,
+      "facing": "left"
+    },
+    "vision_stage": {
+      "pos": [
+        640,
+        488
+      ],
+      "z": 7,
+      "scale": 0.7,
+      "facing": "left"
+    },
+    "exit_left": {
+      "pos": [
+        165,
+        592
+      ],
+      "z": 12,
+      "scale": 0.92,
+      "facing": "left"
+    }
+  },
+  "props": {
+    "focal_center": {
+      "center": [
+        640,
+        312
+      ],
+      "size": [
+        300,
+        420
+      ],
+      "z": 0
+    },
+    "mirror_face": {
+      "center": [
+        640,
+        312
+      ],
+      "size": [
+        300,
+        420
+      ],
+      "z": 0
+    },
+    "mirror_crest": {
+      "center": [
+        640,
+        108
+      ],
+      "size": [
+        160,
+        135
+      ],
+      "z": 0
+    }
+  },
+  "variants": {
+    "default_twilight": {
+      "description": "Candlelit royal violet twilight.",
+      "sky_preset": "royal_violet",
+      "tint": [
+        18,
+        12,
+        36,
+        18
+      ],
+      "vignette": 0.24
+    },
+    "emerald_oracle": {
+      "description": "Luminous emerald oracle mist.",
+      "sky_preset": "midnight_forest",
+      "tint": [
+        22,
+        168,
+        148,
+        36
+      ],
+      "vignette": 0.28
+    },
+    "golden_vision": {
+      "description": "Warm golden fairytale radiance.",
+      "sky_preset": "golden_dawn",
+      "tint": [
+        255,
+        214,
+        118,
+        30
+      ],
+      "vignette": 0.18
+    },
+    "crimson_wrath": {
+      "description": "Searing crimson fury flooding the hall.",
+      "sky_preset": "crimson_wrath",
+      "tint": [
+        188,
+        18,
+        44,
+        54
+      ],
+      "vignette": 0.4
+    }
+  }
+}

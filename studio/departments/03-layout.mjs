@@ -15,8 +15,27 @@ const ARCHETYPE_SYMBOL = {
   mirror_spirit: "mirror_spirit_v6",
   huntsman: "huntsman_v6",
   prince: "prince_v6",
+  dwarf: "dwarf_v6",
+  dwarf_blue: "dwarf_blue_v6",
+  dwarf_gold: "dwarf_gold_v6",
+  peddler: "peddler_v6",
   traveler: "huntsman_v6",
 };
+
+function appendEnsembleBlocking(blocking, actors, isHall, focalProp) {
+  if (!Array.isArray(actors) || actors.length <= 2 || isHall) return blocking;
+  const slots = ["ensemble_l", "ensemble_r"];
+  for (let i = 2; i < Math.min(actors.length, 4); i++) {
+    const mk = slots[i - 2];
+    blocking.push({
+      actor: actors[i],
+      mark: mk,
+      facing: mk === "ensemble_l" ? "right" : "left",
+      look_at: actors[0] || focalProp,
+    });
+  }
+  return blocking;
+}
 
 function solveShotForBeat(beat, scene, loc, shotNum, prevShot) {
   const sid = `S${String(shotNum).padStart(2, "0")}`;
@@ -25,8 +44,15 @@ function solveShotForBeat(beat, scene, loc, shotNum, prevShot) {
   const role = beat.dramatic_role;
   const variant = beat.variant || "default_twilight";
 
+  const moodStr = String(beat.mood || "").toLowerCase();
   const baseEdit = isFirstInScene
-    ? { cut_in: "fade", cut_duration: 0.75, audio_cut: "straight", audio_offset_sec: 0 }
+    ? !prevShot
+      ? { cut_in: "fade", cut_duration: 0.75, audio_cut: "straight", audio_offset_sec: 0 }
+      : moodStr.includes("awakening") || moodStr.includes("miraculous")
+        ? { cut_in: "flash_cut", cut_duration: 0.4, audio_cut: "straight", audio_offset_sec: 0 }
+        : moodStr.includes("vigil") || moodStr.includes("moonlit_suspense") || moodStr.includes("triumph")
+          ? { cut_in: "iris_circle", cut_duration: 0.65, audio_cut: "straight", audio_offset_sec: 0 }
+          : { cut_in: "fade", cut_duration: 0.65, audio_cut: "straight", audio_offset_sec: 0 }
     : role === "establish" || role === "entrance" || role === "suspense_hold" || role === "reveal" || role === "escape" || role === "exit"
       ? { cut_in: "dissolve", cut_duration: 0.45, audio_cut: "straight", audio_offset_sec: 0 }
       : { cut_in: "hard", cut_duration: 0, audio_cut: "straight", audio_offset_sec: 0 };
@@ -84,6 +110,7 @@ function solveShotForBeat(beat, scene, loc, shotNum, prevShot) {
         look_at: primary,
       });
     }
+    appendEnsembleBlocking(blocking, beat.actors, isHall, focalProp);
     return {
       id: sid,
       scene_id: scene.id,
@@ -185,16 +212,22 @@ function solveShotForBeat(beat, scene, loc, shotNum, prevShot) {
         movement: { kind: isTwoShotFallback ? "pull_out" : "push_in", strength: 0.15, easing: "ease_in_out" },
         axis_side: "front",
       },
-      blocking: [
-        { actor: leftActor, mark: isHall ? "queen_confront" : "clearing_left", facing: "right", look_at: rightActor },
-        { actor: rightActor, mark: isHall ? "mirror_center" : "clearing_right", facing: "left", look_at: leftActor },
-      ],
+      blocking: appendEnsembleBlocking(
+        [
+          { actor: leftActor, mark: isHall ? "queen_confront" : "clearing_left", facing: "right", look_at: rightActor },
+          { actor: rightActor, mark: isHall ? (rightActor === "mirror" ? "mirror_center" : "clearing_right") : "clearing_right", facing: "left", look_at: leftActor },
+        ],
+        beat.actors,
+        isHall,
+        focalProp
+      ),
     };
   }
 
-  // 6. Golden Vision Reveal (MS)
+  // 6. Golden Vision Reveal (MS in hall / warm MCU in cottage)
   if (role === "reveal") {
     const actor = beat.actors[0];
+    const isCottage = loc.biome === "warm_cottage";
     return {
       id: sid,
       scene_id: scene.id,
@@ -207,14 +240,19 @@ function solveShotForBeat(beat, scene, loc, shotNum, prevShot) {
       subtitle,
       edit: baseEdit,
       camera: {
-        shot_size: "MS",
+        shot_size: isCottage ? "MCU" : "MS",
         subject: actor,
-        composition: "center",
-        movement: { kind: "push_in", strength: 0.2, easing: "ease_in_out" },
+        composition: isCottage ? "rule_of_thirds_left" : "center",
+        movement: { kind: "push_in", strength: 0.22, easing: "ease_in_out" },
         axis_side: "front",
       },
       blocking: [
-        { actor, mark: isHall ? "vision_stage" : "center_stage", facing: "left", look_at: isHall ? "queen_confront" : "clearing_left" },
+        {
+          actor,
+          mark: isHall ? "vision_stage" : "center_stage",
+          facing: isCottage ? "right" : "left",
+          look_at: isHall ? "queen_confront" : isCottage ? "clearing_right" : "clearing_left",
+        },
       ],
     };
   }
@@ -312,7 +350,7 @@ export async function runLayoutDepartment(ctx) {
   const calibratedDur = new Map(
     (existingBeats?.beats || []).map((b) => [b.id, Number(b.duration || 0)])
   );
-  const rigPathAbs = path.join(WORKS_ROOT, "studio", "assets", "rig-v6", "master-rig.mjs");
+  const rigPathAbs = path.join(WORKS_ROOT, "studio", "assets", "rig-v7", "storybook-cast.mjs");
   const castPackRel = path.relative(ctx.dirs.layout, rigPathAbs).replace(/\\/g, "/");
 
   const stages = {};

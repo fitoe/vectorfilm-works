@@ -14,6 +14,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { VF_STUDIO_BIN, WORKS_ROOT } from "../../scripts/engine.mjs";
 import { validateSceneRigs } from "../lib/rig-validator.mjs";
+import { generateCoverPosters } from "../../cinema/lib/cover-generator.mjs";
 
 function runStep(bin, args, label) {
   const res = spawnSync(bin, args, {
@@ -72,6 +73,24 @@ export async function runMasterDepartment(ctx) {
   }
 
   // Optional MP4 Master via vectorfilm-studio.exe export
+  // Gate 5: Automatic 16:9 & 9:16 Pure-Vector Cinema Cover Posters (GPU-rendered)
+  let coverTitle = ctx.title || ctx.project;
+  let coverSub = "100% PURE-VECTOR ANIMATED SHORT";
+  try {
+    const bible = JSON.parse(fs.readFileSync(ctx.paths.storyBible, "utf8"));
+    if (bible.title) coverTitle = bible.title;
+    if (bible.scenes?.length) coverSub = `${bible.scenes.length} SCENES · VF-STUDIO v5.0`;
+  } catch {}
+  const coverFiles = generateCoverPosters({
+    masterScenePath: ctx.paths.masterScene,
+    outDir: ctx.dirs.master,
+    title: coverTitle,
+    subtitle: coverSub,
+    vertical: Boolean(ctx.exportVertical),
+  });
+  console.log(`[vf-studio-cover] Rendered ${coverFiles.map((f) => path.basename(f)).join(", ")}`);
+  outputs.push(...coverFiles);
+
   if (ctx.exportMp4) {
     const mp4Path = path.join(ctx.dirs.master, `${ctx.project}.mp4`);
     runStep(
@@ -83,7 +102,7 @@ export async function runMasterDepartment(ctx) {
   }
 
   return {
-    summary: `4-Gate QA PASS | Master ${ctx.aspect} + NLE (.otio/.fcpxml) + .srt/.vtt + Dailies Contact Sheet`,
+    summary: `4-Gate QA PASS | Master ${ctx.aspect} + Cover Posters + NLE (.otio/.fcpxml) + .srt/.vtt + Dailies`,
     outputs,
   };
 }

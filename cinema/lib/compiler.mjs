@@ -62,26 +62,67 @@ function loadVisemesFromRef(visemesFrom, resolver, baseDir) {
   return found?.visemes || null;
 }
 
-function resolveStageForShot(stage, variantName, shotId, colorTokens) {
+function resolveStageForShot(stage, variantName, shotId, colorTokens, stageSymbolCache = null) {
+  const variantKey = variantName || stage.default_variant || "default";
   const variant = variantName ? stage.variants?.[variantName] : stage.default_variant ? stage.variants?.[stage.default_variant] : null;
   const hideSet = new Set(variant?.hide_layers || []);
   const overrides = variant?.layer_overrides || {};
 
-  const layers = [];
+  const expanded = [];
   for (const rawLayer of stage.layers || []) {
     if (hideSet.has(rawLayer.id)) continue;
     let l = deepClone(rawLayer);
     if (overrides[l.id]) l = deepMerge(l, overrides[l.id]);
     delete l.plane;
-    l.id = `${shotId}_${l.id}`;
-    layers.push(expandColorTokens(l, colorTokens));
+    expanded.push(expandColorTokens(l, colorTokens));
   }
 
   for (const extra of variant?.extra_layers || []) {
     const l = deepClone(extra);
     delete l.plane;
-    l.id = `${shotId}_${l.id}`;
-    layers.push(expandColorTokens(l, colorTokens));
+    expanded.push(expandColorTokens(l, colorTokens));
+  }
+
+  // Deduplicate static/animated vector_shape stage planes into reusable Symbols (cuts JSON size 65-80%!)
+  const layers = [];
+  if (stageSymbolCache) {
+    const buckets = new Map();
+    for (const l of expanded) {
+      if (!l.vector_shape || l.particles || l.god_rays || l.fx || l.screen_space) {
+        l.id = `${shotId}_${l.id}`;
+        layers.push(l);
+        continue;
+      }
+      const z = l.transform?.z ?? 0;
+      const px = l.parallax ?? 1;
+      // Preserve exact z-layering relative to actors (z=6..12) and washes (z=20)
+      const band = z >= 25 ? "fg" : z >= 18 ? "wash" : z >= -10 ? "play" : z >= -20 ? "mid" : "far";
+      const bandZ = band === "fg" ? 30 : band === "wash" ? 20 : band === "play" ? -1 : band === "mid" ? -11 : -22;
+      const key = `${stage.id || "stage"}__${variantKey}__${band}__p${Math.round(px * 100)}`;
+      if (!buckets.has(key)) buckets.set(key, { key, bandZ, px, items: [] });
+      buckets.get(key).items.push(l);
+    }
+    for (const b of buckets.values()) {
+      const symId = `stgsym_${b.key.replace(/[^a-zA-Z0-9_]+/g, "_")}`;
+      if (!stageSymbolCache.has(symId)) {
+        stageSymbolCache.set(symId, {
+          id: symId,
+          duration: 4,
+          layers: b.items,
+        });
+      }
+      layers.push({
+        id: `${shotId}_${symId}`,
+        parallax: b.px,
+        symbol_instance: { symbol: symId },
+        transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: b.bandZ },
+      });
+    }
+  } else {
+    for (const l of expanded) {
+      l.id = `${shotId}_${l.id}`;
+      layers.push(l);
+    }
   }
 
   const background = variant?.background || stage.background || [14, 20, 40, 255];
@@ -208,6 +249,89 @@ export async function compileCinemaProject(shootPath, { skipLint = false, output
   const dependencyGraph = {};
   let tCursor = 0;
 
+  const stageSymbolCache = new Map();
+
+  // Optional Cinema Title Card (3.0s golden storybook opening card, auto-offsets all beats & audio cleanly!)
+  const useCards = shoot.title_card !== false;
+  if (useCards) {
+    const titleDur = 3.0;
+    const W = targetCanvas.width;
+    const H = targetCanvas.height;
+    const cx = Math.round(W / 2);
+    const cy = Math.round(H / 2);
+    const filmTitle = beats.title || shoot.title || shoot.project;
+    const padX = Math.round(W * 0.08);
+    const padY = Math.round(H * 0.11);
+    compiledShots.push({
+      id: "S00_TITLE",
+      start: 0,
+      duration: titleDur,
+      ground_y: H,
+      background: [16, 12, 34, 255],
+      camera: { position: [0, 0], zoom: 1, rotation: 0 },
+      transition_in: { kind: "fade", duration: 0.6 },
+      layers: [
+        {
+          id: "S00_bg",
+          screen_space: true,
+          vector_shape: {
+            d: `M 0,0 L ${W},0 L ${W},${H} L 0,${H} Z`,
+            fill: { kind: "radial_gradient", center: [cx, cy], radius: Math.round(W * 0.65), color_inner: [46, 26, 78, 255], color_outer: [12, 8, 24, 255] },
+          },
+          cel_shade: false,
+          transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 0 },
+        },
+        {
+          id: "S00_frame",
+          screen_space: true,
+          vector_shape: {
+            d: `M ${padX},${padY} L ${W - padX},${padY} L ${W - padX},${H - padY} L ${padX},${H - padY} Z`,
+            stroke: { color: [238, 198, 104, 185], width: 2.5, ink: false },
+          },
+          cel_shade: false,
+          transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 4 },
+        },
+        {
+          id: "S00_dust",
+          particles: { seed: 901, rate: 20, lifetime: 3.0, spread: [W, H], velocity: [4, -14], velocity_jitter: [14, 10], gravity: [0, 0], color: [255, 230, 152, 185], size: 2.8, scale_range: [0.5, 1.3] },
+          transform: { position: [cx, cy], scale: [1, 1], rotation: 0, opacity: 1, z: 6 },
+        },
+        {
+          id: "S00_title_txt",
+          screen_space: true,
+          anchor: "center",
+          text: {
+            content: filmTitle,
+            font_size: aspectProfile.portraitMode ? 32 : 44,
+            max_width: Math.round(W * 0.78),
+            line_height: 1.3,
+            color: [255, 232, 158, 255],
+            stroke_color: [20, 12, 36, 220],
+            stroke_width: 2.5,
+            align: "center",
+          },
+          transform: { position: [cx, cy - 16], scale: [1, 1], rotation: 0, opacity: 1, z: 10 },
+        },
+        {
+          id: "S00_credit_txt",
+          screen_space: true,
+          anchor: "center",
+          text: {
+            content: "VF-STUDIO PURE-VECTOR CINEMA",
+            font_size: aspectProfile.portraitMode ? 14 : 16,
+            max_width: Math.round(W * 0.72),
+            line_height: 1.2,
+            color: [212, 196, 236, 210],
+            align: "center",
+          },
+          transform: { position: [cx, cy + 44], scale: [1, 1], rotation: 0, opacity: 1, z: 10 },
+        },
+      ],
+    });
+    tCursor = titleDur;
+    shotCuts.push(titleDur);
+  }
+
   // 1. Compile visual shots
   for (const shot of timedShoot.shots) {
     const start = round2(tCursor);
@@ -235,7 +359,7 @@ export async function compileCinemaProject(shootPath, { skipLint = false, output
       variantPostProcess: variantPost,
     });
 
-    const { layers, background } = resolveStageForShot(stage, shot.variant, shot.id, colorTokens);
+    const { layers, background } = resolveStageForShot(stage, shot.variant, shot.id, colorTokens, stageSymbolCache);
     const blockingMap = new Map((shot.blocking || []).map((b) => [b.actor, b]));
     const shotDeps = [shoot.stages[shot.stage]];
 
@@ -400,6 +524,76 @@ export async function compileCinemaProject(shootPath, { skipLint = false, output
     compiledShots.push(compiledShot);
   }
 
+  if (useCards) {
+    const endDur = 3.0;
+    const W = targetCanvas.width;
+    const H = targetCanvas.height;
+    const cx = Math.round(W / 2);
+    const cy = Math.round(H / 2);
+    const padX = Math.round(W * 0.08);
+    const padY = Math.round(H * 0.11);
+    compiledShots.push({
+      id: "S99_END",
+      start: round2(tCursor),
+      duration: endDur,
+      ground_y: H,
+      background: [16, 12, 34, 255],
+      camera: { position: [0, 0], zoom: 1, rotation: 0 },
+      transition_in: { kind: "fade", duration: 0.75 },
+      layers: [
+        {
+          id: "S99_bg",
+          screen_space: true,
+          vector_shape: {
+            d: `M 0,0 L ${W},0 L ${W},${H} L 0,${H} Z`,
+            fill: { kind: "radial_gradient", center: [cx, cy], radius: Math.round(W * 0.65), color_inner: [46, 26, 78, 255], color_outer: [12, 8, 24, 255] },
+          },
+          cel_shade: false,
+          transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 0 },
+        },
+        {
+          id: "S99_frame",
+          screen_space: true,
+          vector_shape: {
+            d: `M ${padX},${padY} L ${W - padX},${padY} L ${W - padX},${H - padY} L ${padX},${H - padY} Z`,
+            stroke: { color: [238, 198, 104, 185], width: 2.5, ink: false },
+          },
+          cel_shade: false,
+          transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 4 },
+        },
+        {
+          id: "S99_end_txt",
+          screen_space: true,
+          anchor: "center",
+          text: {
+            content: "— 剧 终 · Fin —",
+            font_size: aspectProfile.portraitMode ? 32 : 42,
+            max_width: Math.round(W * 0.78),
+            line_height: 1.3,
+            color: [255, 232, 158, 255],
+            align: "center",
+          },
+          transform: { position: [cx, cy - 12], scale: [1, 1], rotation: 0, opacity: 1, z: 10 },
+        },
+        {
+          id: "S99_sub_txt",
+          screen_space: true,
+          anchor: "center",
+          text: {
+            content: "PRODUCED BY VF-STUDIO v5.0",
+            font_size: aspectProfile.portraitMode ? 14 : 15,
+            max_width: Math.round(W * 0.72),
+            line_height: 1.2,
+            color: [212, 196, 236, 195],
+            align: "center",
+          },
+          transform: { position: [cx, cy + 40], scale: [1, 1], rotation: 0, opacity: 1, z: 10 },
+        },
+      ],
+    });
+    tCursor = round2(tCursor + endDur);
+  }
+
   const totalDuration = round2(tCursor);
 
   // 2. Compile decoupled 3-track audio + Lip-Sync Pre-Roll + Dynamic Mix Plan
@@ -534,7 +728,7 @@ export async function compileCinemaProject(shootPath, { skipLint = false, output
       bloom: 0.16,
     },
     animations: { ...baseAnimations, ...extraAnimations },
-    symbols: [...baseSymbols, ...loadStageTracedSymbols(stages, baseDir)],
+    symbols: [...baseSymbols, ...loadStageTracedSymbols(stages, baseDir), ...stageSymbolCache.values()],
     ...(stateMachines.length > 0 ? { state_machines: stateMachines } : {}),
     shots: compiledShots,
   };

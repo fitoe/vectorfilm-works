@@ -55,8 +55,9 @@ for (const w of lint.issues) {
   console.log(`  [${w.severity.toUpperCase()}] ${w.code} @ ${w.target}: ${w.message}`);
 }
 
+const prettyJson = args.includes("--pretty");
 fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(outPath, JSON.stringify(scene, null, 2), "utf8");
+fs.writeFileSync(outPath, prettyJson ? JSON.stringify(scene, null, 2) : JSON.stringify(scene), "utf8");
 fs.writeFileSync(path.join(outDir, "manifest.lock.json"), JSON.stringify(manifestLock, null, 2), "utf8");
 fs.writeFileSync(path.join(outDir, "mix-plan.json"), JSON.stringify(mixPlan, null, 2), "utf8");
 if (lint.ledger) {

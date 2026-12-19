@@ -1,0 +1,185 @@
+{
+  "schema": "vf-cinema.sdl/v1",
+  "id": "crystal_summit",
+  "name": "月夜水晶棺雪峰",
+  "description": "4-plane crystal coffin mountain summit biome for snow-white-complete.",
+  "atmosphere": {
+    "sky_preset": "twilight_indigo",
+    "celestial": "full_moon",
+    "celestial_pos": [
+      640,
+      128
+    ],
+    "god_rays": true,
+    "weather": "snow_gentle",
+    "fog": {
+      "color": [
+        48,
+        76,
+        132,
+        120
+      ],
+      "opacity": 0.38
+    }
+  },
+  "floor": {
+    "kind": "snow_hill",
+    "y": 556
+  },
+  "lighting_rig": {
+    "key_color": [
+      198,
+      232,
+      255,
+      255
+    ],
+    "rim_color": [
+      255,
+      232,
+      162,
+      255
+    ],
+    "ambient_intensity": 0.92
+  },
+  "set_pieces": [
+    {
+      "id": "mountains",
+      "type": "mountain_range",
+      "x": 640,
+      "y": 492,
+      "depth": "far_bg",
+      "scale": 1
+    },
+    {
+      "id": "pines_l",
+      "type": "pine_grove",
+      "x": 155,
+      "y": 558,
+      "depth": "mid_bg",
+      "scale": 0.96
+    },
+    {
+      "id": "pines_r",
+      "type": "pine_grove",
+      "x": 1125,
+      "y": 558,
+      "depth": "mid_bg",
+      "scale": 0.98
+    },
+    {
+      "id": "coffin",
+      "type": "glass_coffin",
+      "x": 640,
+      "y": 496,
+      "depth": "play_plane",
+      "scale": 1
+    }
+  ],
+  "marks": {
+    "entry_left": {
+      "pos": [
+        215,
+        594
+      ],
+      "z": 12,
+      "scale": 0.92,
+      "facing": "right"
+    },
+    "clearing_left": {
+      "pos": [
+        435,
+        594
+      ],
+      "z": 12,
+      "scale": 0.96,
+      "facing": "right"
+    },
+    "clearing_right": {
+      "pos": [
+        845,
+        594
+      ],
+      "z": 12,
+      "scale": 0.96,
+      "facing": "left"
+    },
+    "ensemble_l": {
+      "pos": [
+        285,
+        586
+      ],
+      "z": 10,
+      "scale": 0.84,
+      "facing": "right"
+    },
+    "ensemble_r": {
+      "pos": [
+        975,
+        586
+      ],
+      "z": 10,
+      "scale": 0.84,
+      "facing": "left"
+    },
+    "center_stage": {
+      "pos": [
+        515,
+        594
+      ],
+      "z": 12,
+      "scale": 0.96,
+      "facing": "right"
+    },
+    "exit_right": {
+      "pos": [
+        1085,
+        594
+      ],
+      "z": 12,
+      "scale": 0.92,
+      "facing": "right"
+    }
+  },
+  "props": {
+    "focal_center": {
+      "center": [
+        640,
+        440
+      ],
+      "size": [
+        420,
+        260
+      ],
+      "z": 0
+    }
+  },
+  "variants": {
+    "default_twilight": {
+      "description": "Solemn silver moonlit vigil.",
+      "sky_preset": "twilight_indigo",
+      "vignette": 0.24
+    },
+    "golden_vision": {
+      "description": "Miraculous golden awakening.",
+      "sky_preset": "golden_dawn",
+      "tint": [
+        255,
+        224,
+        138,
+        26
+      ],
+      "vignette": 0.14
+    },
+    "icy_tension": {
+      "description": "Still winter grief.",
+      "sky_preset": "icy_tension",
+      "tint": [
+        36,
+        78,
+        148,
+        22
+      ],
+      "vignette": 0.3
+    }
+  }
+}

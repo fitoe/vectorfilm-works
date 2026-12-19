@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VF-Studio Pipeline v3.0 — 工业化纯矢量电影生产线</title>
-  <meta name="description" content="基于 VectorFilm v0.4.0 实时纯矢量引擎的六部门工业化电影生产线：语义场景 SDL v2、Master Rig v6 角色表演、自动摄影机调度、按节拍多声线混音与 4 道质检门禁，一句话自主产出电影级纯矢量短片。" />
+  <title>VF-Studio Pipeline v5.0 — 模块化纯矢量电影生产线</title>
+  <meta name="description" content="基于 VectorFilm v0.4.0 实时纯矢量引擎的六部门工业化电影生产线：6 头身电影绘本级模块化角色母库、语义场景 SDL v2、情绪感知表情引擎、群像自动布阵、自动封面海报与 46KB 级超轻母版交付。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -17,7 +17,7 @@
     <div class="top-nav-inner">
       <a href="#top" class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>VF-STUDIO v3.0</span>
+        <span>VF-STUDIO v5.0</span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
@@ -38,13 +38,13 @@
     <!-- HERO -->
     <section class="section hero">
       <div class="hero-copy">
-        <div class="hero-badge">VF-STUDIO PIPELINE v3.0 · 100% PURE VECTOR</div>
+        <div class="hero-badge">VF-STUDIO PIPELINE v5.0 · 100% PURE VECTOR</div>
         <h1>
-          一句话故事，<br />
-          六部门自主产出纯矢量电影
+          一篇短文，<br />
+          确定性产出电影绘本级纯矢量动画
         </h1>
         <p class="hero-lead">
-          告别“逐句旁白念经”、告别粗糙皮影戏与杂乱位图描摹。VF-Studio 将好莱坞六大制片部门沉淀为契约驱动的工业化流水线——语义场景 SDL v2、Master Rig v6 体积光影与 6 态表情表演、自动 DP 摄影调度、纯默片与多声线对白混音，以及 4 道自动化质检门禁，一键交付 16:9 / 9:16 电影母版。
+          告别 AI 抽卡崩坏、告别简笔画小人。VF-Studio v5.0 将 6 头身电影绘本级模块化角色母库、高密度场景拼装器、情绪感知表情引擎、群像自动布阵、自动封面海报与场景符号去重（4 分钟全片仅 46 KB gzip）沉淀为六部门工业化流水线，一键交付 16:9 / 9:16 电影母版。
         </p>
         <div class="hero-actions">
           <a href="#showcase" class="btn btn-primary">查看旗舰样片实测</a>
@@ -54,7 +54,7 @@
 
       <div class="hero-stage">
         <div class="stage-bar">
-          <span class="stage-label" id="stage-caption">旗舰示范片 · 魔镜大殿静默建置镜（100% 纯矢量实渲染）</span>
+          <span class="stage-label" id="stage-caption">旗舰成片 · 自动纯矢量电影封面（16:9 院线级主视觉）</span>
           <div class="aspect-switch" role="group" aria-label="画幅切换">
             <button class="aspect-btn active" type="button" data-aspect="16:9">16:9 电影</button>
             <button class="aspect-btn" type="button" data-aspect="9:16">9:16 竖屏</button>
@@ -63,7 +63,7 @@
 
         <div class="stage-viewport">
           <div class="frame-box">
-            <img id="hero-img" src="./assets/flagship/s01_hall_establish.png" alt="魔镜大殿纯矢量建置镜" />
+            <img id="hero-img" src="./assets/flagship/cover_16x9.png" alt="白雪公主：格林原版七幕纯矢量电影封面" />
             <div class="reframe-mask" id="reframe-mask">
               <div class="mask-side left"></div>
               <div class="mask-side right"></div>
@@ -73,10 +73,10 @@
         </div>
 
         <div class="scene-tabs" id="scene-tabs">
-          <button class="scene-tab active" type="button" data-idx="0">魔镜大殿</button>
-          <button class="scene-tab" type="button" data-idx="1">神谕对峙</button>
-          <button class="scene-tab" type="button" data-idx="2">猩红暴怒</button>
-          <button class="scene-tab" type="button" data-idx="3">月夜松林</button>
+          <button class="scene-tab active" type="button" data-idx="0">自动封面</button>
+          <button class="scene-tab" type="button" data-idx="1">魔镜神谕</button>
+          <button class="scene-tab" type="button" data-idx="2">七矮人木屋</button>
+          <button class="scene-tab" type="button" data-idx="3">月夜水晶棺</button>
         </div>
       </div>
     </section>
@@ -184,21 +184,21 @@
       <div class="section-head">
         <div>
           <div class="section-kicker">03 / FLAGSHIP BENCHMARK</div>
-          <h2>旗舰实测：《白雪公主：魔镜与月夜密林》双场次 14 镜</h2>
+          <h2>旗舰实测：《白雪公主：格林原版七幕纯矢量电影》10 场 38 镜</h2>
         </div>
-        <p class="section-sub">由一句话多场次故事在 26 秒内自主产出，全程 100% 纯矢量渲染，4 道门禁全绿（QA 100/100）。拖动滑块体验 Color Script 情绪光影与表情变体切换。</p>
+        <p class="section-sub">忠于格林原版完整七幕（4 分 07 秒 / 9 套 6 头身骨骼角色 / 9 组独立声线 / 自动片头落幕卡与双尺寸封面），经场景符号去重后全片矢量仅 46.3 KB gzip，4 道门禁全绿（QA 100/100）。</p>
       </div>
 
       <div class="compare-wrap">
         <div class="compare-left">
           <div class="compare-viewport">
-            <img id="cmp-before" src="./assets/flagship/s03_queen_ask.png" alt="默认紫罗兰暮光与傲慢表情" />
+            <img id="cmp-before" src="./assets/flagship/v5_s05_queen_ask.png" alt="默认紫罗兰暮光与傲慢质问" />
             <div class="compare-after" id="cmp-after-wrap">
-              <img id="cmp-after" src="./assets/flagship/s08_crimson_wrath.png" alt="猩红暴怒变体与荷兰角特写" />
+              <img id="cmp-after" src="./assets/flagship/v5_s09_queen_order.png" alt="猩红暴怒与当面密令猎人" />
             </div>
             <div class="compare-line" id="cmp-line"></div>
             <span class="compare-pill left" id="cmp-pill-left">紫罗兰暮光 · Proud</span>
-            <span class="compare-pill right" id="cmp-pill-right">猩红暴怒 · Furious CU</span>
+            <span class="compare-pill right" id="cmp-pill-right">猩红暴怒 · Furious Order</span>
           </div>
           <div class="slider-bar">
             <span id="cmp-label-left">情绪状态 A</span>
@@ -209,17 +209,17 @@
 
         <div class="compare-right">
           <div>
-            <h3>同一套语义舞台，随剧情实时切换光影与表情</h3>
+            <h3>同一套语义舞台，随剧情实时切换光影、表情与群像</h3>
             <p>
-              无需重绘场景，只需在镜头脚本中切换语义 <code>variant</code>（<code>default_twilight</code> / <code>emerald_oracle</code> / <code>golden_vision</code> / <code>crimson_wrath</code>）与角色表情槽位，整座大殿的天光、色温、暗角、辉光与角色神态即同步完成戏剧化转场。
+              无需重绘场景，只需在剧本中声明语义 <code>variant</code>、情绪 <code>mood</code> 与角色群像，情绪感知表情引擎、自动群像站位与 4 层纵深舞台即同步完成戏剧化转场，并自动复用 <code>stgsym_*</code> 背景符号节省 74% 体积。
             </p>
           </div>
 
           <div>
             <div class="pair-switch" id="pair-switch">
-              <button class="pair-btn active" type="button" data-pair="0">傲慢质问 → 猩红暴怒</button>
-              <button class="pair-btn" type="button" data-pair="1">暮光大殿 → 翠绿神谕</button>
-              <button class="pair-btn" type="button" data-pair="2">月夜建立 → 密林对峙</button>
+              <button class="pair-btn active" type="button" data-pair="0">傲慢质问 → 猩红密令</button>
+              <button class="pair-btn" type="button" data-pair="1">暖光木屋 → 老妇毒苹果</button>
+              <button class="pair-btn" type="button" data-pair="2">月夜水晶棺 → 破晓婚礼</button>
             </div>
           </div>
         </div>
@@ -228,61 +228,61 @@
       <div class="gallery-grid">
         <article class="gallery-card">
           <div class="gallery-thumb">
-            <img src="./assets/flagship/s01_hall_establish.png" alt="S01 魔镜大殿静默建置" loading="lazy" />
+            <img src="./assets/flagship/v5_s07_mirror_oracle.png" alt="S07 魔镜神谕宣判" loading="lazy" />
           </div>
           <div class="gallery-caption">
-            <strong>S01 · 默片建置镜（ELS）</strong>
-            <span>4 层纵深哥特大殿、前景暗框遮挡与摇曳烛火，无旁白静默开场。</span>
+            <strong>第二幕 · 翠绿神谕（OTS）</strong>
+            <span>尖拱玫瑰花窗、双层金色符文环与翻涌灵雾，魔镜之灵低沉回声宣判。</span>
           </div>
         </article>
 
         <article class="gallery-card">
           <div class="gallery-thumb">
-            <img src="./assets/flagship/s03_queen_ask.png" alt="S03 王后质问魔镜" loading="lazy" />
+            <img src="./assets/flagship/v5_s14_forest_mercy.png" alt="S14 月夜松林猎人怜悯" loading="lazy" />
           </div>
           <div class="gallery-caption">
-            <strong>S03 · 双人对峙镜（TWO_SHOT）</strong>
-            <span>Master Rig v6 体积光影与傲慢表情，双臂自然表演并同步实时口型。</span>
+            <strong>第三幕 · 密林怜悯（OTS）</strong>
+            <span>Eyvind Earle 多层雪松与月光光柱，手持银匕的猎人愧疚放走白雪公主。</span>
           </div>
         </article>
 
         <article class="gallery-card">
           <div class="gallery-thumb">
-            <img src="./assets/flagship/s05_mirror_verdict.png" alt="S05 魔镜神谕宣判" loading="lazy" />
+            <img src="./assets/flagship/v5_s18_cottage_dwarfs.png" alt="S18 七矮人暖光木屋" loading="lazy" />
           </div>
           <div class="gallery-caption">
-            <strong>S05 · 过肩反打（OTS）</strong>
-            <span>切换翠绿神谕光影变体，魔镜之灵以低沉回声宣判世上最美之人。</span>
+            <strong>第四幕 · 暖光木屋群像（TWO_SHOT）</strong>
+            <span>参数化红/蓝/金帽小矮人群像自动布阵，石砖壁炉、书架与提灯暖光交织。</span>
           </div>
         </article>
 
         <article class="gallery-card">
           <div class="gallery-thumb">
-            <img src="./assets/flagship/s06_sw_vision.png" alt="S06 镜中白雪公主金光显现" loading="lazy" />
+            <img src="./assets/flagship/v5_s24_peddler_apple.png" alt="S24 灰袍老妇毒苹果诡计" loading="lazy" />
           </div>
           <div class="gallery-caption">
-            <strong>S06 · 金光显现（MS）</strong>
-            <span>暖金色童话色温铺满大殿，全彩绘本风白雪公主于镜中浮现。</span>
+            <strong>第五幕 · 毒苹果诡计（OTS）</strong>
+            <span>乔装灰袍老妇（低缓变声）假笑递上半红半白毒苹果，情绪表情严丝合缝。</span>
           </div>
         </article>
 
         <article class="gallery-card">
           <div class="gallery-thumb">
-            <img src="./assets/flagship/s09_forest_moon.png" alt="S09 月夜松林静默建立" loading="lazy" />
+            <img src="./assets/flagship/v5_s27_crystal_coffin.png" alt="S27 月夜水晶棺雪峰" loading="lazy" />
           </div>
           <div class="gallery-caption">
-            <strong>S09 · 跨场次转场（ELS）</strong>
-            <span>月夜松林生态：满月、丁达尔体积光束、远山城堡、飘雪与前景树影。</span>
+            <strong>第六幕 · 水晶棺雪峰（ELS）</strong>
+            <span>透明多面体水晶棺折射冷月光柱，随后切空棺破晓苏醒，杜绝双人物穿帮。</span>
           </div>
         </article>
 
         <article class="gallery-card">
           <div class="gallery-thumb">
-            <img src="./assets/flagship/s11_forest_ots.png" alt="S11 月夜密林猎人与白雪公主" loading="lazy" />
+            <img src="./assets/flagship/v5_s35_dawn_wedding.png" alt="S35 破晓圣殿婚礼" loading="lazy" />
           </div>
           <div class="gallery-caption">
-            <strong>S11 · 密林抉择（OTS）</strong>
-            <span>猎人愧疚表情与白雪公主惊愕神态清晰对照，严格遵守 180° 镜头轴线。</span>
+            <strong>第七幕 · 破晓婚礼（TWO_SHOT）</strong>
+            <span>白雪公主、6 头身王子与小矮人群像共庆破晓，自动衔接烫金落幕卡。</span>
           </div>
         </article>
       </div>
@@ -309,7 +309,7 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-      <div><strong>VF-STUDIO PIPELINE v3.0</strong> · Industrial Pure-Vector Film Production System</div>
+      <div><strong>VF-STUDIO PIPELINE v5.0</strong> · Modular Pure-Vector Film Production System</div>
       <div class="footer-links">
         <a href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener">GitHub</a>
         <a href="https://fitoe.github.io/vectorfilm/" target="_blank" rel="noopener">VectorFilm 核心引擎</a>

@@ -4,10 +4,10 @@
 
 // 1. HERO PURE-VECTOR SCENE & ASPECT SWITCHER
 const SCENES = [
-  { src: "./assets/flagship/s01_hall_establish.png", label: "旗舰示范片 · 魔镜大殿静默建置镜（100% 纯矢量实渲染）" },
-  { src: "./assets/flagship/s05_mirror_verdict.png", label: "旗舰示范片 · 翠绿神谕过肩反打（Master Rig v6 + SDL v2）" },
-  { src: "./assets/flagship/s08_crimson_wrath.png",  label: "旗舰示范片 · 猩红暴怒特写（Furious 表情槽位 + 荷兰角）" },
-  { src: "./assets/flagship/s09_forest_moon.png",    label: "旗舰示范片 · 月夜松林生态（丁达尔体积光束 + 4 层纵深）" },
+  { src: "./assets/flagship/cover_16x9.png",         label: "旗舰成片 · 自动纯矢量电影封面（16:9 院线级主视觉）" },
+  { src: "./assets/flagship/v5_s07_mirror_oracle.png", label: "第二幕 · 翠绿神谕过肩反打（6 头身绘本角色 + 哥特花窗）" },
+  { src: "./assets/flagship/v5_s18_cottage_dwarfs.png", label: "第四幕 · 七矮人暖光木屋（参数化多色群像自动布阵）" },
+  { src: "./assets/flagship/v5_s27_crystal_coffin.png", label: "第六幕 · 月夜水晶棺雪峰（丁达尔体积光束 + 4 层纵深）" },
 ];
 
 const heroImg = document.getElementById("hero-img");
@@ -37,22 +37,22 @@ document.querySelector(".aspect-switch")?.addEventListener("click", (e) => {
 // 2. COLOR SCRIPT & EXPRESSION VARIANT COMPARATOR
 const PAIRS = [
   {
-    before: "./assets/flagship/s03_queen_ask.png",
-    after: "./assets/flagship/s08_crimson_wrath.png",
+    before: "./assets/flagship/v5_s05_queen_ask.png",
+    after: "./assets/flagship/v5_s09_queen_order.png",
     leftPill: "紫罗兰暮光 · Proud",
-    rightPill: "猩红暴怒 · Furious CU",
+    rightPill: "猩红暴怒 · Furious Order",
   },
   {
-    before: "./assets/flagship/s01_hall_establish.png",
-    after: "./assets/flagship/s05_mirror_verdict.png",
-    leftPill: "默认暮光 · Default Twilight",
-    rightPill: "翠绿神谕 · Emerald Oracle",
+    before: "./assets/flagship/v5_s18_cottage_dwarfs.png",
+    after: "./assets/flagship/v5_s24_peddler_apple.png",
+    leftPill: "暖光木屋 · Dwarf Ensemble",
+    rightPill: "乔装老妇 · Poisoned Apple",
   },
   {
-    before: "./assets/flagship/s09_forest_moon.png",
-    after: "./assets/flagship/s11_forest_ots.png",
-    leftPill: "月夜建置 · ELS Establish",
-    rightPill: "密林对峙 · OTS Dialogue",
+    before: "./assets/flagship/v5_s27_crystal_coffin.png",
+    after: "./assets/flagship/v5_s35_dawn_wedding.png",
+    leftPill: "月夜水晶棺 · Crystal Summit",
+    rightPill: "破晓婚礼 · Dawn Triumph",
   },
 ];
 

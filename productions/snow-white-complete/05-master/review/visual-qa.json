@@ -1,0 +1,1324 @@
+{
+  "project": "snow-white-complete",
+  "visualQa": {
+    "ok": true,
+    "warnings": 3,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "actor_outside_safe_margin",
+        "shot": "S18",
+        "layer": "S18_dwarf_blue",
+        "message": "Actor 'S18_dwarf_blue' center X (32px) is outside 4%–96% action-safe margin."
+      },
+      {
+        "severity": "warning",
+        "code": "actor_outside_safe_margin",
+        "shot": "S29",
+        "layer": "S29_dwarf_blue",
+        "message": "Actor 'S29_dwarf_blue' center X (6px) is outside 4%–96% action-safe margin."
+      },
+      {
+        "severity": "warning",
+        "code": "actor_outside_safe_margin",
+        "shot": "S35",
+        "layer": "S35_dwarf_blue",
+        "message": "Actor 'S35_dwarf_blue' center X (32px) is outside 4%–96% action-safe margin."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S00_TITLE",
+      "start": 0,
+      "duration": 3,
+      "label": "S00_TITLE",
+      "stage": "-",
+      "variant": "-",
+      "shot_size": "-",
+      "movement": "static",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 0.2,
+          "relPath": "frames/S00_TITLE_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 1.5,
+          "relPath": "frames/S00_TITLE_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 2.82,
+          "relPath": "frames/S00_TITLE_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "start": 3,
+      "duration": 12.57,
+      "label": "Silent Establish: 严冬雪岭王宫",
+      "stage": "winter_kingdom",
+      "variant": "default_twilight",
+      "shot_size": "ELS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "fade",
+      "warmth": 0,
+      "vignette": 0.18,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 3.2,
+          "relPath": "frames/S01_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 9.29,
+          "relPath": "frames/S01_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 15.39,
+          "relPath": "frames/S01_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "start": 15.57,
+      "duration": 10.46,
+      "label": "Vision Reveal: snow_white",
+      "stage": "winter_kingdom",
+      "variant": "golden_vision",
+      "shot_size": "MS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.14,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 15.77,
+          "relPath": "frames/S02_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 20.8,
+          "relPath": "frames/S02_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 25.85,
+          "relPath": "frames/S02_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "start": 26.03,
+      "duration": 7.93,
+      "label": "Silent Establish: 哥特魔镜大殿",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "shot_size": "ELS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "fade",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 26.23,
+          "relPath": "frames/S03_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 30,
+          "relPath": "frames/S03_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 33.78,
+          "relPath": "frames/S03_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "start": 33.96,
+      "duration": 2.4,
+      "label": "Silent Entrance: queen",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "shot_size": "WS",
+      "movement": "track",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 34.16,
+          "relPath": "frames/S04_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 35.16,
+          "relPath": "frames/S04_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 36.18,
+          "relPath": "frames/S04_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "start": 36.36,
+      "duration": 5.29,
+      "label": "Two-Shot: queen Confronts",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "shot_size": "TWO_SHOT",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 36.56,
+          "relPath": "frames/S05_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 39.01,
+          "relPath": "frames/S05_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 41.47,
+          "relPath": "frames/S05_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "start": 41.65,
+      "duration": 2.2,
+      "label": "Silent Insert: Oracle Awakens",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "shot_size": "INSERT",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.28,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 41.85,
+          "relPath": "frames/S06_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 42.75,
+          "relPath": "frames/S06_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 43.67,
+          "relPath": "frames/S06_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "start": 43.85,
+      "duration": 5.69,
+      "label": "OTS: mirror Speaks",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.28,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 44.05,
+          "relPath": "frames/S07_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 46.7,
+          "relPath": "frames/S07_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 49.36,
+          "relPath": "frames/S07_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "start": 49.54,
+      "duration": 4.81,
+      "label": "Vision Reveal: snow_white",
+      "stage": "mirror_hall",
+      "variant": "golden_vision",
+      "shot_size": "MS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.18,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 49.74,
+          "relPath": "frames/S08_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 51.95,
+          "relPath": "frames/S08_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 54.17,
+          "relPath": "frames/S08_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "start": 54.35,
+      "duration": 7.68,
+      "label": "OTS: huntsman Speaks",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.4,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 54.55,
+          "relPath": "frames/S09_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 58.19,
+          "relPath": "frames/S09_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 61.85,
+          "relPath": "frames/S09_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "start": 62.03,
+      "duration": 2.2,
+      "label": "Silent Climax CU: queen Wrath",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "shot_size": "CU",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.4,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 62.23,
+          "relPath": "frames/S10_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 63.13,
+          "relPath": "frames/S10_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 64.05,
+          "relPath": "frames/S10_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "start": 64.23,
+      "duration": 6.62,
+      "label": "Silent Establish: 月夜幽暗松林",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "shot_size": "ELS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "iris_circle",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 64.43,
+          "relPath": "frames/S11_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 67.54,
+          "relPath": "frames/S11_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 70.67,
+          "relPath": "frames/S11_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "start": 70.85,
+      "duration": 2.4,
+      "label": "Silent Entrance: snow_white",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "shot_size": "WS",
+      "movement": "track",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 71.05,
+          "relPath": "frames/S12_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 72.05,
+          "relPath": "frames/S12_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 73.07,
+          "relPath": "frames/S12_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "start": 73.25,
+      "duration": 6.13,
+      "label": "OTS: huntsman Speaks",
+      "stage": "moonlit_forest",
+      "variant": "icy_tension",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.36,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 73.45,
+          "relPath": "frames/S13_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 76.31,
+          "relPath": "frames/S13_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 79.2,
+          "relPath": "frames/S13_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "start": 79.38,
+      "duration": 5.98,
+      "label": "Two-Shot: huntsman Speaks",
+      "stage": "moonlit_forest",
+      "variant": "emerald_oracle",
+      "shot_size": "TWO_SHOT",
+      "movement": "pull_out",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.3,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 79.58,
+          "relPath": "frames/S14_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 82.37,
+          "relPath": "frames/S14_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 85.18,
+          "relPath": "frames/S14_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "start": 85.36,
+      "duration": 10.23,
+      "label": "Silent Exit: snow_white",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "shot_size": "WS",
+      "movement": "pull_out",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 85.56,
+          "relPath": "frames/S15_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 90.47,
+          "relPath": "frames/S15_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 95.41,
+          "relPath": "frames/S15_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "start": 95.59,
+      "duration": 7.78,
+      "label": "Silent Establish: 七矮人暖光木屋",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "shot_size": "ELS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "fade",
+      "warmth": 0,
+      "vignette": 0.22,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 95.79,
+          "relPath": "frames/S16_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 99.48,
+          "relPath": "frames/S16_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 103.19,
+          "relPath": "frames/S16_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "start": 103.37,
+      "duration": 2.4,
+      "label": "Silent Entrance: snow_white",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "shot_size": "WS",
+      "movement": "track",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.16,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 103.57,
+          "relPath": "frames/S17_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 104.57,
+          "relPath": "frames/S17_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 105.59,
+          "relPath": "frames/S17_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "start": 105.77,
+      "duration": 5.81,
+      "label": "OTS: dwarf Speaks",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.16,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 105.97,
+          "relPath": "frames/S18_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 108.67,
+          "relPath": "frames/S18_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 111.4,
+          "relPath": "frames/S18_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "start": 111.58,
+      "duration": 8.87,
+      "label": "Two-Shot: dwarf Speaks",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "shot_size": "TWO_SHOT",
+      "movement": "pull_out",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.16,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 111.78,
+          "relPath": "frames/S19_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 116.02,
+          "relPath": "frames/S19_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 120.27,
+          "relPath": "frames/S19_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "start": 120.45,
+      "duration": 7.15,
+      "label": "Vision Reveal: snow_white",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "shot_size": "MCU",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.16,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 120.65,
+          "relPath": "frames/S20_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 124.03,
+          "relPath": "frames/S20_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 127.42,
+          "relPath": "frames/S20_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "start": 127.6,
+      "duration": 6.95,
+      "label": "OTS: mirror Speaks",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "fade",
+      "warmth": 0,
+      "vignette": 0.28,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 127.8,
+          "relPath": "frames/S21_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 131.07,
+          "relPath": "frames/S21_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 134.37,
+          "relPath": "frames/S21_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "start": 134.55,
+      "duration": 7.93,
+      "label": "Reaction MCU: queen Shock",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "shot_size": "MCU",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.4,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 134.75,
+          "relPath": "frames/S22_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 138.52,
+          "relPath": "frames/S22_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 142.3,
+          "relPath": "frames/S22_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "start": 142.48,
+      "duration": 6.8,
+      "label": "Silent Entrance: peddler",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "shot_size": "WS",
+      "movement": "track",
+      "audio_cut": "straight",
+      "cut_in": "fade",
+      "warmth": 0,
+      "vignette": 0.22,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 142.68,
+          "relPath": "frames/S23_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 145.88,
+          "relPath": "frames/S23_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 149.1,
+          "relPath": "frames/S23_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "start": 149.28,
+      "duration": 8.88,
+      "label": "OTS: peddler Speaks",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.22,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 149.48,
+          "relPath": "frames/S24_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 153.72,
+          "relPath": "frames/S24_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 157.98,
+          "relPath": "frames/S24_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S25",
+      "start": 158.16,
+      "duration": 4.56,
+      "label": "Two-Shot: peddler Speaks",
+      "stage": "warm_cottage",
+      "variant": "crimson_wrath",
+      "shot_size": "TWO_SHOT",
+      "movement": "pull_out",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.36,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 158.36,
+          "relPath": "frames/S25_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 160.44,
+          "relPath": "frames/S25_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 162.54,
+          "relPath": "frames/S25_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S26",
+      "start": 162.72,
+      "duration": 6.59,
+      "label": "Reaction MCU: snow_white Shock",
+      "stage": "warm_cottage",
+      "variant": "crimson_wrath",
+      "shot_size": "MCU",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.36,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 162.92,
+          "relPath": "frames/S26_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 166.01,
+          "relPath": "frames/S26_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 169.13,
+          "relPath": "frames/S26_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "start": 169.31,
+      "duration": 11.63,
+      "label": "Silent Establish: 月夜水晶棺雪峰",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "shot_size": "ELS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "iris_circle",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 169.51,
+          "relPath": "frames/S27_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 175.13,
+          "relPath": "frames/S27_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 180.76,
+          "relPath": "frames/S27_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S28",
+      "start": 180.94,
+      "duration": 9.33,
+      "label": "Silent Entrance: prince",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "shot_size": "WS",
+      "movement": "track",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 181.14,
+          "relPath": "frames/S28_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 185.6,
+          "relPath": "frames/S28_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 190.09,
+          "relPath": "frames/S28_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "start": 190.27,
+      "duration": 6.29,
+      "label": "OTS: dwarf Speaks",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 190.47,
+          "relPath": "frames/S29_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 193.42,
+          "relPath": "frames/S29_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 196.38,
+          "relPath": "frames/S29_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "start": 196.56,
+      "duration": 6.31,
+      "label": "Two-Shot: dwarf Speaks",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "shot_size": "TWO_SHOT",
+      "movement": "pull_out",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.24,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 196.76,
+          "relPath": "frames/S30_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 199.72,
+          "relPath": "frames/S30_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 202.69,
+          "relPath": "frames/S30_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S31",
+      "start": 202.87,
+      "duration": 9.55,
+      "label": "Vision Reveal: snow_white",
+      "stage": "crystal_summit_open",
+      "variant": "golden_vision",
+      "shot_size": "MS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "flash_cut",
+      "warmth": 0,
+      "vignette": 0.14,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 203.07,
+          "relPath": "frames/S31_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 207.65,
+          "relPath": "frames/S31_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 212.24,
+          "relPath": "frames/S31_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S32",
+      "start": 212.42,
+      "duration": 6.41,
+      "label": "OTS: prince Speaks",
+      "stage": "crystal_summit_open",
+      "variant": "golden_vision",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.14,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 212.62,
+          "relPath": "frames/S32_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 215.63,
+          "relPath": "frames/S32_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 218.65,
+          "relPath": "frames/S32_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S33",
+      "start": 218.83,
+      "duration": 10.67,
+      "label": "Two-Shot: mirror Speaks",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "shot_size": "TWO_SHOT",
+      "movement": "pull_out",
+      "audio_cut": "straight",
+      "cut_in": "fade",
+      "warmth": 0,
+      "vignette": 0.4,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 219.03,
+          "relPath": "frames/S33_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 224.17,
+          "relPath": "frames/S33_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 229.32,
+          "relPath": "frames/S33_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S34",
+      "start": 229.5,
+      "duration": 5.81,
+      "label": "Silent Establish: 破晓圣殿露台",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "shot_size": "ELS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "iris_circle",
+      "warmth": 0,
+      "vignette": 0.14,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 229.7,
+          "relPath": "frames/S34_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 232.41,
+          "relPath": "frames/S34_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 235.13,
+          "relPath": "frames/S34_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S35",
+      "start": 235.31,
+      "duration": 6.11,
+      "label": "OTS: prince Speaks",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "shot_size": "OTS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0.14,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 235.51,
+          "relPath": "frames/S35_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 238.37,
+          "relPath": "frames/S35_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 241.24,
+          "relPath": "frames/S35_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S36",
+      "start": 241.42,
+      "duration": 3.4,
+      "label": "Vision Reveal: snow_white",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "shot_size": "MS",
+      "movement": "push_in",
+      "audio_cut": "straight",
+      "cut_in": "dissolve",
+      "warmth": 0,
+      "vignette": 0.14,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 241.62,
+          "relPath": "frames/S36_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 243.12,
+          "relPath": "frames/S36_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 244.64,
+          "relPath": "frames/S36_out.png",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "S99_END",
+      "start": 244.82,
+      "duration": 3,
+      "label": "S99_END",
+      "stage": "-",
+      "variant": "-",
+      "shot_size": "-",
+      "movement": "static",
+      "audio_cut": "straight",
+      "cut_in": "hard",
+      "warmth": 0,
+      "vignette": 0,
+      "frames": [
+        {
+          "tag": "IN",
+          "time": 245.02,
+          "relPath": "frames/S99_END_in.png",
+          "ok": true
+        },
+        {
+          "tag": "MID",
+          "time": 246.32,
+          "relPath": "frames/S99_END_mid.png",
+          "ok": true
+        },
+        {
+          "tag": "OUT",
+          "time": 247.64,
+          "relPath": "frames/S99_END_out.png",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

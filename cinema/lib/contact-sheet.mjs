@@ -49,7 +49,7 @@ export function runVisualQa({ scene, shoot }) {
     const shootShot = shootById.get(shot.id);
 
     for (const layer of shot.layers || []) {
-      if (!layer.symbol_instance) continue;
+      if (!layer.symbol_instance || String(layer.symbol_instance.symbol || "").startsWith("stgsym_")) continue;
       const worldPos = samplePos(layer.transform?.position, 0.5);
       const scaleY = Math.abs(layer.transform?.scale?.[1] ?? 1.0);
       const eyeWorldY = worldPos[1] - 220 * scaleY;

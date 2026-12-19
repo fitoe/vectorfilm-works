@@ -1,0 +1,463 @@
+{
+  "schema": "vf-cinema.mix-plan/v1",
+  "loudness_target_lufs": -14,
+  "true_peak_db": -1.5,
+  "total_duration": 247.82,
+  "buses": {
+    "voice": {
+      "priority": 1,
+      "gain": 1
+    },
+    "sfx": {
+      "priority": 2,
+      "gain": 0.92
+    },
+    "bgm": {
+      "priority": 3,
+      "gain": 1,
+      "sidechain_from": "voice"
+    }
+  },
+  "tracks": [
+    {
+      "id": "bgm_main",
+      "bus": "bgm",
+      "source": "../04-audio/bgm_score.mp3",
+      "start": 0,
+      "duration": 241.06,
+      "base_volume": 0.26,
+      "duck_volume": 0.1,
+      "pan": 0,
+      "duck_envelope": [
+        [
+          0,
+          0.26
+        ],
+        [
+          2.98,
+          0.26
+        ],
+        [
+          3.18,
+          0.1
+        ],
+        [
+          33.49,
+          0.1
+        ],
+        [
+          33.94,
+          0.26
+        ],
+        [
+          36.34,
+          0.26
+        ],
+        [
+          36.54,
+          0.1
+        ],
+        [
+          41.18,
+          0.1
+        ],
+        [
+          41.63,
+          0.26
+        ],
+        [
+          43.83,
+          0.26
+        ],
+        [
+          44.03,
+          0.1
+        ],
+        [
+          53.88,
+          0.1
+        ],
+        [
+          54.33,
+          0.1
+        ],
+        [
+          54.53,
+          0.1
+        ],
+        [
+          61.56,
+          0.1
+        ],
+        [
+          62.01,
+          0.26
+        ],
+        [
+          64.21,
+          0.26
+        ],
+        [
+          64.41,
+          0.1
+        ],
+        [
+          70.38,
+          0.1
+        ],
+        [
+          70.83,
+          0.26
+        ],
+        [
+          73.23,
+          0.26
+        ],
+        [
+          73.43,
+          0.1
+        ],
+        [
+          102.9,
+          0.1
+        ],
+        [
+          103.35,
+          0.26
+        ],
+        [
+          105.75,
+          0.26
+        ],
+        [
+          105.95,
+          0.1
+        ],
+        [
+          196.09,
+          0.1
+        ],
+        [
+          196.54,
+          0.1
+        ],
+        [
+          196.74,
+          0.1
+        ],
+        [
+          240.95,
+          0.1
+        ],
+        [
+          241.4,
+          0.26
+        ],
+        [
+          247.82,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "vo_b01_winter_wish",
+      "bus": "voice",
+      "speaker": "mother",
+      "source": "../04-audio/vo_01_b01_winter_wish.mp3",
+      "start": 3.18,
+      "duration": 11.92,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b02_sw_grows",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_02_b02_sw_grows.mp3",
+      "start": 15.75,
+      "duration": 9.81,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b03_hall_est",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_03_b03_hall_est.mp3",
+      "start": 26.21,
+      "duration": 7.28,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b05_queen_ask",
+      "bus": "voice",
+      "speaker": "queen",
+      "source": "../04-audio/vo_04_b05_queen_ask.mp3",
+      "start": 36.54,
+      "duration": 4.64,
+      "volume": 1,
+      "pan": -0.4
+    },
+    {
+      "id": "vo_b07_mirror_verdict",
+      "bus": "voice",
+      "speaker": "mirror",
+      "source": "../04-audio/vo_05_b07_mirror_verdict.mp3",
+      "start": 44.03,
+      "duration": 5.04,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b08_sw_vision",
+      "bus": "voice",
+      "speaker": "mirror",
+      "source": "../04-audio/vo_06_b08_sw_vision.mp3",
+      "start": 49.72,
+      "duration": 4.16,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b09_queen_order",
+      "bus": "voice",
+      "speaker": "queen",
+      "source": "../04-audio/vo_07_b09_queen_order.mp3",
+      "start": 54.53,
+      "duration": 7.03,
+      "volume": 1,
+      "pan": -0.4
+    },
+    {
+      "id": "vo_b11_forest_est",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_08_b11_forest_est.mp3",
+      "start": 64.41,
+      "duration": 5.97,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b13_sw_plead",
+      "bus": "voice",
+      "speaker": "snow_white",
+      "source": "../04-audio/vo_09_b13_sw_plead.mp3",
+      "start": 73.43,
+      "duration": 5.48,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b14_huntsman_mercy",
+      "bus": "voice",
+      "speaker": "huntsman",
+      "source": "../04-audio/vo_10_b14_huntsman_mercy.mp3",
+      "start": 79.56,
+      "duration": 5.33,
+      "volume": 1,
+      "pan": 0.211
+    },
+    {
+      "id": "vo_b15_sw_escape",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_11_b15_sw_escape.mp3",
+      "start": 85.54,
+      "duration": 9.58,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b16_cottage_est",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_12_b16_cottage_est.mp3",
+      "start": 95.77,
+      "duration": 7.13,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b18_sw_shelter",
+      "bus": "voice",
+      "speaker": "snow_white",
+      "source": "../04-audio/vo_13_b18_sw_shelter.mp3",
+      "start": 105.95,
+      "duration": 5.16,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b19_dwarf_welcome",
+      "bus": "voice",
+      "speaker": "dwarf",
+      "source": "../04-audio/vo_14_b19_dwarf_welcome.mp3",
+      "start": 111.76,
+      "duration": 8.22,
+      "volume": 1,
+      "pan": 0.168
+    },
+    {
+      "id": "vo_b20_cottage_warmth",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_15_b20_cottage_warmth.mp3",
+      "start": 120.63,
+      "duration": 6.5,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b21_mirror_betray",
+      "bus": "voice",
+      "speaker": "mirror",
+      "source": "../04-audio/vo_16_b21_mirror_betray.mp3",
+      "start": 127.78,
+      "duration": 6.3,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b22_queen_apple",
+      "bus": "voice",
+      "speaker": "queen",
+      "source": "../04-audio/vo_17_b22_queen_apple.mp3",
+      "start": 134.73,
+      "duration": 7.28,
+      "volume": 1,
+      "pan": -0.4
+    },
+    {
+      "id": "vo_b23_peddler_arrive",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_18_b23_peddler_arrive.mp3",
+      "start": 142.66,
+      "duration": 6.15,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b24_peddler_tempt",
+      "bus": "voice",
+      "speaker": "peddler",
+      "source": "../04-audio/vo_19_b24_peddler_tempt.mp3",
+      "start": 149.46,
+      "duration": 8.23,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b25_sw_bite",
+      "bus": "voice",
+      "speaker": "snow_white",
+      "source": "../04-audio/vo_20_b25_sw_bite.mp3",
+      "start": 158.34,
+      "duration": 3.91,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b26_sw_collapse",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_21_b26_sw_collapse.mp3",
+      "start": 162.9,
+      "duration": 5.94,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b27_coffin_est",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_22_b27_coffin_est.mp3",
+      "start": 169.49,
+      "duration": 10.98,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b28_prince_enter",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_23_b28_prince_enter.mp3",
+      "start": 181.12,
+      "duration": 8.68,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b29_prince_plead",
+      "bus": "voice",
+      "speaker": "prince",
+      "source": "../04-audio/vo_24_b29_prince_plead.mp3",
+      "start": 190.45,
+      "duration": 5.64,
+      "volume": 1,
+      "pan": -0.365
+    },
+    {
+      "id": "vo_b30_dwarf_consent",
+      "bus": "voice",
+      "speaker": "dwarf",
+      "source": "../04-audio/vo_25_b30_dwarf_consent.mp3",
+      "start": 196.74,
+      "duration": 5.66,
+      "volume": 1,
+      "pan": 0.168
+    },
+    {
+      "id": "vo_b31_awaken_miracle",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_26_b31_awaken_miracle.mp3",
+      "start": 203.05,
+      "duration": 8.9,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b32_prince_proposal",
+      "bus": "voice",
+      "speaker": "prince",
+      "source": "../04-audio/vo_27_b32_prince_proposal.mp3",
+      "start": 212.6,
+      "duration": 5.76,
+      "volume": 1,
+      "pan": -0.365
+    },
+    {
+      "id": "vo_b33_queen_defeat",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_28_b33_queen_defeat.mp3",
+      "start": 219.01,
+      "duration": 10.02,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b34_cathedral_est",
+      "bus": "voice",
+      "speaker": "narrator",
+      "source": "../04-audio/vo_29_b34_cathedral_est.mp3",
+      "start": 229.68,
+      "duration": 5.16,
+      "volume": 1,
+      "pan": 0
+    },
+    {
+      "id": "vo_b35_sw_vow",
+      "bus": "voice",
+      "speaker": "snow_white",
+      "source": "../04-audio/vo_30_b35_sw_vow.mp3",
+      "start": 235.49,
+      "duration": 5.46,
+      "volume": 1,
+      "pan": 0
+    }
+  ]
+}

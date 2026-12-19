@@ -1,0 +1,183 @@
+{
+  "schema": "vf-cinema.colorscript/v1",
+  "project": "snow-white-complete",
+  "default_look": "twilight_intrigue",
+  "looks": {
+    "twilight_intrigue": {
+      "label": "Royal Violet & Moonlit Twilight",
+      "mood": "gothic_fairytale_drama",
+      "tokens": {
+        "key_light": [
+          255,
+          214,
+          128,
+          255
+        ],
+        "fill_light": [
+          76,
+          52,
+          118,
+          255
+        ],
+        "rim_light": [
+          112,
+          248,
+          224,
+          255
+        ],
+        "atmosphere": [
+          34,
+          18,
+          62,
+          255
+        ],
+        "accent": [
+          224,
+          178,
+          76,
+          255
+        ]
+      },
+      "post_process": {
+        "vignette": 0.24,
+        "bloom_threshold": 0.8,
+        "bloom_intensity": 0.3
+      }
+    },
+    "emerald_oracle": {
+      "label": "Emerald Oracle & Forest Mist",
+      "mood": "eerie_suspense",
+      "tokens": {
+        "key_light": [
+          128,
+          255,
+          228,
+          255
+        ],
+        "rim_light": [
+          68,
+          224,
+          198,
+          255
+        ]
+      },
+      "post_process": {
+        "vignette": 0.28,
+        "bloom_threshold": 0.76,
+        "bloom_intensity": 0.36
+      }
+    },
+    "golden_vision": {
+      "label": "Golden Fairytale Vision",
+      "mood": "radiant_reveal",
+      "tokens": {
+        "key_light": [
+          255,
+          232,
+          156,
+          255
+        ],
+        "rim_light": [
+          255,
+          206,
+          118,
+          255
+        ]
+      },
+      "post_process": {
+        "vignette": 0.16,
+        "warmth": 0.12,
+        "bloom_threshold": 0.75,
+        "bloom_intensity": 0.34
+      }
+    },
+    "crimson_wrath": {
+      "label": "Crimson Wrath & Danger",
+      "mood": "crimson_wrath",
+      "tokens": {
+        "key_light": [
+          255,
+          118,
+          96,
+          255
+        ],
+        "rim_light": [
+          232,
+          42,
+          68,
+          255
+        ]
+      },
+      "post_process": {
+        "vignette": 0.4,
+        "bloom_threshold": 0.74,
+        "bloom_intensity": 0.38
+      }
+    }
+  },
+  "shot_overrides": {
+    "S02": {
+      "look": "golden_vision"
+    },
+    "S06": {
+      "look": "emerald_oracle"
+    },
+    "S07": {
+      "look": "emerald_oracle"
+    },
+    "S08": {
+      "look": "golden_vision"
+    },
+    "S09": {
+      "look": "crimson_wrath"
+    },
+    "S10": {
+      "look": "crimson_wrath"
+    },
+    "S14": {
+      "look": "emerald_oracle"
+    },
+    "S17": {
+      "look": "golden_vision"
+    },
+    "S18": {
+      "look": "golden_vision"
+    },
+    "S19": {
+      "look": "golden_vision"
+    },
+    "S20": {
+      "look": "golden_vision"
+    },
+    "S21": {
+      "look": "emerald_oracle"
+    },
+    "S22": {
+      "look": "crimson_wrath"
+    },
+    "S25": {
+      "look": "crimson_wrath"
+    },
+    "S26": {
+      "look": "crimson_wrath"
+    },
+    "S31": {
+      "look": "golden_vision"
+    },
+    "S32": {
+      "look": "golden_vision"
+    },
+    "S33": {
+      "look": "crimson_wrath"
+    },
+    "S34": {
+      "look": "golden_vision"
+    },
+    "S35": {
+      "look": "golden_vision"
+    },
+    "S36": {
+      "look": "golden_vision"
+    }
+  }
+}

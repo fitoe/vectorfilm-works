@@ -10,16 +10,41 @@
  */
 import fs from "node:fs";
 
-function resolvePerformance(actorId, beat, isSpeaking) {
+function resolvePerformance(actorId, beat, isSpeaking, isMoving = false) {
   const role = beat.dramatic_role;
-  const mood = beat.mood || "";
+  const mood = String(beat.mood || "").toLowerCase();
 
   if (actorId === "mirror") {
     return { clip: "mirror_oracle", expr: "neutral", hold: "on_1s" };
   }
-  if (role === "entrance") {
+  // Mood-aware overrides (prevents sad queen when ordering murder, or shocked princess during polite lure!)
+  if (mood.includes("collapse") && actorId === "snow_white") {
+    return { clip: "collapse_fall", expr: "sorrow", hold: "on_1s" };
+  }
+  if (actorId === "peddler") {
+    return { clip: isMoving ? "enter_stride" : "plead_confess", expr: "gentle", hold: "on_1s" };
+  }
+  if (actorId === "queen" && (mood.includes("jealous") || mood.includes("wrath") || mood.includes("fury") || mood.includes("crimson"))) {
     return {
-      clip: "enter_stride",
+      clip: role === "wrath_climax" ? "queen_fury" : "queen_interrogate",
+      expr: "furious",
+      hold: role === "wrath_climax" ? "on_2s" : "on_1s",
+    };
+  }
+  if (actorId.startsWith("dwarf")) {
+    const isGrief = mood.includes("vigil") || mood.includes("grief") || mood.includes("sorrow") || mood.includes("bittersweet");
+    return {
+      clip: isGrief ? "idle_breathe" : "dwarf_welcome",
+      expr: isGrief ? "sorrow" : "gentle",
+      hold: "on_1s",
+    };
+  }
+  if (role === "entrance") {
+    if (!isMoving && actorId === "huntsman") {
+      return { clip: "huntsman_mercy", expr: "sorrow", hold: "on_1s" };
+    }
+    return {
+      clip: isMoving ? "enter_stride" : "idle_breathe",
       expr: actorId === "queen" ? "proud" : actorId === "huntsman" ? "sorrow" : "gentle",
       hold: "on_1s",
     };
@@ -34,19 +59,53 @@ function resolvePerformance(actorId, beat, isSpeaking) {
     return { clip: "queen_interrogate", expr: "proud", hold: "on_1s" };
   }
   if (role === "confession") {
+    if (actorId === "huntsman") {
+      return { clip: "huntsman_mercy", expr: "sorrow", hold: "on_1s" };
+    }
+    if (actorId === "prince") {
+      return {
+        clip: mood.includes("sorrow") || mood.includes("grief") ? "plead_confess" : "sw_graceful_turn",
+        expr: mood.includes("sorrow") || mood.includes("grief") ? "sorrow" : "gentle",
+        hold: "on_1s",
+      };
+    }
+    if (actorId === "snow_white") {
+      if (mood.includes("sorrow") || mood.includes("tragedy") || mood.includes("plea")) {
+        return { clip: "plead_confess", expr: "sorrow", hold: "on_1s" };
+      }
+      return { clip: "sw_graceful_turn", expr: "gentle", hold: "on_1s" };
+    }
     return isSpeaking
       ? { clip: "plead_confess", expr: "sorrow", hold: "on_1s" }
-      : { clip: "idle_breathe", expr: "shocked", hold: "on_1s" };
+      : { clip: "idle_breathe", expr: "neutral", hold: "on_1s" };
   }
   if (role === "verdict") {
+    if (actorId === "huntsman") {
+      return { clip: "huntsman_mercy", expr: "sorrow", hold: "on_1s" };
+    }
+    if (actorId === "snow_white") {
+      if (mood.includes("deceptive") || mood.includes("lure")) {
+        return { clip: "idle_breathe", expr: "neutral", hold: "on_1s" };
+      }
+      if (mood.includes("warm") || mood.includes("hope") || mood.includes("triumph") || beat.speaker === "dwarf" || beat.speaker === "prince") {
+        return { clip: "sw_graceful_turn", expr: "gentle", hold: "on_1s" };
+      }
+      return { clip: "idle_breathe", expr: "sorrow", hold: "on_1s" };
+    }
+    if (actorId === "prince") {
+      return { clip: "idle_breathe", expr: mood.includes("bittersweet") || mood.includes("sorrow") ? "sorrow" : "gentle", hold: "on_1s" };
+    }
     return isSpeaking
-      ? { clip: actorId === "huntsman" ? "plead_confess" : "queen_interrogate", expr: actorId === "huntsman" ? "sorrow" : "proud", hold: "on_1s" }
-      : { clip: "idle_breathe", expr: actorId === "queen" ? "proud" : "shocked", hold: "on_1s" };
+      ? { clip: "queen_interrogate", expr: "proud", hold: "on_1s" }
+      : { clip: "idle_breathe", expr: actorId === "queen" ? "proud" : "neutral", hold: "on_1s" };
   }
   if (role === "reveal") {
     return { clip: "sw_graceful_turn", expr: "gentle", hold: "on_1s" };
   }
   if (role === "reaction_shock") {
+    if (mood.includes("collapse")) {
+      return { clip: "collapse_fall", expr: "sorrow", hold: "on_1s" };
+    }
     return {
       clip: "recoil_shock",
       expr: actorId === "queen" ? "furious" : "shocked",
@@ -121,9 +180,14 @@ export async function runAnimationDepartment(ctx) {
 
     for (const block of shot.blocking || []) {
       const isSpeaking = primaryBeat.kind === "dialogue" && primaryBeat.speaker === block.actor;
-      const perf = resolvePerformance(block.actor, primaryBeat, isSpeaking);
+      const isMoving = Boolean(block.move_to_mark);
+      const perf = resolvePerformance(block.actor, primaryBeat, isSpeaking, isMoving);
       block.clip = perf.clip;
       block.expr = perf.expr;
+      if (primaryBeat.prop && block.actor === "queen") {
+        block.prop = primaryBeat.prop;
+        block.state_change = `equip_${primaryBeat.prop}`;
+      }
       block.rig_params = build25DHeadTurn(primaryBeat.dramatic_role, shot.duration);
       rig25DCount++;
       if (perf.hold && perf.hold !== "on_1s") {

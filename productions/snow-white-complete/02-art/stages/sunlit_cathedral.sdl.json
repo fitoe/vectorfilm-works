@@ -1,0 +1,173 @@
+{
+  "schema": "vf-cinema.sdl/v1",
+  "id": "sunlit_cathedral",
+  "name": "破晓圣殿露台",
+  "description": "4-plane sunlit_cathedral biome for snow-white-complete.",
+  "atmosphere": {
+    "sky_preset": "sunlit_cathedral",
+    "celestial": "sunrise",
+    "celestial_pos": [
+      640,
+      145
+    ],
+    "god_rays": true,
+    "weather": "gold_dust"
+  },
+  "floor": {
+    "kind": "marble_carpet",
+    "y": 556
+  },
+  "lighting_rig": {
+    "key_color": [
+      255,
+      236,
+      182,
+      255
+    ],
+    "rim_color": [
+      164,
+      212,
+      255,
+      255
+    ],
+    "ambient_intensity": 0.95
+  },
+  "set_pieces": [
+    {
+      "id": "mountains",
+      "type": "mountain_range",
+      "x": 640,
+      "y": 495,
+      "depth": "far_bg",
+      "scale": 1
+    },
+    {
+      "id": "castle",
+      "type": "distant_castle",
+      "x": 640,
+      "y": 430,
+      "depth": "mid_bg",
+      "scale": 0.85
+    },
+    {
+      "id": "pillar_l",
+      "type": "stone_pillar",
+      "x": 135,
+      "y": 360,
+      "depth": "mid_bg",
+      "scale": 1
+    },
+    {
+      "id": "pillar_r",
+      "type": "stone_pillar",
+      "x": 1145,
+      "y": 360,
+      "depth": "mid_bg",
+      "scale": 1
+    },
+    {
+      "id": "fg_frame",
+      "type": "fg_arch_frame",
+      "x": 640,
+      "y": 360,
+      "depth": "fg_occluder",
+      "scale": 1
+    }
+  ],
+  "marks": {
+    "entry_left": {
+      "pos": [
+        215,
+        594
+      ],
+      "z": 12,
+      "scale": 0.92,
+      "facing": "right"
+    },
+    "clearing_left": {
+      "pos": [
+        455,
+        594
+      ],
+      "z": 12,
+      "scale": 0.96,
+      "facing": "right"
+    },
+    "clearing_right": {
+      "pos": [
+        815,
+        594
+      ],
+      "z": 12,
+      "scale": 0.96,
+      "facing": "left"
+    },
+    "ensemble_l": {
+      "pos": [
+        285,
+        586
+      ],
+      "z": 10,
+      "scale": 0.86,
+      "facing": "right"
+    },
+    "ensemble_r": {
+      "pos": [
+        985,
+        586
+      ],
+      "z": 10,
+      "scale": 0.86,
+      "facing": "left"
+    },
+    "center_stage": {
+      "pos": [
+        640,
+        594
+      ],
+      "z": 12,
+      "scale": 0.96,
+      "facing": "right"
+    },
+    "exit_right": {
+      "pos": [
+        1085,
+        594
+      ],
+      "z": 12,
+      "scale": 0.92,
+      "facing": "right"
+    }
+  },
+  "props": {
+    "focal_center": {
+      "center": [
+        640,
+        340
+      ],
+      "size": [
+        360,
+        360
+      ],
+      "z": 0
+    }
+  },
+  "variants": {
+    "default_twilight": {
+      "description": "Radiant royal vista.",
+      "sky_preset": "sunlit_cathedral",
+      "vignette": 0.18
+    },
+    "golden_vision": {
+      "description": "Golden sunrise triumph.",
+      "sky_preset": "golden_dawn",
+      "tint": [
+        255,
+        224,
+        138,
+        28
+      ],
+      "vignette": 0.14
+    }
+  }
+}

@@ -1,0 +1,4232 @@
+{
+  "schema": "vf-cinema.shoot/v1",
+  "project": "snow-white-complete",
+  "beats_ref": "../01-story/beats.json",
+  "cast_pack": "../../../studio/assets/rig-v7/storybook-cast.mjs",
+  "colorscript_ref": "../02-art/colorscript.json",
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "music_grid": {
+    "bpm": 96,
+    "beats_per_bar": 4,
+    "snap_to_beat": true
+  },
+  "style_profile": {
+    "name": "VF-Studio Pipeline v3.0 (Rig v6 + SDL v2)",
+    "letterbox": true,
+    "subtitle_safe_margin": 44
+  },
+  "stages": {
+    "winter_kingdom": "../02-art/stages/winter_kingdom.sdl.json",
+    "mirror_hall": "../02-art/stages/mirror_hall.sdl.json",
+    "moonlit_forest": "../02-art/stages/moonlit_forest.sdl.json",
+    "warm_cottage": "../02-art/stages/warm_cottage.sdl.json",
+    "crystal_summit": "../02-art/stages/crystal_summit.sdl.json",
+    "crystal_summit_open": "../02-art/stages/crystal_summit_open.sdl.json",
+    "sunlit_cathedral": "../02-art/stages/sunlit_cathedral.sdl.json"
+  },
+  "cast": {
+    "queen": {
+      "symbol": "queen_v6",
+      "speaker": "queen",
+      "height": 315,
+      "eye_offset_y": -272
+    },
+    "peddler": {
+      "symbol": "peddler_v6",
+      "speaker": "queen",
+      "height": 290,
+      "eye_offset_y": -235
+    },
+    "mirror": {
+      "symbol": "mirror_spirit_v6",
+      "speaker": "mirror",
+      "height": 295,
+      "eye_offset_y": -255
+    },
+    "snow_white": {
+      "symbol": "princess_v6",
+      "speaker": "snow_white",
+      "height": 290,
+      "eye_offset_y": -252
+    },
+    "huntsman": {
+      "symbol": "huntsman_v6",
+      "speaker": "huntsman",
+      "height": 312,
+      "eye_offset_y": -270
+    },
+    "dwarf": {
+      "symbol": "dwarf_v6",
+      "speaker": "dwarf",
+      "height": 215,
+      "eye_offset_y": -155
+    },
+    "dwarf_blue": {
+      "symbol": "dwarf_blue_v6",
+      "speaker": "dwarf",
+      "height": 212,
+      "eye_offset_y": -152
+    },
+    "dwarf_gold": {
+      "symbol": "dwarf_gold_v6",
+      "speaker": "dwarf",
+      "height": 210,
+      "eye_offset_y": -150
+    },
+    "prince": {
+      "symbol": "prince_v6",
+      "speaker": "prince",
+      "height": 314,
+      "eye_offset_y": -272
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "scene_id": "sc01_winter_birth",
+      "label": "Silent Establish: 严冬雪岭王宫",
+      "stage": "winter_kingdom",
+      "variant": "default_twilight",
+      "duration": 12.57,
+      "purpose": "establish",
+      "beat_refs": [
+        "b01_winter_wish"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b01_winter_wish"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.75,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S02",
+      "scene_id": "sc01_winter_birth",
+      "label": "Vision Reveal: snow_white",
+      "stage": "winter_kingdom",
+      "variant": "golden_vision",
+      "duration": 10.46,
+      "purpose": "reveal",
+      "beat_refs": [
+        "b02_sw_grows"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b02_sw_grows"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MS",
+        "subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "center_stage",
+          "facing": "left",
+          "look_at": "clearing_left",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.38
+                ],
+                [
+                  3.38,
+                  0.32,
+                  "ease_in_out"
+                ],
+                [
+                  7.5,
+                  0.12,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  3.38,
+                  -0.12,
+                  "ease_in_out"
+                ],
+                [
+                  7.5,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "scene_id": "sc02_mirror_hall",
+      "label": "Silent Establish: 哥特魔镜大殿",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "duration": 7.93,
+      "purpose": "establish",
+      "beat_refs": [
+        "b03_hall_est"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b03_hall_est"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "mirror_face",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S04",
+      "scene_id": "sc02_mirror_hall",
+      "label": "Silent Entrance: queen",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "duration": 2.4,
+      "purpose": "tracking",
+      "beat_refs": [
+        "b04_queen_enter"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "queen",
+        "composition": "lead_room_auto",
+        "movement": {
+          "kind": "track",
+          "strength": 0.28,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "entry_left",
+          "move_to_mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "enter_stride",
+          "expr": "proud",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.08,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.08,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "scene_id": "sc02_mirror_hall",
+      "label": "Two-Shot: queen Confronts",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "duration": 5.29,
+      "purpose": "two_shot",
+      "beat_refs": [
+        "b05_queen_ask"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b05_queen_ask"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "TWO_SHOT",
+        "subject": "queen",
+        "secondary_subject": "mirror_face",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.16,
+          "easing": "ease_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "queen_interrogate",
+          "expr": "proud",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.15
+                ],
+                [
+                  1.98,
+                  0.42,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  0.25,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  -0.1
+                ],
+                [
+                  1.98,
+                  -0.22,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  -0.12,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "scene_id": "sc02_mirror_hall",
+      "label": "Silent Insert: Oracle Awakens",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "duration": 2.2,
+      "purpose": "insert",
+      "beat_refs": [
+        "b06_mirror_wake"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "INSERT",
+        "subject": "mirror_face",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.24,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "mirror",
+          "mark": "mirror_center",
+          "facing": "left",
+          "look_at": "queen_confront",
+          "clip": "mirror_oracle",
+          "expr": "neutral",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  0.99,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.99,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "scene_id": "sc02_mirror_hall",
+      "label": "OTS: mirror Speaks",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "duration": 5.69,
+      "purpose": "ots",
+      "beat_refs": [
+        "b07_mirror_verdict"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b07_mirror_verdict"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "mirror",
+        "secondary_subject": "queen",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror",
+          "clip": "idle_breathe",
+          "expr": "proud",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.16,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.16,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "mirror",
+          "mark": "mirror_center",
+          "facing": "left",
+          "look_at": "queen",
+          "clip": "mirror_oracle",
+          "expr": "neutral",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.16,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.16,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "scene_id": "sc02_mirror_hall",
+      "label": "Vision Reveal: snow_white",
+      "stage": "mirror_hall",
+      "variant": "golden_vision",
+      "duration": 4.81,
+      "purpose": "reveal",
+      "beat_refs": [
+        "b08_sw_vision"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b08_sw_vision"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MS",
+        "subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "vision_stage",
+          "facing": "left",
+          "look_at": "queen_confront",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.38
+                ],
+                [
+                  1.71,
+                  0.32,
+                  "ease_in_out"
+                ],
+                [
+                  3.8,
+                  0.12,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  1.71,
+                  -0.12,
+                  "ease_in_out"
+                ],
+                [
+                  3.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "scene_id": "sc02_mirror_hall",
+      "label": "OTS: huntsman Speaks",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "duration": 7.68,
+      "purpose": "ots",
+      "beat_refs": [
+        "b09_queen_order"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b09_queen_order"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "huntsman",
+        "secondary_subject": "queen",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "huntsman",
+          "clip": "queen_interrogate",
+          "expr": "furious",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.52,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.52,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "huntsman",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "queen",
+          "clip": "huntsman_mercy",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.52,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.52,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "scene_id": "sc02_mirror_hall",
+      "label": "Silent Climax CU: queen Wrath",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "duration": 2.2,
+      "purpose": "hold_beat",
+      "beat_refs": [
+        "b10_queen_wrath"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "CU",
+        "subject": "queen",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in"
+        },
+        "dutch_roll": -6,
+        "handheld_shake": {
+          "intensity": 2.2,
+          "freq": 9
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "queen_fury",
+          "expr": "furious",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.15
+                ],
+                [
+                  0.55,
+                  0.48,
+                  "ease_out"
+                ],
+                [
+                  2.2,
+                  0.35,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  -0.1
+                ],
+                [
+                  0.55,
+                  0.28,
+                  "ease_out"
+                ],
+                [
+                  2.2,
+                  0.2,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "hold": "on_2s"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "scene_id": "sc03_moonlit_forest",
+      "label": "Silent Establish: 月夜幽暗松林",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "duration": 6.62,
+      "purpose": "establish",
+      "beat_refs": [
+        "b11_forest_est"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b11_forest_est"
+      },
+      "edit": {
+        "cut_in": "iris_circle",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S12",
+      "scene_id": "sc03_moonlit_forest",
+      "label": "Silent Entrance: snow_white",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "duration": 2.4,
+      "purpose": "tracking",
+      "beat_refs": [
+        "b12_forest_enter"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "snow_white",
+        "composition": "lead_room_auto",
+        "movement": {
+          "kind": "track",
+          "strength": 0.28,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "entry_left",
+          "move_to_mark": "clearing_left",
+          "facing": "right",
+          "look_at": "huntsman",
+          "clip": "enter_stride",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.08,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.08,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "huntsman",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "huntsman_mercy",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.08,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.08,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "scene_id": "sc03_moonlit_forest",
+      "label": "OTS: huntsman Speaks",
+      "stage": "moonlit_forest",
+      "variant": "icy_tension",
+      "duration": 6.13,
+      "purpose": "ots",
+      "beat_refs": [
+        "b13_sw_plead"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b13_sw_plead"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "huntsman",
+        "secondary_subject": "snow_white",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "huntsman",
+          "clip": "plead_confess",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "huntsman",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "huntsman_mercy",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "scene_id": "sc03_moonlit_forest",
+      "label": "Two-Shot: huntsman Speaks",
+      "stage": "moonlit_forest",
+      "variant": "emerald_oracle",
+      "duration": 5.98,
+      "purpose": "two_shot",
+      "beat_refs": [
+        "b14_huntsman_mercy"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b14_huntsman_mercy"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "TWO_SHOT",
+        "subject": "huntsman",
+        "secondary_subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "pull_out",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "huntsman",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.25,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.25,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "huntsman",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "huntsman_mercy",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.25,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.25,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "scene_id": "sc03_moonlit_forest",
+      "label": "Silent Exit: snow_white",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "duration": 10.23,
+      "purpose": "action",
+      "beat_refs": [
+        "b15_sw_escape"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b15_sw_escape"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "pull_out",
+          "strength": 0.18,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "move_to_mark": "exit_right",
+          "facing": "right",
+          "clip": "run_flee",
+          "expr": "shocked",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  3.06,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  6.8,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3.06,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  6.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "scene_id": "sc04_warm_cottage",
+      "label": "Silent Establish: 七矮人暖光木屋",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "duration": 7.78,
+      "purpose": "establish",
+      "beat_refs": [
+        "b16_cottage_est"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b16_cottage_est"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S17",
+      "scene_id": "sc04_warm_cottage",
+      "label": "Silent Entrance: snow_white",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "duration": 2.4,
+      "purpose": "tracking",
+      "beat_refs": [
+        "b17_cottage_enter"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "snow_white",
+        "composition": "lead_room_auto",
+        "movement": {
+          "kind": "track",
+          "strength": 0.28,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "entry_left",
+          "move_to_mark": "clearing_left",
+          "facing": "right",
+          "look_at": "dwarf",
+          "clip": "enter_stride",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.08,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.08,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.08,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.08,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_blue",
+          "mark": "ensemble_l",
+          "facing": "right",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.08,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.08,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_gold",
+          "mark": "ensemble_r",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.08,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.08,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "scene_id": "sc04_warm_cottage",
+      "label": "OTS: dwarf Speaks",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "duration": 5.81,
+      "purpose": "ots",
+      "beat_refs": [
+        "b18_sw_shelter"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b18_sw_shelter"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "dwarf",
+        "secondary_subject": "snow_white",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "dwarf",
+          "clip": "plead_confess",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "dwarf",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_blue",
+          "mark": "ensemble_l",
+          "facing": "right",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_gold",
+          "mark": "ensemble_r",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "scene_id": "sc04_warm_cottage",
+      "label": "Two-Shot: dwarf Speaks",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "duration": 8.87,
+      "purpose": "two_shot",
+      "beat_refs": [
+        "b19_dwarf_welcome"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b19_dwarf_welcome"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "TWO_SHOT",
+        "subject": "dwarf",
+        "secondary_subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "pull_out",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "dwarf",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.52,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.52,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.52,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.52,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "dwarf_blue",
+          "mark": "ensemble_l",
+          "facing": "right",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.52,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.52,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_gold",
+          "mark": "ensemble_r",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.52,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.52,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "scene_id": "sc04_warm_cottage",
+      "label": "Vision Reveal: snow_white",
+      "stage": "warm_cottage",
+      "variant": "golden_vision",
+      "duration": 7.15,
+      "purpose": "reveal",
+      "beat_refs": [
+        "b20_cottage_warmth"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b20_cottage_warmth"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MCU",
+        "subject": "snow_white",
+        "composition": "rule_of_thirds_left",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "center_stage",
+          "facing": "right",
+          "look_at": "clearing_right",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.38
+                ],
+                [
+                  2.34,
+                  0.32,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0.12,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.34,
+                  -0.12,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "scene_id": "sc05_poison_plot",
+      "label": "OTS: mirror Speaks",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "duration": 6.95,
+      "purpose": "ots",
+      "beat_refs": [
+        "b21_mirror_betray"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b21_mirror_betray"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "mirror",
+        "secondary_subject": "queen",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror",
+          "clip": "idle_breathe",
+          "expr": "proud",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.34,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.34,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "mirror",
+          "mark": "mirror_center",
+          "facing": "left",
+          "look_at": "queen",
+          "clip": "mirror_oracle",
+          "expr": "neutral",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.34,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.34,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "scene_id": "sc05_poison_plot",
+      "label": "Reaction MCU: queen Shock",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "duration": 7.93,
+      "purpose": "reaction",
+      "beat_refs": [
+        "b22_queen_apple"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b22_queen_apple"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MCU",
+        "subject": "queen",
+        "composition": "rule_of_thirds_left",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.24,
+          "easing": "ease_out"
+        },
+        "dutch_roll": -3.2,
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "queen_interrogate",
+          "expr": "furious",
+          "prop": "poison_apple",
+          "state_change": "equip_poison_apple",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  0.45,
+                  -0.35,
+                  "ease_out"
+                ],
+                [
+                  5.4,
+                  0.15,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.45,
+                  -0.25,
+                  "ease_out"
+                ],
+                [
+                  5.4,
+                  -0.05,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "scene_id": "sc06_apple_tragedy",
+      "label": "Silent Entrance: peddler",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "duration": 6.8,
+      "purpose": "tracking",
+      "beat_refs": [
+        "b23_peddler_arrive"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b23_peddler_arrive"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "peddler",
+        "composition": "lead_room_auto",
+        "movement": {
+          "kind": "track",
+          "strength": 0.28,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "peddler",
+          "mark": "entry_left",
+          "move_to_mark": "clearing_left",
+          "facing": "right",
+          "look_at": "snow_white",
+          "clip": "enter_stride",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.34,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.34,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "snow_white",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "peddler",
+          "clip": "idle_breathe",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.34,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.34,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "scene_id": "sc06_apple_tragedy",
+      "label": "OTS: peddler Speaks",
+      "stage": "warm_cottage",
+      "variant": "default_twilight",
+      "duration": 8.88,
+      "purpose": "ots",
+      "beat_refs": [
+        "b24_peddler_tempt"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b24_peddler_tempt"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "peddler",
+        "secondary_subject": "snow_white",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "peddler",
+          "clip": "idle_breathe",
+          "expr": "neutral",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.52,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.52,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "peddler",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "plead_confess",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.52,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.52,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  5.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S25",
+      "scene_id": "sc06_apple_tragedy",
+      "label": "Two-Shot: peddler Speaks",
+      "stage": "warm_cottage",
+      "variant": "crimson_wrath",
+      "duration": 4.56,
+      "purpose": "two_shot",
+      "beat_refs": [
+        "b25_sw_bite"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b25_sw_bite"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "TWO_SHOT",
+        "subject": "peddler",
+        "secondary_subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "pull_out",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "peddler",
+          "clip": "plead_confess",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  1.98,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  1.98,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "peddler",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "plead_confess",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  1.98,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  1.98,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S26",
+      "scene_id": "sc06_apple_tragedy",
+      "label": "Reaction MCU: snow_white Shock",
+      "stage": "warm_cottage",
+      "variant": "crimson_wrath",
+      "duration": 6.59,
+      "purpose": "reaction",
+      "beat_refs": [
+        "b26_sw_collapse"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b26_sw_collapse"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MCU",
+        "subject": "snow_white",
+        "composition": "rule_of_thirds_left",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.24,
+          "easing": "ease_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "focal_center",
+          "clip": "collapse_fall",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  0.45,
+                  -0.35,
+                  "ease_out"
+                ],
+                [
+                  4.8,
+                  0.15,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.45,
+                  -0.25,
+                  "ease_out"
+                ],
+                [
+                  4.8,
+                  -0.05,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S27",
+      "scene_id": "sc07_crystal_vigil",
+      "label": "Silent Establish: 月夜水晶棺雪峰",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "duration": 11.63,
+      "purpose": "establish",
+      "beat_refs": [
+        "b27_coffin_est"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b27_coffin_est"
+      },
+      "edit": {
+        "cut_in": "iris_circle",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S28",
+      "scene_id": "sc07_crystal_vigil",
+      "label": "Silent Entrance: prince",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "duration": 9.33,
+      "purpose": "tracking",
+      "beat_refs": [
+        "b28_prince_enter"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b28_prince_enter"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "prince",
+        "composition": "lead_room_auto",
+        "movement": {
+          "kind": "track",
+          "strength": 0.28,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "prince",
+          "mark": "entry_left",
+          "move_to_mark": "clearing_left",
+          "facing": "right",
+          "look_at": "dwarf",
+          "clip": "enter_stride",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.79,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.79,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "prince",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.79,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.79,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_blue",
+          "mark": "ensemble_l",
+          "facing": "right",
+          "look_at": "prince",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.79,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.79,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_gold",
+          "mark": "ensemble_r",
+          "facing": "left",
+          "look_at": "prince",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.79,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.79,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  6.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S29",
+      "scene_id": "sc07_crystal_vigil",
+      "label": "OTS: dwarf Speaks",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "duration": 6.29,
+      "purpose": "ots",
+      "beat_refs": [
+        "b29_prince_plead"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b29_prince_plead"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "dwarf",
+        "secondary_subject": "prince",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "prince",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "dwarf",
+          "clip": "plead_confess",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.43,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.43,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "dwarf",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "prince",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.43,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.43,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_blue",
+          "mark": "ensemble_l",
+          "facing": "right",
+          "look_at": "prince",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.43,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.43,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_gold",
+          "mark": "ensemble_r",
+          "facing": "left",
+          "look_at": "prince",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.43,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.43,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.4,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S30",
+      "scene_id": "sc07_crystal_vigil",
+      "label": "Two-Shot: dwarf Speaks",
+      "stage": "crystal_summit",
+      "variant": "default_twilight",
+      "duration": 6.31,
+      "purpose": "two_shot",
+      "beat_refs": [
+        "b30_dwarf_consent"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b30_dwarf_consent"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "TWO_SHOT",
+        "subject": "dwarf",
+        "secondary_subject": "prince",
+        "composition": "center",
+        "movement": {
+          "kind": "pull_out",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "prince",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "dwarf",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.16,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.16,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "prince",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.16,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.16,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "dwarf_blue",
+          "mark": "ensemble_l",
+          "facing": "right",
+          "look_at": "prince",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.16,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.16,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_gold",
+          "mark": "ensemble_r",
+          "facing": "left",
+          "look_at": "prince",
+          "clip": "idle_breathe",
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.16,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.16,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S31",
+      "scene_id": "sc08_crystal_awakening",
+      "label": "Vision Reveal: snow_white",
+      "stage": "crystal_summit_open",
+      "variant": "golden_vision",
+      "duration": 9.55,
+      "purpose": "reveal",
+      "beat_refs": [
+        "b31_awaken_miracle"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b31_awaken_miracle"
+      },
+      "edit": {
+        "cut_in": "flash_cut",
+        "cut_duration": 0.4,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MS",
+        "subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "center_stage",
+          "facing": "left",
+          "look_at": "clearing_left",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.38
+                ],
+                [
+                  2.88,
+                  0.32,
+                  "ease_in_out"
+                ],
+                [
+                  6.4,
+                  0.12,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.88,
+                  -0.12,
+                  "ease_in_out"
+                ],
+                [
+                  6.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S32",
+      "scene_id": "sc08_crystal_awakening",
+      "label": "OTS: prince Speaks",
+      "stage": "crystal_summit_open",
+      "variant": "golden_vision",
+      "duration": 6.41,
+      "purpose": "ots",
+      "beat_refs": [
+        "b32_prince_proposal"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b32_prince_proposal"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "prince",
+        "secondary_subject": "snow_white",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "prince",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.25,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.25,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "prince",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.25,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.25,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S33",
+      "scene_id": "sc09_queen_defeat",
+      "label": "Two-Shot: mirror Speaks",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "duration": 10.67,
+      "purpose": "two_shot",
+      "beat_refs": [
+        "b33_queen_defeat"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b33_queen_defeat"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "TWO_SHOT",
+        "subject": "mirror",
+        "secondary_subject": "queen",
+        "composition": "center",
+        "movement": {
+          "kind": "pull_out",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror",
+          "clip": "queen_interrogate",
+          "expr": "furious",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  3.24,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  7.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3.24,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  7.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "mirror",
+          "mark": "mirror_center",
+          "facing": "left",
+          "look_at": "queen",
+          "clip": "mirror_oracle",
+          "expr": "neutral",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  3.24,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  7.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3.24,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  7.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S34",
+      "scene_id": "sc10_dawn_wedding",
+      "label": "Silent Establish: 破晓圣殿露台",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "duration": 5.81,
+      "purpose": "establish",
+      "beat_refs": [
+        "b34_cathedral_est"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b34_cathedral_est"
+      },
+      "edit": {
+        "cut_in": "iris_circle",
+        "cut_duration": 0.65,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S35",
+      "scene_id": "sc10_dawn_wedding",
+      "label": "OTS: prince Speaks",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "duration": 6.11,
+      "purpose": "ots",
+      "beat_refs": [
+        "b35_sw_vow"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b35_sw_vow"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "prince",
+        "secondary_subject": "snow_white",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "prince",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          },
+          "lip_sync": true
+        },
+        {
+          "actor": "prince",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_blue",
+          "mark": "ensemble_l",
+          "facing": "right",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "actor": "dwarf_gold",
+          "mark": "ensemble_r",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "dwarf_welcome",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.16,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.16,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  4.8,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S36",
+      "scene_id": "sc10_dawn_wedding",
+      "label": "Vision Reveal: snow_white",
+      "stage": "sunlit_cathedral",
+      "variant": "golden_vision",
+      "duration": 3.4,
+      "purpose": "reveal",
+      "beat_refs": [
+        "b36_finale_hold"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MS",
+        "subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "center_stage",
+          "facing": "left",
+          "look_at": "clearing_left",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.38
+                ],
+                [
+                  1.53,
+                  0.32,
+                  "ease_in_out"
+                ],
+                [
+                  3.4,
+                  0.12,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  1.53,
+                  -0.12,
+                  "ease_in_out"
+                ],
+                [
+                  3.4,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
