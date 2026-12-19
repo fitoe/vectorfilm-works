@@ -2,7 +2,7 @@
   "schema": "vf-cinema.manifest-lock/v1",
   "project": "snow-white-flagship",
   "shoot": "productions/snow-white-flagship/03-layout/shoot.json",
-  "generated_at": "2026-12-19T06:16:10.157Z",
+  "generated_at": "2026-12-19T06:33:27.266Z",
   "asset_count": 15,
   "assets": {
     "../01-story/beats.json": {

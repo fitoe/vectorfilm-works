@@ -95,6 +95,7 @@ function makePart(worldPos, id, bone, d, fill, z, opts = {}) {
     id,
     bone_bind: bone,
     ...(opts.slot ? { slot: opts.slot, slot_variant: opts.slot_variant } : {}),
+    ...(opts.rig_bind ? { rig_bind: opts.rig_bind } : {}),
     vector_shape: {
       d,
       ...(fill ? { fill } : {}),
@@ -128,38 +129,44 @@ function buildRigV6Face(worldPos, {
   rimColor = [255, 244, 212, 135],
 }) {
   const ink = { color: inkColor, width: 1.8, ink: false };
+  const rb = (tx, ty) => [
+    { param: "head_yaw", tx },
+    { param: "head_pitch", ty },
+  ];
   const P = (id, d, fill, z, opts = {}) => makePart(worldPos, `${prefix}_${id}`, "head", d, fill, z, opts);
   const L = [
     // Deep neck extending solidly into torso collar (zero neck gap on any character!)
     P("neck", "M -10,12 L 10,12 L 14,46 L -14,46 Z", linGrad(0, 12, 0, 46, skinBot, shade(skinBot, 0.86)), 12.0, { stroke: ink }),
     P("neck_shadow", "M -10,12 C -4,22 6,22 10,12 L 11,22 C 4,28 -4,28 -11,22 Z", solid([142, 86, 84, 82]), 12.05),
-    // Sculpted 3/4 oval face oriented toward +x facing direction
-    P("face", "M -25,-18 C -26,-43 24,-43 27,-16 C 28,8 19,25 4,27 C -14,26 -25,9 -25,-18 Z", linGrad(-20, -34, 20, 26, skinTop, skinBot), 12.2, { stroke: ink }),
+    // Sculpted 3/4 oval face oriented toward +x facing direction with 2.5D head_yaw/pitch rig_bind!
+    P("face", "M -25,-18 C -26,-43 24,-43 27,-16 C 28,8 19,25 4,27 C -14,26 -25,9 -25,-18 Z", linGrad(-20, -34, 20, 26, skinTop, skinBot), 12.2, { stroke: ink, rig_bind: rb(2.5, 1.5) }),
     // Soft cel-shadow on back cheek/jaw + warm rim highlight on front edge
-    P("face_cel_shadow", "M -24,-18 C -25,6 -16,24 0,26 C -11,22 -16,6 -16,-16 C -16,-28 -12,-36 -4,-40 C -18,-38 -24,-30 -24,-18 Z", solid([122, 68, 92, 48]), 12.23),
-    P("face_rim_hi", "M 18,-34 C 26,-26 27,-4 22,12 C 20,18 14,22 8,24 C 16,18 22,6 22,-14 C 22,-24 20,-30 18,-34 Z", solid(rimColor), 12.25),
-    // Ear on back (-x) side & rosy cheek blush
-    P("ear", "M -24,-8 C -31,-10 -31,4 -23,4 Z", solid(skinBot), 12.1, { stroke: ink }),
-    P("blush_l", bezierEllipse(-8, 6, 7.6, 4.2), solid(blush), 12.3),
-    P("blush_r", bezierEllipse(17, 6, 6.2, 3.8), solid(blush), 12.3),
+    P("face_cel_shadow", "M -24,-18 C -25,6 -16,24 0,26 C -11,22 -16,6 -16,-16 C -16,-28 -12,-36 -4,-40 C -18,-38 -24,-30 -24,-18 Z", solid([122, 68, 92, 48]), 12.23, { rig_bind: rb(1.5, 1.0) }),
+    P("face_rim_hi", "M 18,-34 C 26,-26 27,-4 22,12 C 20,18 14,22 8,24 C 16,18 22,6 22,-14 C 22,-24 20,-30 18,-34 Z", solid(rimColor), 12.25, { rig_bind: rb(3.5, 1.5) }),
+    // Ear on back (-x) side (counter-parallax on head_yaw!) & rosy cheek blush
+    P("ear", "M -24,-8 C -31,-10 -31,4 -23,4 Z", solid(skinBot), 12.1, { stroke: ink, rig_bind: rb(-4.5, -1.0) }),
+    P("blush_l", bezierEllipse(-8, 6, 7.6, 4.2), solid(blush), 12.3, { rig_bind: rb(5.5, 2.5) }),
+    P("blush_r", bezierEllipse(17, 6, 6.2, 3.8), solid(blush), 12.3, { rig_bind: rb(6.5, 2.5) }),
   ];
 
   if (eyeShadow) {
     L.push(
-      P("eyeshadow_l", bezierEllipse(-4, -7, 8.8, 5.4), solid(eyeShadow), 12.35),
-      P("eyeshadow_r", bezierEllipse(15, -7, 7.6, 5.0), solid(eyeShadow), 12.35)
+      P("eyeshadow_l", bezierEllipse(-4, -7, 8.8, 5.4), solid(eyeShadow), 12.35, { rig_bind: rb(6.5, 3.0) }),
+      P("eyeshadow_r", bezierEllipse(15, -7, 7.6, 5.0), solid(eyeShadow), 12.35, { rig_bind: rb(7.0, 3.0) })
     );
   }
 
-  // Layered luminous 3/4 eyes with gaze shifted +x toward scene partner!
+  // Layered luminous 3/4 eyes with Live2D 2.5D head_yaw/pitch parallax!
   const addEye = (tag, cx, cy, rx, ry) => {
+    const eyeRb = rb(6.5, 3.2);
+    const irisRb = rb(8.5, 4.2);
     L.push(
-      P(`sclera_${tag}`, bezierEllipse(cx, cy, rx, ry), solid([255, 255, 255, 255]), 12.4),
-      P(`iris_${tag}`, bezierEllipse(cx + 2.0, cy + 0.3, rx * 0.62, ry * 0.78), radGrad(cx + 2.0, cy + 1.5, rx * 0.75, shade(irisColor, 1.28), shade(irisColor, 0.72)), 12.45),
-      P(`pupil_${tag}`, bezierEllipse(cx + 2.3, cy + 0.4, rx * 0.34, ry * 0.46), solid([20, 16, 28, 255]), 12.5),
-      P(`spark1_${tag}`, bezierEllipse(cx + 0.2, cy - 1.7, 1.9, 1.9), solid([255, 255, 255, 250]), 12.55),
-      P(`spark2_${tag}`, bezierEllipse(cx + 3.2, cy + 1.8, 1.0, 1.0), solid([255, 255, 255, 225]), 12.55),
-      P(`lash_${tag}`, `M ${cx - rx - 1.4},${cy - 0.5} C ${cx - rx * 0.4},${cy - ry - 3.2} ${cx + rx * 0.6},${cy - ry - 2.6} ${cx + rx + 2.2},${cy - 1.2}`, null, 12.6, { stroke: { color: [26, 14, 24, 255], width: 2.5, ink: false } })
+      P(`sclera_${tag}`, bezierEllipse(cx, cy, rx, ry), solid([255, 255, 255, 255]), 12.4, { rig_bind: eyeRb }),
+      P(`iris_${tag}`, bezierEllipse(cx + 2.0, cy + 0.3, rx * 0.62, ry * 0.78), radGrad(cx + 2.0, cy + 1.5, rx * 0.75, shade(irisColor, 1.28), shade(irisColor, 0.72)), 12.45, { rig_bind: irisRb }),
+      P(`pupil_${tag}`, bezierEllipse(cx + 2.3, cy + 0.4, rx * 0.34, ry * 0.46), solid([20, 16, 28, 255]), 12.5, { rig_bind: irisRb }),
+      P(`spark1_${tag}`, bezierEllipse(cx + 0.2, cy - 1.7, 1.9, 1.9), solid([255, 255, 255, 250]), 12.55, { rig_bind: irisRb }),
+      P(`spark2_${tag}`, bezierEllipse(cx + 3.2, cy + 1.8, 1.0, 1.0), solid([255, 255, 255, 225]), 12.55, { rig_bind: irisRb }),
+      P(`lash_${tag}`, `M ${cx - rx - 1.4},${cy - 0.5} C ${cx - rx * 0.4},${cy - ry - 3.2} ${cx + rx * 0.6},${cy - ry - 2.6} ${cx + rx + 2.2},${cy - 1.2}`, null, 12.6, { rig_bind: eyeRb, stroke: { color: [26, 14, 24, 255], width: 2.5, ink: false } })
     );
   };
   addEye("l", -4, -5, 6.5, 5.3);
@@ -185,24 +192,25 @@ function buildRigV6Face(worldPos, {
   for (const [exprName, bd] of Object.entries(browDefs)) {
     const ld = lipDefs[exprName];
     L.push(
-      P(`brow_l_${exprName}`, bd.l, null, 12.68, { slot: "expression", slot_variant: exprName, stroke: { color: browColor, width: exprName === "furious" ? 2.8 : 2.2, ink: false } }),
-      P(`brow_r_${exprName}`, bd.r, null, 12.68, { slot: "expression", slot_variant: exprName, stroke: { color: browColor, width: exprName === "furious" ? 2.8 : 2.2, ink: false } }),
-      P(`lips_${exprName}`, ld.d, ld.fill, 12.72, { slot: "expression", slot_variant: exprName, stroke: { color: lipColor, width: ld.w, ink: false } })
+      P(`brow_l_${exprName}`, bd.l, null, 12.68, { rig_bind: rb(7.0, 3.2), slot: "expression", slot_variant: exprName, stroke: { color: browColor, width: exprName === "furious" ? 2.8 : 2.2, ink: false } }),
+      P(`brow_r_${exprName}`, bd.r, null, 12.68, { rig_bind: rb(7.2, 3.2), slot: "expression", slot_variant: exprName, stroke: { color: browColor, width: exprName === "furious" ? 2.8 : 2.2, ink: false } }),
+      P(`lips_${exprName}`, ld.d, ld.fill, 12.72, { rig_bind: rb(7.5, 3.6), slot: "expression", slot_variant: exprName, stroke: { color: lipColor, width: ld.w, ink: false } })
     );
   }
   // Dramatic upper shadow lid on furious/proud
   L.push(
-    P("lid_furious", "M -11,-11 L 4,-8 L 4,-12 L -11,-13 Z M 9,-8 L 21,-11 L 21,-13 L 9,-12 Z", solid([72, 24, 48, 145]), 12.62, { slot: "expression", slot_variant: "furious" }),
-    P("lid_proud", "M -11,-10 L 3,-10 L 3,-12 L -11,-12 Z M 10,-10 L 21,-10 L 21,-12 L 10,-12 Z", solid([92, 54, 118, 95]), 12.62, { slot: "expression", slot_variant: "proud" })
+    P("lid_furious", "M -11,-11 L 4,-8 L 4,-12 L -11,-13 Z M 9,-8 L 21,-11 L 21,-13 L 9,-12 Z", solid([72, 24, 48, 145]), 12.62, { rig_bind: rb(6.5, 3.2), slot: "expression", slot_variant: "furious" }),
+    P("lid_proud", "M -11,-10 L 3,-10 L 3,-12 L -11,-12 Z M 10,-10 L 21,-10 L 21,-12 L 10,-12 Z", solid([92, 54, 118, 95]), 12.62, { rig_bind: rb(6.5, 3.2), slot: "expression", slot_variant: "proud" })
   );
 
-  // Sculpted 3/4 nose + live procedural_mouth
+  // Sculpted 3/4 nose (strongest 2.5D parallax!) + live procedural_mouth
   const headWp = worldPos.head;
   L.push(
-    P("nose", "M 6,-2 C 9,3 10,6 5,7", null, 12.52, { stroke: { color: [188, 136, 120, 200], width: 1.6, ink: false } }),
+    P("nose", "M 6,-2 C 9,3 10,6 5,7", null, 12.52, { rig_bind: rb(9.5, 4.0), stroke: { color: [188, 136, 120, 200], width: 1.6, ink: false } }),
     {
       id: `${prefix}_mouth`,
       bone_bind: "head",
+      rig_bind: rb(7.5, 3.6),
       procedural_mouth: {
         x: headWp[0] + 6,
         y: headWp[1] + 15,
@@ -275,14 +283,26 @@ export function buildRigV6Character({
     const layers = [
       P("shadow", "root", bezierEllipse(0, -4, 62, 11), radGrad(0, -4, 62, [10, 6, 22, 105], [10, 6, 22, 0]), 0.5),
       P("cloak_outer", "cloak", "M -24,-8 C -68,50 -92,162 -82,232 L 74,232 C 84,158 62,54 30,-8 Z", linGrad(-65, 0, 65, 230, shade(primary, 0.62), shade(primary, 0.25)), 3.0, {
-        stroke: ink, deforms: [{ kind: "wave", amplitude: 6.5, frequency: 1.6, speed: 2.2, vertical: false }],
+        stroke: ink, deforms: [
+          { kind: "wind_flow", strength: 16, speed: 2.0, anchor_y: -8, span: 240 },
+          { kind: "wave", amplitude: 6.0, frequency: 1.5, speed: 2.2, vertical: false },
+        ],
       }),
       P("cloak_lining", "cloak", "M -14,2 C -46,58 -60,156 -56,222 L 52,222 C 60,152 44,58 18,2 Z", linGrad(0, 0, 0, 222, [178, 26, 62, 255], [96, 10, 34, 255]), 3.5, {
-        deforms: [{ kind: "wave", amplitude: 5.0, frequency: 1.6, speed: 2.2, vertical: false }],
+        deforms: [
+          { kind: "wind_flow", strength: 13, speed: 2.0, anchor_y: 2, span: 220 },
+          { kind: "wave", amplitude: 4.5, frequency: 1.5, speed: 2.2, vertical: false },
+        ],
       }),
       P("leg_l", "leg_l", "M -8,0 L 8,0 L 9,116 L -10,116 Z", solid([38, 16, 56, 255]), 5.0),
       P("leg_r", "leg_r", "M -8,0 L 8,0 L 10,116 L -9,116 Z", solid([46, 20, 68, 255]), 5.1),
-      P("skirt", "hip", "M -24,-8 L 24,-8 C 38,36 56,94 60,126 L -60,126 C -56,94 -38,36 -24,-8 Z", velvet, 6.0, { stroke: ink }),
+      P("skirt", "hip", "M -24,-8 L 24,-8 C 38,36 56,94 60,126 L -60,126 C -56,94 -38,36 -24,-8 Z", velvet, 6.0, {
+        stroke: ink,
+        deforms: [
+          { kind: "wind_flow", strength: 9, speed: 1.8, anchor_y: -8, span: 135 },
+          { kind: "squash_stretch", amount: { keyframes: [[0, 0], [1.5, 0.04, "ease_in_out"], [3.0, 0, "ease_in_out"]] }, pivot: [0, -8] },
+        ],
+      }),
       P("skirt_shadow", "hip", "M -24,-8 L -4,-8 C -10,36 -18,92 -20,126 L -60,126 C -56,94 -38,36 -24,-8 Z", solid([22, 8, 42, 92]), 6.15),
       P("skirt_rim", "hip", "M 18,-6 L 24,-8 C 38,36 56,94 60,126 L 46,126 C 42,92 28,36 18,-6 Z", solid([226, 174, 255, 72]), 6.25),
       P("skirt_trim", "hip", "M -58,114 L 58,114 L 60,126 L -60,126 Z", goldGrad, 6.4),
@@ -305,7 +325,7 @@ export function buildRigV6Character({
       ...(speaker ? { lip_sync_speaker: speaker } : {}),
       default_slots: { expression: defaultExpr },
       skeleton,
-      default_rig_params: { auto_blink: 0, look_x: 0, look_y: 0 },
+      default_rig_params: { auto_blink: 0, head_yaw: 0, head_pitch: 0, look_x: 0, look_y: 0 },
       layers,
     };
   }
@@ -320,7 +340,13 @@ export function buildRigV6Character({
     const layers = [
       P("aura", "torso", bezierEllipse(0, -56, 78, 104), radGrad(0, -56, 104, [132, 255, 236, 128], [32, 186, 174, 0]), 2.0),
       P("mist_robe", "torso", "M -38,-88 C -58,-18 -48,56 -14,122 C 16,80 50,24 40,-88 Z", linGrad(0, -96, 0, 118, [126, 255, 234, 215], [22, 92, 112, 0]), 6.0, {
-        deforms: [{ kind: "wave", amplitude: 8, frequency: 2.0, speed: 2.6, vertical: false }],
+        deforms: [
+          { kind: "wave", amplitude: 9, frequency: 2.0, speed: 2.6, vertical: false },
+          { kind: "puppet_pins", pins: [
+            { rest: [-38, 10], offset: { keyframes: [[0, [-8, -6]], [1.4, [10, 8], "ease_in_out"], [2.8, [-8, -6], "ease_in_out"]] }, radius: 90 },
+            { rest: [38, 10],  offset: { keyframes: [[0, [8, 6]], [1.4, [-10, -8], "ease_in_out"], [2.8, [8, 6], "ease_in_out"]] }, radius: 90 },
+          ]},
+        ],
       }),
       ...buildPoisedArms(worldPos, {
         prefix: "ms",
@@ -360,7 +386,7 @@ export function buildRigV6Character({
       ...(speaker ? { lip_sync_speaker: speaker } : {}),
       default_slots: { expression: defaultExpr },
       skeleton,
-      default_rig_params: { auto_blink: 0, look_x: 0, look_y: 0 },
+      default_rig_params: { auto_blink: 0, head_yaw: 0, head_pitch: 0, look_x: 0, look_y: 0 },
       layers,
     };
   }
@@ -405,7 +431,7 @@ export function buildRigV6Character({
       ...(speaker ? { lip_sync_speaker: speaker } : {}),
       default_slots: { expression: defaultExpr },
       skeleton,
-      default_rig_params: { auto_blink: 0, look_x: 0, look_y: 0 },
+      default_rig_params: { auto_blink: 0, head_yaw: 0, head_pitch: 0, look_x: 0, look_y: 0 },
       layers,
     };
   }
@@ -431,7 +457,13 @@ export function buildRigV6Character({
     P("leg_r", "leg_r", "M -6,0 L 6,0 L 7,112 L -6,112 Z", solid([246, 232, 224, 255]), 5.1),
     P("shoe_l", "leg_l", "M -9,108 L 10,108 C 14,114 10,120 -9,120 Z", solid([208, 38, 62, 255]), 5.2),
     P("shoe_r", "leg_r", "M -9,108 L 11,108 C 15,114 11,120 -9,120 Z", solid([208, 38, 62, 255]), 5.3),
-    P("skirt", "hip", "M -22,-8 L 22,-8 C 46,28 62,86 66,118 L -66,118 C -62,86 -46,28 -22,-8 Z", yellowGrad, 6.0, { stroke: ink }),
+    P("skirt", "hip", "M -22,-8 L 22,-8 C 46,28 62,86 66,118 L -66,118 C -62,86 -46,28 -22,-8 Z", yellowGrad, 6.0, {
+      stroke: ink,
+      deforms: [
+        { kind: "wind_flow", strength: 10, speed: 2.0, anchor_y: -8, span: 130 },
+        { kind: "squash_stretch", amount: { keyframes: [[0, 0], [1.5, 0.045, "ease_in_out"], [3.0, 0, "ease_in_out"]] }, pivot: [0, -8] },
+      ],
+    }),
     P("skirt_shadow", "hip", "M -22,-8 L -6,-8 C -16,32 -24,84 -26,118 L -66,118 C -62,86 -46,28 -22,-8 Z", solid([184, 118, 24, 72]), 6.15),
     P("skirt_hi", "hip", "M -6,-4 L 14,-4 C 26,38 32,82 34,116 L -12,116 C -12,82 -8,38 -6,-4 Z", linGrad(0, 0, 0, 116, [255, 248, 178, 180], [250, 212, 86, 85]), 6.25),
     P("collar", "torso", "M -26,-84 L -38,-108 L -12,-96 L 0,-84 L 12,-96 L 38,-108 L 26,-84 Z", solid([255, 252, 246, 255]), 8.8, { stroke: ink }),
@@ -455,7 +487,7 @@ export function buildRigV6Character({
     ...(speaker ? { lip_sync_speaker: speaker } : {}),
     default_slots: { expression: defaultExpr },
     skeleton,
-    default_rig_params: { auto_blink: 0, look_x: 0, look_y: 0 },
+    default_rig_params: { auto_blink: 0, head_yaw: 0, head_pitch: 0, look_x: 0, look_y: 0 },
     layers,
   };
 }

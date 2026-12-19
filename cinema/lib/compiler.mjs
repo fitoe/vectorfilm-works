@@ -292,6 +292,7 @@ export async function compileCinemaProject(shootPath, { skipLint = false, output
         phase: b.phase || 0,
         parallax: mk.parallax ?? 1.0,
         ...(b.entrance ? { entrance: b.entrance } : {}),
+        ...(b.rig_params ? { rig_params: b.rig_params } : {}),
         ...(b.lip_sync && castMeta.speaker ? { speaker: castMeta.speaker } : {}),
       });
       if (!b.lip_sync && actorLayer.symbol_instance) {

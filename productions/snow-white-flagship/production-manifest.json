@@ -3,11 +3,25 @@
   "pipeline_version": "3.0.0",
   "project": "snow-white-flagship",
   "prompt": "",
-  "started_at": "2026-12-19T06:16:09.495Z",
+  "started_at": "2026-12-19T06:33:26.852Z",
   "departments": {
+    "04-animation": {
+      "status": "ok",
+      "elapsed_ms": 3,
+      "summary": "16 Rig-v6.5 performances | 16 2.5D head-turn curves | 5 lip-sync cues | 1 On-2s holds",
+      "outputs": [
+        "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\03-layout\\shoot.json"
+      ]
+    },
+    "05-sound": {
+      "status": "ok",
+      "elapsed_ms": 0,
+      "summary": "Audio skipped (--no-audio)",
+      "outputs": []
+    },
     "06-master": {
       "status": "ok",
-      "elapsed_ms": 5456,
+      "elapsed_ms": 4756,
       "summary": "4-Gate QA PASS | Master 16:9 + NLE (.otio/.fcpxml) + .srt/.vtt + Dailies Contact Sheet",
       "outputs": [
         "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\05-master\\snow-white-flagship.json",
@@ -16,7 +30,7 @@
       ]
     }
   },
-  "completed_at": "2026-12-19T06:16:14.953Z",
+  "completed_at": "2026-12-19T06:33:31.614Z",
   "master_scene": "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\05-master\\snow-white-flagship.json",
   "contact_sheet": "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\05-master\\review\\contact-sheet.html"
 }

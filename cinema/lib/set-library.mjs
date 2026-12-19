@@ -37,7 +37,13 @@ function vec(id, d, fill, z, opts = {}) {
     ...(opts.parallax !== undefined ? { parallax: opts.parallax } : {}),
     ...(opts.ambient ? { ambient: opts.ambient } : {}),
     ...(opts.blend_mode ? { blend_mode: opts.blend_mode } : {}),
-    vector_shape: { d, ...(fill ? { fill } : {}), ...(opts.stroke ? { stroke: opts.stroke } : {}) },
+    vector_shape: {
+      ...(d ? { d } : {}),
+      ...(opts.path_keyframes ? { path_keyframes: opts.path_keyframes } : {}),
+      ...(fill ? { fill } : {}),
+      ...(opts.stroke ? { stroke: opts.stroke } : {}),
+      ...(opts.deforms ? { deforms: opts.deforms } : {}),
+    },
     cel_shade: false,
     transform: {
       position: opts.pos || [0, 0],
@@ -75,6 +81,50 @@ function buildSetPieceLayers(piece) {
     out.push(vec(`${id}_crown_crest`, "M -62,-252 L -42,-298 L -16,-266 L 0,-318 L 16,-266 L 42,-298 L 62,-252 Z", linGrad(0, -318, 0, -252, [255, 236, 142, 255], [178, 118, 32, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [255, 246, 198, 195], width: 1.8, ink: false } }));
     out.push(vec(`${id}_crest_gem`, "M 0,-288 C 7,-288 12,-280 12,-272 C 12,-264 7,-258 0,-258 C -7,-258 -12,-264 -12,-272 C -12,-280 -7,-288 0,-288 Z", radGrad(0, -274, 12, [164, 255, 238, 255], [22, 148, 138, 255]), z + 1.2, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_glass`, "M -126,-184 C -126,-238 126,-238 126,-184 L 126,176 C 126,226 -126,226 -126,176 Z", radGrad(0, -14, 215, mc, [18, 56, 74, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
+    // True cubic Bézier Shape-Morphing (`path_keyframes`) mystic mist swirling inside the Magic Mirror!
+    out.push(vec(`${id}_morph_mist`, null, radGrad(0, 0, 120, [168, 255, 240, 115], [24, 134, 136, 0]), z + 1.5, {
+      pos: [x, y],
+      scale: sc,
+      parallax: px,
+      path_keyframes: [
+        {
+          time: 0.0,
+          path: {
+            start: [-95, 110],
+            closed: true,
+            segments: [
+              { ctrl1: [-110, -20], ctrl2: [-40, -120], to: [15, -135] },
+              { ctrl1: [85, -110], ctrl2: [110, 10], to: [80, 120] },
+              { ctrl1: [20, 160], ctrl2: [-60, 155], to: [-95, 110] },
+            ],
+          },
+        },
+        {
+          time: 2.2,
+          path: {
+            start: [-80, 130],
+            closed: true,
+            segments: [
+              { ctrl1: [-120, 20], ctrl2: [-70, -140], to: [-10, -145] },
+              { ctrl1: [70, -135], ctrl2: [120, -30], to: [95, 95] },
+              { ctrl1: [45, 165], ctrl2: [-30, 170], to: [-80, 130] },
+            ],
+          },
+        },
+        {
+          time: 4.4,
+          path: {
+            start: [-95, 110],
+            closed: true,
+            segments: [
+              { ctrl1: [-110, -20], ctrl2: [-40, -120], to: [15, -135] },
+              { ctrl1: [85, -110], ctrl2: [110, 10], to: [80, 120] },
+              { ctrl1: [20, 160], ctrl2: [-60, 155], to: [-95, 110] },
+            ],
+          },
+        },
+      ],
+    }));
     out.push(vec(`${id}_sheen`, "M -96,-142 L -46,-176 L -96,-48 Z M 46,84 L 96,42 L 96,126 Z", solid([255, 255, 255, 58]), z + 2, { pos: [x, y], scale: sc, parallax: px }));
     out.push({ id: `${id}_sparks`, particles: { seed: 333, rate: 22, lifetime: 3.4, spread: [250, 340], velocity: [0, -34], velocity_jitter: [22, 16], gravity: [0, 0], color: [164, 255, 234, 235], size: 3.4, scale_range: [0.5, 1.4] }, transform: { position: [x, y], scale: [1, 1], rotation: 0, opacity: 1, z: z + 4 } });
   } else if (type === "candle_sconce") {
@@ -82,17 +132,31 @@ function buildSetPieceLayers(piece) {
     out.push(vec(`${id}_halo`, "M -90,-40 C -90,-90 -50,-130 0,-130 C 50,-130 90,-90 90,-40 C 90,10 50,50 0,50 C -50,50 -90,10 -90,-40 Z", radGrad(0, -40, 90, [fc[0], fc[1], fc[2], 115], [fc[0], fc[1], fc[2], 0]), z, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "flicker", freq: 3.2 } }));
     out.push(vec(`${id}_bracket`, "M -28,10 L 28,10 L 18,30 L 6,30 L 6,72 L -6,72 L -6,30 L -18,30 Z", solid([184, 136, 48, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
     out.push(vec(`${id}_wax`, "M -8,-30 L 8,-30 L 8,10 L -8,10 Z", solid([250, 242, 224, 255]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_flame`, "M 0,-64 C 12,-46 12,-32 0,-28 C -12,-32 -12,-46 0,-64 Z", radGrad(0, -44, 18, [255, 252, 214, 255], [255, 146, 42, 255]), z + 2, { pos: [x, y], scale: sc, parallax: px, ambient: { kind: "pulse", amp: 10, freq: 5.0 } }));
+    out.push(vec(`${id}_flame`, "M 0,-64 C 12,-46 12,-32 0,-28 C -12,-32 -12,-46 0,-64 Z", radGrad(0, -44, 18, [255, 252, 214, 255], [255, 146, 42, 255]), z + 2, {
+      pos: [x, y], scale: sc, parallax: px,
+      deforms: [
+        { kind: "bend", angle_deg: { keyframes: [[0, -10], [0.55, 11, "ease_in_out"], [1.2, -7, "ease_in_out"], [1.8, -10]] }, pivot: [0, -28], span: 40 },
+        { kind: "squash_stretch", amount: { keyframes: [[0, -0.06], [0.45, 0.12, "ease_in_out"], [0.9, -0.06]] }, pivot: [0, -28] },
+      ],
+    }));
   } else if (type === "royal_banner") {
-    out.push(vec(`${id}_cloth`, "M -36,-140 L 36,-140 L 36,120 L 0,162 L -36,120 Z", linGrad(0, -140, 0, 162, [148, 26, 56, 255], [76, 12, 32, 255]), z, { pos: [x, y], scale: sc, parallax: px, stroke: { color: [232, 186, 82, 210], width: 2.5, ink: false } }));
-    out.push(vec(`${id}_crest`, "M 0,-54 L 14,-24 L 0,6 L -14,-24 Z", solid([246, 206, 98, 235]), z + 1, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_cloth`, "M -36,-140 L 36,-140 L 36,120 L 0,162 L -36,120 Z", linGrad(0, -140, 0, 162, [148, 26, 56, 255], [76, 12, 32, 255]), z, {
+      pos: [x, y], scale: sc, parallax: px,
+      stroke: { color: [232, 186, 82, 210], width: 2.5, ink: false },
+      deforms: [{ kind: "wind_flow", strength: 10, speed: 1.8, anchor_y: -140, span: 300 }],
+    }));
+    out.push(vec(`${id}_crest`, "M 0,-54 L 14,-24 L 0,6 L -14,-24 Z", solid([246, 206, 98, 235]), z + 1, {
+      pos: [x, y], scale: sc, parallax: px,
+      deforms: [{ kind: "wind_flow", strength: 10, speed: 1.8, anchor_y: -140, span: 300 }],
+    }));
   } else if (type === "pine_grove") {
     const pine = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.16},${-h * 0.82} ${ox + w * 0.24},${-h * 0.74} ${ox + w * 0.34},${-h * 0.70} L ${ox + w * 0.16},${-h * 0.70} C ${ox + w * 0.28},${-h * 0.56} ${ox + w * 0.38},${-h * 0.45} ${ox + w * 0.48},${-h * 0.38} L ${ox + w * 0.24},${-h * 0.38} C ${ox + w * 0.38},${-h * 0.22} ${ox + w * 0.48},${-h * 0.10} ${ox + w * 0.58},0 L ${ox - w * 0.58},0 C ${ox - w * 0.48},${-h * 0.10} ${ox - w * 0.38},${-h * 0.22} ${ox - w * 0.24},${-h * 0.38} L ${ox - w * 0.48},${-h * 0.38} C ${ox - w * 0.38},${-h * 0.45} ${ox - w * 0.28},${-h * 0.56} ${ox - w * 0.16},${-h * 0.70} L ${ox - w * 0.34},${-h * 0.70} C ${ox - w * 0.24},${-h * 0.74} ${ox - w * 0.16},${-h * 0.82} ${ox},${-h} Z`;
     const snowRim = (ox, h, w) => `M ${ox},${-h} C ${ox + w * 0.14},${-h * 0.84} ${ox + w * 0.22},${-h * 0.76} ${ox + w * 0.32},${-h * 0.71} L ${ox + w * 0.14},${-h * 0.72} Z M ${ox + w * 0.16},${-h * 0.68} C ${ox + w * 0.28},${-h * 0.54} ${ox + w * 0.38},${-h * 0.44} ${ox + w * 0.46},${-h * 0.39} L ${ox + w * 0.24},${-h * 0.40} Z`;
     const trunks = "M -150,0 L -130,0 L -128,46 L -152,46 Z M -12,0 L 12,0 L 14,46 L -14,46 Z M 136,0 L 154,0 L 156,46 L 134,46 Z";
+    const pineWind = [{ kind: "wind_flow", strength: 13, speed: 1.35, anchor_y: 0, span: 320 }];
     out.push(vec(`${id}_trunks`, trunks, solid([26, 22, 32, 255]), z - 0.5, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_trees`, `${pine(-140, 265, 134)} ${pine(0, 330, 158)} ${pine(145, 248, 128)}`, linGrad(0, -330, 0, 0, [30, 68, 82, 255], [14, 32, 46, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
-    out.push(vec(`${id}_snow_rim`, `${snowRim(-140, 265, 134)} ${snowRim(0, 330, 158)} ${snowRim(145, 248, 128)}`, solid([198, 228, 252, 135]), z + 0.5, { pos: [x, y], scale: sc, parallax: px }));
+    out.push(vec(`${id}_trees`, `${pine(-140, 265, 134)} ${pine(0, 330, 158)} ${pine(145, 248, 128)}`, linGrad(0, -330, 0, 0, [30, 68, 82, 255], [14, 32, 46, 255]), z, { pos: [x, y], scale: sc, parallax: px, deforms: pineWind }));
+    out.push(vec(`${id}_snow_rim`, `${snowRim(-140, 265, 134)} ${snowRim(0, 330, 158)} ${snowRim(145, 248, 128)}`, solid([198, 228, 252, 135]), z + 0.5, { pos: [x, y], scale: sc, parallax: px, deforms: pineWind }));
   } else if (type === "distant_castle") {
     out.push(vec(`${id}_castle`, "M -130,0 L -130,-128 L -102,-196 L -74,-128 L -74,-96 L -32,-96 L -32,-176 L 0,-252 L 32,-176 L 32,-104 L 76,-104 L 76,-148 L 104,-208 L 132,-148 L 132,0 Z", linGrad(0, -252, 0, 0, [56, 74, 126, 255], [24, 34, 68, 255]), z, { pos: [x, y], scale: sc, parallax: px }));
   } else if (type === "mountain_range") {

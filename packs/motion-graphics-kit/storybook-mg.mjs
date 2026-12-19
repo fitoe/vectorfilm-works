@@ -647,6 +647,7 @@ export function unifiedActorLayer(id, symbolId, {
   pos = [640, 585], scale = 1.0, flip = false, z = 12,
   expr = "neutral", prop = "none", clip = "idle", dur = 5.0, loop = undefined,
   phase = 0, parallax = undefined, entrance = undefined, speaker = undefined,
+  rig_params = undefined,
   ground = false, ground_offset = 0,
 } = {}) {
   const sx = Number((scale * (flip ? -1 : 1)).toFixed(3));
@@ -660,6 +661,7 @@ export function unifiedActorLayer(id, symbolId, {
       symbol: symbolId,
       auto_lip_sync: expr !== "sleep",
       ...(speaker ? { lip_sync_speaker: speaker } : {}),
+      ...(rig_params ? { rig_params } : {}),
       slots: { expression: expr, prop },
       motion_tracks: [
         { clip, from: 0, to: dur, speed: 1.0, phase, ...(loop !== undefined ? { loop } : {}), blend_in: 0.14, blend_out: 0.12 },

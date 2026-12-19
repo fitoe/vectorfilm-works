@@ -121,7 +121,45 @@
           "facing": "right",
           "look_at": "mirror_face",
           "clip": "enter_stride",
-          "expr": "proud"
+          "expr": "proud",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.57,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  3.5,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.57,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  3.5,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -166,7 +204,45 @@
           "look_at": "mirror_face",
           "clip": "queen_interrogate",
           "expr": "proud",
-          "lip_sync": true
+          "lip_sync": true,
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.15
+                ],
+                [
+                  1.98,
+                  0.42,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  0.25,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  -0.1
+                ],
+                [
+                  1.98,
+                  -0.22,
+                  "ease_in_out"
+                ],
+                [
+                  4.4,
+                  -0.12,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -208,7 +284,45 @@
           "facing": "left",
           "look_at": "queen_confront",
           "clip": "mirror_oracle",
-          "expr": "neutral"
+          "expr": "neutral",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.13,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  2.5,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.13,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  2.5,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -252,7 +366,45 @@
           "facing": "right",
           "look_at": "mirror",
           "clip": "idle_breathe",
-          "expr": "proud"
+          "expr": "proud",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.78,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  6.18,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.78,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  6.18,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         },
         {
           "actor": "mirror",
@@ -261,7 +413,45 @@
           "look_at": "queen",
           "clip": "mirror_oracle",
           "expr": "neutral",
-          "lip_sync": true
+          "lip_sync": true,
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  2.78,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  6.18,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.78,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  6.18,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -304,7 +494,45 @@
           "facing": "left",
           "look_at": "queen_confront",
           "clip": "sw_graceful_turn",
-          "expr": "gentle"
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.38
+                ],
+                [
+                  1.57,
+                  0.32,
+                  "ease_in_out"
+                ],
+                [
+                  3.5,
+                  0.12,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  1.57,
+                  -0.12,
+                  "ease_in_out"
+                ],
+                [
+                  3.5,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -349,7 +577,45 @@
           "look_at": "mirror_face",
           "clip": "recoil_shock",
           "expr": "furious",
-          "lip_sync": true
+          "lip_sync": true,
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  0.45,
+                  -0.35,
+                  "ease_out"
+                ],
+                [
+                  3.8,
+                  0.15,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.45,
+                  -0.25,
+                  "ease_out"
+                ],
+                [
+                  3.8,
+                  -0.05,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -397,7 +663,45 @@
           "look_at": "mirror_face",
           "clip": "queen_fury",
           "expr": "furious",
-          "hold": "on_2s"
+          "hold": "on_2s",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.15
+                ],
+                [
+                  0.55,
+                  0.48,
+                  "ease_out"
+                ],
+                [
+                  2.8,
+                  0.35,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  -0.1
+                ],
+                [
+                  0.55,
+                  0.28,
+                  "ease_out"
+                ],
+                [
+                  2.8,
+                  0.2,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -473,7 +777,45 @@
           "facing": "right",
           "look_at": "huntsman",
           "clip": "enter_stride",
-          "expr": "gentle"
+          "expr": "gentle",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.44,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  3.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.44,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  3.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         },
         {
           "actor": "huntsman",
@@ -481,7 +823,45 @@
           "facing": "left",
           "look_at": "snow_white",
           "clip": "enter_stride",
-          "expr": "sorrow"
+          "expr": "sorrow",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.44,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  3.2,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.44,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  3.2,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -525,7 +905,45 @@
           "facing": "right",
           "look_at": "huntsman",
           "clip": "idle_breathe",
-          "expr": "shocked"
+          "expr": "shocked",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.37,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.26,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.37,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.26,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         },
         {
           "actor": "huntsman",
@@ -534,7 +952,45 @@
           "look_at": "snow_white",
           "clip": "plead_confess",
           "expr": "sorrow",
-          "lip_sync": true
+          "lip_sync": true,
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  2.37,
+                  0.38,
+                  "ease_in_out"
+                ],
+                [
+                  5.26,
+                  0.22,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0.24
+                ],
+                [
+                  2.37,
+                  0.04,
+                  "ease_in_out"
+                ],
+                [
+                  5.26,
+                  0.14,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -576,7 +1032,45 @@
           "facing": "right",
           "look_at": "focal_center",
           "clip": "recoil_shock",
-          "expr": "shocked"
+          "expr": "shocked",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  0.45,
+                  -0.35,
+                  "ease_out"
+                ],
+                [
+                  2.5,
+                  0.15,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.45,
+                  -0.25,
+                  "ease_out"
+                ],
+                [
+                  2.5,
+                  -0.05,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -620,7 +1114,45 @@
           "facing": "right",
           "look_at": "huntsman",
           "clip": "idle_breathe",
-          "expr": "shocked"
+          "expr": "shocked",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.62,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  3.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.62,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  3.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         },
         {
           "actor": "huntsman",
@@ -629,7 +1161,45 @@
           "look_at": "snow_white",
           "clip": "plead_confess",
           "expr": "sorrow",
-          "lip_sync": true
+          "lip_sync": true,
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.62,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  3.6,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.62,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  3.6,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     },
@@ -671,7 +1241,45 @@
           "move_to_mark": "exit_right",
           "facing": "right",
           "clip": "run_flee",
-          "expr": "shocked"
+          "expr": "shocked",
+          "rig_params": {
+            "head_yaw": {
+              "keyframes": [
+                [
+                  0,
+                  -0.12
+                ],
+                [
+                  1.57,
+                  0.24,
+                  "ease_in_out"
+                ],
+                [
+                  3.5,
+                  0.08,
+                  "ease_in_out"
+                ]
+              ]
+            },
+            "head_pitch": {
+              "keyframes": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.57,
+                  -0.08,
+                  "ease_in_out"
+                ],
+                [
+                  3.5,
+                  0,
+                  "ease_in_out"
+                ]
+              ]
+            }
+          }
         }
       ]
     }

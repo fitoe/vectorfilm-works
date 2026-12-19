@@ -62,6 +62,45 @@ function resolvePerformance(actorId, beat, isSpeaking) {
   return { clip: "idle_breathe", expr: "neutral", hold: "on_1s" };
 }
 
+function build25DHeadTurn(role, dur) {
+  const d = Number((dur || 3.5).toFixed(2));
+  const m = Number((d * 0.45).toFixed(2));
+  if (role === "confrontation") {
+    return {
+      head_yaw:   { keyframes: [[0, -0.15], [m, 0.42, "ease_in_out"], [d, 0.25, "ease_in_out"]] },
+      head_pitch: { keyframes: [[0, -0.10], [m, -0.22, "ease_in_out"], [d, -0.12, "ease_in_out"]] },
+    };
+  }
+  if (role === "reaction_shock") {
+    return {
+      head_yaw:   { keyframes: [[0, 0.25], [0.45, -0.35, "ease_out"], [d, 0.15, "ease_in_out"]] },
+      head_pitch: { keyframes: [[0, 0.0],  [0.45, -0.25, "ease_out"], [d, -0.05, "ease_in_out"]] },
+    };
+  }
+  if (role === "wrath_climax") {
+    return {
+      head_yaw:   { keyframes: [[0, 0.15], [0.55, 0.48, "ease_out"], [d, 0.35, "ease_in_out"]] },
+      head_pitch: { keyframes: [[0, -0.10], [0.55, 0.28, "ease_out"], [d, 0.20, "ease_in_out"]] },
+    };
+  }
+  if (role === "reveal") {
+    return {
+      head_yaw:   { keyframes: [[0, -0.38], [m, 0.32, "ease_in_out"], [d, 0.12, "ease_in_out"]] },
+      head_pitch: { keyframes: [[0, 0.10],  [m, -0.12, "ease_in_out"], [d, 0.0, "ease_in_out"]] },
+    };
+  }
+  if (role === "confession") {
+    return {
+      head_yaw:   { keyframes: [[0, 0.10], [m, 0.38, "ease_in_out"], [d, 0.22, "ease_in_out"]] },
+      head_pitch: { keyframes: [[0, 0.24], [m, 0.04, "ease_in_out"], [d, 0.14, "ease_in_out"]] },
+    };
+  }
+  return {
+    head_yaw:   { keyframes: [[0, -0.12], [m, 0.24, "ease_in_out"], [d, 0.08, "ease_in_out"]] },
+    head_pitch: { keyframes: [[0, 0.0],   [m, -0.08, "ease_in_out"], [d, 0.0, "ease_in_out"]] },
+  };
+}
+
 export async function runAnimationDepartment(ctx) {
   const bible = JSON.parse(fs.readFileSync(ctx.paths.storyBible, "utf8"));
   const shoot = JSON.parse(fs.readFileSync(ctx.paths.shoot, "utf8"));
@@ -74,6 +113,7 @@ export async function runAnimationDepartment(ctx) {
   let animatedActors = 0;
   let lipSyncCount = 0;
   let on2sCount = 0;
+  let rig25DCount = 0;
 
   for (const shot of shoot.shots) {
     const primaryBeat = beatById.get((shot.beat_refs || [])[0]);
@@ -84,6 +124,8 @@ export async function runAnimationDepartment(ctx) {
       const perf = resolvePerformance(block.actor, primaryBeat, isSpeaking);
       block.clip = perf.clip;
       block.expr = perf.expr;
+      block.rig_params = build25DHeadTurn(primaryBeat.dramatic_role, shot.duration);
+      rig25DCount++;
       if (perf.hold && perf.hold !== "on_1s") {
         block.hold = perf.hold;
         on2sCount++;
@@ -99,7 +141,7 @@ export async function runAnimationDepartment(ctx) {
   fs.writeFileSync(ctx.paths.shoot, JSON.stringify(shoot, null, 2), "utf8");
 
   return {
-    summary: `${animatedActors} Rig-v6 performances | ${lipSyncCount} lip-sync cues | ${on2sCount} On-2s dramatic holds`,
+    summary: `${animatedActors} Rig-v6.5 performances | ${rig25DCount} 2.5D head-turn curves | ${lipSyncCount} lip-sync cues | ${on2sCount} On-2s holds`,
     outputs: [ctx.paths.shoot],
   };
 }
