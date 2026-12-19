@@ -3,247 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VF-Framework v5 — 通用大模型纯矢量电影生产线</title>
-  <meta name="description" content="100% 零硬编码纯矢量动画电影工业化生产框架：支持 .vfs 极简剧本（省 83% 语法 Token）、跨模型三级容错自愈、局部关节与瞳孔微扫视、动态生长信息图、8 类纯矢量 VFX、6 路并发缓存与一键 -16 LUFS MP4 / .vf 交付。" />
+  <title>VF-Framework v5 — 纯矢量电影生产线</title>
+  <meta name="description" content="由 Rust + WebGPU 驱动的纯矢量动画编译框架。极简 .vfs 剧本，确定性输出电影级动画与广播级 MP4 / .vf 母带。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
 
-  <header class="top-nav">
-    <div class="top-nav-inner">
+  <header class="nav">
+    <div class="nav-inner">
       <a href="#top" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>VF-FRAMEWORK v5</span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#works">作品展映</a>
-        <a href="#dsl">.vfs 极简剧本</a>
-        <a href="#pipeline">五阶编译引擎</a>
-        <a href="#quickstart">快速上手</a>
+      <nav class="nav-links">
+        <a href="#works">作品</a>
+        <a href="#engine">架构</a>
+        <a href="#start">开始</a>
       </nav>
-      <a href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener" class="nav-cta">
-        GitHub 仓库 ↗
-      </a>
+      <a class="nav-gh" href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main id="top" class="wrap">
 
     <!-- HERO -->
     <section class="hero">
-      <div>
-        <div class="hero-badge">VF-FRAMEWORK v5.0 · 100% PURE VECTOR · ZERO HARDCODING</div>
-        <h1>
-          一句话，或 54 行 <code>.vfs</code><br />
-          <span class="accent">确定性编译电影级纯矢量动画</span>
-        </h1>
-        <p class="hero-lead">
-          由 Rust + WebGPU 底层引擎 <strong>VectorFilm</strong> 驱动的通用大模型动画生产线。内置组合式原画拼装（古典绘本 / 现代都市 / 东方国风 / Kurzgesagt 科普图表）、颈/肩/瞳孔局部骨骼微动画、分句级世界状态机、6 路并发哈希缓存与一键 <code>-16 LUFS</code> 广播级 <code>.mp4 / .vf</code> 交付。
-        </p>
-        <div class="hero-actions">
-          <a href="#works" class="btn btn-primary">浏览实拍展映厅</a>
-          <a href="#quickstart" class="btn btn-outline">5 分钟接入任意大模型</a>
-        </div>
+      <div class="eyebrow">Rust + WebGPU · Pure-Vector Film Compiler</div>
+      <h1>写剧本，直接编译电影。</h1>
+      <p>零抽卡、零硬编码。任意大模型用极简 <code>.vfs</code> 剧本，确定性输出纯矢量动画成片。</p>
+      <div class="hero-cta">
+        <a href="#works" class="btn btn-primary">浏览作品</a>
+        <a href="#start" class="btn btn-ghost">3 行命令上手</a>
+      </div>
 
-        <div class="metrics-row">
-          <div class="metric">
-            <strong>0.14s</strong>
-            <span>42 镜离线分镜预演</span>
-          </div>
-          <div class="metric">
-            <strong>-83%</strong>
-            <span>.vfs 语法 Token 削减</span>
-          </div>
-          <div class="metric">
-            <strong>95ms</strong>
-            <span>单镜头原位热补丁</span>
-          </div>
-          <div class="metric">
-            <strong>6x 并发</strong>
-            <span>SHA-256 音频口型缓存</span>
-          </div>
+      <div class="stage-frame">
+        <img id="hero-img" src="./assets/showcase/snow-white-cover.png" alt="VF-Framework v5 纯矢量实拍" />
+        <div class="reframe-mask" id="reframe-mask">
+          <div class="side"></div>
+          <div class="side r"></div>
         </div>
       </div>
 
-      <div class="hero-stage">
-        <div class="stage-bar">
-          <span class="stage-caption" id="stage-caption">《白雪公主》· 16:9 绘本剧场纯矢量海报封面（WebGPU 实时渲染）</span>
-          <div class="aspect-switch" role="group" aria-label="画幅切换">
-            <button class="aspect-btn active" type="button" data-aspect="16:9">16:9 电影</button>
-            <button class="aspect-btn" type="button" data-aspect="9:16">9:16 竖屏</button>
-          </div>
+      <div class="stage-controls">
+        <div class="pill-group" id="scene-tabs">
+          <button class="pill active" type="button" data-idx="0">白雪公主</button>
+          <button class="pill" type="button" data-idx="1">魔镜对峙</button>
+          <button class="pill" type="button" data-idx="2">水晶棺</button>
+          <button class="pill" type="button" data-idx="3">卖火柴女孩</button>
+          <button class="pill" type="button" data-idx="4">一滴水科普</button>
         </div>
-
-        <div class="stage-viewport">
-          <img id="hero-img" src="./assets/showcase/snow-white-cover.png" alt="VF-Framework v5 纯矢量成片实拍" />
-          <div class="reframe-mask" id="reframe-mask">
-            <div class="mask-side left"></div>
-            <div class="mask-side right"></div>
-            <span class="mask-tag">Native 9:16 Stage Reframe</span>
-          </div>
-        </div>
-
-        <div class="scene-tabs" id="scene-tabs">
-          <button class="scene-tab active" type="button" data-idx="0">白雪公主封面</button>
-          <button class="scene-tab" type="button" data-idx="1">魔镜对峙</button>
-          <button class="scene-tab" type="button" data-idx="2">月夜水晶棺</button>
-          <button class="scene-tab" type="button" data-idx="3">卖火柴女孩</button>
-          <button class="scene-tab" type="button" data-idx="4">一滴水科普</button>
+        <div class="aspect-toggle" role="group" aria-label="画幅">
+          <button class="active" type="button" data-aspect="16:9">16:9</button>
+          <button type="button" data-aspect="9:16">9:16</button>
         </div>
       </div>
     </section>
 
-    <!-- WORKS SHOWCASE (LIVE /api/works + STATIC FALLBACK) -->
-    <section id="works" class="section">
-      <div class="section-head">
-        <div>
-          <div class="kicker">01 / LIVE PURE-VECTOR SHOWCASE</div>
-          <h2>双画风实时纯矢量作品展映厅</h2>
-        </div>
-        <p class="section-sub">
-          本地运行 <code>npm run site</code> 时自动发现 <code>outputs/*</code> 全部已编译作品，支持直连 Studio WebGPU 预览与下载 <code>.mp4 / .vf / .srt</code> 母带。
-        </p>
+    <!-- 4 PROOF METRICS -->
+    <section class="stats" aria-label="核心性能指标">
+      <div class="stat">
+        <strong>0.14s</strong>
+        <span>42 镜全片离线预演</span>
       </div>
-      <div class="gallery-grid" id="live-works-grid"></div>
+      <div class="stat">
+        <strong>-83%</strong>
+        <span>.vfs 语法 Token 削减</span>
+      </div>
+      <div class="stat">
+        <strong>95ms</strong>
+        <span>单镜头原位热补丁</span>
+      </div>
+      <div class="stat">
+        <strong>6x 并发</strong>
+        <span>SHA-256 音频口型缓存</span>
+      </div>
     </section>
 
-    <!-- INTERACTIVE .VFS & MULTI-LLM SHOWCASE -->
-    <section id="dsl" class="section">
-      <div class="section-head">
-        <div>
-          <div class="kicker">02 / MULTI-LLM ROBUSTNESS &amp; TOKEN ECONOMY</div>
-          <h2>为任意大模型设计的极简协议与三级容错自愈</h2>
-        </div>
-        <p class="section-sub">
-          无论是旗舰模型还是本地 7B/32B 开源模型，无需手写冗长 JSON 或原始 SVG，也不必读取 500 KB 母带文件，一次即可稳定出片。
-        </p>
+    <!-- WORKS -->
+    <section id="works" class="sec">
+      <div class="sec-title">
+        <h2>实拍作品</h2>
+        <span>WebGPU 实时矢量渲染</span>
+      </div>
+      <div class="works-grid" id="live-works-grid"></div>
+    </section>
+
+    <!-- SCRIPT -> ENGINE -->
+    <section id="engine" class="sec">
+      <div class="sec-title">
+        <h2>极简输入，工业级输出</h2>
+        <span>.vfs DSL → 5-Stage Compiler</span>
       </div>
 
-      <div class="dsl-shell">
-        <div class="dsl-tabs" id="dsl-tabs">
-          <button class="dsl-tab active" type="button" data-tab="vfs">
-            <strong>.vfs 简写电影剧本（省 ~83% 语法 Token）</strong>
-            <span>同场角色自动留场继承、一行触发动态图表 <code>[chart:]</code> 与 8 类纯矢量 <code>vfx=</code>。</span>
-          </button>
-          <button class="dsl-tab" type="button" data-tab="catalog">
-            <strong>vf-film catalog &amp; inspect（~210 Tokens 上下文）</strong>
-            <span>替代遍历 40 个 SVG 目录和 500 KB 母带，按需渐进式披露可用资产与分镜状态。</span>
-          </button>
-          <button class="dsl-tab" type="button" data-tab="patch">
-            <strong>vf-film patch 单镜热补丁（95ms 免重排）</strong>
-            <span>只改 <code>S04</code> 的推镜、仰角、特效或角色站位，全片其余镜头与配音纹丝不动。</span>
-          </button>
-        </div>
-
-        <div class="code-panel">
-          <div class="code-head">
-            <span id="code-title">stories/bamboo-pavilion.vfs</span>
-            <span class="code-badge" id="code-badge">~78% Output Token Reduction</span>
+      <div class="split">
+        <div class="code-box">
+          <div class="code-bar">
+            <span>bamboo-pavilion.vfs</span>
+            <em>自动拼装 · 三级容错自愈</em>
           </div>
-          <pre id="code-content"></pre>
+          <pre>---
+id: bamboo-pavilion
+title: 听雨亭剑影录
+style: storybook
+cast:
+  scholar: 青衫书生 | guofeng_scholar | solar_warm
+  crane: 云间白鹤 | cloud_crane | child_gentle
+---
+# sc1 [bamboo_mist_valley] (gentle, fade)
+&gt; cast: scholar@slot_left, crane@slot_right
+旁白 (vfx=petal_wind): 水墨竹林深处，书生手持折扇驻足溪畔。
+scholar (gesture, 0.78): 听闻亭台藏着古卷，随白鹤一探究竟！
+[chart: bar | 串行=72s, 并发=11s, 热缓=1.4s] 旁白: 原生支持动态矢量图表。</pre>
         </div>
-      </div>
-    </section>
 
-    <!-- 5-STAGE DETERMINISTIC COMPILER -->
-    <section id="pipeline" class="section">
-      <div class="section-head">
-        <div>
-          <div class="kicker">03 / VF-FRAMEWORK v5 ARCHITECTURE</div>
-          <h2>六大工业化子系统，画质上限零妥协</h2>
-        </div>
-        <p class="section-sub">
-          <code>framework/</code> 内零角色名、零故事名硬编码，所有镜头语言、物理事实推断与防穿帮门禁均为通用确定性算法。
-        </p>
-      </div>
-
-      <div class="pipeline-grid">
-        <article class="card">
-          <span class="card-tag">01 · COMBINATORIAL KITBASH</span>
-          <h3>多题材原画库 + 道具容器拼装</h3>
-          <p>支持 6 种人形体型、四足动物与飞鸟独立骨架，覆盖<strong>古典童话 / 现代都市 / 东方国风</strong>三大母题，未知特写道具与双层三明治容器（木船/书桌/床榻）即时自动拼装。</p>
-        </article>
-
-        <article class="card">
-          <span class="card-tag">02 · ARTICULATED SUB-RIG</span>
-          <h3>局部骨骼关节 + 瞳孔微扫视</h3>
-          <p>自动注入颈部点头、肩部圆弧摆臂与眼眶内 <code>90ms</code> 人类微扫视（Saccade-and-Fixate）三级局部骨骼，与 11 种高戏剧姿态（下跪、惊退、掩泣、端坐）无缝融合。</p>
-        </article>
-
-        <article class="card">
-          <span class="card-tag">03 · WORLD-STATE SOLVER</span>
-          <h3>分句级世界状态与事实推断</h3>
-          <p>跨场次追踪昏迷躺姿、容器挂载、手持物传递（<code>提着 → 递给 → 滚落</code>）、坐/跪持续态与昼夜天色演进，杜绝“昏迷角色站着说话”等逻辑穿帮。</p>
-        </article>
-
-        <article class="card">
-          <span class="card-tag">04 · CINEMA DP &amp; CHARTS</span>
-          <h3>180° 轴线留白 + 动态信息图 + VFX</h3>
-          <p>张力驱动 L-Cut 剪辑、10 种多平面运镜、正反打视线余量（Lead Room）、单镜三拍点曲线，原生内置柱状/流程/剖面动态矢量图表与 8 类事件触发纯矢量 VFX。</p>
-        </article>
-
-        <article class="card">
-          <span class="card-tag">05 · CONCURRENT AUDIO BUS</span>
-          <h3>情绪韵律语音 + 配乐闪避 + 哈希缓存</h3>
-          <p>6 路并发异步 TTS 与 6 阶口型波形提取，按情绪动态微调语速音高；全局 <code>.vf-cache/</code> 内容寻址缓存；自适应分幕配乐自动在人声前 <code>0.16s</code> 闪避、留白处涌起。</p>
-        </article>
-
-        <article class="card">
-          <span class="card-tag">06 · ANTI-BLOOPER QA &amp; EXPORT</span>
-          <h3>防穿帮 GPU 门禁 + 一键母带交付</h3>
-          <p>自动拦截削头、出画、同层角色面部重叠、对白背身穿帮与焦点面部过暗遮挡；<code>vf-film export</code> 一键产出 <code>-16 LUFS</code> 软字幕 <code>.mp4</code> 与单文件自包含 <code>.vf</code>。</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- QUICKSTART & AGENT SKILL -->
-    <section id="quickstart" class="section">
-      <div class="terminal-box">
-        <div>
-          <div class="kicker">04 / QUICKSTART &amp; AGENT SKILL</div>
-          <h2 style="margin:0 0 12px;font-size:28px;">即刻启动纯矢量动画生产线</h2>
-          <p style="margin:0 0 18px;color:var(--text-dim);font-size:14.5px;">
-            仓库内置极简 <code>AGENTS.md</code>（&lt; 500 Tokens）与标准 Agent Skill（<code>.agents/skills/vf-film-director/SKILL.md</code>），Claude Code、Cursor、Antigravity 或任意开源大模型均可零配置直接调用。
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener" class="btn btn-primary">克隆仓库开始创作</a>
-            <a href="https://fitoe.github.io/vectorfilm/" target="_blank" rel="noopener" class="btn btn-outline">了解 VectorFilm 引擎</a>
+        <div class="spec-list">
+          <div class="spec-item">
+            <strong>多题材自动拼装 + 局部关节</strong>
+            <span>古典 / 现代 / 国风 / 四足与飞鸟骨架；内置颈部点头、肩部摆臂与 90ms 瞳孔微扫视。</span>
+          </div>
+          <div class="spec-item">
+            <strong>世界状态与电影镜头语法</strong>
+            <span>昏迷躺姿、容器遮挡、道具交接自动推断；180° 正反打留白、L-Cut 剪辑与 8 类纯矢量 VFX。</span>
+          </div>
+          <div class="spec-item">
+            <strong>全模型容错 + 防穿帮 GPU 门禁</strong>
+            <span>自动修复脏 JSON 与资产幻觉；拦截削头、面部重叠、背身对白与口型静止。</span>
+          </div>
+          <div class="spec-item">
+            <strong>广播级音画闭环交付</strong>
+            <span>情绪韵律语音、配乐自动人声闪避，一键导出 -16 LUFS 软字幕 MP4 与单文件 .vf。</span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="terminal-code">
-          <button class="copy-btn" id="copy-cli-btn" type="button">复制命令</button>
-          <pre id="cli-block"># 1. 速查全部可用资产、声线与色板 (~210 Tokens)
-npm run film:catalog
-
-# 2. 0.14 秒离线分镜预演 / 6 路并发全音画正式构建
-node framework/cli/vf-film.mjs build stories/snow-white.story.json --mode draft
+    <!-- QUICKSTART -->
+    <section id="start" class="sec">
+      <div class="sec-title">
+        <h2>快速开始</h2>
+        <span>内置 AGENTS.md &amp; Agent Skill</span>
+      </div>
+      <div class="cli-strip">
+        <button class="copy-btn" id="copy-cli-btn" type="button">复制</button>
+        <pre id="cli-block">npm run film:catalog
 node framework/cli/vf-film.mjs build stories/snow-white.story.json --jobs 6
-
-# 3. 95ms 单镜头原位热补丁（不动其余镜头与配音）
-node framework/cli/vf-film.mjs patch outputs/snow-white --shot S04 --zoom 1.42 --vfx lightning
-
-# 4. 一键导出 -16 LUFS 软字幕 MP4 + 单文件 .vf 母带
-node framework/cli/vf-film.mjs export outputs/snow-white --format both --fps 24
-
-# 5. 启动 Studio WebGPU 实时预览 (7879) 或展映官网 (8787)
-npm run film:preview
-npm run site</pre>
-        </div>
+node framework/cli/vf-film.mjs export outputs/snow-white --format both --fps 24</pre>
       </div>
     </section>
 
     <footer class="footer">
-      <div><strong>VF-FRAMEWORK v5.0</strong> · Powered by VectorFilm Rust + WebGPU Engine</div>
+      <span>VF-Framework v5 · Powered by VectorFilm</span>
       <div class="footer-links">
         <a href="https://github.com/fitoe/vectorfilm-works" target="_blank" rel="noopener">GitHub</a>
         <a href="https://fitoe.github.io/vectorfilm/" target="_blank" rel="noopener">VectorFilm 引擎</a>
-        <a href="#top">返回顶部 ↑</a>
       </div>
     </footer>
+
   </main>
 
   <script type="module" src="./app.js"></script>
