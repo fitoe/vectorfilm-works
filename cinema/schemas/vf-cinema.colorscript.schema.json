@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectorfilm.local/schemas/vf-cinema.colorscript.v1.json",
+  "title": "VF-Cinema Film Color Script & LookDev (vf-cinema.colorscript/v1)",
+  "description": "Pixar Color Script & OCIO-inspired film-wide emotional palette, semantic lighting tokens, and post-process grading curve.",
+  "type": "object",
+  "required": ["schema", "project", "looks"],
+  "properties": {
+    "schema": { "const": "vf-cinema.colorscript/v1" },
+    "project": { "type": "string", "minLength": 1 },
+    "default_look": { "type": "string" },
+    "looks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": { "type": "string" },
+          "mood": { "type": "string" },
+          "tokens": {
+            "type": "object",
+            "properties": {
+              "key_light": { "type": "array", "minItems": 4, "maxItems": 4 },
+              "fill_light": { "type": "array", "minItems": 4, "maxItems": 4 },
+              "rim_light": { "type": "array", "minItems": 4, "maxItems": 4 },
+              "atmosphere": { "type": "array", "minItems": 4, "maxItems": 4 },
+              "accent": { "type": "array", "minItems": 4, "maxItems": 4 }
+            }
+          },
+          "post_process": {
+            "type": "object",
+            "properties": {
+              "bloom_threshold": { "type": "number" },
+              "bloom_intensity": { "type": "number" },
+              "vignette": { "type": "number" },
+              "warmth": { "type": "number" },
+              "letterbox": { "type": "number" },
+              "rim_color": { "type": "array", "minItems": 4, "maxItems": 4 },
+              "rim_intensity": { "type": "number" },
+              "rim_angle_deg": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "scene_grades": {
+      "type": "object",
+      "description": "Map of scene_id -> look name"
+    },
+    "shot_grades": {
+      "type": "object",
+      "description": "Map of shot_id -> look name or { look, warmth_delta, vignette_delta, bloom_delta }"
+    }
+  }
+}

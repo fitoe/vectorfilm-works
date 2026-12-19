@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat720p24" frameDuration="100/2400s" width="1280" height="720"/>
+    <asset id="r2" name="S01" start="0s" duration="8400/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S01/"/></asset>
+    <asset id="r3" name="S02" start="0s" duration="8400/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S02/"/></asset>
+    <asset id="r4" name="S03" start="0s" duration="10600/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S03/"/></asset>
+    <asset id="r5" name="S04" start="0s" duration="6000/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S04/"/></asset>
+    <asset id="r6" name="S05" start="0s" duration="14800/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S05/"/></asset>
+    <asset id="r7" name="S06" start="0s" duration="8400/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S06/"/></asset>
+    <asset id="r8" name="S07" start="0s" duration="9100/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S07/"/></asset>
+    <asset id="r9" name="S08" start="0s" duration="6700/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S08/"/></asset>
+    <asset id="r10" name="S09" start="0s" duration="7700/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S09/"/></asset>
+    <asset id="r11" name="S10" start="0s" duration="7700/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S10/"/></asset>
+    <asset id="r12" name="S11" start="0s" duration="12600/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S11/"/></asset>
+    <asset id="r13" name="S12" start="0s" duration="6000/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S12/"/></asset>
+    <asset id="r14" name="S13" start="0s" duration="8600/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S13/"/></asset>
+    <asset id="r15" name="S14" start="0s" duration="8400/2400s" hasVideo="1" format="r1"><media-rep kind="original-media" src="file://./.vf-cache/shots/S14/"/></asset>
+    <asset id="r16" name="bgm_main" start="0s" duration="123500/2400s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="file://./../04-audio/bgm_score.mp3"/></asset>
+    <asset id="r17" name="vo_b03_queen_ask" start="0s" duration="9000/2400s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="file://./../04-audio/vo_01_b03_queen_ask.mp3"/></asset>
+    <asset id="r18" name="vo_b05_mirror_verdict" start="0s" duration="13300/2400s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="file://./../04-audio/vo_02_b05_mirror_verdict.mp3"/></asset>
+    <asset id="r19" name="vo_b06_sw_vision" start="0s" duration="5500/2400s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="file://./../04-audio/vo_03_b06_sw_vision.mp3"/></asset>
+    <asset id="r20" name="vo_b07_queen_vow" start="0s" duration="6500/2400s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="file://./../04-audio/vo_04_b07_queen_vow.mp3"/></asset>
+    <asset id="r21" name="vo_b11_huntsman_confess" start="0s" duration="11100/2400s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="file://./../04-audio/vo_05_b11_huntsman_confess.mp3"/></asset>
+    <asset id="r22" name="vo_b13_huntsman_urge" start="0s" duration="6300/2400s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="file://./../04-audio/vo_06_b13_huntsman_urge.mp3"/></asset>
+  </resources>
+  <library>
+    <event name="snow-white-flagship">
+      <project name="snow-white-flagship">
+        <sequence format="r1" duration="123500/2400s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip ref="r2" offset="0/2400s" name="S01" duration="8400/2400s" start="0s" format="r1">
+              <asset-clip ref="r16" lane="-3" offset="0/2400s" name="bgm_main" duration="123500/2400s" start="0s"/>
+              <asset-clip ref="r17" lane="-1" offset="17200/2400s" name="vo_b03_queen_ask" duration="9000/2400s" start="0s"/>
+              <asset-clip ref="r18" lane="-1" offset="33800/2400s" name="vo_b05_mirror_verdict" duration="13300/2400s" start="0s"/>
+              <asset-clip ref="r19" lane="-1" offset="48600/2400s" name="vo_b06_sw_vision" duration="5500/2400s" start="0s"/>
+              <asset-clip ref="r20" lane="-1" offset="57000/2400s" name="vo_b07_queen_vow" duration="6500/2400s" start="0s"/>
+              <asset-clip ref="r21" lane="-1" offset="88200/2400s" name="vo_b11_huntsman_confess" duration="11100/2400s" start="0s"/>
+              <asset-clip ref="r22" lane="-1" offset="106800/2400s" name="vo_b13_huntsman_urge" duration="6300/2400s" start="0s"/>
+            </asset-clip>
+            <asset-clip ref="r3" offset="8400/2400s" name="S02" duration="8400/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r4" offset="16800/2400s" name="S03" duration="10600/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r5" offset="27400/2400s" name="S04" duration="6000/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r6" offset="33400/2400s" name="S05" duration="14800/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r7" offset="48200/2400s" name="S06" duration="8400/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r8" offset="56600/2400s" name="S07" duration="9100/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r9" offset="65700/2400s" name="S08" duration="6700/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r10" offset="72400/2400s" name="S09" duration="7700/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r11" offset="80100/2400s" name="S10" duration="7700/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r12" offset="87800/2400s" name="S11" duration="12600/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r13" offset="100400/2400s" name="S12" duration="6000/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r14" offset="106400/2400s" name="S13" duration="8600/2400s" start="0s" format="r1"></asset-clip>
+            <asset-clip ref="r15" offset="115100/2400s" name="S14" duration="8400/2400s" start="0s" format="r1"></asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

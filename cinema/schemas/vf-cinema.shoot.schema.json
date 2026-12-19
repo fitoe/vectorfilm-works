@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectorfilm.local/schemas/vf-cinema.shoot.v1.json",
+  "title": "VF-Cinema Shooting Script & Editorial DSL (vf-cinema.shoot/v1)",
+  "description": "Declarative cinematography, blocking, and non-linear editorial script (PSL/Cinemachine/OTIO inspired). Decoupled from sentence count; supports J/L-Cuts, OTS, Reaction CU, Insert Macros, and Stage Variants.",
+  "type": "object",
+  "required": ["schema", "project", "beats_ref", "stages", "shots"],
+  "properties": {
+    "schema": { "const": "vf-cinema.shoot/v1" },
+    "project": { "type": "string", "minLength": 1 },
+    "beats_ref": { "type": "string", "minLength": 1 },
+    "cast_pack": { "type": "string" },
+    "colorscript_ref": { "type": "string" },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "integer", "default": 1280 },
+        "height": { "type": "integer", "default": 720 }
+      }
+    },
+    "style_profile": { "type": "object" },
+    "stages": {
+      "type": "object",
+      "description": "Map of stage_id -> relative path to *.stage.json"
+    },
+    "cast": {
+      "type": "object",
+      "description": "Map of actor_id -> symbol & default metadata",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["symbol"],
+        "properties": {
+          "symbol": { "type": "string" },
+          "speaker": { "type": "string" },
+          "height": { "type": "number", "default": 280 },
+          "eye_offset_y": { "type": "number", "default": -230 }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "stage", "duration", "camera"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "scene_id": { "type": "string" },
+          "label": { "type": "string" },
+          "stage": { "type": "string" },
+          "variant": { "type": "string" },
+          "duration": { "type": "number", "minimum": 0.4 },
+          "purpose": {
+            "enum": ["establish", "master", "two_shot", "ots", "reaction", "insert", "action", "tracking", "reveal", "hold_beat"]
+          },
+          "beat_refs": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Narrative beat IDs covered (partially or fully) by this shot."
+          },
+          "subtitle": {
+            "type": "object",
+            "properties": {
+              "mode": { "enum": ["from_beat", "custom", "none"], "default": "from_beat" },
+              "beat_id": { "type": "string" },
+              "text": { "type": "string" }
+            }
+          },
+          "edit": {
+            "type": "object",
+            "description": "OTIO-inspired editorial cut and sound-picture offset specification.",
+            "properties": {
+              "cut_in": {
+                "enum": ["hard", "fade", "dissolve", "iris_circle", "wipe_left", "wipe_right", "whip_pan", "flash_cut"],
+                "default": "hard"
+              },
+              "cut_duration": { "type": "number", "minimum": 0, "default": 0 },
+              "audio_cut": {
+                "enum": ["straight", "j_cut", "l_cut"],
+                "default": "straight"
+              },
+              "audio_offset_sec": {
+                "type": "number",
+                "default": 0,
+                "description": "For j_cut (<0 or positive lead): incoming beat audio starts earlier than visual cut; for l_cut: outgoing audio trails into next shot."
+              },
+              "transition_sfx": {
+                "type": "object",
+                "properties": {
+                  "source": { "type": "string" },
+                  "duration": { "type": "number", "default": 0.48 },
+                  "volume": { "type": "number", "default": 0.28 }
+                }
+              }
+            }
+          },
+          "camera": {
+            "type": "object",
+            "required": ["shot_size"],
+            "properties": {
+              "shot_size": {
+                "enum": ["ELS", "WS", "FS", "MS", "MCU", "CU", "ECU", "INSERT", "TWO_SHOT", "OTS"]
+              },
+              "preset": { "type": "string" },
+              "subject": { "type": "string", "description": "Actor ID, prop ID, or mark ID to frame." },
+              "secondary_subject": { "type": "string", "description": "Second actor/prop for TWO_SHOT or OTS foreground shoulder." },
+              "composition": {
+                "enum": ["center", "rule_of_thirds_left", "rule_of_thirds_right", "lead_room_auto"],
+                "default": "lead_room_auto"
+              },
+              "movement": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "track", "dolly_arc"],
+                    "default": "static"
+                  },
+                  "strength": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.35 },
+                  "easing": { "enum": ["linear", "ease_in", "ease_out", "ease_in_out"], "default": "ease_in_out" }
+                }
+              },
+              "dutch_roll": { "type": "number", "minimum": -35, "maximum": 35, "default": 0 },
+              "handheld_shake": {
+                "type": "object",
+                "properties": {
+                  "intensity": { "type": "number", "minimum": 0 },
+                  "freq": { "type": "number", "minimum": 1 }
+                }
+              },
+              "dof": {
+                "type": "object",
+                "properties": {
+                  "enabled": { "type": "boolean", "default": false },
+                  "focus_target": { "type": "string" },
+                  "aperture": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.14 }
+                }
+              },
+              "axis_side": { "enum": ["front", "back", "neutral"], "default": "front" }
+            }
+          },
+          "blocking": {
+            "type": "array",
+            "description": "Actors placed and directed on stage marks during this shot.",
+            "items": {
+              "type": "object",
+              "required": ["actor", "mark"],
+              "properties": {
+                "actor": { "type": "string" },
+                "mark": { "type": "string" },
+                "move_to_mark": { "type": "string" },
+                "move_span": { "type": "array", "minItems": 2, "maxItems": 2 },
+                "facing": { "enum": ["left", "right"] },
+                "look_at": { "type": "string" },
+                "scale_mult": { "type": "number", "default": 1.0 },
+                "expr": { "type": "string", "default": "neutral" },
+                "prop": { "type": "string", "default": "none" },
+                "clip": { "type": "string", "default": "idle" },
+                "anim_layers": {
+                  "type": "object",
+                  "properties": {
+                    "base": { "type": "string" },
+                    "override": {
+                      "type": "object",
+                      "properties": {
+                        "clip": { "type": "string" },
+                        "mask": { "enum": ["full_body", "upper_body", "head_only", "arms_only", "lower_body"] },
+                        "weight": { "type": "number", "minimum": 0, "maximum": 1 }
+                      }
+                    },
+                    "additive": {
+                      "type": "object",
+                      "properties": {
+                        "clip": { "type": "string" },
+                        "weight": { "type": "number", "minimum": 0, "maximum": 2 }
+                      }
+                    }
+                  }
+                },
+                "state_machine": { "type": "boolean", "default": false },
+                "lip_sync": { "type": "boolean", "default": false },
+                "entrance": { "type": "object" },
+                "phase": { "type": "number", "default": 0 }
+              }
+            }
+          },
+          "extra_layers": {
+            "type": "array",
+            "description": "Shot-specific insert/VFX layers (e.g. speed_lines, macro drops) not baked into the reusable stage."
+          },
+          "post_process_override": { "type": "object" }
+        }
+      }
+    }
+  }
+}

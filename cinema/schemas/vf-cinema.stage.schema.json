@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectorfilm.local/schemas/vf-cinema.stage.v1.json",
+  "title": "VF-Cinema 2.5D Stage Description (vf-cinema.stage/v1)",
+  "description": "OpenUSD-inspired reusable 2.5D pure-vector Stage Bible with multiplane layers, named blocking marks, motion paths, atmosphere/lighting variants, and camera axis contracts.",
+  "type": "object",
+  "required": ["schema", "id", "name", "ground_y", "marks", "layers"],
+  "properties": {
+    "schema": { "const": "vf-cinema.stage/v1" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "integer", "default": 1280 },
+        "height": { "type": "integer", "default": 720 }
+      }
+    },
+    "ground_y": { "type": "number" },
+    "background": { "type": "array", "minItems": 4, "maxItems": 4 },
+    "default_variant": { "type": "string" },
+    "traced_symbols": { "type": "object", "description": "Map of symbol_id -> relative path to traced pure-vector .symbol.json" },
+    "perspective": { "type": "number", "minimum": 0, "default": 880 },
+    "axis_of_action": {
+      "type": "object",
+      "description": "Default 180-degree line of action across the stage.",
+      "properties": {
+        "from_mark": { "type": "string" },
+        "to_mark": { "type": "string" },
+        "camera_side": { "enum": ["front", "back"], "default": "front" }
+      }
+    },
+    "marks": {
+      "type": "object",
+      "description": "Named stage blocking marks (x, y, z, default facing, scale, actor height baseline).",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["pos", "z"],
+        "properties": {
+          "pos": { "type": "array", "minItems": 2, "maxItems": 2 },
+          "z": { "type": "number" },
+          "parallax": { "type": "number", "default": 1.0 },
+          "scale": { "type": "number", "default": 1.0 },
+          "facing": { "enum": ["left", "right"], "default": "right" },
+          "eye_offset_y": { "type": "number", "default": -230 },
+          "actor_height": { "type": "number", "default": 280 },
+          "role_hint": { "type": "string" }
+        }
+      }
+    },
+    "props": {
+      "type": "object",
+      "description": "Named focal props on stage that cameras can frame (e.g. magic_mirror, window_frame).",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["center", "size", "z"],
+        "properties": {
+          "center": { "type": "array", "minItems": 2, "maxItems": 2 },
+          "size": { "type": "array", "minItems": 2, "maxItems": 2 },
+          "z": { "type": "number" }
+        }
+      }
+    },
+    "camera_presets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "position": { "type": "array", "minItems": 2, "maxItems": 2 },
+          "zoom": { "type": "number", "minimum": 0.2 },
+          "roll": { "type": "number", "default": 0 },
+          "focus_z": { "type": "number" },
+          "aperture": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Base multiplane vector/vfx layers belonging to this stage.",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "plane": { "enum": ["sky", "far_bg", "mid_bg", "play_plane", "fg_occluder", "vfx"] }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "description": "OpenUSD-style non-destructive lighting, atmosphere, color, and layer overrides.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "background": { "type": "array", "minItems": 4, "maxItems": 4 },
+          "post_process": { "type": "object" },
+          "layer_overrides": {
+            "type": "object",
+            "description": "Map of layer_id -> partial deep-merge patch (fill, opacity, visible, ambient, weather, etc.)."
+          },
+          "extra_layers": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "hide_layers": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

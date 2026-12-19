@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectorfilm.local/schemas/vf-cinema.beats.v1.json",
+  "title": "VF-Cinema Beats & Audio Timeline (vf-cinema.beats/v1)",
+  "description": "Narrative beat sheet and decoupled multi-track audio timeline (Fountain/AV-Script/OTIO inspired). Contains zero camera coordinates or visual blocking.",
+  "type": "object",
+  "required": ["schema", "project", "scenes", "beats"],
+  "properties": {
+    "schema": { "const": "vf-cinema.beats/v1" },
+    "project": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "act": { "type": "integer", "minimum": 1 },
+    "fps": { "type": "number", "minimum": 12, "maximum": 120, "default": 24 },
+    "bgm_tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "start"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "source": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "duration": { "type": "number", "minimum": 0 },
+          "volume": { "type": "number", "minimum": 0, "maximum": 2, "default": 0.45 },
+          "duck_volume": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.18 },
+          "duck_attack": { "type": "number", "minimum": 0.05, "default": 0.2 },
+          "duck_release": { "type": "number", "minimum": 0.05, "default": 0.45 }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "slugline", "location", "time_of_day"],
+        "properties": {
+          "id": { "type": "string" },
+          "slugline": { "type": "string" },
+          "int_ext": { "enum": ["INT", "EXT", "INT/EXT"] },
+          "location": { "type": "string" },
+          "time_of_day": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "scene_id", "kind", "duration"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "scene_id": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["narration", "dialogue", "action_silent", "montage", "stinger"] },
+          "speaker": { "type": "string" },
+          "text": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "action_note": { "type": "string" },
+          "emotion": {
+            "type": "object",
+            "properties": {
+              "mood": { "type": "string" },
+              "tension": { "type": "number", "minimum": 0, "maximum": 1 },
+              "valence": { "type": "number", "minimum": -1, "maximum": 1 }
+            }
+          },
+          "start": { "type": "number", "minimum": 0 },
+          "duration": { "type": "number", "minimum": 0.25 },
+          "audio": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "source": { "type": "string" },
+              "duration": { "type": "number", "minimum": 0 },
+              "volume": { "type": "number", "minimum": 0, "maximum": 2, "default": 1.0 },
+              "offset_in_beat": { "type": "number", "default": 0 },
+              "visemes": { "type": "array" },
+              "visemes_from": {
+                "type": "object",
+                "required": ["file", "audio_id"],
+                "properties": {
+                  "file": { "type": "string" },
+                  "audio_id": { "type": "string" }
+                }
+              }
+            }
+          },
+          "sfx": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "source", "offset"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "source": { "type": "string" },
+                "offset": { "type": "number" },
+                "duration": { "type": "number", "minimum": 0.05 },
+                "volume": { "type": "number", "minimum": 0, "maximum": 2, "default": 0.35 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

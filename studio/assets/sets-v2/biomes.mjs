@@ -1,0 +1,176 @@
+/**
+ * VF-Studio Parametric Set Library v2 — 5 Cinema Biomes (`studio/assets/sets-v2/biomes.mjs`)
+ *
+ * Generates zero-SVG-path `vf-cinema.sdl/v1` semantic stages with 4-plane cinema depth
+ * (`far_bg`, `mid_bg`, `play_plane`, `fg_occluder`), volumetric god-rays, atmospheric weather,
+ * and emotional lighting variants.
+ */
+
+export function buildBiomeSDL({ id, name, biome = "gothic_hall", weather = null, project = "vf-studio" }) {
+  if (biome === "moonlit_forest") {
+    return {
+      schema: "vf-cinema.sdl/v1",
+      id,
+      name: name || "Moonlit Whispering Pine Forest",
+      description: `4-plane moonlit forest biome for ${project}.`,
+      atmosphere: {
+        sky_preset: "twilight_indigo",
+        celestial: "full_moon",
+        celestial_pos: [940, 138],
+        god_rays: true,
+        weather: weather || "snow_gentle",
+        fog: { color: [36, 64, 112, 130], opacity: 0.44 },
+      },
+      floor: { kind: "forest_moss", y: 556 },
+      lighting_rig: {
+        key_color: [164, 214, 255, 255],
+        rim_color: [255, 224, 146, 255],
+        ambient_intensity: 0.88,
+      },
+      set_pieces: [
+        { id: "mountains", type: "mountain_range", x: 640, y: 492, depth: "far_bg", scale: 1.0 },
+        { id: "castle_far", type: "distant_castle", x: 1020, y: 432, depth: "far_bg", scale: 0.62 },
+        { id: "pines_far_l", type: "pine_grove", x: 190, y: 562, depth: "mid_bg", scale: 1.05 },
+        { id: "pines_far_r", type: "pine_grove", x: 1080, y: 562, depth: "mid_bg", scale: 1.1 },
+        { id: "path_center", type: "moonlit_path", x: 640, y: 556, depth: "play_plane", scale: 1.0 },
+        { id: "fg_boughs", type: "fg_pine_boughs", x: 640, y: 360, depth: "fg_occluder", scale: 1.0 },
+      ],
+      marks: {
+        entry_left:     { pos: [215, 594], z: 12, scale: 0.92, facing: "right" },
+        clearing_left:  { pos: [455, 594], z: 12, scale: 0.96, facing: "right" },
+        clearing_right: { pos: [815, 594], z: 12, scale: 0.96, facing: "left" },
+        exit_right:     { pos: [1105, 594], z: 12, scale: 0.92, facing: "right" },
+        center_stage:   { pos: [640, 594], z: 12, scale: 0.96, facing: "right" },
+      },
+      props: {
+        focal_center: { center: [640, 355], size: [360, 340], z: 0 },
+      },
+      variants: {
+        default_twilight: { description: "Silver moonlit pine clearing.", sky_preset: "twilight_indigo", vignette: 0.24 },
+        emerald_oracle:   { description: "Tense emerald mist.", sky_preset: "midnight_forest", tint: [22, 134, 124, 32], vignette: 0.30 },
+        golden_vision:    { description: "Hopeful golden dawn light.", sky_preset: "golden_dawn", tint: [255, 212, 132, 30], vignette: 0.18 },
+        crimson_wrath:    { description: "Urgent danger tension.", sky_preset: "crimson_wrath", tint: [152, 24, 44, 42], vignette: 0.36 },
+      },
+    };
+  }
+
+  if (biome === "warm_cottage") {
+    return {
+      schema: "vf-cinema.sdl/v1",
+      id,
+      name: name || "Warm Hearth Fairytale Cottage",
+      description: `4-plane warm cottage interior biome for ${project}.`,
+      atmosphere: { sky_preset: "warm_hearth", celestial: "none", weather: weather || "gold_dust" },
+      floor: { kind: "warm_wood", y: 556 },
+      lighting_rig: { key_color: [255, 208, 122, 255], rim_color: [255, 168, 86, 255], ambient_intensity: 0.92 },
+      set_pieces: [
+        { id: "window_l", type: "stained_glass_arch", x: 250, y: 318, depth: "far_bg", scale: 0.85, glow_color: [168, 208, 255, 215] },
+        { id: "hearth", type: "hearth_fireplace", x: 640, y: 400, depth: "mid_bg", scale: 1.0 },
+        { id: "sconce_l", type: "candle_sconce", x: 380, y: 350, depth: "play_plane", scale: 0.85 },
+        { id: "sconce_r", type: "candle_sconce", x: 900, y: 350, depth: "play_plane", scale: 0.85 },
+        { id: "fg_frame", type: "fg_arch_frame", x: 640, y: 360, depth: "fg_occluder", scale: 1.0 },
+      ],
+      marks: {
+        entry_left:     { pos: [210, 594], z: 12, scale: 0.92, facing: "right" },
+        clearing_left:  { pos: [450, 594], z: 12, scale: 0.96, facing: "right" },
+        clearing_right: { pos: [820, 594], z: 12, scale: 0.96, facing: "left" },
+        center_stage:   { pos: [640, 594], z: 12, scale: 0.96, facing: "right" },
+        exit_right:     { pos: [1080, 594], z: 12, scale: 0.92, facing: "right" },
+      },
+      props: { focal_center: { center: [640, 380], size: [320, 320], z: 0 } },
+      variants: {
+        default_twilight: { description: "Warm hearth evening glow.", sky_preset: "warm_hearth", vignette: 0.22 },
+        golden_vision:    { description: "Cozy golden candlelight.", sky_preset: "golden_dawn", tint: [255, 206, 118, 28], vignette: 0.16 },
+        crimson_wrath:    { description: "Ominous red shadow.", sky_preset: "crimson_wrath", tint: [158, 22, 42, 40], vignette: 0.36 },
+      },
+    };
+  }
+
+  if (biome === "winter_kingdom" || biome === "sunlit_cathedral") {
+    const isSunlit = biome === "sunlit_cathedral";
+    return {
+      schema: "vf-cinema.sdl/v1",
+      id,
+      name: name || (isSunlit ? "Sunlit Royal Cathedral" : "Winter Kingdom Terrace"),
+      description: `4-plane ${biome} biome for ${project}.`,
+      atmosphere: {
+        sky_preset: isSunlit ? "sunlit_cathedral" : "twilight_indigo",
+        celestial: isSunlit ? "sunrise" : "full_moon",
+        celestial_pos: [640, 145],
+        god_rays: true,
+        weather: weather || (isSunlit ? "gold_dust" : "snow_gentle"),
+      },
+      floor: { kind: isSunlit ? "marble_carpet" : "snow_hill", y: 556 },
+      lighting_rig: { key_color: [255, 236, 182, 255], rim_color: [164, 212, 255, 255], ambient_intensity: 0.95 },
+      set_pieces: [
+        { id: "mountains", type: "mountain_range", x: 640, y: 495, depth: "far_bg", scale: 1.0 },
+        { id: "castle", type: "distant_castle", x: 640, y: 430, depth: "mid_bg", scale: 0.85 },
+        { id: "pillar_l", type: "stone_pillar", x: 135, y: 360, depth: "mid_bg", scale: 1.0 },
+        { id: "pillar_r", type: "stone_pillar", x: 1145, y: 360, depth: "mid_bg", scale: 1.0 },
+        { id: "fg_frame", type: "fg_arch_frame", x: 640, y: 360, depth: "fg_occluder", scale: 1.0 },
+      ],
+      marks: {
+        entry_left:     { pos: [215, 594], z: 12, scale: 0.92, facing: "right" },
+        clearing_left:  { pos: [455, 594], z: 12, scale: 0.96, facing: "right" },
+        clearing_right: { pos: [815, 594], z: 12, scale: 0.96, facing: "left" },
+        center_stage:   { pos: [640, 594], z: 12, scale: 0.96, facing: "right" },
+        exit_right:     { pos: [1085, 594], z: 12, scale: 0.92, facing: "right" },
+      },
+      props: { focal_center: { center: [640, 340], size: [360, 360], z: 0 } },
+      variants: {
+        default_twilight: { description: "Radiant royal vista.", sky_preset: isSunlit ? "sunlit_cathedral" : "twilight_indigo", vignette: 0.18 },
+        golden_vision:    { description: "Golden sunrise triumph.", sky_preset: "golden_dawn", tint: [255, 224, 138, 28], vignette: 0.14 },
+      },
+    };
+  }
+
+  // Default: Gothic Royal Mirror Hall (4-plane depth + foreground framing arch + volumetric dust)
+  return {
+    schema: "vf-cinema.sdl/v1",
+    id,
+    name: name || "Royal Gothic Mirror Hall",
+    description: `4-plane Gothic Mirror Hall biome for ${project}.`,
+    atmosphere: {
+      sky_preset: "royal_violet",
+      celestial: "none",
+      weather: weather || "gold_dust",
+      fog: { color: [48, 26, 86, 130], opacity: 0.42 },
+    },
+    floor: { kind: "marble_carpet", y: 558 },
+    lighting_rig: {
+      key_color: [255, 214, 128, 255],
+      rim_color: [112, 248, 224, 255],
+      ambient_intensity: 0.88,
+    },
+    set_pieces: [
+      { id: "arch_left", type: "stained_glass_arch", x: 245, y: 318, depth: "far_bg", scale: 0.92, glow_color: [148, 192, 255, 225] },
+      { id: "arch_right", type: "stained_glass_arch", x: 1035, y: 318, depth: "far_bg", scale: 0.92, glow_color: [148, 192, 255, 225] },
+      { id: "pillar_far_l", type: "stone_pillar", x: 118, y: 360, depth: "mid_bg", scale: 1.0 },
+      { id: "pillar_far_r", type: "stone_pillar", x: 1162, y: 360, depth: "mid_bg", scale: 1.0 },
+      { id: "banner_l", type: "royal_banner", x: 405, y: 265, depth: "mid_bg", scale: 0.85 },
+      { id: "banner_r", type: "royal_banner", x: 875, y: 265, depth: "mid_bg", scale: 0.85 },
+      { id: "sconce_l", type: "candle_sconce", x: 355, y: 360, depth: "play_plane", scale: 0.88, glow_color: [255, 210, 108, 255] },
+      { id: "sconce_r", type: "candle_sconce", x: 925, y: 360, depth: "play_plane", scale: 0.88, glow_color: [255, 210, 108, 255] },
+      { id: "magic_mirror", type: "magic_mirror", x: 640, y: 312, depth: "play_plane", scale: 1.0, glow_color: [108, 255, 226, 240] },
+      { id: "fg_arch", type: "fg_arch_frame", x: 640, y: 360, depth: "fg_occluder", scale: 1.0 },
+    ],
+    marks: {
+      entry_left:     { pos: [175, 592], z: 12, scale: 0.92, facing: "right" },
+      queen_confront: { pos: [415, 592], z: 12, scale: 0.95, facing: "right" },
+      mirror_center:  { pos: [640, 476], z: 6,  scale: 0.72, facing: "left" },
+      vision_stage:   { pos: [640, 488], z: 7,  scale: 0.70, facing: "left" },
+      exit_left:      { pos: [165, 592], z: 12, scale: 0.92, facing: "left" },
+    },
+    props: {
+      focal_center: { center: [640, 312], size: [300, 420], z: 0 },
+      mirror_face:  { center: [640, 312], size: [300, 420], z: 0 },
+      mirror_crest: { center: [640, 108], size: [160, 135], z: 0 },
+    },
+    variants: {
+      default_twilight: { description: "Candlelit royal violet twilight.", sky_preset: "royal_violet", tint: [18, 12, 36, 18], vignette: 0.24 },
+      emerald_oracle:   { description: "Luminous emerald oracle mist.", sky_preset: "midnight_forest", tint: [22, 168, 148, 36], vignette: 0.28 },
+      golden_vision:    { description: "Warm golden fairytale radiance.", sky_preset: "golden_dawn", tint: [255, 214, 118, 30], vignette: 0.18 },
+      crimson_wrath:    { description: "Searing crimson fury flooding the hall.", sky_preset: "crimson_wrath", tint: [188, 18, 44, 54], vignette: 0.40 },
+    },
+  };
+}

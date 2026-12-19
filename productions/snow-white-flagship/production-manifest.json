@@ -1,0 +1,21 @@
+{
+  "schema": "vf-studio.production-manifest/v1",
+  "pipeline_version": "3.0.0",
+  "project": "snow-white-flagship",
+  "prompt": "",
+  "started_at": "2026-12-19T05:31:44.984Z",
+  "departments": {
+    "06-master": {
+      "status": "ok",
+      "elapsed_ms": 5594,
+      "summary": "4-Gate QA PASS | Master 16:9 + NLE (.otio/.fcpxml) + .srt/.vtt + Dailies Contact Sheet",
+      "outputs": [
+        "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\05-master\\snow-white-flagship.json",
+        "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\05-master\\review\\contact-sheet.html"
+      ]
+    }
+  },
+  "completed_at": "2026-12-19T05:31:50.581Z",
+  "master_scene": "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\05-master\\snow-white-flagship.json",
+  "contact_sheet": "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\snow-white-flagship\\05-master\\review\\contact-sheet.html"
+}

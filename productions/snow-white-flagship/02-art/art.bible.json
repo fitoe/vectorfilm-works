@@ -1,0 +1,40 @@
+{
+  "schema": "vf-studio.art-bible/v1",
+  "project": "snow-white-flagship",
+  "style": "Full-Color Theatrical Storybook Illustration (Master Rig v6 + 4-Plane SDL v2)",
+  "rig_standard": "studio/assets/rig-v6/master-rig.mjs",
+  "locations": [
+    {
+      "id": "mirror_hall",
+      "biome": "gothic_hall",
+      "sdl": "./stages/mirror_hall.sdl.json"
+    },
+    {
+      "id": "moonlit_forest",
+      "biome": "moonlit_forest",
+      "sdl": "./stages/moonlit_forest.sdl.json"
+    }
+  ],
+  "cast_symbols": [
+    {
+      "id": "queen",
+      "archetype": "queen",
+      "symbol": "queen_v6"
+    },
+    {
+      "id": "mirror",
+      "archetype": "mirror_spirit",
+      "symbol": "mirror_spirit_v6"
+    },
+    {
+      "id": "snow_white",
+      "archetype": "princess",
+      "symbol": "princess_v6"
+    },
+    {
+      "id": "huntsman",
+      "archetype": "huntsman",
+      "symbol": "huntsman_v6"
+    }
+  ]
+}

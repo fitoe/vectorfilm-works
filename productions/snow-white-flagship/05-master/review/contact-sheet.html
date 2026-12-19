@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>VF-Cinema Dailies Contact Sheet — snow-white-flagship</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0d1017; color: #eef2ff; padding: 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #242b3d; padding-bottom: 14px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 20px; }
+  .meta { color: #94a3b8; font-size: 13px; margin-top: 4px; }
+  .controls button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-left: 8px; }
+  .controls button.active { background: #2563eb; border-color: #3b82f6; }
+  .shot { background: #141926; border: 1px solid #222a3e; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+  .shot-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #1e293b; color: #cbd5e1; }
+  .badge.size { background: #312e81; color: #c7d2fe; }
+  .badge.jcut { background: #7c2d12; color: #fed7aa; }
+  .badge.stage { background: #064e3b; color: #a7f3d0; }
+  .frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+  .frame-wrap { position: relative; border-radius: 6px; overflow: hidden; border: 1px solid #29324a; background: #000; }
+  .frame-wrap img { display: block; width: 100%; height: auto; }
+  .tag { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.72); color: #f8fafc; font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+  .overlay { position: absolute; inset: 0; pointer-events: none; display: none; }
+  body.show-guides .overlay { display: block; }
+  .qa-box { background: #131c2e; border: 1px solid #263554; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>VF-Cinema Dailies Contact Sheet — snow-white-flagship</h1>
+    <div class="meta">14 shots · 51.44s · Visual QA: PASS (warnings=0)</div>
+  </div>
+  <div class="controls">
+    <button id="toggleGuides" class="active" onclick="document.body.classList.toggle('show-guides'); this.classList.toggle('active');">三分线 / 安全框叠加</button>
+  </div>
+</header>
+<div class="qa-box">
+  <strong>Visual QA Summary:</strong> 所有镜头通过安全框与字幕防遮挡检查。
+</div>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S01</strong>
+    <span>Silent Establish: 哥特魔镜大殿</span>
+    <span class="badge">0s · 3.5s</span>
+    <span class="badge size">ELS · push_in</span>
+    <span class="badge stage">mirror_hall / default_twilight</span>
+    <span class="badge ">cut:fade / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S01_in.png" alt="S01 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 0.2s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S01_mid.png" alt="S01 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 1.75s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S01_out.png" alt="S01 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 3.32s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S02</strong>
+    <span>Silent Entrance: queen</span>
+    <span class="badge">3.5s · 3.5s</span>
+    <span class="badge size">WS · track</span>
+    <span class="badge stage">mirror_hall / default_twilight</span>
+    <span class="badge ">cut:dissolve / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S02_in.png" alt="S02 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 3.7s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S02_mid.png" alt="S02 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 5.25s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S02_out.png" alt="S02 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 6.82s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S03</strong>
+    <span>Two-Shot: queen Confronts</span>
+    <span class="badge">7s · 4.4s</span>
+    <span class="badge size">TWO_SHOT · push_in</span>
+    <span class="badge stage">mirror_hall / default_twilight</span>
+    <span class="badge ">cut:hard / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S03_in.png" alt="S03 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 7.2s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S03_mid.png" alt="S03 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 9.2s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S03_out.png" alt="S03 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 11.22s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S04</strong>
+    <span>Silent Insert: Oracle Awakens</span>
+    <span class="badge">11.4s · 2.5s</span>
+    <span class="badge size">INSERT · push_in</span>
+    <span class="badge stage">mirror_hall / emerald_oracle</span>
+    <span class="badge ">cut:dissolve / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S04_in.png" alt="S04 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 11.6s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S04_mid.png" alt="S04 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 12.65s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S04_out.png" alt="S04 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 13.72s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S05</strong>
+    <span>OTS: mirror Speaks</span>
+    <span class="badge">13.9s · 6.18s</span>
+    <span class="badge size">OTS · push_in</span>
+    <span class="badge stage">mirror_hall / emerald_oracle</span>
+    <span class="badge ">cut:hard / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S05_in.png" alt="S05 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 14.1s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S05_mid.png" alt="S05 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 16.99s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S05_out.png" alt="S05 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 19.9s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S06</strong>
+    <span>Vision Reveal: snow_white</span>
+    <span class="badge">20.08s · 3.5s</span>
+    <span class="badge size">MS · push_in</span>
+    <span class="badge stage">mirror_hall / golden_vision</span>
+    <span class="badge ">cut:dissolve / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S06_in.png" alt="S06 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 20.28s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S06_mid.png" alt="S06 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 21.83s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S06_out.png" alt="S06 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 23.4s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S07</strong>
+    <span>Reaction MCU: queen Shock</span>
+    <span class="badge">23.58s · 3.8s</span>
+    <span class="badge size">MCU · push_in</span>
+    <span class="badge stage">mirror_hall / crimson_wrath</span>
+    <span class="badge ">cut:hard / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S07_in.png" alt="S07 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 23.78s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S07_mid.png" alt="S07 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 25.48s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S07_out.png" alt="S07 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 27.2s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S08</strong>
+    <span>Silent Climax CU: queen Wrath</span>
+    <span class="badge">27.38s · 2.8s</span>
+    <span class="badge size">CU · push_in</span>
+    <span class="badge stage">mirror_hall / crimson_wrath</span>
+    <span class="badge ">cut:hard / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S08_in.png" alt="S08 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 27.58s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S08_mid.png" alt="S08 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 28.78s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S08_out.png" alt="S08 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 30s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S09</strong>
+    <span>Silent Establish: 月夜幽暗松林</span>
+    <span class="badge">30.18s · 3.2s</span>
+    <span class="badge size">ELS · push_in</span>
+    <span class="badge stage">moonlit_forest / default_twilight</span>
+    <span class="badge ">cut:fade / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S09_in.png" alt="S09 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 30.38s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S09_mid.png" alt="S09 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 31.78s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S09_out.png" alt="S09 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 33.2s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S10</strong>
+    <span>Silent Entrance: snow_white</span>
+    <span class="badge">33.38s · 3.2s</span>
+    <span class="badge size">WS · track</span>
+    <span class="badge stage">moonlit_forest / default_twilight</span>
+    <span class="badge ">cut:dissolve / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S10_in.png" alt="S10 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 33.58s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S10_mid.png" alt="S10 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 34.98s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S10_out.png" alt="S10 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 36.4s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S11</strong>
+    <span>OTS: huntsman Speaks</span>
+    <span class="badge">36.58s · 5.26s</span>
+    <span class="badge size">OTS · push_in</span>
+    <span class="badge stage">moonlit_forest / emerald_oracle</span>
+    <span class="badge ">cut:hard / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S11_in.png" alt="S11 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 36.78s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S11_mid.png" alt="S11 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 39.21s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S11_out.png" alt="S11 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 41.66s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S12</strong>
+    <span>Reaction MCU: snow_white Shock</span>
+    <span class="badge">41.84s · 2.5s</span>
+    <span class="badge size">MCU · push_in</span>
+    <span class="badge stage">moonlit_forest / crimson_wrath</span>
+    <span class="badge ">cut:hard / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S12_in.png" alt="S12 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 42.04s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S12_mid.png" alt="S12 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 43.09s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S12_out.png" alt="S12 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 44.16s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S13</strong>
+    <span>OTS: huntsman Speaks</span>
+    <span class="badge">44.34s · 3.6s</span>
+    <span class="badge size">OTS · push_in</span>
+    <span class="badge stage">moonlit_forest / golden_vision</span>
+    <span class="badge ">cut:hard / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S13_in.png" alt="S13 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 44.54s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S13_mid.png" alt="S13 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 46.14s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S13_out.png" alt="S13 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 47.76s</div>
+    </div>
+  </div>
+</section>
+<section class="shot">
+  <div class="shot-head">
+    <strong>S14</strong>
+    <span>Silent Exit: snow_white</span>
+    <span class="badge">47.94s · 3.5s</span>
+    <span class="badge size">WS · pull_out</span>
+    <span class="badge stage">moonlit_forest / default_twilight</span>
+    <span class="badge ">cut:dissolve / audio:straight</span>
+  </div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <img src="frames/S14_in.png" alt="S14 IN" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">IN @ 48.14s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S14_mid.png" alt="S14 MID" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">MID @ 49.69s</div>
+    </div><div class="frame-wrap">
+      <img src="frames/S14_out.png" alt="S14 OUT" />
+      <svg class="overlay" viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <line x1="426.7" y1="0" x2="426.7" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="853.3" y1="0" x2="853.3" y2="720" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="240" x2="1280" y2="240" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <line x1="0" y1="480" x2="1280" y2="480" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+        <rect x="64" y="36" width="1152" height="648" fill="none" stroke="rgba(250,204,21,0.4)" stroke-dasharray="8 6" stroke-width="2"/>
+        <rect x="124" y="624" width="1032" height="80" fill="none" stroke="rgba(248,113,113,0.45)" stroke-dasharray="6 4" stroke-width="2"/>
+      </svg>
+      <div class="tag">OUT @ 51.26s</div>
+    </div>
+  </div>
+</section>
+<script>document.body.classList.add('show-guides');</script>
+</body>
+</html>

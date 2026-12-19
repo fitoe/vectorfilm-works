@@ -1,0 +1,679 @@
+{
+  "schema": "vf-cinema.shoot/v1",
+  "project": "snow-white-flagship",
+  "beats_ref": "../01-story/beats.json",
+  "cast_pack": "../../../studio/assets/rig-v6/master-rig.mjs",
+  "colorscript_ref": "../02-art/colorscript.json",
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "music_grid": {
+    "bpm": 96,
+    "beats_per_bar": 4,
+    "snap_to_beat": true
+  },
+  "style_profile": {
+    "name": "VF-Studio Pipeline v3.0 (Rig v6 + SDL v2)",
+    "letterbox": true,
+    "subtitle_safe_margin": 44
+  },
+  "stages": {
+    "mirror_hall": "../02-art/stages/mirror_hall.sdl.json",
+    "moonlit_forest": "../02-art/stages/moonlit_forest.sdl.json"
+  },
+  "cast": {
+    "queen": {
+      "symbol": "queen_v6",
+      "speaker": "queen",
+      "height": 315,
+      "eye_offset_y": -272
+    },
+    "mirror": {
+      "symbol": "mirror_spirit_v6",
+      "speaker": "mirror",
+      "height": 295,
+      "eye_offset_y": -255
+    },
+    "snow_white": {
+      "symbol": "princess_v6",
+      "speaker": "snow_white",
+      "height": 290,
+      "eye_offset_y": -252
+    },
+    "huntsman": {
+      "symbol": "huntsman_v6",
+      "speaker": "prince",
+      "height": 312,
+      "eye_offset_y": -270
+    }
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "scene_id": "sc01_mirror_hall",
+      "label": "Silent Establish: 哥特魔镜大殿",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "duration": 3.5,
+      "purpose": "establish",
+      "beat_refs": [
+        "b01_establish"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.75,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "mirror_face",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S02",
+      "scene_id": "sc01_mirror_hall",
+      "label": "Silent Entrance: queen",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "duration": 3.5,
+      "purpose": "tracking",
+      "beat_refs": [
+        "b02_queen_enter"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "queen",
+        "composition": "lead_room_auto",
+        "movement": {
+          "kind": "track",
+          "strength": 0.28,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "entry_left",
+          "move_to_mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "enter_stride",
+          "expr": "proud"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "scene_id": "sc01_mirror_hall",
+      "label": "Two-Shot: queen Confronts",
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "duration": 4.4,
+      "purpose": "two_shot",
+      "beat_refs": [
+        "b03_queen_ask"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b03_queen_ask"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "TWO_SHOT",
+        "subject": "queen",
+        "secondary_subject": "mirror_face",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.16,
+          "easing": "ease_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "queen_interrogate",
+          "expr": "proud",
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "scene_id": "sc01_mirror_hall",
+      "label": "Silent Insert: Oracle Awakens",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "duration": 2.5,
+      "purpose": "insert",
+      "beat_refs": [
+        "b04_mirror_hold"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "INSERT",
+        "subject": "mirror_face",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.24,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "mirror",
+          "mark": "mirror_center",
+          "facing": "left",
+          "look_at": "queen_confront",
+          "clip": "mirror_oracle",
+          "expr": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "scene_id": "sc01_mirror_hall",
+      "label": "OTS: mirror Speaks",
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "duration": 6.18,
+      "purpose": "ots",
+      "beat_refs": [
+        "b05_mirror_verdict"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b05_mirror_verdict"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "mirror",
+        "secondary_subject": "queen",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror",
+          "clip": "idle_breathe",
+          "expr": "proud"
+        },
+        {
+          "actor": "mirror",
+          "mark": "mirror_center",
+          "facing": "left",
+          "look_at": "queen",
+          "clip": "mirror_oracle",
+          "expr": "neutral",
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "scene_id": "sc01_mirror_hall",
+      "label": "Vision Reveal: snow_white",
+      "stage": "mirror_hall",
+      "variant": "golden_vision",
+      "duration": 3.5,
+      "purpose": "reveal",
+      "beat_refs": [
+        "b06_sw_vision"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b06_sw_vision"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MS",
+        "subject": "snow_white",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.2,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "vision_stage",
+          "facing": "left",
+          "look_at": "queen_confront",
+          "clip": "sw_graceful_turn",
+          "expr": "gentle"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "scene_id": "sc01_mirror_hall",
+      "label": "Reaction MCU: queen Shock",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "duration": 3.8,
+      "purpose": "reaction",
+      "beat_refs": [
+        "b07_queen_vow"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b07_queen_vow"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MCU",
+        "subject": "queen",
+        "composition": "rule_of_thirds_left",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.24,
+          "easing": "ease_out"
+        },
+        "dutch_roll": -3.2,
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "recoil_shock",
+          "expr": "furious",
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "scene_id": "sc01_mirror_hall",
+      "label": "Silent Climax CU: queen Wrath",
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "duration": 2.8,
+      "purpose": "hold_beat",
+      "beat_refs": [
+        "b08_wrath_cu"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "CU",
+        "subject": "queen",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in"
+        },
+        "dutch_roll": -6,
+        "handheld_shake": {
+          "intensity": 2.2,
+          "freq": 9
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "queen",
+          "mark": "queen_confront",
+          "facing": "right",
+          "look_at": "mirror_face",
+          "clip": "queen_fury",
+          "expr": "furious",
+          "hold": "on_2s"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "scene_id": "sc02_moonlit_forest",
+      "label": "Silent Establish: 月夜幽暗松林",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "duration": 3.2,
+      "purpose": "establish",
+      "beat_refs": [
+        "b09_forest_est"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "fade",
+        "cut_duration": 0.75,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "ELS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.22,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": []
+    },
+    {
+      "id": "S10",
+      "scene_id": "sc02_moonlit_forest",
+      "label": "Silent Entrance: snow_white",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "duration": 3.2,
+      "purpose": "tracking",
+      "beat_refs": [
+        "b10_forest_enter"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "snow_white",
+        "composition": "lead_room_auto",
+        "movement": {
+          "kind": "track",
+          "strength": 0.28,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "entry_left",
+          "move_to_mark": "clearing_left",
+          "facing": "right",
+          "look_at": "huntsman",
+          "clip": "enter_stride",
+          "expr": "gentle"
+        },
+        {
+          "actor": "huntsman",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "enter_stride",
+          "expr": "sorrow"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "scene_id": "sc02_moonlit_forest",
+      "label": "OTS: huntsman Speaks",
+      "stage": "moonlit_forest",
+      "variant": "emerald_oracle",
+      "duration": 5.26,
+      "purpose": "ots",
+      "beat_refs": [
+        "b11_huntsman_confess"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b11_huntsman_confess"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "huntsman",
+        "secondary_subject": "snow_white",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "huntsman",
+          "clip": "idle_breathe",
+          "expr": "shocked"
+        },
+        {
+          "actor": "huntsman",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "plead_confess",
+          "expr": "sorrow",
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "scene_id": "sc02_moonlit_forest",
+      "label": "Reaction MCU: snow_white Shock",
+      "stage": "moonlit_forest",
+      "variant": "crimson_wrath",
+      "duration": 2.5,
+      "purpose": "reaction",
+      "beat_refs": [
+        "b12_sw_shock"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "MCU",
+        "subject": "snow_white",
+        "composition": "rule_of_thirds_left",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.24,
+          "easing": "ease_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "focal_center",
+          "clip": "recoil_shock",
+          "expr": "shocked"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "scene_id": "sc02_moonlit_forest",
+      "label": "OTS: huntsman Speaks",
+      "stage": "moonlit_forest",
+      "variant": "golden_vision",
+      "duration": 3.6,
+      "purpose": "ots",
+      "beat_refs": [
+        "b13_huntsman_urge"
+      ],
+      "subtitle": {
+        "mode": "from_beat",
+        "beat_id": "b13_huntsman_urge"
+      },
+      "edit": {
+        "cut_in": "hard",
+        "cut_duration": 0,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "OTS",
+        "subject": "huntsman",
+        "secondary_subject": "snow_white",
+        "composition": "rule_of_thirds_right",
+        "movement": {
+          "kind": "push_in",
+          "strength": 0.15,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "facing": "right",
+          "look_at": "huntsman",
+          "clip": "idle_breathe",
+          "expr": "shocked"
+        },
+        {
+          "actor": "huntsman",
+          "mark": "clearing_right",
+          "facing": "left",
+          "look_at": "snow_white",
+          "clip": "plead_confess",
+          "expr": "sorrow",
+          "lip_sync": true
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "scene_id": "sc02_moonlit_forest",
+      "label": "Silent Exit: snow_white",
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "duration": 3.5,
+      "purpose": "action",
+      "beat_refs": [
+        "b14_sw_escape"
+      ],
+      "subtitle": {
+        "mode": "none"
+      },
+      "edit": {
+        "cut_in": "dissolve",
+        "cut_duration": 0.45,
+        "audio_cut": "straight",
+        "audio_offset_sec": 0
+      },
+      "camera": {
+        "shot_size": "WS",
+        "subject": "focal_center",
+        "composition": "center",
+        "movement": {
+          "kind": "pull_out",
+          "strength": 0.18,
+          "easing": "ease_in_out"
+        },
+        "axis_side": "front"
+      },
+      "blocking": [
+        {
+          "actor": "snow_white",
+          "mark": "clearing_left",
+          "move_to_mark": "exit_right",
+          "facing": "right",
+          "clip": "run_flee",
+          "expr": "shocked"
+        }
+      ]
+    }
+  ]
+}

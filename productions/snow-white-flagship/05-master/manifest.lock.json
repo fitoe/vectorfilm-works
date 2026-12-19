@@ -1,0 +1,258 @@
+{
+  "schema": "vf-cinema.manifest-lock/v1",
+  "project": "snow-white-flagship",
+  "shoot": "productions/snow-white-flagship/03-layout/shoot.json",
+  "generated_at": "2026-12-19T05:31:45.266Z",
+  "asset_count": 15,
+  "assets": {
+    "../01-story/beats.json": {
+      "kind": "beats",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/01-story/beats.json",
+      "exists": true,
+      "sha256": "417f474f1760f6b9"
+    },
+    "../02-art/colorscript.json": {
+      "kind": "colorscript",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/02-art/colorscript.json",
+      "exists": true,
+      "sha256": "d3935f190b945ed1"
+    },
+    "../02-art/stages/mirror_hall.sdl.json": {
+      "kind": "stage",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/02-art/stages/mirror_hall.sdl.json",
+      "exists": true,
+      "sha256": "b5085e6163ca6801"
+    },
+    "../02-art/stages/moonlit_forest.sdl.json": {
+      "kind": "stage",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/02-art/stages/moonlit_forest.sdl.json",
+      "exists": true,
+      "sha256": "3950db3e5e4905df"
+    },
+    "../04-audio/bgm_score.mp3": {
+      "kind": "audio",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/04-audio/bgm_score.mp3",
+      "exists": true,
+      "sha256": "dcb46e211cf19816"
+    },
+    "../04-audio/vo_01_b03_queen_ask.mp3": {
+      "kind": "audio",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/04-audio/vo_01_b03_queen_ask.mp3",
+      "exists": true,
+      "sha256": "62fffa335b385a65"
+    },
+    "../04-audio/vo_02_b05_mirror_verdict.mp3": {
+      "kind": "audio",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/04-audio/vo_02_b05_mirror_verdict.mp3",
+      "exists": true,
+      "sha256": "a968c0c4188e92e3"
+    },
+    "../04-audio/vo_03_b06_sw_vision.mp3": {
+      "kind": "audio",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/04-audio/vo_03_b06_sw_vision.mp3",
+      "exists": true,
+      "sha256": "4575b685e45d5ee0"
+    },
+    "../04-audio/vo_04_b07_queen_vow.mp3": {
+      "kind": "audio",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/04-audio/vo_04_b07_queen_vow.mp3",
+      "exists": true,
+      "sha256": "f48d245a3a5329e4"
+    },
+    "../04-audio/vo_05_b11_huntsman_confess.mp3": {
+      "kind": "audio",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/04-audio/vo_05_b11_huntsman_confess.mp3",
+      "exists": true,
+      "sha256": "fb3690389e6d5630"
+    },
+    "../04-audio/vo_06_b13_huntsman_urge.mp3": {
+      "kind": "audio",
+      "version": "latest",
+      "path": "productions/snow-white-flagship/04-audio/vo_06_b13_huntsman_urge.mp3",
+      "exists": true,
+      "sha256": "cb46aa026bb1b95f"
+    },
+    "cast://huntsman_v6": {
+      "kind": "cast",
+      "version": "latest",
+      "path": "packs/storybook-cast/huntsman_v6.vfpack.json",
+      "exists": false,
+      "sha256": null
+    },
+    "cast://mirror_spirit_v6": {
+      "kind": "cast",
+      "version": "latest",
+      "path": "packs/storybook-cast/mirror_spirit_v6.vfpack.json",
+      "exists": false,
+      "sha256": null
+    },
+    "cast://princess_v6": {
+      "kind": "cast",
+      "version": "latest",
+      "path": "packs/storybook-cast/princess_v6.vfpack.json",
+      "exists": false,
+      "sha256": null
+    },
+    "cast://queen_v6": {
+      "kind": "cast",
+      "version": "latest",
+      "path": "packs/storybook-cast/queen_v6.vfpack.json",
+      "exists": false,
+      "sha256": null
+    }
+  },
+  "dependency_graph": {
+    "S01": {
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json"
+      ]
+    },
+    "S02": {
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json",
+        "cast://queen_v6"
+      ]
+    },
+    "S03": {
+      "stage": "mirror_hall",
+      "variant": "default_twilight",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json",
+        "cast://queen_v6"
+      ]
+    },
+    "S04": {
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json",
+        "cast://mirror_spirit_v6"
+      ]
+    },
+    "S05": {
+      "stage": "mirror_hall",
+      "variant": "emerald_oracle",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json",
+        "cast://queen_v6",
+        "cast://mirror_spirit_v6"
+      ]
+    },
+    "S06": {
+      "stage": "mirror_hall",
+      "variant": "golden_vision",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json",
+        "cast://princess_v6"
+      ]
+    },
+    "S07": {
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json",
+        "cast://queen_v6"
+      ]
+    },
+    "S08": {
+      "stage": "mirror_hall",
+      "variant": "crimson_wrath",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/mirror_hall.sdl.json",
+        "cast://queen_v6"
+      ]
+    },
+    "S09": {
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/moonlit_forest.sdl.json"
+      ]
+    },
+    "S10": {
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/moonlit_forest.sdl.json",
+        "cast://princess_v6",
+        "cast://huntsman_v6"
+      ]
+    },
+    "S11": {
+      "stage": "moonlit_forest",
+      "variant": "emerald_oracle",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/moonlit_forest.sdl.json",
+        "cast://princess_v6",
+        "cast://huntsman_v6"
+      ]
+    },
+    "S12": {
+      "stage": "moonlit_forest",
+      "variant": "crimson_wrath",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/moonlit_forest.sdl.json",
+        "cast://princess_v6"
+      ]
+    },
+    "S13": {
+      "stage": "moonlit_forest",
+      "variant": "golden_vision",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/moonlit_forest.sdl.json",
+        "cast://princess_v6",
+        "cast://huntsman_v6"
+      ]
+    },
+    "S14": {
+      "stage": "moonlit_forest",
+      "variant": "default_twilight",
+      "look": "twilight_intrigue",
+      "aspect": "16:9",
+      "deps": [
+        "../02-art/stages/moonlit_forest.sdl.json",
+        "cast://princess_v6"
+      ]
+    }
+  }
+}
