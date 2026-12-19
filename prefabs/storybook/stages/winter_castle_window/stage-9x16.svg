@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-200" y="-80" width="1120" height="1040" fill="#1b3054" />
+  <path id="ebony_arch" data-z="3" data-parallax="0.85" d="M 90,880 L 90,280 C 90,140 630,140 630,280 L 630,880 L 585,880 L 585,300 C 585,190 135,190 135,300 L 135,880 Z" fill="#15111c" />
+  <rect id="floor" data-z="4" x="-200" y="956" width="1120" height="360" fill="#2c233b" />
+</svg>

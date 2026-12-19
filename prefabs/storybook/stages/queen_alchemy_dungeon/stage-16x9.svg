@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="dgWall" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0d131a" />
+      <stop offset="100%" stop-color="#1b2830" />
+    </linearGradient>
+    <radialGradient id="cauldronGlow" cx="650" cy="490" r="240">
+      <stop offset="0%" stop-color="#2ee59d" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#2ee59d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="wall" data-z="0" data-parallax="0.18" x="-320" y="-100" width="1920" height="700" fill="url(#dgWall)" />
+  <path id="vault_arch" data-z="1.5" data-parallax="0.52"
+        d="M -100,580 L -100,220 C -100,20 1380,20 1380,220 L 1380,580 L 1260,580 L 1260,250 C 1260,95 20,95 20,250 L 20,580 Z" fill="#131c22" />
+  <!-- Potion Shelves -->
+  <rect id="shelf" data-z="2" data-parallax="0.72" x="880" y="250" width="210" height="260" rx="4" fill="#29201b" stroke="#17110e" stroke-width="4" />
+  <circle id="jar1" data-z="2.2" data-parallax="0.72" cx="925" cy="308" r="14" fill="#e63956" />
+  <circle id="jar2" data-z="2.2" data-parallax="0.72" cx="975" cy="306" r="16" fill="#2ee59d" />
+  <rect id="jar3" data-z="2.2" data-parallax="0.72" x="1020" y="286" width="24" height="38" rx="4" fill="#9b5de5" />
+
+  <!-- Bubbling Emerald Alchemy Cauldron with Parent-Locked Green Halo -->
+  <g data-z="3.2" data-parallax="0.92">
+    <circle id="brew_halo" data-parent="brew_surface" data-light-beam="true" cx="650" cy="490" r="230" fill="url(#cauldronGlow)" />
+    <ellipse id="cauldron_body" cx="650" cy="526" rx="86" ry="56" fill="#1f242d" stroke="#394352" stroke-width="3" />
+    <ellipse id="brew_surface" cx="650" cy="482" rx="72" ry="16" fill="#2ee59d" />
+  </g>
+
+  <rect id="floor" data-z="4" x="-320" y="568" width="1920" height="220" fill="#141c21" />
+
+  <!-- Foreground Dungeon Arch & Hanging Chains ('parallax=1.38') -->
+  <rect id="fg_stone_l" data-z="32" data-parallax="1.38" x="-110" y="-80" width="165" height="820" fill="#090d12" />
+  <rect id="fg_chain_1" data-z="32" data-parallax="1.38" x="1140" y="-60" width="10" height="360" fill="#0c1117" />
+  <circle id="fg_ring_1" data-z="32" data-parallax="1.38" cx="1145" cy="316" r="18" fill="none" stroke="#0c1117" stroke-width="8" />
+</svg>

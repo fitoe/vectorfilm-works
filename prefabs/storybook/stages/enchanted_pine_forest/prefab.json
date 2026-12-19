@@ -1,0 +1,140 @@
+{
+  "schema": "vf-prefab.stage/v1",
+  "id": "enchanted_pine_forest",
+  "style": "storybook",
+  "weather": "gold_dust",
+  "background": [
+    15,
+    37,
+    56,
+    255
+  ],
+  "layouts": {
+    "16:9": {
+      "width": 1280,
+      "height": 720,
+      "ground_y": 576,
+      "svg": "stage-16x9.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            175,
+            582
+          ],
+          "scale": 0.94,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            445,
+            582
+          ],
+          "scale": 0.98,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            600,
+            582
+          ],
+          "scale": 0.98,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            770,
+            582
+          ],
+          "scale": 0.98,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            1080,
+            582
+          ],
+          "scale": 0.94,
+          "z": 10,
+          "facing": "right"
+        },
+        "focal_prop": {
+          "pos": [
+            640,
+            360
+          ],
+          "size": [
+            300,
+            260
+          ]
+        }
+      }
+    },
+    "9:16": {
+      "width": 720,
+      "height": 1280,
+      "ground_y": 960,
+      "svg": "stage-9x16.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            110,
+            968
+          ],
+          "scale": 0.9,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            230,
+            968
+          ],
+          "scale": 0.96,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            355,
+            968
+          ],
+          "scale": 0.96,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            490,
+            968
+          ],
+          "scale": 0.96,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            605,
+            968
+          ],
+          "scale": 0.9,
+          "z": 10,
+          "facing": "right"
+        },
+        "focal_prop": {
+          "pos": [
+            360,
+            620
+          ],
+          "size": [
+            260,
+            260
+          ]
+        }
+      }
+    }
+  }
+}

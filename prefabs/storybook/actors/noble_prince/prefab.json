@@ -1,0 +1,34 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "noble_prince",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "walk",
+    "mount_anchor": "ground"
+  },
+  "bounds": {
+    "width": 108,
+    "height": 294,
+    "head_top_y": -294,
+    "chest_y": -188,
+    "mouth_box": [
+      -6,
+      -246,
+      18,
+      -224
+    ]
+  },
+  "poses": [
+    "idle",
+    "walk_a",
+    "walk_b",
+    "gesture"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "gentle"
+  }
+}

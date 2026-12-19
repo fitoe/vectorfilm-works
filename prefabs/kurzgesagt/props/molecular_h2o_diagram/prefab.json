@@ -1,0 +1,10 @@
+{
+  "schema": "vf-prefab.prop/v1",
+  "id": "molecular_h2o_diagram",
+  "style": "kurzgesagt",
+  "svg": "prop.svg",
+  "bounds": {
+    "width": 360,
+    "height": 360
+  }
+}

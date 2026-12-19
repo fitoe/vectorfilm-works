@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-200" y="-80" width="1120" height="1040" fill="#c96b7c" />
+  <circle id="dawn_sun" data-z="0.8" data-parallax="0.20" cx="360" cy="760" r="84" fill="#fff7cc" />
+  <rect id="meadow" data-z="4" x="-200" y="952" width="1120" height="360" fill="#3a6b4c" />
+</svg>

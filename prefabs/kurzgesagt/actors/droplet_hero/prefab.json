@@ -1,0 +1,34 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "droplet_hero",
+  "style": "kurzgesagt",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "float",
+    "mount_anchor": "ground"
+  },
+  "bounds": {
+    "width": 140,
+    "height": 214,
+    "head_top_y": -214,
+    "chest_y": -110,
+    "mouth_box": [
+      -14,
+      -86,
+      18,
+      -56
+    ]
+  },
+  "poses": [
+    "idle",
+    "walk_a",
+    "walk_b",
+    "gesture"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "joy"
+  }
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="ciWall" x1="0" y1="0" x2="0" y2="575">
+      <stop offset="0%" stop-color="#472d1e" />
+      <stop offset="100%" stop-color="#69422b" />
+    </linearGradient>
+    <radialGradient id="hearthGlow" cx="940" cy="485" r="280">
+      <stop offset="0%" stop-color="#ffcf70" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#ff9233" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Warm Timber Plank Walls & Window Showing Starry Forest Outside -->
+  <rect id="wall" data-z="0" data-parallax="0.22" x="-320" y="-100" width="1920" height="690" fill="url(#ciWall)" />
+  <rect id="beam_top" data-z="1" data-parallax="0.50" x="-320" y="75" width="1920" height="34" fill="#331e13" />
+  <rect id="cottage_win" data-z="1.4" data-parallax="0.55" x="180" y="205" width="170" height="155" rx="10" fill="#18344f" stroke="#362014" stroke-width="10" />
+  <line id="win_m1" data-z="1.5" data-parallax="0.55" x1="265" y1="205" x2="265" y2="360" stroke="#362014" stroke-width="7" />
+  <line id="win_m2" data-z="1.5" data-parallax="0.55" x1="180" y1="282" x2="350" y2="282" stroke="#362014" stroke-width="7" />
+
+  <!-- Long Carved Oak Table & Seven Little Wooden Mugs ('parallax=0.78') -->
+  <g data-z="2.2" data-parallax="0.78">
+    <rect id="oak_table_top" x="210" y="465" width="380" height="22" rx="5" fill="#8c5835" stroke="#4f2f1a" stroke-width="3" />
+    <rect id="oak_leg_l" x="245" y="487" width="24" height="88" fill="#633c22" />
+    <rect id="oak_leg_r" x="525" y="487" width="24" height="88" fill="#633c22" />
+    <rect id="mug_1" x="245" y="443" width="16" height="22" rx="3" fill="#d9a76a" />
+    <rect id="mug_2" x="285" y="443" width="16" height="22" rx="3" fill="#d9a76a" />
+    <rect id="mug_3" x="325" y="443" width="16" height="22" rx="3" fill="#d9a76a" />
+    <rect id="mug_4" x="365" y="443" width="16" height="22" rx="3" fill="#d9a76a" />
+    <rect id="mug_5" x="405" y="443" width="16" height="22" rx="3" fill="#d9a76a" />
+    <rect id="mug_6" x="445" y="443" width="16" height="22" rx="3" fill="#d9a76a" />
+    <rect id="mug_7" x="485" y="443" width="16" height="22" rx="3" fill="#d9a76a" />
+  </g>
+
+  <!-- Stone Hearth Fireplace with Parent-Locked Golden Firelight -->
+  <g data-z="2.8" data-parallax="0.86">
+    <circle id="fire_halo" data-parent="hearth_flame" data-light-beam="true" cx="940" cy="485" r="270" fill="url(#hearthGlow)" />
+    <path id="chimney" d="M 800,575 L 800,110 L 1080,110 L 1080,575 Z" fill="#5c534e" stroke="#3b3430" stroke-width="4" />
+    <rect id="mantel" x="772" y="348" width="336" height="28" rx="6" fill="#3d2416" />
+    <path id="firebox" d="M 848,575 L 848,445 C 848,388 1032,388 1032,445 L 1032,575 Z" fill="#1f120d" />
+    <path id="hearth_flame" data-deform="flame_flicker"
+          d="M 940,432 C 974,470 972,535 940,552 C 908,535 906,470 940,432 Z" fill="#ffb84d" />
+    <path id="hearth_core" d="M 940,472 C 956,496 955,534 940,546 C 925,534 924,496 940,472 Z" fill="#fff2b2" />
+  </g>
+
+  <rect id="floor" data-z="4" x="-320" y="568" width="1920" height="220" fill="#3d2517" />
+  <ellipse id="braided_rug" data-z="4.2" cx="630" cy="596" rx="340" ry="32" fill="#8f342a" stroke="#e0b36a" stroke-width="3" />
+
+  <!-- Foreground Timber Posts ('parallax=1.34') -->
+  <rect id="fg_post_l" data-z="32" data-parallax="1.34" x="-90" y="-80" width="135" height="820" fill="#24140c" />
+  <rect id="fg_post_r" data-z="32" data-parallax="1.34" x="1235" y="-80" width="135" height="820" fill="#24140c" />
+</svg>

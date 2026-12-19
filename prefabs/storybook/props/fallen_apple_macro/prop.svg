@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -180 480 360">
+  <defs>
+    <radialGradient id="faSpot" cx="0" cy="20" r="190">
+      <stop offset="0%" stop-color="#3a5a78" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#0b1320" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="faRed" cx="-16" cy="-10" r="95">
+      <stop offset="0%" stop-color="#ff4d6d" />
+      <stop offset="100%" stop-color="#690b22" />
+    </radialGradient>
+  </defs>
+  <ellipse id="fa_glow" cx="0" cy="24" rx="200" ry="110" fill="url(#faSpot)" />
+  <ellipse id="fa_moss" cx="0" cy="64" rx="190" ry="44" fill="#183328" />
+  <ellipse id="fa_shadow" cx="6" cy="58" rx="76" ry="16" fill="rgba(5,8,16,0.65)" />
+  <!-- Rolled Crimson Apple with Pale Ivory Bite Mark! -->
+  <path id="fa_apple" d="M -18,-38 C 28,-66 82,-30 74,24 C 66,64 16,74 -24,56 C -68,54 -84,8 -62,-28 C -48,-46 -30,-42 -18,-38 Z" fill="url(#faRed)" />
+  <ellipse id="fa_bite" cx="56" cy="-6" rx="22" ry="26" fill="#fff5d6" stroke="#d4b483" stroke-width="3" />
+  <path id="fa_stem" d="M -64,6 L -96,18" fill="none" stroke="#54351e" stroke-width="7" />
+  <ellipse id="fa_hi" cx="-26" cy="-14" rx="18" ry="10" fill="rgba(255,255,255,0.45)" />
+  <!-- Scattered White Forest Petals -->
+  <circle id="fl_1" cx="-118" cy="52" r="7" fill="#eef6ff" />
+  <circle id="fl_2" cx="114" cy="62" r="6" fill="#eef6ff" />
+</svg>

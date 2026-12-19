@@ -1,0 +1,157 @@
+{
+  "schema": "vf-story-graph/v1",
+  "id": "little-match-girl",
+  "title": "卖火柴的小女孩",
+  "subtitle": "STORYBOOK THEATRE · PURE-VECTOR EDITION",
+  "style": "storybook",
+  "narrator_voice": "narrator_warm",
+  "cast": [
+    {
+      "id": "girl",
+      "name": "小女孩",
+      "prefab": "waif_child",
+      "voice": "child_gentle",
+      "scale": 1.0
+    },
+    {
+      "id": "grandma",
+      "name": "外婆",
+      "prefab": "kind_elder",
+      "voice": "female_elder",
+      "scale": 1.02
+    }
+  ],
+  "locations": [
+    {
+      "id": "cold_street",
+      "prefab": "snowy_lantern_street"
+    },
+    {
+      "id": "warm_sanctuary",
+      "prefab": "warm_vision_sanctuary"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc1_winter_eve",
+      "location": "cold_street",
+      "beats": [
+        {
+          "id": "b1_open_snow",
+          "kind": "narration",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "girl", "anchor": "entry_left", "pose": "idle", "mood": "cold" }
+          ],
+          "mood": "cold",
+          "intensity": 0.45,
+          "text": "大年夜的寒风卷着鹅毛大雪，家家户户的窗棂都透出温暖的烛光，只有一个光着脚的小女孩孤零零地徘徊在街角。"
+        },
+        {
+          "id": "b2_walk_lamp",
+          "kind": "enter",
+          "mover": "girl",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "girl", "from": "entry_left", "move_to": "slot_left", "pose": "idle", "mood": "sorrow" }
+          ],
+          "mood": "sorrow",
+          "intensity": 0.55,
+          "text": "她顶着刺骨的北风一步步走到街灯下的墙角，一整天过去，还没有人买过她一根火柴。"
+        },
+        {
+          "id": "b3_girl_cold",
+          "kind": "dialogue",
+          "speaker": "girl",
+          "actors": [
+            { "id": "girl", "anchor": "slot_left", "pose": "gesture", "mood": "sorrow" }
+          ],
+          "mood": "sorrow",
+          "intensity": 0.72,
+          "text": "我的双手已经冻僵了……哪怕只抽出一根火柴，擦亮它暖一暖手指也好啊。"
+        },
+        {
+          "id": "b4_strike_match",
+          "kind": "insert",
+          "prop": "lit_match_macro",
+          "speaker": "narrator",
+          "mood": "warm",
+          "intensity": 0.82,
+          "text": "嗤的一声，小小的火柴在冰冷的砖墙上绽放出耀眼而温暖的金色火焰！"
+        }
+      ]
+    },
+    {
+      "id": "sc2_grandma_vision",
+      "location": "warm_sanctuary",
+      "transition": "flash",
+      "beats": [
+        {
+          "id": "b5_vision_appear",
+          "kind": "action",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "girl", "anchor": "slot_left", "pose": "hold_light", "mood": "joy" },
+            { "id": "grandma", "anchor": "slot_right", "pose": "idle", "mood": "warm" }
+          ],
+          "mood": "warm",
+          "intensity": 0.76,
+          "text": "在明亮温暖的火光中央，世界上唯一疼爱她的外婆慈祥地站在壁炉前，向她微笑着。"
+        },
+        {
+          "id": "b6_grandma_greet",
+          "kind": "dialogue",
+          "speaker": "grandma",
+          "actors": [
+            { "id": "girl", "anchor": "slot_left", "pose": "hold_light", "mood": "joy" },
+            { "id": "grandma", "anchor": "slot_right", "pose": "gesture", "mood": "warm" }
+          ],
+          "mood": "warm",
+          "intensity": 0.74,
+          "text": "可怜的孩子，外婆一直都在星光里看着你，再也不会让你受冻挨饿了。"
+        },
+        {
+          "id": "b7_girl_plea",
+          "kind": "dialogue",
+          "speaker": "girl",
+          "actors": [
+            { "id": "girl", "anchor": "slot_left", "pose": "hold_light", "mood": "joy" },
+            { "id": "grandma", "anchor": "slot_right", "pose": "idle", "mood": "warm" }
+          ],
+          "mood": "warm",
+          "intensity": 0.90,
+          "text": "外婆！请快把我带走吧！我知道火柴一熄灭，您就会消失不见的！"
+        },
+        {
+          "id": "b8_grandma_embrace",
+          "kind": "dialogue",
+          "speaker": "grandma",
+          "actors": [
+            { "id": "girl", "anchor": "slot_left", "pose": "hold_light", "mood": "joy" },
+            { "id": "grandma", "anchor": "slot_right", "pose": "gesture", "mood": "radiant" }
+          ],
+          "mood": "radiant",
+          "intensity": 0.78,
+          "text": "抓紧外婆的手吧，我们一起飞向没有寒冷、也没有悲伤的光明之地。"
+        }
+      ]
+    },
+    {
+      "id": "sc3_new_year_dawn",
+      "location": "cold_street",
+      "beats": [
+        {
+          "id": "b9_dawn_finale",
+          "kind": "finale",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "girl", "anchor": "center", "pose": "hold_light", "mood": "gentle" }
+          ],
+          "mood": "gentle",
+          "intensity": 0.65,
+          "text": "新年的晨光静静洒满雪街，小女孩嘴角带着幸福的微笑，早已随外婆飞进了永恒的新年喜悦之中。"
+        }
+      ]
+    }
+  ]
+}

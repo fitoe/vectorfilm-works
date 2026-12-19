@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="twSky" x1="0" y1="0" x2="0" y2="570">
+      <stop offset="0%" stop-color="#0a1626" />
+      <stop offset="60%" stop-color="#152f42" />
+      <stop offset="100%" stop-color="#224a54" />
+    </linearGradient>
+  </defs>
+
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#twSky)" />
+  <circle id="eerie_moon" data-z="0.5" data-parallax="0.20" cx="1020" cy="145" r="46" fill="#dceefb" opacity="0.85" />
+
+  <!-- Far Mountain & Pine Silhouette ('parallax=0.42') -->
+  <path id="far_pines" data-z="1" data-parallax="0.42"
+        d="M -260,570 L -120,330 L 10,490 L 160,260 L 310,480 L 490,290 L 650,490 L 830,250 L 990,470 L 1180,280 L 1460,570 Z" fill="#122836" />
+
+  <!-- Midground Gnarled Trees ('parallax=0.76') -->
+  <path id="mid_tree_1" data-z="2.2" data-parallax="0.76" d="M 220,575 L 245,120 L 295,120 L 325,575 Z" fill="#0d1e29" />
+  <path id="mid_tree_2" data-z="2.2" data-parallax="0.76" d="M 690,575 L 720,90 L 775,90 L 810,575 Z" fill="#0d1e29" />
+  <path id="branch_1" data-z="2.3" data-parallax="0.76" d="M 265,240 C 360,180 450,195 520,250 L 505,264 C 440,218 360,212 270,265 Z" fill="#0d1e29" />
+  <!-- Ground Mist -->
+  <ellipse id="mist_1" data-z="3.2" data-parallax="0.90" cx="640" cy="548" rx="760" ry="46" fill="rgba(148,205,219,0.14)" />
+
+  <rect id="ground" data-z="4" x="-320" y="564" width="1920" height="220" fill="#0e1f21" />
+  <path id="trail" data-z="4.2" d="M -220,594 C 240,570 760,608 1480,578 L 1480,628 C 760,646 240,620 -220,636 Z" fill="#233633" />
+
+  <!-- Foreground Twisted Thorn Occluders ('parallax=1.38' — sweep dramatically across lens during LATERAL_TRACK!) -->
+  <path id="fg_trunk_l" data-z="32" data-parallax="1.38"
+        d="M -140,-80 L 42,-80 C 18,180 28,440 68,740 L -140,740 Z" fill="#071017" />
+  <path id="fg_thorn_r" data-z="32" data-parallax="1.38"
+        d="M 1215,-80 L 1420,-80 L 1420,740 L 1185,740 C 1225,450 1235,200 1215,-80 Z" fill="#071017" />
+</svg>

@@ -1,0 +1,34 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "royal_huntsman",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "walk",
+    "mount_anchor": "ground"
+  },
+  "bounds": {
+    "width": 112,
+    "height": 298,
+    "head_top_y": -298,
+    "chest_y": -182,
+    "mouth_box": [
+      -6,
+      -242,
+      18,
+      -220
+    ]
+  },
+  "poses": [
+    "idle",
+    "walk_a",
+    "walk_b",
+    "gesture"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "sorrow"
+  }
+}

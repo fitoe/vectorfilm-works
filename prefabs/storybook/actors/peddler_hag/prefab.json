@@ -1,0 +1,34 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "peddler_hag",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "walk",
+    "mount_anchor": "ground"
+  },
+  "bounds": {
+    "width": 114,
+    "height": 238,
+    "head_top_y": -238,
+    "chest_y": -148,
+    "mouth_box": [
+      -4,
+      -186,
+      18,
+      -166
+    ]
+  },
+  "poses": [
+    "idle",
+    "walk_a",
+    "walk_b",
+    "gesture"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "neutral"
+  }
+}

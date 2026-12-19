@@ -1,0 +1,34 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "royal_queen",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "walk",
+    "mount_anchor": "ground"
+  },
+  "bounds": {
+    "width": 112,
+    "height": 322,
+    "head_top_y": -322,
+    "chest_y": -194,
+    "mouth_box": [
+      -6,
+      -246,
+      18,
+      -224
+    ]
+  },
+  "poses": [
+    "idle",
+    "walk_a",
+    "walk_b",
+    "gesture"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "neutral"
+  }
+}

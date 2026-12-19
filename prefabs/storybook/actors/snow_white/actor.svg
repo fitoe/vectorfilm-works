@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -310 240 330">
+  <defs>
+    <linearGradient id="swSkirt" x1="0" y1="-130" x2="0" y2="-10">
+      <stop offset="0%" stop-color="#f7d56a" />
+      <stop offset="100%" stop-color="#d49e2a" />
+    </linearGradient>
+    <linearGradient id="swBodice" x1="-22" y1="-202" x2="22" y2="-122">
+      <stop offset="0%" stop-color="#284c8f" />
+      <stop offset="100%" stop-color="#182f5c" />
+    </linearGradient>
+    <linearGradient id="swCape" x1="0" y1="-196" x2="0" y2="-28">
+      <stop offset="0%" stop-color="#9e1e36" />
+      <stop offset="100%" stop-color="#5e0f20" />
+    </linearGradient>
+    <linearGradient id="swSkin" x1="-18" y1="-272" x2="20" y2="-208">
+      <stop offset="0%" stop-color="#fff6f0" />
+      <stop offset="100%" stop-color="#f0cfc2" />
+    </linearGradient>
+    <linearGradient id="swHair" x1="-24" y1="-282" x2="24" y2="-212">
+      <stop offset="0%" stop-color="#2d2638" />
+      <stop offset="100%" stop-color="#120e19" />
+    </linearGradient>
+    <radialGradient id="appleAura" cx="44" cy="-148" r="28">
+      <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <ellipse id="shadow" data-role="shadow" cx="0" cy="0" rx="48" ry="9" fill="rgba(10,12,24,0.45)" />
+  <path id="back_cloak" data-role="back_cloak" data-deform="wind_gentle"
+        d="M -22,-196 C -48,-154 -56,-88 -50,-22 L 48,-22 C 54,-88 46,-154 22,-196 Z" fill="url(#swCape)" />
+  <path id="back_hair" data-role="back_hair"
+        d="M -28,-254 C -36,-230 -34,-204 -20,-196 C -6,-192 10,-192 22,-198 C 32,-208 34,-232 24,-256 Z" fill="url(#swHair)" />
+
+  <g data-slot="pose" data-variant="idle" data-role="legs">
+    <path id="leg_i_l" d="M -12,-28 L -4,-28 L -5,-3 L -15,-3 Z" fill="#f0d5c8" />
+    <path id="leg_i_r" d="M 4,-28 L 12,-28 L 14,-3 L 4,-3 Z" fill="#e5c4b5" />
+    <ellipse id="shoe_i_l" cx="-10" cy="-2" rx="7" ry="3.5" fill="#7c4a26" />
+    <ellipse id="shoe_i_r" cx="9" cy="-2" rx="7" ry="3.5" fill="#6b3e1e" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="legs">
+    <path id="leg_wa_l" d="M -13,-28 L -4,-28 L -22,-4 L -31,-7 Z" fill="#f0d5c8" />
+    <path id="leg_wa_r" d="M 4,-28 L 13,-28 L 26,-4 L 17,-1 Z" fill="#e5c4b5" />
+    <ellipse id="shoe_wa_l" cx="-27" cy="-5" rx="7" ry="3.5" fill="#7c4a26" />
+    <ellipse id="shoe_wa_r" cx="22" cy="-2" rx="7" ry="3.5" fill="#6b3e1e" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="legs">
+    <path id="leg_wb_l" d="M -11,-28 L -3,-28 L 12,-3 L 2,-3 Z" fill="#f0d5c8" />
+    <path id="leg_wb_r" d="M 3,-28 L 11,-28 L -9,-4 L -18,-6 Z" fill="#e5c4b5" />
+    <ellipse id="shoe_wb_l" cx="8" cy="-2" rx="7" ry="3.5" fill="#7c4a26" />
+    <ellipse id="shoe_wb_r" cx="-14" cy="-5" rx="7" ry="3.5" fill="#6b3e1e" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="legs">
+    <path id="leg_g_l" d="M -12,-28 L -4,-28 L -5,-3 L -15,-3 Z" fill="#f0d5c8" />
+    <path id="leg_g_r" d="M 4,-28 L 12,-28 L 14,-3 L 4,-3 Z" fill="#e5c4b5" />
+    <ellipse id="shoe_g_l" cx="-10" cy="-2" rx="7" ry="3.5" fill="#7c4a26" />
+    <ellipse id="shoe_g_r" cx="9" cy="-2" rx="7" ry="3.5" fill="#6b3e1e" />
+  </g>
+  <g data-slot="pose" data-variant="hold_light" data-role="legs">
+    <path id="leg_h_l" d="M -12,-28 L -4,-28 L -5,-3 L -15,-3 Z" fill="#f0d5c8" />
+    <path id="leg_h_r" d="M 4,-28 L 12,-28 L 14,-3 L 4,-3 Z" fill="#e5c4b5" />
+    <ellipse id="shoe_h_l" cx="-10" cy="-2" rx="7" ry="3.5" fill="#7c4a26" />
+    <ellipse id="shoe_h_r" cx="9" cy="-2" rx="7" ry="3.5" fill="#6b3e1e" />
+  </g>
+
+  <path id="skirt" data-role="lower_garment" data-deform="wind_gentle"
+        d="M -20,-128 L 20,-128 C 44,-88 52,-48 48,-16 L -48,-16 C -52,-48 -44,-88 -20,-128 Z" fill="url(#swSkirt)" />
+  <path id="skirt_shade_l" data-role="lower_garment"
+        d="M -16,-126 L -4,-126 L -12,-16 L -32,-16 C -34,-50 -28,-88 -16,-126 Z" fill="rgba(164,110,20,0.24)" />
+  <path id="skirt_hi_c" data-role="lower_garment"
+        d="M -2,-126 L 10,-126 C 20,-88 22,-50 18,-16 L -4,-16 Z" fill="rgba(255,244,194,0.34)" />
+  <path id="skirt_hem" data-role="lower_garment"
+        d="M -46,-22 C -16,-12 16,-12 46,-22 L 48,-15 C 16,-5 -16,-5 -48,-15 Z" fill="#b87e1b" />
+
+  <path id="neck" data-role="neck" d="M -7,-220 L 8,-220 L 9,-192 L -8,-192 Z" fill="url(#swSkin)" />
+  <path id="neck_shadow" data-role="neck" d="M -7,-218 C -2,-210 4,-210 8,-218 L 8,-208 C 2,-204 -3,-204 -7,-208 Z" fill="rgba(176,120,110,0.38)" />
+
+  <path id="collar_back" data-role="collar_back" d="M -26,-202 C -16,-218 16,-218 26,-202 L 16,-186 L -16,-186 Z" fill="#fffaf2" />
+  <path id="bodice" data-role="torso_garment" d="M -23,-198 L 23,-198 L 19,-126 L -19,-126 Z" fill="url(#swBodice)" />
+  <path id="bodice_trim" data-role="collar_front"
+        d="M -16,-196 C -6,-182 6,-182 16,-196 L 19,-192 C 8,-174 -8,-174 -19,-192 Z" fill="#f5d26a" />
+  <path id="waist_sash" data-role="collar_front"
+        d="M -20,-134 C -6,-128 6,-128 20,-134 L 21,-126 C 6,-120 -6,-120 -21,-126 Z" fill="#c92a42" />
+
+  <ellipse id="ear_l" data-role="head_base" cx="-20" cy="-240" rx="4.5" ry="7" fill="#ebd0c4" />
+  <path id="head_base" data-role="head_base"
+        d="M -21,-264 C -24,-242 -20,-222 -9,-214 C -1,-208 11,-208 18,-215 C 24,-225 25,-244 21,-263 C 14,-276 -15,-276 -21,-264 Z" fill="url(#swSkin)" />
+  <ellipse id="blush_l" data-role="face_shading" cx="-7" cy="-232" rx="6.2" ry="3.4" fill="rgba(240,118,136,0.40)" />
+  <ellipse id="blush_r" data-role="face_shading" cx="15" cy="-232" rx="5.2" ry="3.1" fill="rgba(240,118,136,0.40)" />
+
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <path id="eye_l_bg" d="M -12,-244 C -8,-251 0,-251 4,-244 C 0,-239 -8,-239 -12,-244 Z" fill="#ffffff" />
+    <path id="eye_r_bg" d="M 8,-244 C 12,-251 19,-251 21,-244 C 19,-239 12,-239 8,-244 Z" fill="#ffffff" />
+    <ellipse id="iris_l" cx="-3.5" cy="-244" rx="4.2" ry="4.5" fill="#4f3524" />
+    <ellipse id="iris_r" cx="15.0" cy="-244" rx="3.8" ry="4.4" fill="#4f3524" />
+    <circle id="pup_l" cx="-3.0" cy="-244" r="2.1" fill="#12101a" />
+    <circle id="pup_r" cx="15.5" cy="-244" r="1.9" fill="#12101a" />
+    <circle id="catch_l" cx="-4.8" cy="-245.8" r="1.5" fill="#ffffff" />
+    <circle id="catch_r" cx="13.8" cy="-245.8" r="1.4" fill="#ffffff" />
+    <path id="lash_l" d="M -13,-245 C -8,-252 1,-252 5,-245" fill="none" stroke="#18121f" stroke-width="2.4" />
+    <path id="lash_r" d="M 7,-245 C 12,-252 19,-252 22,-245" fill="none" stroke="#18121f" stroke-width="2.4" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="blink_l" d="M -12,-243 C -8,-239 0,-239 4,-243" fill="none" stroke="#18121f" stroke-width="2.4" />
+    <path id="blink_r" d="M 8,-243 C 12,-239 19,-239 21,-243" fill="none" stroke="#18121f" stroke-width="2.4" />
+  </g>
+
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="bn_l" d="M -12,-258 C -7,-261 -1,-261 3,-258" fill="none" stroke="#1e1726" stroke-width="1.8" />
+    <path id="bn_r" d="M 9,-258 C 13,-261 18,-261 21,-258" fill="none" stroke="#1e1726" stroke-width="1.8" />
+  </g>
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="bg_l" d="M -12,-258 C -7,-262 -1,-262 3,-259" fill="none" stroke="#1e1726" stroke-width="1.8" />
+    <path id="bg_r" d="M 9,-259 C 13,-262 18,-262 21,-258" fill="none" stroke="#1e1726" stroke-width="1.8" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="bs_l" d="M -12,-256 C -7,-258 -1,-261 3,-262" fill="none" stroke="#1e1726" stroke-width="1.9" />
+    <path id="bs_r" d="M 9,-262 C 13,-261 18,-258 21,-256" fill="none" stroke="#1e1726" stroke-width="1.9" />
+  </g>
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="bj_l" d="M -12,-259 C -7,-264 -1,-263 3,-259" fill="none" stroke="#1e1726" stroke-width="1.8" />
+    <path id="bj_r" d="M 9,-259 C 13,-263 18,-264 21,-259" fill="none" stroke="#1e1726" stroke-width="1.8" />
+  </g>
+
+  
+  <g transform="translate(5,-224)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth"
+          d="M -6.58,0 C -1.88,2.44 2.82,2.44 7.52,0"
+          fill="none" stroke="#cf2342" stroke-width="2.26" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth"
+          d="M -6.11,0.38 L 7.05,0.38"
+          fill="none" stroke="#cf2342" stroke-width="2.63" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -6.58,-1.41 C -1.88,-3.2 2.82,-3.2 7.52,-1.41 C 6.58,4.7 -5.64,4.7 -6.58,-1.41 Z"
+            fill="#561024" stroke="#cf2342" stroke-width="1.97" />
+      <rect id="mouth_B_teeth" x="-4.7" y="-1.32" width="10.34" height="2.26" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -7.52,-2.26 C -1.88,-4.51 3.76,-4.51 8.46,-2.26 C 7.52,7.9 -6.58,7.9 -7.52,-2.26 Z"
+            fill="#4a0d20" stroke="#cf2342" stroke-width="2.07" />
+      <rect id="mouth_C_teeth" x="-5.17" y="-2.07" width="11.28" height="2.82" fill="#fffdf9" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -8.46,-3.01 C -1.88,-6.02 3.76,-6.02 9.4,-3.01 C 8.93,11.84 -7.99,11.84 -8.46,-3.01 Z"
+            fill="#3d0919" stroke="#cf2342" stroke-width="2.26" />
+      <rect id="mouth_D_teeth" x="-5.64" y="-2.82" width="12.22" height="3.2" fill="#ffffff" />
+      <ellipse id="mouth_D_tongue" cx="0.47" cy="7.33" rx="5.08" ry="2.82" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.47" cy="2.63" rx="5.45" ry="6.02"
+               fill="#420b1c" stroke="#cf2342" stroke-width="2.16" />
+      <ellipse id="mouth_E_tongue" cx="0.47" cy="5.83" rx="3.38" ry="2.07" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -7.05,-1.13 L 7.99,-1.13 C 6.58,3.95 -5.64,3.95 -7.05,-1.13 Z"
+            fill="#4d0e22" stroke="#cf2342" stroke-width="1.88" />
+      <rect id="mouth_F_teeth" x="-5.17" y="-0.94" width="11.28" height="2.63" fill="#ffffff" />
+    </g>
+  </g>
+
+  <path id="front_hair" data-role="front_hair"
+        d="M -25,-250 C -26,-282 26,-282 26,-250 C 18,-264 6,-266 -6,-260 C -14,-264 -20,-260 -25,-250 Z" fill="url(#swHair)" />
+  <path id="side_lock_l" data-role="front_hair"
+        d="M -24,-256 C -31,-236 -30,-212 -20,-200 C -20,-214 -18,-234 -15,-256 Z" fill="url(#swHair)" />
+  <path id="ribbon_band" data-role="headgear"
+        d="M -23,-264 C -6,-276 8,-276 22,-264 L 20,-258 C 7,-269 -6,-269 -21,-258 Z" fill="#d92140" />
+  <path id="bow_l" data-role="headgear" d="M 2,-272 L -10,-284 C -16,-278 -14,-268 -4,-268 Z" fill="#e62e4d" />
+  <path id="bow_r" data-role="headgear" d="M 4,-272 L 16,-284 C 22,-278 20,-268 10,-268 Z" fill="#c91c3a" />
+  <circle id="bow_knot" data-role="headgear" cx="3" cy="-271" r="4.2" fill="#f24965" />
+
+  <g data-slot="pose" data-variant="idle" data-role="arm_front">
+    <ellipse id="puff_i_l" cx="-25" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <ellipse id="puff_i_r" cx="25" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <path id="arm_i_l" d="M -24,-180 C -24,-158 -16,-142 -6,-136 L 0,-142 C -8,-148 -14,-162 -15,-180 Z" fill="#f5d9cc" />
+    <path id="arm_i_r" d="M 24,-180 C 24,-158 16,-142 6,-136 L 0,-142 C 8,-148 14,-162 15,-180 Z" fill="#f0cfc2" />
+    <circle id="hands_i" cx="0" cy="-138" r="5.5" fill="#f5d9cc" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_front">
+    <ellipse id="puff_wa_l" cx="-24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <ellipse id="puff_wa_r" cx="24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <path id="arm_wa_l" d="M -22,-180 L -38,-142 L -30,-139 L -14,-178 Z" fill="#f5d9cc" />
+    <circle id="hand_wa_l" cx="-34" cy="-140" r="4.6" fill="#f5d9cc" />
+    <path id="arm_wa_r" d="M 22,-180 L 38,-146 L 30,-142 L 14,-178 Z" fill="#f0cfc2" />
+    <circle id="hand_wa_r" cx="34" cy="-144" r="4.6" fill="#f0cfc2" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_front">
+    <ellipse id="puff_wb_l" cx="-24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <ellipse id="puff_wb_r" cx="24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <path id="arm_wb_l" d="M -20,-180 L -8,-142 L -16,-139 L -26,-178 Z" fill="#f5d9cc" />
+    <circle id="hand_wb_l" cx="-12" cy="-140" r="4.6" fill="#f5d9cc" />
+    <path id="arm_wb_r" d="M 20,-180 L 8,-144 L 16,-140 L 26,-178 Z" fill="#f0cfc2" />
+    <circle id="hand_wb_r" cx="12" cy="-142" r="4.6" fill="#f0cfc2" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_front">
+    <ellipse id="puff_g_l" cx="-24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <ellipse id="puff_g_r" cx="24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <path id="arm_g_l" d="M -22,-180 C -22,-160 -16,-148 -10,-142 L -4,-146 C -10,-152 -14,-164 -14,-180 Z" fill="#f5d9cc" />
+    <circle id="hand_g_l" cx="-7" cy="-144" r="4.8" fill="#f5d9cc" />
+    <path id="arm_g_r" d="M 20,-180 L 46,-162 L 41,-155 L 14,-174 Z" fill="#f0cfc2" />
+    <circle id="hand_g_r" cx="46" cy="-159" r="5.5" fill="#f5d9cc" />
+  </g>
+  <g data-slot="pose" data-variant="hold_light" data-role="arm_front">
+    <ellipse id="puff_h_l" cx="-24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <ellipse id="puff_h_r" cx="24" cy="-188" rx="10" ry="11" fill="#325da8" stroke="#c92a42" stroke-width="1.6" />
+    <path id="arm_h_r" d="M 18,-180 L 44,-154 L 38,-147 L 12,-172 Z" fill="#f5d9cc" />
+    <circle id="apple_glow" cx="44" cy="-148" r="26" fill="url(#appleAura)" />
+    <circle id="hand_apple" cx="44" cy="-148" r="8.5" fill="#e01e37" stroke="#7a0918" stroke-width="1.2" />
+    <circle id="hand_apple_hi" cx="41.5" cy="-151" r="2.2" fill="rgba(255,255,255,0.75)" />
+    <path id="hand_apple_leaf" d="M 44,-156 C 47,-163 53,-162 52,-156 Z" fill="#46a858" />
+  </g>
+</svg>

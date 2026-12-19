@@ -1,0 +1,158 @@
+{
+  "schema": "vf-prefab.stage/v1",
+  "id": "upper_atmosphere_mg",
+  "style": "kurzgesagt",
+  "weather": "snow",
+  "background": [
+    7,
+    11,
+    30,
+    255
+  ],
+  "layouts": {
+    "16:9": {
+      "width": 1280,
+      "height": 720,
+      "ground_y": 556,
+      "svg": "stage-16x9.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            190,
+            560
+          ],
+          "scale": 0.95,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            450,
+            560
+          ],
+          "scale": 1.05,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            640,
+            560
+          ],
+          "scale": 1.08,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            830,
+            560
+          ],
+          "scale": 1.05,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            1090,
+            560
+          ],
+          "scale": 0.95,
+          "z": 10,
+          "facing": "right"
+        },
+        "pedestal_top": {
+          "pos": [
+            960,
+            230
+          ],
+          "scale": 0.92,
+          "z": 8,
+          "facing": "left"
+        },
+        "focal_prop": {
+          "pos": [
+            640,
+            340
+          ],
+          "size": [
+            340,
+            260
+          ]
+        }
+      }
+    },
+    "9:16": {
+      "width": 720,
+      "height": 1280,
+      "ground_y": 948,
+      "svg": "stage-9x16.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            110,
+            952
+          ],
+          "scale": 0.92,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            235,
+            952
+          ],
+          "scale": 1,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            360,
+            952
+          ],
+          "scale": 1.04,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            490,
+            952
+          ],
+          "scale": 1,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            610,
+            952
+          ],
+          "scale": 0.92,
+          "z": 10,
+          "facing": "right"
+        },
+        "pedestal_top": {
+          "pos": [
+            530,
+            360
+          ],
+          "scale": 0.88,
+          "z": 8,
+          "facing": "left"
+        },
+        "focal_prop": {
+          "pos": [
+            360,
+            640
+          ],
+          "size": [
+            290,
+            260
+          ]
+        }
+      }
+    }
+  }
+}

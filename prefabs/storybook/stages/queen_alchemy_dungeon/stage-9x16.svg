@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="wall" data-z="0" data-parallax="0.18" x="-200" y="-80" width="1120" height="1040" fill="#131e24" />
+  <ellipse id="cauldron_body" data-z="3.2" cx="360" cy="910" rx="82" ry="52" fill="#1f242d" />
+  <ellipse id="brew_surface" data-z="3.3" cx="360" cy="868" rx="68" ry="15" fill="#2ee59d" />
+  <rect id="floor" data-z="4" x="-200" y="952" width="1120" height="360" fill="#0f171c" />
+</svg>

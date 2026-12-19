@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -160 420 180">
+  <defs>
+    <linearGradient id="ccStone" x1="0" y1="-48" x2="0" y2="8">
+      <stop offset="0%" stop-color="#6c7d9e" />
+      <stop offset="100%" stop-color="#364361" />
+    </linearGradient>
+    <linearGradient id="ccGold" x1="-180" y1="-52" x2="180" y2="0">
+      <stop offset="0%" stop-color="#ffe28a" />
+      <stop offset="100%" stop-color="#b88425" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow & Carved Marble Bier Base -->
+  <ellipse id="cc_shadow" cx="0" cy="6" rx="198" ry="16" fill="rgba(6,10,24,0.52)" />
+  <polygon id="cc_plinth" points="-192,4 192,4 176,-16 -176,-16" fill="#2a354f" stroke="#8ea4cc" stroke-width="1.5" />
+  <rect id="cc_pedestal" x="-172" y="-48" width="344" height="34" rx="4" fill="url(#ccStone)" stroke="url(#ccGold)" stroke-width="3" />
+
+  <!-- Rear Dark Glass Backdrop Inside Coffin -->
+  <polygon id="cc_rear_glass" points="-166,-48 166,-48 142,-128 -142,-128" fill="rgba(26,46,78,0.45)" />
+
+  <!-- Plush Crimson Velvet Mattress & Golden Tassel Pillow (y = -48) -->
+  <rect id="cc_mattress" x="-162" y="-56" width="324" height="12" rx="5" fill="#7a1632" stroke="#d9a848" stroke-width="1.5" />
+  <ellipse id="cc_pillow" cx="-102" cy="-58" rx="36" ry="12" fill="#a82044" stroke="#f2cc6e" stroke-width="1.8" />
+</svg>

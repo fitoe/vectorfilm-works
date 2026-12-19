@@ -1,0 +1,19 @@
+{
+  "schema": "vf-prefab.setpiece/v1",
+  "id": "crystal_coffin",
+  "style": "storybook",
+  "back_svg": "back.svg",
+  "front_svg": "front.svg",
+  "bounds": {
+    "width": 384,
+    "height": 140
+  },
+  "mount": {
+    "offset": [
+      0,
+      -52
+    ],
+    "required_posture": "lying_supine",
+    "occupant_scale": 0.96
+  }
+}

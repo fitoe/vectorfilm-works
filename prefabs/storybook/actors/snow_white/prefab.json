@@ -1,0 +1,38 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "snow_white",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "walk",
+    "mount_anchor": "ground"
+  },
+  "posture_forms": {
+    "lying_supine": "snow_white_supine"
+  },
+  "bounds": {
+    "width": 108,
+    "height": 282,
+    "head_top_y": -282,
+    "chest_y": -176,
+    "mouth_box": [
+      -6,
+      -234,
+      18,
+      -212
+    ]
+  },
+  "poses": [
+    "idle",
+    "walk_a",
+    "walk_b",
+    "gesture",
+    "hold_light"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "gentle"
+  }
+}

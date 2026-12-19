@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -250 300 280">
+  <defs>
+    <radialGradient id="sunCorona" cx="0" cy="-120" r="138">
+      <stop offset="0%" stop-color="#fff176" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ff6d00" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sunDisc" x1="-60" y1="-190" x2="60" y2="-50">
+      <stop offset="0%" stop-color="#ffee58" />
+      <stop offset="100%" stop-color="#ff9100" />
+    </linearGradient>
+  </defs>
+
+  <circle id="corona_outer" data-role="back_aura" cx="0" cy="-120" r="134" fill="url(#sunCorona)" />
+  <circle id="corona_mid" data-role="back_cloak" cx="0" cy="-120" r="96" fill="rgba(255,196,0,0.34)" />
+  <circle id="sun_body" data-role="torso_garment" cx="0" cy="-120" r="76" fill="url(#sunDisc)" stroke="#fff9c4" stroke-width="4" />
+
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <circle id="sun_el" cx="-24" cy="-128" r="11" fill="#3e1c00" />
+    <circle id="sun_er" cx="24" cy="-128" r="11" fill="#3e1c00" />
+    <circle id="sun_cl" cx="-27" cy="-132" r="3.8" fill="#ffffff" />
+    <circle id="sun_cr" cx="21" cy="-132" r="3.8" fill="#ffffff" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <rect id="sun_bl" x="-35" y="-130" width="22" height="4.5" rx="2" fill="#3e1c00" />
+    <rect id="sun_br" x="13" y="-130" width="22" height="4.5" rx="2" fill="#3e1c00" />
+  </g>
+
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="sbj_l" d="M -35,-146 C -28,-153 -18,-153 -12,-146" fill="none" stroke="#5c2800" stroke-width="4" />
+    <path id="sbj_r" d="M 12,-146 C 18,-153 28,-153 35,-146" fill="none" stroke="#5c2800" stroke-width="4" />
+  </g>
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <rect id="sbn_l" x="-34" y="-147" width="20" height="4" rx="2" fill="#5c2800" />
+    <rect id="sbn_r" x="14" y="-147" width="20" height="4" rx="2" fill="#5c2800" />
+  </g>
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="sbg_l" d="M -35,-146 C -28,-151 -18,-151 -12,-146" fill="none" stroke="#5c2800" stroke-width="3.6" />
+    <path id="sbg_r" d="M 12,-146 C 18,-151 28,-151 35,-146" fill="none" stroke="#5c2800" stroke-width="3.6" />
+  </g>
+
+  
+  <!-- 6-Viseme Baked Lip-Sync Mouth Slots -->
+  <g transform="translate(0,-104)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth"
+          d="M -8.4,0 C -2.4,2.88 3.6,2.88 9.6,0"
+          fill="none" stroke="#5c2800" stroke-width="2.88" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth"
+          d="M -7.8,0.48 L 9,0.48"
+          fill="none" stroke="#5c2800" stroke-width="3.36" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -8.4,-1.8 C -2.4,-3.84 3.6,-3.84 9.6,-1.8 C 8.4,5.76 -7.2,5.76 -8.4,-1.8 Z"
+            fill="#561024" stroke="#5c2800" stroke-width="2.52" />
+      <rect id="mouth_B_teeth" x="-6" y="-1.68" width="13.2" height="2.88" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -9.6,-2.88 C -2.4,-5.76 4.8,-5.76 10.8,-2.88 C 9.6,9.84 -8.4,9.84 -9.6,-2.88 Z"
+            fill="#4a0d20" stroke="#5c2800" stroke-width="2.64" />
+      <rect id="mouth_C_teeth" x="-6.6" y="-2.64" width="14.4" height="3.6" fill="#fffdf9" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -10.8,-3.84 C -2.4,-7.68 4.8,-7.68 12,-3.84 C 11.4,15 -10.2,15 -10.8,-3.84 Z"
+            fill="#3d0919" stroke="#5c2800" stroke-width="2.88" />
+      <rect id="mouth_D_teeth" x="-7.2" y="-3.6" width="15.6" height="4.08" fill="#ffffff" />
+      <ellipse id="mouth_D_tongue" cx="0.6" cy="9.36" rx="6.48" ry="3.6" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.6" cy="3.36" rx="6.96" ry="7.68"
+               fill="#420b1c" stroke="#5c2800" stroke-width="2.76" />
+      <ellipse id="mouth_E_tongue" cx="0.6" cy="7.44" rx="4.32" ry="2.64" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -9,-1.44 L 10.2,-1.44 C 8.4,5.04 -7.2,5.04 -9,-1.44 Z"
+            fill="#4d0e22" stroke="#5c2800" stroke-width="2.4" />
+      <rect id="mouth_F_teeth" x="-6.6" y="-1.2" width="14.4" height="3.36" fill="#ffffff" />
+    </g>
+  </g>
+</svg>

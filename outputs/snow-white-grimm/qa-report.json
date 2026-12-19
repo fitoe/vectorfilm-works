@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "mode": "fast",
+  "story_id": "snow-white-grimm",
+  "audited_at": "2026-12-19T16:26:49.526Z",
+  "summary": {
+    "aspects": [
+      "16:9"
+    ],
+    "framesRendered": 1,
+    "mouthChecksTotal": 0,
+    "mouthChecksPassed": 0,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "snow-white-grimm.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 44.2,
+            "stdDevLuma": 36.73
+          },
+          "focal_face_roi": {
+            "meanLuma": 90.49,
+            "stdDevLuma": 24.26,
+            "samples": 400
+          },
+          "frames": [
+            "16x9_S01_mid.png"
+          ]
+        }
+      ]
+    }
+  }
+}

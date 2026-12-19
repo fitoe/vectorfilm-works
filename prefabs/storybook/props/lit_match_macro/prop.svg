@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -220 440 440">
+  <defs>
+    <radialGradient id="macroOuter" cx="0" cy="-35" r="195">
+      <stop offset="0%" stop-color="#ffd269" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#ff6a1a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="flameOuter" x1="0" y1="-145" x2="0" y2="35">
+      <stop offset="0%" stop-color="#fff4b8" />
+      <stop offset="100%" stop-color="#ff7b24" />
+    </linearGradient>
+  </defs>
+  <circle id="halo_outer" data-z="1" cx="0" cy="-35" r="190" fill="url(#macroOuter)" />
+  <rect id="wood_stem" data-z="4" x="-9" y="18" width="18" height="165" rx="5" fill="#7d4a27" />
+  <ellipse id="char_head" data-z="5" cx="0" cy="16" rx="13" ry="16" fill="#2b1918" />
+  <path id="flame_main" data-z="6" data-deform="flame_flicker"
+        d="M 0,-138 C 56,-76 58,-6 0,24 C -58,-6 -56,-76 0,-138 Z" fill="url(#flameOuter)" />
+  <path id="flame_core" data-z="7" data-deform="flame_flicker"
+        d="M 0,-84 C 26,-46 28,-4 0,16 C -28,-4 -26,-46 0,-84 Z" fill="#ffffff" />
+</svg>

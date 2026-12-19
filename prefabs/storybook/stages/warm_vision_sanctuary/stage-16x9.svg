@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="warmWall" x1="640" y1="0" x2="640" y2="560">
+      <stop offset="0%" stop-color="#3a1f36" />
+      <stop offset="100%" stop-color="#7c3f38" />
+    </linearGradient>
+    <linearGradient id="woodFloor" x1="640" y1="548" x2="640" y2="720">
+      <stop offset="0%" stop-color="#6e3d28" />
+      <stop offset="100%" stop-color="#3b1e14" />
+    </linearGradient>
+    <radialGradient id="hearthGlow" cx="0" cy="0" r="240">
+      <stop offset="0%" stop-color="#ffe596" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#ff8826" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="wall" data-z="-40" data-parallax="0.1" x="-160" y="-100" width="1600" height="700" fill="url(#warmWall)" />
+  <!-- Stained Glass Arch Left & Evergreen Tree Right -->
+  <g data-z="-22" data-parallax="0.78">
+    <rect id="arch_l" x="150" y="160" width="150" height="270" rx="75" fill="#2c3e6e" stroke="#d4a259" stroke-width="8" />
+    <polygon id="tree_t1" points="1030,130 1135,285 925,285" fill="#1f5c44" />
+    <polygon id="tree_t2" points="1030,220 1165,400 895,400" fill="#194d38" />
+    <polygon id="tree_t3" points="1030,320 1190,520 870,520" fill="#133d2c" />
+    <circle id="orn1" cx="1005" cy="255" r="7" fill="#ffd966" />
+    <circle id="orn2" cx="1065" cy="345" r="8" fill="#ff5c77" />
+    <circle id="orn3" cx="980" cy="435" r="8" fill="#ffd966" />
+    <circle id="orn4" cx="1085" cy="455" r="7" fill="#ffe899" />
+  </g>
+
+  <!-- Central Hearth Fireplace with Parent-Locked Firelight Halo -->
+  <g data-z="-14" data-parallax="0.90">
+    <rect id="chimney" x="480" y="110" width="320" height="445" fill="#59352c" />
+    <rect id="mantel" x="445" y="325" width="390" height="28" rx="6" fill="#8c5438" />
+    <rect id="fire_box" x="535" y="375" width="210" height="180" rx="55" fill="#241112" />
+    <circle id="wreath" cx="640" cy="225" r="56" fill="none" stroke="#2d7a53" stroke-width="18" />
+    <polygon id="wreath_bow" points="640,268 622,296 658,296" fill="#d9385a" />
+  </g>
+  <path id="hearth_fire" data-z="-12" data-parallax="0.90" data-deform="flame_flicker" transform="translate(640,495)"
+        d="M 0,-95 C 44,-52 46,-8 0,25 C -46,-8 -44,-52 0,-95 Z" fill="#ffb84d" />
+  <circle id="hearth_halo" data-parent="hearth_fire" data-light-beam="true" data-z="-11" data-parallax="0.90" cx="0" cy="-25" r="235" fill="url(#hearthGlow)" />
+
+  <rect id="floor" data-z="-5" data-parallax="1.0" x="-160" y="550" width="1600" height="240" fill="url(#woodFloor)" />
+  <ellipse id="rug" data-z="-4" data-parallax="1.0" cx="640" cy="595" rx="330" ry="34" fill="#8c243b" stroke="#e0b05c" stroke-width="3" />
+</svg>

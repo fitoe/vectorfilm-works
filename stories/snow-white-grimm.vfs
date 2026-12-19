@@ -1,0 +1,74 @@
+---
+id: snow-white-grimm
+title: 白雪公主（格林原版七幕完整版）
+style: storybook
+cast:
+  good_queen: 善良王后 | good_queen (palette=cobalt_ivory, archetype=female_regal) | female_gentle
+  queen: 恶毒王后 | royal_queen | female_regal
+  peddler: 伪装老妇 | peddler_hag | female_crone
+  mirror: 魔镜之灵 | mirror_spirit | male_deep
+  snow_white: 白雪公主 | snow_white | female_gentle
+  huntsman: 皇家猎人 | royal_huntsman | male_deep
+  dwarf: 小矮人 | forest_dwarf | male_bright
+  prince: 王子 | noble_prince | male_bright
+---
+
+# sc1_winter_wish [winter_castle_window] (cold, gentle, fade)
+> cast: good_queen@slot_left
+旁白 (0.42): 很久很久以前，凛冬的大雪像羽毛一样纷纷扬扬地飘落。善良的王后坐在乌木窗框旁缝衣，不慎刺破手指，三滴鲜血落在白雪上。
+good_queen (hold_light, warm, 0.55): 但愿我能生一个女儿，皮肤白如瑞雪，双唇红如鲜血，长发黑如乌木。
+旁白 (gentle, 0.45): 不久，白雪公主在祝福中降生。可善良的王后很快离世，国王在一年后迎娶了一位高傲善妒的新王后。
+
+# sc2_mirror_hall [royal_mirror_hall] (ominous, fade)
+> cast: queen@entry_left->slot_left, mirror@pedestal_top
+旁白 (0.50): 新王后拥有一面能说真话的魔镜。白雪公主七岁那年，出落得比清晨还要耀眼。
+queen (gesture, fury, 0.62): 魔镜啊魔镜，墙上的魔镜，谁是这个国家最美的女人？
+mirror (gesture, ominous, 0.68): 王后陛下，您在这里固然最美，可白雪公主比您还要美上一千倍！
+queen (fury, 0.85, +huntsman@entry_right->slot_right(idle)): 绝不能留她活在世上！猎人，立刻带她去黑暗森林深处，将她除掉，把肺和肝带回来给我作证！
+
+# sc3_huntsman_mercy [dark_thorn_woods] (cold, sorrow, fade)
+> cast: huntsman@slot_left, snow_white@slot_right
+旁白 (0.58): 幽暗的荆棘密林里，猎人抽出短刀，年幼的白雪公主顿时泣不成声。
+snow_white (sorrow, 0.72): 好心的猎人，请饶我一命吧！我一定逃进深山，永远不再回宫殿。
+huntsman (gesture, gentle, 0.62): 可怜的孩子，逃吧！我实在下不了手。
+旁白 (0.48): 猎人不忍伤害无辜的公主，捕获一头小野猪带回王宫交差；而白雪公主翻过七座大山，不停地向前奔逃。
+
+# sc4_dwarf_cottage [dwarf_cottage_interior] (warm, gentle, dissolve)
+> cast: snow_white@entry_left->slot_left, dwarf@slot_right
+旁白 (0.40): 天黑时，她在林间发现了一座亮着暖光的小木屋，吃过小餐盘里的晚餐便沉沉睡去。七个挖矿归来的小矮人发现了她。
+dwarf (gesture, warm, 0.62): 她真美丽啊！如果你愿意替我们照料家务，就安心留在这里，什么也不用缺少。
+snow_white (gesture, joy, 0.58): 我愿意！谢谢你们收留我。
+dwarf (gesture, ominous, 0.66): 一定要小心你狠毒的继母，她很快就会知道你在这里——白天千万不要给陌生人开门！
+
+# sc5_queen_alchemy [queen_alchemy_dungeon] (poison, ominous, fade)
+> cast: queen@entry_left->slot_left, mirror@slot_right
+旁白 (0.64): 然而魔镜再次说出了真相：白雪公主依然活着，住在七座山外七个小矮人的木屋里。
+queen (fury, 0.86): 竟然欺骗我！既然如此，我就亲自动手，让她再也无法醒来！
+旁白 (poison, 0.70): 王后先后伪装成小贩，用紧身彩带和毒梳子两次暗算白雪公主，都被及时赶回的小矮人一一救醒。最后，她在密室中调配出一颗半红半白的剧毒苹果。
+
+# sc6_poison_apple [cottage_doorstep_clearing] (ominous, dissolve)
+> cast: snow_white@slot_left, peddler@entry_right->slot_right
+旁白 (0.58): 第三次，王后涂黑面庞，装扮成佝偻老妇，提着一篮红润的苹果敲响了木屋的门。
+snow_white (gesture, sorrow, 0.54): 我不能放任何人进来，小矮人们严令我守好门户。
+peddler (hold_light, poison, 0.68): 好吧，那就不进屋了，这颗苹果我吃白的一半，最红最甜的一半送给你尝尝！
+[insert: poisoned_apple_macro] 旁白 (poison, 0.76): 白雪公主见老妇真的咬下了白的那一半，便放下戒心，伸手接过致命的红苹果，轻轻咬了一口。
+[insert: fallen_apple_macro] 旁白 (sorrow, 0.82): 毒苹果刚沾唇边，白雪公主便像失去生机一般倒在地上，毒苹果滚落尘埃。这一次，小矮人们用尽办法也无法将她唤醒。
+
+# sc7_glass_coffin [crystal_coffin_glade] (vigil, cold, fade)
+> setpiece: coffin=crystal_coffin@coffin_altar
+> cast: snow_white@coffin_altar(lying_supine, sorrow), dwarf@slot_left(sorrow), prince@entry_right->slot_right(gentle)
+旁白 (0.48): 悲痛的小矮人不忍将她埋入漆黑的泥土，便打造了一口透明的水晶棺，用金字刻上她的名字与王室身份，日夜轮流守望。
+旁白 (wonder, 0.56): 许多年过去，白雪公主的肌肤依然洁白红润，仿佛只是沉沉睡着。直到有一天，一位王子骑马经过山林，被她深深打动。
+prince (gesture, gentle, 0.64): 没有她我就无法活下去。请把水晶棺交给我，我愿像珍宝一样永远敬爱并守护她！
+dwarf (gesture, sorrow, 0.52): 见您如此真诚，我们就把公主托付给您吧。
+
+# sc8_awakening [moonlit_glass_glade] (radiant, wonder, iris)
+> cast: prince@slot_left, snow_white@slot_right(gentle)
+旁白 (0.68): 王子的随从抬起水晶棺前行时，不小心被树根绊倒。一阵剧烈的晃动，卡在白雪公主喉间的毒苹果碎片竟滑落出来！
+snow_white (gesture, wonder, 0.74): 天啊……我在哪里？
+prince (gesture, joy, 0.82): 你现在安全地和我在一起了！我爱你胜过世间万物，请随我回到王宫，做我的王后吧！
+
+# sc9_wedding_finale [dawn_kingdom_hill] (dawn, joy, fade)
+> cast: prince@slot_left(gesture, joy), snow_white@slot_right(gesture, joy)
+旁白 (0.62): 盛大的婚礼请来了远近的宾客，恶毒的新王后也收到了请柬。她惊恐地认出新王后正是白雪公主——在格林童话的原版结局里，怒火与妒忌化作滚烫的铁鞋，令她得到了应有的惩罚。
+[finale] 旁白 (dawn, 0.72): 自此，善良的白雪公主与王子幸福地治理着王国，黎明的曙光永远照耀着这片自由而宁静的土地。

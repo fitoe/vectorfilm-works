@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 -180 180 200">
+  <defs>
+    <radialGradient id="msAura" cx="0" cy="-78" r="82">
+      <stop offset="0%" stop-color="#6fffe9" stop-opacity="0.72" />
+      <stop offset="65%" stop-color="#2c7da0" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="msFace" x1="0" y1="-132" x2="0" y2="-22">
+      <stop offset="0%" stop-color="#d7fff7" />
+      <stop offset="100%" stop-color="#64dfdf" />
+    </linearGradient>
+  </defs>
+
+  <circle id="ms_glow" data-role="back_aura" cx="0" cy="-78" r="80" fill="url(#msAura)" />
+  <ellipse id="ms_ring" data-role="back_aura" cx="0" cy="-78" rx="54" ry="70" fill="none" stroke="rgba(111,255,233,0.45)" stroke-width="2" />
+
+  <g data-slot="pose" data-variant="idle" data-role="head_base">
+    <path id="ms_mask" d="M 0,-134 C 34,-134 48,-108 44,-68 C 40,-34 22,-18 0,-18 C -22,-18 -40,-34 -44,-68 C -48,-108 -34,-134 0,-134 Z" fill="url(#msFace)" opacity="0.88" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="head_base">
+    <path id="ms_mask_g" d="M 0,-136 C 36,-136 50,-108 46,-68 C 42,-32 22,-16 0,-16 C -22,-16 -42,-32 -46,-68 C -50,-108 -36,-136 0,-136 Z" fill="url(#msFace)" opacity="0.96" />
+  </g>
+
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <ellipse id="ms_e_l" cx="-16" cy="-86" rx="8" ry="5" fill="#0b2545" />
+    <ellipse id="ms_e_r" cx="16" cy="-86" rx="8" ry="5" fill="#0b2545" />
+    <circle id="ms_p_l" cx="-16" cy="-86" r="2.6" fill="#d7fff7" />
+    <circle id="ms_p_r" cx="16" cy="-86" r="2.6" fill="#d7fff7" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="ms_b_l" d="M -24,-86 L -8,-86" fill="none" stroke="#0b2545" stroke-width="2.4" />
+    <path id="ms_b_r" d="M 8,-86 L 24,-86" fill="none" stroke="#0b2545" stroke-width="2.4" />
+  </g>
+
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="msb_n_l" d="M -25,-98 C -18,-102 -12,-102 -7,-98" fill="none" stroke="#134e5e" stroke-width="2.2" />
+    <path id="msb_n_r" d="M 7,-98 C 12,-102 18,-102 25,-98" fill="none" stroke="#134e5e" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="msb_g_l" d="M -25,-98 C -18,-104 -12,-104 -7,-99" fill="none" stroke="#134e5e" stroke-width="2.2" />
+    <path id="msb_g_r" d="M 7,-99 C 12,-104 18,-104 25,-98" fill="none" stroke="#134e5e" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="msb_s_l" d="M -25,-96 L -7,-102" fill="none" stroke="#134e5e" stroke-width="2.2" />
+    <path id="msb_s_r" d="M 7,-102 L 25,-96" fill="none" stroke="#134e5e" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="msb_j_l" d="M -25,-100 C -18,-106 -12,-106 -7,-100" fill="none" stroke="#134e5e" stroke-width="2.2" />
+    <path id="msb_j_r" d="M 7,-100 C 12,-106 18,-106 25,-100" fill="none" stroke="#134e5e" stroke-width="2.2" />
+  </g>
+
+  
+  <g transform="translate(0,-52)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth"
+          d="M -8.05,0 C -2.3,2.99 3.45,2.99 9.2,0"
+          fill="none" stroke="#0b2545" stroke-width="2.76" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth"
+          d="M -7.47,0.46 L 8.63,0.46"
+          fill="none" stroke="#0b2545" stroke-width="3.22" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -8.05,-1.72 C -2.3,-3.91 3.45,-3.91 9.2,-1.72 C 8.05,5.75 -6.9,5.75 -8.05,-1.72 Z"
+            fill="#561024" stroke="#0b2545" stroke-width="2.42" />
+      <rect id="mouth_B_teeth" x="-5.75" y="-1.61" width="12.65" height="2.76" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -9.2,-2.76 C -2.3,-5.52 4.6,-5.52 10.35,-2.76 C 9.2,9.66 -8.05,9.66 -9.2,-2.76 Z"
+            fill="#4a0d20" stroke="#0b2545" stroke-width="2.53" />
+      <rect id="mouth_C_teeth" x="-6.32" y="-2.53" width="13.8" height="3.45" fill="#fffdf9" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -10.35,-3.68 C -2.3,-7.36 4.6,-7.36 11.5,-3.68 C 10.92,14.49 -9.77,14.49 -10.35,-3.68 Z"
+            fill="#3d0919" stroke="#0b2545" stroke-width="2.76" />
+      <rect id="mouth_D_teeth" x="-6.9" y="-3.45" width="14.95" height="3.91" fill="#ffffff" />
+      <ellipse id="mouth_D_tongue" cx="0.57" cy="8.97" rx="6.21" ry="3.45" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.57" cy="3.22" rx="6.67" ry="7.36"
+               fill="#420b1c" stroke="#0b2545" stroke-width="2.64" />
+      <ellipse id="mouth_E_tongue" cx="0.57" cy="7.13" rx="4.14" ry="2.53" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -8.63,-1.38 L 9.77,-1.38 C 8.05,4.83 -6.9,4.83 -8.63,-1.38 Z"
+            fill="#4d0e22" stroke="#0b2545" stroke-width="2.3" />
+      <rect id="mouth_F_teeth" x="-6.32" y="-1.15" width="13.8" height="3.22" fill="#ffffff" />
+    </g>
+  </g>
+</svg>

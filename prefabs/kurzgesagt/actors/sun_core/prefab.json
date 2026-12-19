@@ -1,0 +1,31 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "sun_core",
+  "style": "kurzgesagt",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "none",
+    "mount_anchor": "pedestal"
+  },
+  "bounds": {
+    "width": 192,
+    "height": 220,
+    "head_top_y": -210,
+    "chest_y": -120,
+    "mouth_box": [
+      -16,
+      -118,
+      16,
+      -88
+    ]
+  },
+  "poses": [
+    "idle"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "joy"
+  }
+}

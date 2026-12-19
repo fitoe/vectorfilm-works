@@ -1,0 +1,256 @@
+{
+  "ok": true,
+  "story_id": "little-match-girl",
+  "audited_at": "2026-12-19T14:00:51.365Z",
+  "summary": {
+    "framesRendered": 20,
+    "mouthChecksTotal": 8,
+    "mouthChecksPassed": 8,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "little-match-girl.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 66.01,
+            "stdDevLuma": 73.29
+          },
+          "frames": [
+            "16x9_S01_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "speaker": "girl",
+          "mouth_screen_px": [
+            648.76,
+            320.45
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 29,
+            "sampledPixels": 3481,
+            "changedPixels": 683,
+            "maxRgbDist": 302.53,
+            "meanRgbDist": 24.81
+          },
+          "frame_luma": {
+            "meanLuma": 71.19,
+            "stdDevLuma": 73.69
+          },
+          "frames": [
+            "16x9_S04_silent.png",
+            "16x9_S04_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "frame_luma": {
+            "meanLuma": 21.72,
+            "stdDevLuma": 26.31
+          },
+          "frames": [
+            "16x9_S05_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "speaker": "grandma",
+          "mouth_screen_px": [
+            857.5,
+            259.39
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 24,
+            "sampledPixels": 2401,
+            "changedPixels": 417,
+            "maxRgbDist": 299.79,
+            "meanRgbDist": 22.05
+          },
+          "frame_luma": {
+            "meanLuma": 64.2,
+            "stdDevLuma": 43.73
+          },
+          "frames": [
+            "16x9_S08_silent.png",
+            "16x9_S08_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "speaker": "girl",
+          "mouth_screen_px": [
+            650.08,
+            344.29
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 34,
+            "sampledPixels": 4761,
+            "changedPixels": 985,
+            "maxRgbDist": 302.53,
+            "meanRgbDist": 26.9
+          },
+          "frame_luma": {
+            "meanLuma": 66.65,
+            "stdDevLuma": 44.7
+          },
+          "frames": [
+            "16x9_S09_silent.png",
+            "16x9_S09_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S10",
+          "speaker": "grandma",
+          "mouth_screen_px": [
+            631.06,
+            312.68
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 30,
+            "sampledPixels": 3721,
+            "changedPixels": 868,
+            "maxRgbDist": 314.43,
+            "meanRgbDist": 33.76
+          },
+          "frame_luma": {
+            "meanLuma": 67.94,
+            "stdDevLuma": 49.18
+          },
+          "frames": [
+            "16x9_S10_silent.png",
+            "16x9_S10_vowel.png"
+          ]
+        }
+      ]
+    },
+    "9:16": {
+      "scene_file": "little-match-girl-9x16.json",
+      "canvas": [
+        720,
+        1280
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 77.88,
+            "stdDevLuma": 73.19
+          },
+          "frames": [
+            "9x16_S01_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "speaker": "girl",
+          "mouth_screen_px": [
+            367.95,
+            544.99
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 26,
+            "sampledPixels": 2809,
+            "changedPixels": 568,
+            "maxRgbDist": 303.62,
+            "meanRgbDist": 24.66
+          },
+          "frame_luma": {
+            "meanLuma": 96.06,
+            "stdDevLuma": 75.54
+          },
+          "frames": [
+            "9x16_S04_silent.png",
+            "9x16_S04_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "frame_luma": {
+            "meanLuma": 23.79,
+            "stdDevLuma": 28.71
+          },
+          "frames": [
+            "9x16_S05_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "speaker": "grandma",
+          "mouth_screen_px": [
+            499.69,
+            608.28
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 22,
+            "sampledPixels": 2025,
+            "changedPixels": 371,
+            "maxRgbDist": 294.64,
+            "meanRgbDist": 23.33
+          },
+          "frame_luma": {
+            "meanLuma": 63.05,
+            "stdDevLuma": 38.94
+          },
+          "frames": [
+            "9x16_S08_silent.png",
+            "9x16_S08_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "speaker": "girl",
+          "mouth_screen_px": [
+            368.93,
+            566.81
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 30,
+            "sampledPixels": 3721,
+            "changedPixels": 849,
+            "maxRgbDist": 303.62,
+            "meanRgbDist": 28.81
+          },
+          "frame_luma": {
+            "meanLuma": 65.58,
+            "stdDevLuma": 35.32
+          },
+          "frames": [
+            "9x16_S09_silent.png",
+            "9x16_S09_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S10",
+          "speaker": "grandma",
+          "mouth_screen_px": [
+            351.89,
+            537.91
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 27,
+            "sampledPixels": 3025,
+            "changedPixels": 698,
+            "maxRgbDist": 314.43,
+            "meanRgbDist": 33.54
+          },
+          "frame_luma": {
+            "meanLuma": 66.16,
+            "stdDevLuma": 41.95
+          },
+          "frames": [
+            "9x16_S10_silent.png",
+            "9x16_S10_vowel.png"
+          ]
+        }
+      ]
+    }
+  }
+}

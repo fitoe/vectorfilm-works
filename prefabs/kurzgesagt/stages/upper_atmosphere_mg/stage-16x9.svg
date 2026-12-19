@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="stratSky" x1="640" y1="0" x2="640" y2="720">
+      <stop offset="0%" stop-color="#070b1e" />
+      <stop offset="55%" stop-color="#241754" />
+      <stop offset="100%" stop-color="#480ca8" />
+    </linearGradient>
+    <linearGradient id="cloudDeck" x1="640" y1="510" x2="640" y2="720">
+      <stop offset="0%" stop-color="#f8f9fa" />
+      <stop offset="100%" stop-color="#b8c0ff" />
+    </linearGradient>
+  </defs>
+
+  <rect id="sky" data-z="-40" data-parallax="0.06" x="-160" y="-100" width="1600" height="900" fill="url(#stratSky)" />
+  <g data-z="-34" data-parallax="0.14">
+    <circle id="ks1" cx="160" cy="95" r="3" fill="#00f5d4" />
+    <circle id="ks2" cx="385" cy="145" r="4" fill="#fee440" />
+    <circle id="ks3" cx="690" cy="82" r="3" fill="#ff5277" />
+    <circle id="ks4" cx="1060" cy="128" r="3.5" fill="#00bbf9" />
+  </g>
+  <path id="aurora" data-z="-28" data-parallax="0.24" data-deform="wave_soft"
+        d="M -120,235 C 220,130 520,295 860,175 C 1060,115 1240,205 1400,165 L 1400,265 C 1180,300 980,215 780,275 C 480,365 180,225 -120,315 Z"
+        fill="rgba(0,245,212,0.22)" />
+
+  <!-- Pill Cloud Floor Deck -->
+  <g data-z="-8" data-parallax="0.94">
+    <circle id="cd1" cx="180" cy="560" r="95" fill="#e9ecef" />
+    <circle id="cd2" cx="370" cy="545" r="115" fill="#ffffff" />
+    <circle id="cd3" cx="610" cy="555" r="125" fill="#f8f9fa" />
+    <circle id="cd4" cx="860" cy="542" r="118" fill="#ffffff" />
+    <circle id="cd5" cx="1095" cy="558" r="102" fill="#e9ecef" />
+    <rect id="cd_base" x="-160" y="555" width="1600" height="240" fill="url(#cloudDeck)" />
+  </g>
+</svg>

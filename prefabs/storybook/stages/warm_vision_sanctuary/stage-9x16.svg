@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="vWarmWall" x1="360" y1="0" x2="360" y2="950">
+      <stop offset="0%" stop-color="#331a30" />
+      <stop offset="100%" stop-color="#7c3f38" />
+    </linearGradient>
+    <linearGradient id="vWoodFloor" x1="360" y1="935" x2="360" y2="1280">
+      <stop offset="0%" stop-color="#6e3d28" />
+      <stop offset="100%" stop-color="#3b1e14" />
+    </linearGradient>
+    <radialGradient id="vHearthGlow" cx="0" cy="0" r="250">
+      <stop offset="0%" stop-color="#ffe596" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#ff8826" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="wall" data-z="-40" data-parallax="0.1" x="-100" y="-100" width="920" height="1080" fill="url(#vWarmWall)" />
+  <g data-z="-22" data-parallax="0.80">
+    <rect id="arch_l" x="55" y="455" width="120" height="240" rx="60" fill="#2c3e6e" stroke="#d4a259" stroke-width="7" />
+    <polygon id="tree_t1" points="595,440 675,585 515,585" fill="#1f5c44" />
+    <polygon id="tree_t2" points="595,535 695,710 495,710" fill="#194d38" />
+    <polygon id="tree_t3" points="595,645 710,855 480,855" fill="#133d2c" />
+    <circle id="orn1" cx="575" cy="565" r="7" fill="#ffd966" />
+    <circle id="orn2" cx="620" cy="665" r="8" fill="#ff5c77" />
+    <circle id="orn3" cx="565" cy="765" r="8" fill="#ffd966" />
+  </g>
+
+  <g data-z="-14" data-parallax="0.90">
+    <rect id="chimney" x="215" y="420" width="290" height="525" fill="#59352c" />
+    <rect id="mantel" x="185" y="690" width="350" height="28" rx="6" fill="#8c5438" />
+    <rect id="fire_box" x="260" y="745" width="200" height="198" rx="55" fill="#241112" />
+    <circle id="wreath" cx="360" cy="555" r="54" fill="none" stroke="#2d7a53" stroke-width="18" />
+    <polygon id="wreath_bow" points="360,598 342,626 378,626" fill="#d9385a" />
+  </g>
+  <path id="hearth_fire" data-z="-12" data-parallax="0.90" data-deform="flame_flicker" transform="translate(360,875)"
+        d="M 0,-95 C 44,-52 46,-8 0,25 C -46,-8 -44,-52 0,-95 Z" fill="#ffb84d" />
+  <circle id="hearth_halo" data-parent="hearth_fire" data-light-beam="true" data-z="-11" data-parallax="0.90" cx="0" cy="-25" r="245" fill="url(#vHearthGlow)" />
+
+  <rect id="floor" data-z="-5" data-parallax="1.0" x="-100" y="940" width="920" height="380" fill="url(#vWoodFloor)" />
+  <ellipse id="rug" data-z="-4" data-parallax="1.0" cx="360" cy="984" rx="235" ry="30" fill="#8c243b" stroke="#e0b05c" stroke-width="3" />
+</svg>

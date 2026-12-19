@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kgSky" x1="640" y1="0" x2="640" y2="540">
+      <stop offset="0%" stop-color="#101b4b" />
+      <stop offset="100%" stop-color="#00b4d8" />
+    </linearGradient>
+    <linearGradient id="kgSeaDeep" x1="640" y1="500" x2="640" y2="720">
+      <stop offset="0%" stop-color="#0077b6" />
+      <stop offset="100%" stop-color="#03045e" />
+    </linearGradient>
+    <linearGradient id="kgSunBeam" x1="0" y1="0" x2="-220" y2="460">
+      <stop offset="0%" stop-color="#ffee58" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect id="sky" data-z="-40" data-parallax="0.06" x="-160" y="-100" width="1600" height="720" fill="url(#kgSky)" />
+  <!-- Kurzgesagt Rounded Pill Clouds -->
+  <g data-z="-30" data-parallax="0.22">
+    <rect id="pill_c1" x="110" y="130" width="210" height="44" rx="22" fill="rgba(255,255,255,0.22)" />
+    <rect id="pill_c2" x="155" y="106" width="120" height="38" rx="19" fill="rgba(255,255,255,0.28)" />
+    <rect id="pill_c3" x="620" y="165" width="180" height="38" rx="19" fill="rgba(255,255,255,0.18)" />
+  </g>
+
+  <!-- Solar Anchor Halo + Parent-Locked Diagonal Energy Beams -->
+  <circle id="solar_node" data-z="-26" data-parallax="0.18" transform="translate(935,175)" cx="0" cy="0" r="32" fill="rgba(255,238,88,0.35)" />
+  <path id="solar_beams" data-parent="solar_node" data-light-beam="true" data-z="-25" data-parallax="0.18"
+        d="M -35,20 L -520,440 L -320,440 L 10,35 Z M 20,35 L -240,440 L -80,440 L 55,15 Z" fill="url(#kgSunBeam)" />
+
+  <!-- Geometric Mountain Islands -->
+  <polygon id="island_l" data-z="-18" data-parallax="0.55" points="60,515 220,335 390,515" fill="#184e77" />
+  <polygon id="island_l_hi" data-z="-17" data-parallax="0.55" points="220,335 305,515 390,515" fill="#1e6091" />
+
+  <!-- Multi-layered Kurzgesagt Ocean Waves -->
+  <path id="wave_back" data-z="-10" data-parallax="0.85" data-deform="wave_soft"
+        d="M -160,495 C 120,470 380,520 640,495 C 900,470 1160,520 1440,495 L 1440,760 L -160,760 Z" fill="#0096c7" />
+  <rect id="sea_front" data-z="-5" data-parallax="1.0" x="-160" y="535" width="1600" height="240" fill="url(#kgSeaDeep)" />
+  <rect id="foam_pill1" data-z="-4" data-parallax="1.0" x="210" y="558" width="140" height="12" rx="6" fill="rgba(144,224,239,0.45)" />
+  <rect id="foam_pill2" data-z="-4" data-parallax="1.0" x="780" y="582" width="190" height="12" rx="6" fill="rgba(144,224,239,0.38)" />
+</svg>

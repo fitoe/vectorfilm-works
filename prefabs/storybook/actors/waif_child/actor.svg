@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -290 240 310">
+  <defs>
+    <linearGradient id="shawlGrad" x1="-36" y1="-195" x2="38" y2="-85">
+      <stop offset="0%" stop-color="#6f5878" />
+      <stop offset="100%" stop-color="#3c2d48" />
+    </linearGradient>
+    <linearGradient id="dressGrad" x1="0" y1="-145" x2="0" y2="-18">
+      <stop offset="0%" stop-color="#516688" />
+      <stop offset="100%" stop-color="#29364f" />
+    </linearGradient>
+    <linearGradient id="apronGrad" x1="0" y1="-115" x2="0" y2="-20">
+      <stop offset="0%" stop-color="#d8ceb8" />
+      <stop offset="100%" stop-color="#9e927e" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="-18" y1="-252" x2="20" y2="-195">
+      <stop offset="0%" stop-color="#fff1e6" />
+      <stop offset="100%" stop-color="#e7bfa8" />
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="-26" y1="-265" x2="26" y2="-190">
+      <stop offset="0%" stop-color="#e8b86d" />
+      <stop offset="100%" stop-color="#9c6830" />
+    </linearGradient>
+    <radialGradient id="matchHalo" cx="46" cy="-148" r="64">
+      <stop offset="0%" stop-color="#ffe89c" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#ff8c2e" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Contact Shadow -->
+  <ellipse id="shadow" data-role="shadow" cx="0" cy="0" rx="44" ry="8" fill="rgba(10,14,28,0.46)" />
+
+  <!-- Back Flowing Hair & Shawl Drape -->
+  <path id="back_cloak" data-role="back_cloak" data-deform="wind_gentle"
+        d="M -26,-184 C -54,-142 -58,-84 -46,-28 L 44,-28 C 54,-84 48,-142 24,-184 Z" fill="url(#shawlGrad)" />
+  <path id="back_hair" data-role="back_hair" data-deform="wind_gentle"
+        d="M -26,-238 C -38,-212 -38,-184 -24,-172 C -8,-166 12,-166 26,-174 C 36,-188 34,-214 24,-238 Z" fill="url(#hairGrad)" />
+
+  <!-- Key-Pose Legs (idle / walk_a / walk_b) — deterministic pose states, zero aimless swaying! -->
+  <g data-slot="pose" data-variant="idle" data-role="legs">
+    <path id="legs_idle_l" d="M -13,-42 L -4,-42 L -5,-2 L -16,-2 Z" fill="#e6beaa" />
+    <path id="legs_idle_r" d="M 4,-42 L 13,-42 L 15,-2 L 4,-2 Z" fill="#d9ad97" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="legs">
+    <path id="legs_wa_l" d="M -14,-42 L -5,-42 L -22,-3 L -31,-6 Z" fill="#e6beaa" />
+    <path id="legs_wa_r" d="M 5,-42 L 14,-42 L 26,-4 L 16,-1 Z" fill="#d9ad97" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="legs">
+    <path id="legs_wb_l" d="M -12,-42 L -3,-42 L 10,-2 L 0,-2 Z" fill="#e6beaa" />
+    <path id="legs_wb_r" d="M 3,-42 L 12,-42 L -8,-4 L -17,-6 Z" fill="#d9ad97" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="legs">
+    <path id="legs_ge_l" d="M -13,-42 L -4,-42 L -5,-2 L -16,-2 Z" fill="#e6beaa" />
+    <path id="legs_ge_r" d="M 4,-42 L 13,-42 L 15,-2 L 4,-2 Z" fill="#d9ad97" />
+  </g>
+  <g data-slot="pose" data-variant="hold_light" data-role="legs">
+    <path id="legs_hl_l" d="M -13,-42 L -4,-42 L -5,-2 L -16,-2 Z" fill="#e6beaa" />
+    <path id="legs_hl_r" d="M 4,-42 L 13,-42 L 15,-2 L 4,-2 Z" fill="#d9ad97" />
+  </g>
+
+  <!-- Pleated Storybook Skirt & Apron -->
+  <path id="skirt" data-role="lower_garment" data-deform="wind_gentle"
+        d="M -20,-116 L 20,-116 C 36,-82 44,-46 40,-22 L -40,-22 C -44,-46 -36,-82 -20,-116 Z" fill="url(#dressGrad)" />
+  <path id="skirt_fold" data-role="lower_garment"
+        d="M -12,-114 L -4,-114 L -10,-22 L -22,-22 Z" fill="rgba(18,24,42,0.34)" />
+  <path id="apron" data-role="lower_garment"
+        d="M -15,-114 L 16,-114 C 26,-82 30,-50 27,-28 L -25,-28 C -28,-50 -24,-82 -15,-114 Z" fill="url(#apronGrad)" />
+
+  <!-- Neck (STRICTLY behind torso_garment: z=-1 < z=2!) -->
+  <path id="neck" data-role="neck" d="M -7,-202 L 8,-202 L 10,-174 L -9,-174 Z" fill="url(#skinGrad)" />
+  <path id="neck_shadow" data-role="neck" d="M -7,-200 C -2,-192 5,-192 8,-199 L 9,-189 C 3,-185 -3,-185 -8,-190 Z" fill="rgba(160,108,98,0.42)" />
+
+  <!-- Bodice & Wrapped Winter Shawl Collar (TORSO_GARMENT z=2..5, cleanly covering neck base!) -->
+  <path id="bodice" data-role="torso_garment" d="M -22,-182 L 22,-182 L 18,-112 L -18,-112 Z" fill="url(#dressGrad)" />
+  <path id="shawl_wrap" data-role="collar_front"
+        d="M -28,-184 C -10,-168 10,-168 28,-184 L 24,-142 C 6,-128 -8,-128 -24,-142 Z"
+        fill="url(#shawlGrad)" stroke="#8e7599" stroke-width="1.5" />
+
+  <!-- Head & Sculpted 3/4 Storybook Face -->
+  <ellipse id="ear_l" data-role="head_base" cx="-19" cy="-222" rx="4.5" ry="7" fill="#e4b9a2" />
+  <path id="head_base" data-role="head_base"
+        d="M -20,-244 C -22,-224 -19,-206 -9,-198 C -1,-192 10,-192 17,-199 C 23,-208 25,-225 21,-243 C 15,-255 -14,-255 -20,-244 Z"
+        fill="url(#skinGrad)" />
+  <ellipse id="blush_l" data-role="face_shading" cx="-7" cy="-214" rx="6" ry="3.2" fill="rgba(238,128,142,0.42)" />
+  <ellipse id="blush_r" data-role="face_shading" cx="15" cy="-214" rx="5.2" ry="3.0" fill="rgba(238,128,142,0.42)" />
+
+  <!-- Eye Blink Slots (open / blink) -->
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <path id="eye_l_bg" d="M -12,-226 C -8,-232 0,-232 3,-226 C 0,-221 -8,-221 -12,-226 Z" fill="#ffffff" />
+    <path id="eye_r_bg" d="M 8,-226 C 11,-232 18,-232 20,-226 C 18,-221 11,-221 8,-226 Z" fill="#ffffff" />
+    <ellipse id="iris_l" cx="-3.5" cy="-226" rx="4.0" ry="4.4" fill="#3b6ea8" />
+    <ellipse id="iris_r" cx="14.5" cy="-226" rx="3.6" ry="4.3" fill="#3b6ea8" />
+    <circle id="pup_l" cx="-3.0" cy="-226" r="2.0" fill="#141829" />
+    <circle id="pup_r" cx="15.0" cy="-226" r="1.8" fill="#141829" />
+    <circle id="catch_l" cx="-4.6" cy="-227.8" r="1.4" fill="#ffffff" />
+    <circle id="catch_r" cx="13.5" cy="-227.8" r="1.3" fill="#ffffff" />
+    <path id="lash_l" d="M -13,-227 C -8,-233 0,-233 4,-227" fill="none" stroke="#2a1e2e" stroke-width="2.2" />
+    <path id="lash_r" d="M 7,-227 C 11,-233 18,-233 21,-227" fill="none" stroke="#2a1e2e" stroke-width="2.2" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="blink_l" d="M -12,-225 C -8,-221 0,-221 3,-225" fill="none" stroke="#2a1e2e" stroke-width="2.3" />
+    <path id="blink_r" d="M 8,-225 C 11,-221 18,-221 20,-225" fill="none" stroke="#2a1e2e" stroke-width="2.3" />
+  </g>
+
+  <!-- Expression Brow Slots (neutral / gentle / sorrow / joy) -->
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="bn_l" d="M -12,-235 C -7,-238 -1,-238 3,-235" fill="none" stroke="#6e4823" stroke-width="2.0" />
+    <path id="bn_r" d="M 8,-235 C 12,-238 17,-238 20,-235" fill="none" stroke="#6e4823" stroke-width="2.0" />
+  </g>
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="bg_l" d="M -12,-235 C -7,-239 -1,-239 3,-236" fill="none" stroke="#6e4823" stroke-width="2.0" />
+    <path id="bg_r" d="M 8,-236 C 12,-239 17,-239 20,-235" fill="none" stroke="#6e4823" stroke-width="2.0" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="bs_l" d="M -12,-233 C -7,-235 -1,-239 3,-240" fill="none" stroke="#6e4823" stroke-width="2.2" />
+    <path id="bs_r" d="M 8,-240 C 12,-239 17,-235 20,-233" fill="none" stroke="#6e4823" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="bj_l" d="M -12,-237 C -7,-242 -1,-241 3,-237" fill="none" stroke="#6e4823" stroke-width="2.1" />
+    <path id="bj_r" d="M 8,-237 C 12,-241 17,-242 20,-237" fill="none" stroke="#6e4823" stroke-width="2.1" />
+  </g>
+
+  
+  <!-- 6-Viseme Baked Lip-Sync Mouth Slots -->
+  <g transform="translate(5,-207)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth"
+          d="M -6.44,0 C -1.84,2.21 2.76,2.21 7.36,0"
+          fill="none" stroke="#c94462" stroke-width="2.21" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth"
+          d="M -5.98,0.37 L 6.9,0.37"
+          fill="none" stroke="#c94462" stroke-width="2.58" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -6.44,-1.38 C -1.84,-2.94 2.76,-2.94 7.36,-1.38 C 6.44,4.42 -5.52,4.42 -6.44,-1.38 Z"
+            fill="#561024" stroke="#c94462" stroke-width="1.93" />
+      <rect id="mouth_B_teeth" x="-4.6" y="-1.29" width="10.12" height="2.21" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -7.36,-2.21 C -1.84,-4.42 3.68,-4.42 8.28,-2.21 C 7.36,7.54 -6.44,7.54 -7.36,-2.21 Z"
+            fill="#4a0d20" stroke="#c94462" stroke-width="2.02" />
+      <rect id="mouth_C_teeth" x="-5.06" y="-2.02" width="11.04" height="2.76" fill="#fffdf9" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -8.28,-2.94 C -1.84,-5.89 3.68,-5.89 9.2,-2.94 C 8.74,11.5 -7.82,11.5 -8.28,-2.94 Z"
+            fill="#3d0919" stroke="#c94462" stroke-width="2.21" />
+      <rect id="mouth_D_teeth" x="-5.52" y="-2.76" width="11.96" height="3.13" fill="#ffffff" />
+      <ellipse id="mouth_D_tongue" cx="0.46" cy="7.18" rx="4.97" ry="2.76" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.46" cy="2.58" rx="5.34" ry="5.89"
+               fill="#420b1c" stroke="#c94462" stroke-width="2.12" />
+      <ellipse id="mouth_E_tongue" cx="0.46" cy="5.7" rx="3.31" ry="2.02" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -6.9,-1.1 L 7.82,-1.1 C 6.44,3.86 -5.52,3.86 -6.9,-1.1 Z"
+            fill="#4d0e22" stroke="#c94462" stroke-width="1.84" />
+      <rect id="mouth_F_teeth" x="-5.06" y="-0.92" width="11.04" height="2.58" fill="#ffffff" />
+    </g>
+  </g>
+
+  <!-- Golden Storybook Fringe & Side Locks -->
+  <path id="front_hair" data-role="front_hair"
+        d="M -24,-232 C -25,-263 24,-263 25,-232 C 16,-243 5,-245 -5,-239 C -13,-243 -19,-238 -24,-232 Z"
+        fill="url(#hairGrad)" />
+  <path id="side_lock" data-role="front_hair" data-deform="wind_gentle"
+        d="M -23,-238 C -29,-218 -28,-196 -18,-184 C -18,-198 -15,-216 -12,-238 Z"
+        fill="url(#hairGrad)" />
+
+  <!-- Key-Pose Front Arms (idle / walk_a / walk_b / gesture / hold_light) -->
+  <g data-slot="pose" data-variant="idle" data-role="arm_front">
+    <path id="arm_idle_l" d="M -22,-172 C -24,-150 -16,-132 -6,-126 L 0,-132 C -8,-138 -14,-152 -14,-172 Z" fill="#5d4868" />
+    <path id="arm_idle_r" d="M 20,-172 C 22,-150 14,-132 4,-126 L -2,-132 C 6,-138 12,-152 12,-172 Z" fill="#5d4868" />
+    <circle id="hands_clasped" cx="0" cy="-127" r="5.5" fill="#f3cbb6" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_front">
+    <path id="arm_wa_l" d="M -20,-172 L -34,-128 L -26,-125 L -12,-170 Z" fill="#5d4868" />
+    <path id="arm_wa_r" d="M 18,-172 L 32,-130 L 24,-126 L 10,-170 Z" fill="#5d4868" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_front">
+    <path id="arm_wb_l" d="M -18,-172 L -4,-128 L -12,-125 L -24,-170 Z" fill="#5d4868" />
+    <path id="arm_wb_r" d="M 18,-172 L 6,-130 L 14,-126 L 24,-170 Z" fill="#5d4868" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_front">
+    <path id="arm_ge_l" d="M -20,-172 L -10,-136 L -2,-140 L -12,-172 Z" fill="#5d4868" />
+    <path id="arm_ge_r" d="M 18,-172 L 42,-152 L 37,-145 L 12,-166 Z" fill="#5d4868" />
+    <circle id="hand_ge_r" cx="42" cy="-149" r="5" fill="#f3cbb6" />
+  </g>
+  <g data-slot="pose" data-variant="hold_light" data-role="arm_front">
+    <path id="arm_hl_r" d="M 16,-170 L 42,-146 L 37,-139 L 10,-163 Z" fill="#5d4868" />
+    <circle id="hand_hl_r" cx="42" cy="-142" r="5" fill="#f3cbb6" />
+    <circle id="match_glow" cx="46" cy="-148" r="62" fill="url(#matchHalo)" />
+    <line id="match_stick" x1="43" y1="-141" x2="47" y2="-154" stroke="#7a4928" stroke-width="2.6" />
+    <path id="match_flame" data-deform="flame_flicker"
+          d="M 47,-172 C 55,-160 54,-150 47,-148 C 40,-150 39,-160 47,-172 Z" fill="#ffe680" />
+  </g>
+</svg>

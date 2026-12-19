@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="vKgSky" x1="360" y1="0" x2="360" y2="940">
+      <stop offset="0%" stop-color="#0b1026" />
+      <stop offset="50%" stop-color="#142864" />
+      <stop offset="100%" stop-color="#00b4d8" />
+    </linearGradient>
+    <linearGradient id="vKgSeaDeep" x1="360" y1="900" x2="360" y2="1280">
+      <stop offset="0%" stop-color="#0077b6" />
+      <stop offset="100%" stop-color="#03045e" />
+    </linearGradient>
+    <linearGradient id="vKgSunBeam" x1="0" y1="0" x2="-150" y2="680">
+      <stop offset="0%" stop-color="#ffee58" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect id="sky" data-z="-40" data-parallax="0.06" x="-100" y="-100" width="920" height="1080" fill="url(#vKgSky)" />
+  <g data-z="-30" data-parallax="0.22">
+    <rect id="pill_c1" x="65" y="230" width="190" height="42" rx="21" fill="rgba(255,255,255,0.22)" />
+    <rect id="pill_c2" x="105" y="206" width="110" height="36" rx="18" fill="rgba(255,255,255,0.28)" />
+    <rect id="pill_c3" x="455" y="360" width="175" height="38" rx="19" fill="rgba(255,255,255,0.18)" />
+  </g>
+
+  <circle id="solar_node" data-z="-26" data-parallax="0.18" transform="translate(525,295)" cx="0" cy="0" r="32" fill="rgba(255,238,88,0.35)" />
+  <path id="solar_beams" data-parent="solar_node" data-light-beam="true" data-z="-25" data-parallax="0.18"
+        d="M -35,20 L -360,680 L -210,680 L 10,35 Z M 20,35 L -150,680 L -20,680 L 55,15 Z" fill="url(#vKgSunBeam)" />
+
+  <polygon id="island_l" data-z="-18" data-parallax="0.55" points="20,900 155,710 295,900" fill="#184e77" />
+  <polygon id="island_l_hi" data-z="-17" data-parallax="0.55" points="155,710 225,900 295,900" fill="#1e6091" />
+
+  <path id="wave_back" data-z="-10" data-parallax="0.85" data-deform="wave_soft"
+        d="M -100,885 C 90,860 270,910 450,885 C 610,862 720,905 840,885 L 840,1340 L -100,1340 Z" fill="#0096c7" />
+  <rect id="sea_front" data-z="-5" data-parallax="1.0" x="-100" y="925" width="920" height="400" fill="url(#vKgSeaDeep)" />
+  <rect id="foam_pill1" data-z="-4" data-parallax="1.0" x="110" y="962" width="135" height="12" rx="6" fill="rgba(144,224,239,0.45)" />
+  <rect id="foam_pill2" data-z="-4" data-parallax="1.0" x="430" y="994" width="165" height="12" rx="6" fill="rgba(144,224,239,0.38)" />
+</svg>

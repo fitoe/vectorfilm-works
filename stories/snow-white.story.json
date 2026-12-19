@@ -1,0 +1,387 @@
+{
+  "schema": "vf-story-graph/v1",
+  "id": "snow-white",
+  "title": "白雪公主",
+  "subtitle": "GRIMM FAIRY TALE · MULTIPLANE DIRECTOR'S CUT",
+  "style": "storybook",
+  "narrator_voice": "narrator_warm",
+  "cast": [
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle",
+      "scale": 0.98
+    },
+    {
+      "id": "queen",
+      "name": "王后",
+      "prefab": "royal_queen",
+      "forms": {
+        "default": "royal_queen",
+        "disguise": "peddler_hag"
+      },
+      "voice": "female_regal",
+      "disguise_voice": "female_crone",
+      "scale": 0.96
+    },
+    {
+      "id": "mirror",
+      "name": "魔镜之灵",
+      "prefab": "mirror_spirit",
+      "voice": "male_deep",
+      "scale": 1.0
+    },
+    {
+      "id": "huntsman",
+      "name": "皇家猎人",
+      "prefab": "royal_huntsman",
+      "voice": "male_deep",
+      "scale": 0.98
+    },
+    {
+      "id": "dwarf",
+      "name": "森林矮人",
+      "prefab": "forest_dwarf",
+      "voice": "male_bright",
+      "scale": 0.98
+    },
+    {
+      "id": "prince",
+      "name": "王子",
+      "prefab": "noble_prince",
+      "voice": "solar_warm",
+      "scale": 0.98
+    }
+  ],
+  "locations": [
+    { "id": "winter_window", "prefab": "winter_castle_window" },
+    { "id": "mirror_hall", "prefab": "royal_mirror_hall" },
+    { "id": "thorn_woods", "prefab": "dark_thorn_woods" },
+    { "id": "cottage_inside", "prefab": "dwarf_cottage_interior" },
+    { "id": "alchemy_dungeon", "prefab": "queen_alchemy_dungeon" },
+    { "id": "cottage_porch", "prefab": "cottage_doorstep_clearing" },
+    { "id": "coffin_sanctuary", "prefab": "crystal_coffin_glade" },
+    { "id": "dawn_hill", "prefab": "dawn_kingdom_hill" }
+  ],
+  "scenes": [
+    {
+      "id": "sc1_winter_origin",
+      "location": "winter_window",
+      "beats": [
+        {
+          "id": "sw01_origin",
+          "kind": "narration",
+          "pacing": "contemplative",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "anchor": "center", "pose": "idle", "mood": "gentle" }
+          ],
+          "mood": "gentle",
+          "intensity": 0.40,
+          "text": "冬日的大雪飘落在乌木窗棂外，渐渐长大的白雪公主肤白如雪、唇红如血，温柔得像冬夜里最纯净的星光。"
+        }
+      ]
+    },
+    {
+      "id": "sc2_mirror_verdict",
+      "location": "mirror_hall",
+      "transition": "fade",
+      "beats": [
+        {
+          "id": "sw02_hall_intro",
+          "kind": "narration",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "queen", "anchor": "slot_left", "pose": "idle", "mood": "ominous" },
+            { "id": "mirror", "pose": "idle", "mood": "neutral" }
+          ],
+          "mood": "ominous",
+          "intensity": 0.58,
+          "text": "可在幽暗高耸的王宫深处，虚荣冷酷的新王后拥有一面无所不知的魔镜，她绝不允许任何人比自己更美。"
+        },
+        {
+          "id": "sw03_queen_question",
+          "kind": "dialogue",
+          "speaker": "queen",
+          "actors": [
+            { "id": "queen", "anchor": "slot_left", "pose": "gesture", "mood": "neutral" },
+            { "id": "mirror", "pose": "idle", "mood": "neutral" }
+          ],
+          "mood": "neutral",
+          "intensity": 0.70,
+          "text": "魔镜啊魔镜，快告诉我，这片辽阔的王国里，谁才是天下最美丽的女人？"
+        },
+        {
+          "id": "sw04_mirror_answer",
+          "kind": "dialogue",
+          "speaker": "mirror",
+          "actors": [
+            { "id": "queen", "anchor": "slot_left", "pose": "idle", "mood": "fury" },
+            { "id": "mirror", "pose": "gesture", "mood": "gentle" }
+          ],
+          "mood": "ominous",
+          "intensity": 0.86,
+          "text": "王后陛下，您在宫殿中固然华贵夺目，但年轻的白雪公主纯洁善良，比您还要美丽一千倍！"
+        },
+        {
+          "id": "sw05_queen_rage",
+          "kind": "dialogue",
+          "speaker": "queen",
+          "actors": [
+            { "id": "queen", "anchor": "slot_left", "pose": "gesture", "mood": "fury" }
+          ],
+          "mood": "fury",
+          "intensity": 0.90,
+          "text": "不可能！美貌的王座只能属于我一个人！来人，把她带进荒野深处，永远不许她再踏入王宫半步！"
+        }
+      ]
+    },
+    {
+      "id": "sc3_woods_flight",
+      "location": "thorn_woods",
+      "transition": "wipe",
+      "beats": [
+        {
+          "id": "sw06_huntsman_warn",
+          "kind": "dialogue",
+          "speaker": "huntsman",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "idle", "mood": "sorrow" },
+            { "id": "huntsman", "anchor": "slot_right", "pose": "gesture", "mood": "sorrow" }
+          ],
+          "mood": "cold",
+          "intensity": 0.78,
+          "text": "善良的公主，我绝不忍心伤害您！但王后已经被妒火吞噬，快往迷雾森林深处逃吧，永远别回头！"
+        },
+        {
+          "id": "sw07_snow_flee",
+          "kind": "enter",
+          "mover": "snow",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "from": "entry_left", "move_to": "exit_right", "pose": "idle", "mood": "sorrow" }
+          ],
+          "mood": "ominous",
+          "intensity": 0.84,
+          "text": "白雪公主含泪告别猎人，惊恐地奔跑在荆棘密布的幽暗深林，冷风与枯枝在耳边呼啸掠过。"
+        }
+      ]
+    },
+    {
+      "id": "sc4_cottage_hearth",
+      "location": "cottage_inside",
+      "transition": "fade",
+      "beats": [
+        {
+          "id": "sw08_enter_cottage",
+          "kind": "enter",
+          "mover": "snow",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "from": "entry_left", "move_to": "slot_left", "pose": "idle", "mood": "warm" },
+            { "id": "dwarf", "anchor": "slot_right", "pose": "idle", "mood": "warm" }
+          ],
+          "mood": "warm",
+          "intensity": 0.62,
+          "text": "穿过重重夜雾，她推开林间小木屋的木门，只见壁炉里跳动着温暖的炉火，长木桌上整齐摆着七只小木杯。"
+        },
+        {
+          "id": "sw09_dwarf_greet",
+          "kind": "dialogue",
+          "speaker": "dwarf",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "idle", "mood": "joy" },
+            { "id": "dwarf", "anchor": "slot_right", "pose": "gesture", "mood": "warm" }
+          ],
+          "mood": "warm",
+          "intensity": 0.70,
+          "text": "别怕，受惊的公主！只要你愿意留在这间温暖的小木屋，我们七兄弟一定会保护你的平安。"
+        },
+        {
+          "id": "sw10_snow_stay",
+          "kind": "dialogue",
+          "speaker": "snow",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "gesture", "mood": "joy" },
+            { "id": "dwarf", "anchor": "slot_right", "pose": "idle", "mood": "warm" }
+          ],
+          "mood": "warm",
+          "intensity": 0.66,
+          "text": "谢谢你们收留无家可归的我，每天傍晚我都会在温暖的壁炉旁等你们归来。"
+        }
+      ]
+    },
+    {
+      "id": "sc5_alchemy_plot",
+      "location": "alchemy_dungeon",
+      "transition": "flash",
+      "beats": [
+        {
+          "id": "sw11_dungeon_disguise",
+          "kind": "narration",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "queen", "anchor": "center", "pose": "gesture", "mood": "poison" }
+          ],
+          "mood": "poison",
+          "intensity": 0.86,
+          "text": "然而魔镜终究暴露了森林里的秘密，震怒的王后潜入阴森的地下炼金密室，在毒雾翻涌的坩埚前化身老妇！"
+        },
+        {
+          "id": "sw12_poison_brew",
+          "kind": "insert",
+          "prop": "poisoned_apple_macro",
+          "speaker": "narrator",
+          "mood": "poison",
+          "intensity": 0.88,
+          "text": "她将致命的沉睡魔药注入一颗红苹果中，只要轻轻咬下一口，就会陷入永远无法醒来的长眠！"
+        }
+      ]
+    },
+    {
+      "id": "sc6_poison_doorstep",
+      "location": "cottage_porch",
+      "transition": "fade",
+      "beats": [
+        {
+          "id": "sw13_hag_visit",
+          "kind": "enter",
+          "mover": "queen",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "idle", "mood": "gentle" },
+            { "id": "queen", "from": "exit_right", "move_to": "slot_right", "pose": "idle", "mood": "ominous" }
+          ],
+          "mood": "ominous",
+          "intensity": 0.72,
+          "text": "趁着小矮人们进山采矿，披着黑斗篷的驼背老妇挎着果篮，一步步蹒跚走到木屋门前。"
+        },
+        {
+          "id": "sw14_hag_offer",
+          "kind": "dialogue",
+          "speaker": "queen",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "hold_light", "mood": "gentle" },
+            { "id": "queen", "anchor": "slot_right", "pose": "gesture", "mood": "ominous" }
+          ],
+          "mood": "ominous",
+          "intensity": 0.82,
+          "text": "好心的姑娘，尝一尝老婆子刚摘下的红苹果吧，你看它多么鲜红甜美，连半点瑕疵都没有啊。"
+        },
+        {
+          "id": "sw15_bite_and_fall",
+          "kind": "narration",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "hold_light", "mood": "sorrow" },
+            { "id": "queen", "anchor": "slot_right", "pose": "idle", "mood": "ominous" }
+          ],
+          "mood": "poison",
+          "intensity": 0.88,
+          "text": "白雪公主毫无防备地咬下一小口红苹果，刹那间眼前漆黑一片，她闭上双眼倒在了门前的草地上！"
+        },
+        {
+          "id": "sw16_dropped_apple",
+          "kind": "insert",
+          "prop": "fallen_apple_macro",
+          "speaker": "narrator",
+          "mood": "cold",
+          "intensity": 0.75,
+          "text": "缺了一角的毒苹果从她无力的指间滚落进幽暗的青苔，森林里连鸟鸣声也瞬间寂静无声。"
+        }
+      ]
+    },
+    {
+      "id": "sc7_crystal_coffin",
+      "location": "coffin_sanctuary",
+      "transition": "fade",
+      "setpieces": [
+        { "id": "coffin", "prefab": "crystal_coffin", "anchor": "coffin_altar" }
+      ],
+      "beats": [
+        {
+          "id": "sw17_vigil",
+          "kind": "narration",
+          "pacing": "contemplative",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "mood": "gentle" },
+            { "id": "dwarf", "anchor": "slot_right", "pose": "idle", "mood": "sorrow" }
+          ],
+          "mood": "vigil",
+          "intensity": 0.42,
+          "text": "悲痛的小矮人们不忍将她埋入泥土，便打造了一座透明的水晶棺，白雪公主安静地躺在水晶棺中，宛如熟睡一般。"
+        },
+        {
+          "id": "sw18_prince_enter",
+          "kind": "enter",
+          "mover": "prince",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "mood": "gentle" },
+            { "id": "prince", "from": "exit_right", "move_to": "slot_right", "pose": "idle", "mood": "gentle" }
+          ],
+          "mood": "vigil",
+          "intensity": 0.60,
+          "text": "不知过了多少个银月高悬的夜晚，一位远道而来的王子穿过林间风雪，驻足在晶莹的水晶棺旁。"
+        },
+        {
+          "id": "sw19_prince_vow",
+          "kind": "dialogue",
+          "speaker": "prince",
+          "actors": [
+            { "id": "snow", "mood": "gentle" },
+            { "id": "prince", "anchor": "slot_right", "pose": "gesture", "mood": "warm" }
+          ],
+          "mood": "warm",
+          "intensity": 0.84,
+          "text": "请醒来吧，沉睡在月光里的公主！哪怕穿越最漫长的寒夜，我也愿用一生守护你的光明。"
+        },
+        {
+          "id": "sw20_curse_break",
+          "kind": "narration",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "idle", "mood": "joy" },
+            { "id": "prince", "anchor": "slot_right", "pose": "idle", "mood": "joy" }
+          ],
+          "mood": "radiant",
+          "intensity": 0.86,
+          "text": "真挚的呼唤震碎了冰冷的毒咒，咽喉间的毒苹果碎片悄然滑落，白雪公主缓缓睁开双眼苏醒过来！"
+        },
+        {
+          "id": "sw21_snow_awake_speak",
+          "kind": "dialogue",
+          "speaker": "snow",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "gesture", "mood": "joy" },
+            { "id": "prince", "anchor": "slot_right", "pose": "gesture", "mood": "joy" }
+          ],
+          "mood": "joy",
+          "intensity": 0.76,
+          "text": "漫长的黑夜像一场梦一样散去了……谢谢你，在风雪里唤醒了我。"
+        }
+      ]
+    },
+    {
+      "id": "sc8_dawn_finale",
+      "location": "dawn_hill",
+      "transition": "iris",
+      "beats": [
+        {
+          "id": "sw22_sunrise_finale",
+          "kind": "finale",
+          "speaker": "narrator",
+          "actors": [
+            { "id": "snow", "anchor": "slot_left", "pose": "idle", "mood": "dawn" },
+            { "id": "prince", "anchor": "slot_right", "pose": "gesture", "mood": "dawn" }
+          ],
+          "mood": "dawn",
+          "intensity": 0.68,
+          "text": "金色的朝阳越过群山洒满远方的白色城堡，善良终究战胜了嫉妒，幸福的钟声在破晓的天际久久回荡。"
+        }
+      ]
+    }
+  ]
+}

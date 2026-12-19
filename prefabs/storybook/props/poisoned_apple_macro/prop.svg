@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400">
+  <defs>
+    <radialGradient id="venomHalo" cx="0" cy="0" r="175">
+      <stop offset="0%" stop-color="#2ee59d" stop-opacity="0.38" />
+      <stop offset="65%" stop-color="#9e142f" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="appleBody" cx="-28" cy="-24" r="120">
+      <stop offset="0%" stop-color="#ff4d6d" />
+      <stop offset="60%" stop-color="#c9184a" />
+      <stop offset="100%" stop-color="#590d22" />
+    </radialGradient>
+  </defs>
+  <circle id="pa_halo" cx="0" cy="0" r="170" fill="url(#venomHalo)" />
+  <circle id="pa_ring" cx="0" cy="0" r="120" fill="none" stroke="rgba(46,229,157,0.48)" stroke-width="2.5" />
+  <path id="pa_stem" d="M 0,-72 C 4,-104 16,-122 26,-126" fill="none" stroke="#5c3820" stroke-width="9" />
+  <path id="pa_leaf" d="M 10,-106 C 36,-142 78,-128 74,-96 C 46,-92 24,-96 10,-106 Z" fill="#2d9e64" stroke="#185e3a" stroke-width="2.5" />
+  <path id="pa_body" d="M 0,-64 C 42,-98 104,-68 96,12 C 88,82 40,108 0,92 C -40,108 -88,82 -96,12 C -104,-68 -42,-98 0,-64 Z" fill="url(#appleBody)" />
+  <path id="pa_drip" data-deform="flame_flicker"
+        d="M -66,-44 C -40,-70 -18,-56 0,-60 C 18,-56 42,-70 68,-44 C 58,-22 50,12 42,-16 C 34,-36 22,-18 14,18 C 6,-22 -6,-36 -18,-10 C -26,-34 -42,-28 -48,4 C -56,-26 -62,-28 -66,-44 Z"
+        fill="rgba(46,229,157,0.85)" />
+  <ellipse id="pa_spec" cx="-38" cy="-16" rx="14" ry="28" fill="rgba(255,255,255,0.55)" />
+</svg>

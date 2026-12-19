@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="wall" data-z="0" data-parallax="0.22" x="-200" y="-80" width="1120" height="1040" fill="#593724" />
+  <path id="chimney" data-z="2.5" d="M 220,956 L 220,420 L 500,420 L 500,956 Z" fill="#5c534e" />
+  <path id="firebox" data-z="2.6" d="M 268,956 L 268,810 C 268,750 452,750 452,810 L 452,956 Z" fill="#1f120d" />
+  <path id="hearth_flame" data-z="2.7" d="M 360,795 C 392,835 390,905 360,925 C 330,905 328,835 360,795 Z" fill="#ffb84d" />
+  <rect id="floor" data-z="4" x="-200" y="952" width="1120" height="360" fill="#3d2517" />
+</svg>

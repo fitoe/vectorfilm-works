@@ -1,0 +1,32 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "mirror_spirit",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "none",
+    "mount_anchor": "pedestal"
+  },
+  "bounds": {
+    "width": 120,
+    "height": 160,
+    "head_top_y": -158,
+    "chest_y": -78,
+    "mouth_box": [
+      -16,
+      -66,
+      16,
+      -34
+    ]
+  },
+  "poses": [
+    "idle",
+    "gesture"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "neutral"
+  }
+}

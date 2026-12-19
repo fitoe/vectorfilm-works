@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="mgSkyV" x1="0" y1="0" x2="0" y2="950">
+      <stop offset="0%" stop-color="#0b132b" />
+      <stop offset="65%" stop-color="#1c2f59" />
+      <stop offset="100%" stop-color="#3a5a8c" />
+    </linearGradient>
+    <linearGradient id="mgFloorV" x1="0" y1="948" x2="0" y2="1280">
+      <stop offset="0%" stop-color="#6c8ab5" />
+      <stop offset="100%" stop-color="#223659" />
+    </linearGradient>
+    <radialGradient id="mgMoonHaloV" cx="520" cy="230" r="185">
+      <stop offset="0%" stop-color="#eef7ff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#eef7ff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="sky" data-z="0" x="0" y="0" width="720" height="960" fill="url(#mgSkyV)" />
+  <circle id="moon_halo" data-z="0.8" data-parent="moon_disc" data-light-beam="true" cx="520" cy="230" r="180" fill="url(#mgMoonHaloV)" />
+  <polygon id="moon_shaft" data-z="0.9" data-parent="moon_disc" data-light-beam="true" points="475,248 565,248 480,990 190,990" fill="rgba(220,240,255,0.11)" />
+  <circle id="moon_disc" data-z="1" cx="520" cy="230" r="56" fill="#fff9e6" />
+
+  <path id="arch" data-z="2.5" d="M 180,960 L 180,680 C 180,520 540,520 540,680 L 540,960 L 500,960 L 500,695 C 500,565 220,565 220,695 L 220,960 Z" fill="#3b4d70" />
+  <rect id="ground" data-z="4" x="0" y="952" width="720" height="328" fill="url(#mgFloorV)" />
+  <ellipse id="dais" data-z="4.2" cx="360" cy="968" rx="230" ry="26" fill="rgba(226,240,255,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+</svg>

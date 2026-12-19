@@ -1,0 +1,50 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "snow_white_supine",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "none",
+    "mount_anchor": "bed"
+  },
+  "bounds": {
+    "width": 272,
+    "height": 82,
+    "head_top_y": -74,
+    "bottom_y": 8,
+    "chest_y": -36,
+    "focus_x": -36,
+    "mouth_box": [
+      -84,
+      -52,
+      -64,
+      -36
+    ]
+  },
+  "posture_bounds": {
+    "lying_supine": {
+      "width": 272,
+      "height": 82,
+      "head_top_y": -74,
+      "bottom_y": 8,
+      "chest_y": -36,
+      "focus_x": -44,
+      "mouth_box": [
+        -84,
+        -52,
+        -64,
+        -36
+      ]
+    }
+  },
+  "poses": [
+    "lying_supine",
+    "idle"
+  ],
+  "default_slots": {
+    "pose": "lying_supine",
+    "mouth": "X",
+    "eyes": "blink",
+    "expression": "gentle"
+  }
+}

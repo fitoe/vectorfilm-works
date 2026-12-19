@@ -1,0 +1,1299 @@
+{
+  "schema": "vf-qa-manifest/v1",
+  "story_id": "droplet-odyssey",
+  "title": "一滴水的十亿年奇旅",
+  "style": "kurzgesagt",
+  "built_at": "2026-12-19T14:00:53.663Z",
+  "masters": {
+    "16:9": {
+      "scene_file": "droplet-odyssey.json",
+      "cover_file": "cover-16x9.png",
+      "project": "droplet-odyssey",
+      "aspect": "16:9",
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "total_duration": 68.79,
+      "shots": [
+        {
+          "shot_id": "S01",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "droplet",
+          "global_start": 2.6,
+          "duration": 3.6,
+          "ground_y": 558,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              30
+            ],
+            "end_pos": [
+              0,
+              28.3
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.09,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                440,
+                565
+              ],
+              "end_pos": [
+                440,
+                565
+              ],
+              "world_box": {
+                "x0": 363.7,
+                "x1": 516.3,
+                "y0": 331.74,
+                "y1": 565,
+                "head_top_y": 331.74,
+                "chest_y": 445.1,
+                "feet_y": 565,
+                "mouth_center": [
+                  442.18,
+                  487.61
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                935,
+                295
+              ],
+              "end_pos": [
+                935,
+                295
+              ],
+              "world_box": {
+                "x0": 842.84,
+                "x1": 1027.16,
+                "y0": 93.4,
+                "y1": 295,
+                "head_top_y": 93.4,
+                "chest_y": 179.8,
+                "feet_y": 295,
+                "mouth_center": [
+                  935,
+                  196.12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S02",
+          "shot_type": "establish_split_b",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "droplet",
+          "global_start": 6.2,
+          "duration": 4.98,
+          "ground_y": 558,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              55.43,
+              -8.28
+            ],
+            "end_pos": [
+              55.43,
+              -10.16
+            ],
+            "start_zoom": 1.09,
+            "end_zoom": 1.17
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.09,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                440,
+                565
+              ],
+              "end_pos": [
+                440,
+                565
+              ],
+              "world_box": {
+                "x0": 363.7,
+                "x1": 516.3,
+                "y0": 331.74,
+                "y1": 565,
+                "head_top_y": 331.74,
+                "chest_y": 445.1,
+                "feet_y": 565,
+                "mouth_center": [
+                  442.18,
+                  487.61
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                935,
+                295
+              ],
+              "end_pos": [
+                935,
+                295
+              ],
+              "world_box": {
+                "x0": 842.84,
+                "x1": 1027.16,
+                "y0": 93.4,
+                "y1": 295,
+                "head_top_y": 93.4,
+                "chest_y": 179.8,
+                "feet_y": 295,
+                "mouth_center": [
+                  935,
+                  196.12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "sun",
+          "global_start": 11.18,
+          "duration": 7.13,
+          "ground_y": 558,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              55.43,
+              -8.28
+            ],
+            "end_pos": [
+              55.43,
+              -9.48
+            ],
+            "start_zoom": 1.09,
+            "end_zoom": 1.14
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.09,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                440,
+                565
+              ],
+              "end_pos": [
+                440,
+                565
+              ],
+              "world_box": {
+                "x0": 363.7,
+                "x1": 516.3,
+                "y0": 331.74,
+                "y1": 565,
+                "head_top_y": 331.74,
+                "chest_y": 445.1,
+                "feet_y": 565,
+                "mouth_center": [
+                  442.18,
+                  487.61
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.96,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                935,
+                295
+              ],
+              "end_pos": [
+                935,
+                295
+              ],
+              "world_box": {
+                "x0": 842.84,
+                "x1": 1027.16,
+                "y0": 93.4,
+                "y1": 295,
+                "head_top_y": 93.4,
+                "chest_y": 179.8,
+                "feet_y": 295,
+                "mouth_center": [
+                  935,
+                  196.12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "droplet",
+          "global_start": 18.31,
+          "duration": 8.02,
+          "ground_y": 558,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              -200,
+              41.24
+            ],
+            "end_pos": [
+              -200,
+              40.43
+            ],
+            "start_zoom": 1.68,
+            "end_zoom": 1.76
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.09,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                440,
+                565
+              ],
+              "end_pos": [
+                440,
+                565
+              ],
+              "world_box": {
+                "x0": 363.7,
+                "x1": 516.3,
+                "y0": 331.74,
+                "y1": 565,
+                "head_top_y": 331.74,
+                "chest_y": 445.1,
+                "feet_y": 565,
+                "mouth_center": [
+                  442.18,
+                  487.61
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                935,
+                295
+              ],
+              "end_pos": [
+                935,
+                295
+              ],
+              "world_box": {
+                "x0": 842.84,
+                "x1": 1027.16,
+                "y0": 93.4,
+                "y1": 295,
+                "head_top_y": 93.4,
+                "chest_y": 179.8,
+                "feet_y": 295,
+                "mouth_center": [
+                  935,
+                  196.12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "primary_subject": "molecular_h2o_diagram",
+          "global_start": 26.33,
+          "duration": 9.3,
+          "ground_y": 558,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08
+          },
+          "actors": []
+        },
+        {
+          "shot_id": "S06",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "sun",
+          "global_start": 35.63,
+          "duration": 8.35,
+          "ground_y": 558,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              295,
+              -205.33
+            ],
+            "end_pos": [
+              295,
+              -206.14
+            ],
+            "start_zoom": 1.68,
+            "end_zoom": 1.76
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.09,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                440,
+                565
+              ],
+              "end_pos": [
+                440,
+                565
+              ],
+              "world_box": {
+                "x0": 363.7,
+                "x1": 516.3,
+                "y0": 331.74,
+                "y1": 565,
+                "head_top_y": 331.74,
+                "chest_y": 445.1,
+                "feet_y": 565,
+                "mouth_center": [
+                  442.18,
+                  487.61
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.96,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                935,
+                295
+              ],
+              "end_pos": [
+                935,
+                295
+              ],
+              "world_box": {
+                "x0": 842.84,
+                "x1": 1027.16,
+                "y0": 93.4,
+                "y1": 295,
+                "head_top_y": 93.4,
+                "chest_y": 179.8,
+                "feet_y": 295,
+                "mouth_center": [
+                  935,
+                  196.12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S07",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "primary_subject": "droplet",
+          "global_start": 43.98,
+          "duration": 7.8,
+          "ground_y": 556,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              -118.4,
+              86.6
+            ],
+            "end_pos": [
+              0,
+              106.95
+            ],
+            "start_zoom": 1.06,
+            "end_zoom": 1.12
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.12,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 3.33,
+              "start_pos": [
+                190,
+                560
+              ],
+              "end_pos": [
+                640,
+                560
+              ],
+              "world_box": {
+                "x0": 561.6,
+                "x1": 718.4,
+                "y0": 320.32,
+                "y1": 560,
+                "head_top_y": 320.32,
+                "chest_y": 436.8,
+                "feet_y": 560,
+                "mouth_center": [
+                  642.24,
+                  480.48
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "droplet",
+          "global_start": 51.78,
+          "duration": 6.94,
+          "ground_y": 556,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              31.49
+            ],
+            "end_pos": [
+              0,
+              30.68
+            ],
+            "start_zoom": 1.68,
+            "end_zoom": 1.76
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.12,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                560
+              ],
+              "end_pos": [
+                640,
+                560
+              ],
+              "world_box": {
+                "x0": 561.6,
+                "x1": 718.4,
+                "y0": 320.32,
+                "y1": 560,
+                "head_top_y": 320.32,
+                "chest_y": 436.8,
+                "feet_y": 560,
+                "mouth_center": [
+                  642.24,
+                  480.48
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "shot_type": "narrative_action",
+          "shot_size": "MS",
+          "primary_subject": "droplet",
+          "global_start": 58.72,
+          "duration": 7.47,
+          "ground_y": 556,
+          "safe_window": {
+            "top": 48,
+            "bottom": 612
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              75.86
+            ],
+            "end_pos": [
+              0,
+              77.57
+            ],
+            "start_zoom": 1.3,
+            "end_zoom": 1.21
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.12,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                560
+              ],
+              "end_pos": [
+                640,
+                560
+              ],
+              "world_box": {
+                "x0": 561.6,
+                "x1": 718.4,
+                "y0": 320.32,
+                "y1": 560,
+                "head_top_y": 320.32,
+                "chest_y": 436.8,
+                "feet_y": 560,
+                "mouth_center": [
+                  642.24,
+                  480.48
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "9:16": {
+      "scene_file": "droplet-odyssey-9x16.json",
+      "cover_file": "cover-9x16.png",
+      "project": "droplet-odyssey-9x16",
+      "aspect": "9:16",
+      "canvas": {
+        "width": 720,
+        "height": 1280
+      },
+      "total_duration": 68.79,
+      "shots": [
+        {
+          "shot_id": "S01",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "droplet",
+          "global_start": 2.6,
+          "duration": 3.6,
+          "ground_y": 952,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              62.5
+            ],
+            "end_pos": [
+              0,
+              58.96
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.04,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                240,
+                958
+              ],
+              "end_pos": [
+                240,
+                958
+              ],
+              "world_box": {
+                "x0": 167.2,
+                "x1": 312.8,
+                "y0": 735.44,
+                "y1": 958,
+                "head_top_y": 735.44,
+                "chest_y": 843.6,
+                "feet_y": 958,
+                "mouth_center": [
+                  242.08,
+                  884.16
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.92,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                525,
+                415
+              ],
+              "end_pos": [
+                525,
+                415
+              ],
+              "world_box": {
+                "x0": 436.68,
+                "x1": 613.32,
+                "y0": 221.8,
+                "y1": 415,
+                "head_top_y": 221.8,
+                "chest_y": 304.6,
+                "feet_y": 415,
+                "mouth_center": [
+                  525,
+                  320.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S02",
+          "shot_type": "establish_split_b",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "droplet",
+          "global_start": 6.2,
+          "duration": 4.98,
+          "ground_y": 952,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              30.26,
+              0.7
+            ],
+            "end_pos": [
+              30.26,
+              -3.02
+            ],
+            "start_zoom": 1.12,
+            "end_zoom": 1.2
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.04,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                240,
+                958
+              ],
+              "end_pos": [
+                240,
+                958
+              ],
+              "world_box": {
+                "x0": 167.2,
+                "x1": 312.8,
+                "y0": 735.44,
+                "y1": 958,
+                "head_top_y": 735.44,
+                "chest_y": 843.6,
+                "feet_y": 958,
+                "mouth_center": [
+                  242.08,
+                  884.16
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.92,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                525,
+                415
+              ],
+              "end_pos": [
+                525,
+                415
+              ],
+              "world_box": {
+                "x0": 436.68,
+                "x1": 613.32,
+                "y0": 221.8,
+                "y1": 415,
+                "head_top_y": 221.8,
+                "chest_y": 304.6,
+                "feet_y": 415,
+                "mouth_center": [
+                  525,
+                  320.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "sun",
+          "global_start": 11.18,
+          "duration": 7.13,
+          "ground_y": 952,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              30.26,
+              0.7
+            ],
+            "end_pos": [
+              30.26,
+              -2.13
+            ],
+            "start_zoom": 1.12,
+            "end_zoom": 1.18
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.04,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                240,
+                958
+              ],
+              "end_pos": [
+                240,
+                958
+              ],
+              "world_box": {
+                "x0": 167.2,
+                "x1": 312.8,
+                "y0": 735.44,
+                "y1": 958,
+                "head_top_y": 735.44,
+                "chest_y": 843.6,
+                "feet_y": 958,
+                "mouth_center": [
+                  242.08,
+                  884.16
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.92,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                525,
+                415
+              ],
+              "end_pos": [
+                525,
+                415
+              ],
+              "world_box": {
+                "x0": 436.68,
+                "x1": 613.32,
+                "y0": 221.8,
+                "y1": 415,
+                "head_top_y": 221.8,
+                "chest_y": 304.6,
+                "feet_y": 415,
+                "mouth_center": [
+                  525,
+                  320.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "droplet",
+          "global_start": 18.31,
+          "duration": 8.02,
+          "ground_y": 952,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              -120,
+              184.63
+            ],
+            "end_pos": [
+              -120,
+              182.65
+            ],
+            "start_zoom": 1.55,
+            "end_zoom": 1.63
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.04,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                240,
+                958
+              ],
+              "end_pos": [
+                240,
+                958
+              ],
+              "world_box": {
+                "x0": 167.2,
+                "x1": 312.8,
+                "y0": 735.44,
+                "y1": 958,
+                "head_top_y": 735.44,
+                "chest_y": 843.6,
+                "feet_y": 958,
+                "mouth_center": [
+                  242.08,
+                  884.16
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.92,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                525,
+                415
+              ],
+              "end_pos": [
+                525,
+                415
+              ],
+              "world_box": {
+                "x0": 436.68,
+                "x1": 613.32,
+                "y0": 221.8,
+                "y1": 415,
+                "head_top_y": 221.8,
+                "chest_y": 304.6,
+                "feet_y": 415,
+                "mouth_center": [
+                  525,
+                  320.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "primary_subject": "molecular_h2o_diagram",
+          "global_start": 26.33,
+          "duration": 9.3,
+          "ground_y": 952,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08
+          },
+          "actors": []
+        },
+        {
+          "shot_id": "S06",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "sun",
+          "global_start": 35.63,
+          "duration": 8.35,
+          "ground_y": 952,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              165,
+              -336.65
+            ],
+            "end_pos": [
+              165,
+              -338.62
+            ],
+            "start_zoom": 1.55,
+            "end_zoom": 1.63
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.04,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                240,
+                958
+              ],
+              "end_pos": [
+                240,
+                958
+              ],
+              "world_box": {
+                "x0": 167.2,
+                "x1": 312.8,
+                "y0": 735.44,
+                "y1": 958,
+                "head_top_y": 735.44,
+                "chest_y": 843.6,
+                "feet_y": 958,
+                "mouth_center": [
+                  242.08,
+                  884.16
+                ]
+              }
+            },
+            {
+              "actor_id": "sun",
+              "locomotion": "none",
+              "scale": 0.92,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                525,
+                415
+              ],
+              "end_pos": [
+                525,
+                415
+              ],
+              "world_box": {
+                "x0": 436.68,
+                "x1": 613.32,
+                "y0": 221.8,
+                "y1": 415,
+                "head_top_y": 221.8,
+                "chest_y": 304.6,
+                "feet_y": 415,
+                "mouth_center": [
+                  525,
+                  320.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S07",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "primary_subject": "droplet",
+          "global_start": 43.98,
+          "duration": 7.8,
+          "ground_y": 948,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              -87.2,
+              77.8
+            ],
+            "end_pos": [
+              0,
+              116.2
+            ],
+            "start_zoom": 1.02,
+            "end_zoom": 1.08
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.08,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 2.38,
+              "start_pos": [
+                110,
+                952
+              ],
+              "end_pos": [
+                360,
+                952
+              ],
+              "world_box": {
+                "x0": 284.4,
+                "x1": 435.6,
+                "y0": 720.88,
+                "y1": 952,
+                "head_top_y": 720.88,
+                "chest_y": 833.2,
+                "feet_y": 952,
+                "mouth_center": [
+                  362.16,
+                  875.32
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "droplet",
+          "global_start": 51.78,
+          "duration": 6.94,
+          "ground_y": 948,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              172.29
+            ],
+            "end_pos": [
+              0,
+              170.31
+            ],
+            "start_zoom": 1.55,
+            "end_zoom": 1.63
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.08,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                360,
+                952
+              ],
+              "end_pos": [
+                360,
+                952
+              ],
+              "world_box": {
+                "x0": 284.4,
+                "x1": 435.6,
+                "y0": 720.88,
+                "y1": 952,
+                "head_top_y": 720.88,
+                "chest_y": 833.2,
+                "feet_y": 952,
+                "mouth_center": [
+                  362.16,
+                  875.32
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "shot_type": "narrative_action",
+          "shot_size": "MS",
+          "primary_subject": "droplet",
+          "global_start": 58.72,
+          "duration": 7.47,
+          "ground_y": 948,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              205.8
+            ],
+            "end_pos": [
+              0,
+              154.6
+            ],
+            "start_zoom": 1.22,
+            "end_zoom": 1.14
+          },
+          "actors": [
+            {
+              "actor_id": "droplet",
+              "locomotion": "float",
+              "scale": 1.08,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                360,
+                952
+              ],
+              "end_pos": [
+                360,
+                952
+              ],
+              "world_box": {
+                "x0": 284.4,
+                "x1": 435.6,
+                "y0": 720.88,
+                "y1": 952,
+                "head_top_y": 720.88,
+                "chest_y": 833.2,
+                "feet_y": 952,
+                "mouth_center": [
+                  362.16,
+                  875.32
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

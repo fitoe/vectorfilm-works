@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -310 260 330">
+  <defs>
+    <radialGradient id="elderAura" cx="0" cy="-155" r="145">
+      <stop offset="0%" stop-color="#fff0b8" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#ffb84d" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="robeGrad" x1="-42" y1="-205" x2="42" y2="-10">
+      <stop offset="0%" stop-color="#fff6dc" />
+      <stop offset="100%" stop-color="#d8b878" />
+    </linearGradient>
+    <linearGradient id="capeGrad" x1="0" y1="-205" x2="0" y2="-12">
+      <stop offset="0%" stop-color="#f2d28b" />
+      <stop offset="100%" stop-color="#b58338" />
+    </linearGradient>
+    <linearGradient id="elderSkin" x1="-18" y1="-272" x2="20" y2="-212">
+      <stop offset="0%" stop-color="#fff3e8" />
+      <stop offset="100%" stop-color="#e5c0ab" />
+    </linearGradient>
+  </defs>
+
+  <circle id="back_aura" data-role="back_aura" cx="0" cy="-155" r="142" fill="url(#elderAura)" />
+  <ellipse id="shadow" data-role="shadow" cx="0" cy="0" rx="52" ry="9" fill="rgba(255,216,130,0.28)" />
+  <path id="back_cloak" data-role="back_cloak" data-deform="wind_cloak"
+        d="M -30,-202 C -68,-146 -76,-76 -62,-10 L 62,-10 C 76,-76 68,-146 30,-202 Z" fill="url(#capeGrad)" />
+  <circle id="back_hair" data-role="back_hair" cx="-16" cy="-254" r="18" fill="#e9e4dc" />
+
+  <g data-slot="pose" data-variant="idle" data-role="legs">
+    <rect id="el_leg_l" x="-14" y="-36" width="9" height="34" fill="#9c7336" />
+    <rect id="el_leg_r" x="5" y="-36" width="9" height="34" fill="#87612b" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="legs">
+    <path id="el_wa_l" d="M -14,-36 L -5,-36 L -18,-2 L -27,-4 Z" fill="#9c7336" />
+    <path id="el_wa_r" d="M 5,-36 L 14,-36 L 22,-3 L 13,-1 Z" fill="#87612b" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="legs">
+    <path id="el_wb_l" d="M -12,-36 L -3,-36 L 8,-2 L -1,-2 Z" fill="#9c7336" />
+    <path id="el_wb_r" d="M 3,-36 L 12,-36 L -8,-3 L -16,-5 Z" fill="#87612b" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="legs">
+    <rect id="el_ge_l" x="-14" y="-36" width="9" height="34" fill="#9c7336" />
+    <rect id="el_ge_r" x="5" y="-36" width="9" height="34" fill="#87612b" />
+  </g>
+
+  <path id="skirt" data-role="lower_garment" data-deform="wind_gentle"
+        d="M -24,-130 L 24,-130 C 44,-88 52,-44 48,-8 L -48,-8 C -52,-44 -44,-88 -24,-130 Z" fill="url(#robeGrad)" />
+
+  <!-- Neck strictly behind torso_garment -->
+  <path id="neck" data-role="neck" d="M -8,-222 L 8,-222 L 10,-192 L -10,-192 Z" fill="url(#elderSkin)" />
+
+  <path id="torso" data-role="torso_garment" d="M -25,-200 L 25,-200 L 22,-126 L -22,-126 Z" fill="url(#robeGrad)" />
+  <path id="collar_front" data-role="collar_front"
+        d="M -30,-202 C -10,-184 10,-184 30,-202 L 24,-166 C 8,-154 -8,-154 -24,-166 Z"
+        fill="#fffaf0" stroke="#e2c278" stroke-width="1.8" />
+
+  <path id="head_base" data-role="head_base"
+        d="M -20,-264 C -22,-242 -19,-224 -9,-216 C 0,-210 11,-210 18,-217 C 24,-226 25,-244 21,-263 C 15,-275 -14,-275 -20,-264 Z"
+        fill="url(#elderSkin)" />
+  <ellipse id="blush_l" data-role="face_shading" cx="-6" cy="-234" rx="6" ry="3.2" fill="rgba(238,140,142,0.36)" />
+  <ellipse id="blush_r" data-role="face_shading" cx="15" cy="-234" rx="5.2" ry="3.0" fill="rgba(238,140,142,0.36)" />
+
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <path id="el_eye_l" d="M -12,-245 C -8,-250 0,-250 3,-245 C 0,-241 -8,-241 -12,-245 Z" fill="#ffffff" />
+    <path id="el_eye_r" d="M 8,-245 C 11,-250 18,-250 20,-245 C 18,-241 11,-241 8,-245 Z" fill="#ffffff" />
+    <circle id="el_ir_l" cx="-3.5" cy="-245" r="3.6" fill="#6b5344" />
+    <circle id="el_ir_r" cx="14.5" cy="-245" r="3.4" fill="#6b5344" />
+    <circle id="el_ct_l" cx="-4.5" cy="-246.5" r="1.3" fill="#ffffff" />
+    <circle id="el_ct_r" cx="13.5" cy="-246.5" r="1.2" fill="#ffffff" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="el_bl_l" d="M -12,-244 C -8,-240 0,-240 3,-244" fill="none" stroke="#4a3830" stroke-width="2.2" />
+    <path id="el_bl_r" d="M 8,-244 C 11,-240 18,-240 20,-244" fill="none" stroke="#4a3830" stroke-width="2.2" />
+  </g>
+
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="el_bg_l" d="M -12,-254 C -7,-258 -1,-258 3,-255" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+    <path id="el_bg_r" d="M 8,-255 C 12,-258 17,-258 20,-254" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="el_bn_l" d="M -12,-254 C -7,-257 -1,-257 3,-254" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+    <path id="el_bn_r" d="M 8,-254 C 12,-257 17,-257 20,-254" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="el_bj_l" d="M -12,-256 C -7,-261 -1,-260 3,-256" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+    <path id="el_bj_r" d="M 8,-256 C 12,-260 17,-261 20,-256" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="el_bs_l" d="M -12,-252 C -7,-254 -1,-258 3,-259" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+    <path id="el_bs_r" d="M 8,-259 C 12,-258 17,-254 20,-252" fill="none" stroke="#cfc6b8" stroke-width="2.2" />
+  </g>
+
+  
+  <!-- 6-Viseme Baked Lip-Sync Mouth Slots -->
+  <g transform="translate(5,-226)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth"
+          d="M -6.58,0 C -1.88,2.26 2.82,2.26 7.52,0"
+          fill="none" stroke="#b85266" stroke-width="2.26" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth"
+          d="M -6.11,0.38 L 7.05,0.38"
+          fill="none" stroke="#b85266" stroke-width="2.63" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -6.58,-1.41 C -1.88,-3.01 2.82,-3.01 7.52,-1.41 C 6.58,4.51 -5.64,4.51 -6.58,-1.41 Z"
+            fill="#561024" stroke="#b85266" stroke-width="1.97" />
+      <rect id="mouth_B_teeth" x="-4.7" y="-1.32" width="10.34" height="2.26" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -7.52,-2.26 C -1.88,-4.51 3.76,-4.51 8.46,-2.26 C 7.52,7.71 -6.58,7.71 -7.52,-2.26 Z"
+            fill="#4a0d20" stroke="#b85266" stroke-width="2.07" />
+      <rect id="mouth_C_teeth" x="-5.17" y="-2.07" width="11.28" height="2.82" fill="#fffdf9" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -8.46,-3.01 C -1.88,-6.02 3.76,-6.02 9.4,-3.01 C 8.93,11.75 -7.99,11.75 -8.46,-3.01 Z"
+            fill="#3d0919" stroke="#b85266" stroke-width="2.26" />
+      <rect id="mouth_D_teeth" x="-5.64" y="-2.82" width="12.22" height="3.2" fill="#ffffff" />
+      <ellipse id="mouth_D_tongue" cx="0.47" cy="7.33" rx="5.08" ry="2.82" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.47" cy="2.63" rx="5.45" ry="6.02"
+               fill="#420b1c" stroke="#b85266" stroke-width="2.16" />
+      <ellipse id="mouth_E_tongue" cx="0.47" cy="5.83" rx="3.38" ry="2.07" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -7.05,-1.13 L 7.99,-1.13 C 6.58,3.95 -5.64,3.95 -7.05,-1.13 Z"
+            fill="#4d0e22" stroke="#b85266" stroke-width="1.88" />
+      <rect id="mouth_F_teeth" x="-5.17" y="-0.94" width="11.28" height="2.63" fill="#ffffff" />
+    </g>
+  </g>
+
+  <path id="front_hair" data-role="front_hair"
+        d="M -22,-256 C -20,-278 20,-278 23,-255 C 12,-266 -8,-266 -22,-256 Z" fill="#f0ece4" />
+
+  <g data-slot="pose" data-variant="idle" data-role="arm_front">
+    <path id="el_arm_l" d="M -24,-192 L -14,-146 L -5,-149 L -14,-192 Z" fill="#f5e6c4" />
+    <path id="el_arm_r" d="M 22,-192 L 14,-146 L 5,-149 L 14,-192 Z" fill="#f5e6c4" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_front">
+    <path id="el_awa_l" d="M -24,-192 L -36,-148 L -27,-145 L -15,-190 Z" fill="#f5e6c4" />
+    <path id="el_awa_r" d="M 22,-192 L 34,-148 L 25,-145 L 13,-190 Z" fill="#f5e6c4" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_front">
+    <path id="el_awb_l" d="M -22,-192 L -8,-148 L -17,-145 L -28,-190 Z" fill="#f5e6c4" />
+    <path id="el_awb_r" d="M 20,-192 L 8,-148 L 17,-145 L 26,-190 Z" fill="#f5e6c4" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_front">
+    <path id="el_age_l" d="M -24,-192 L -52,-162 L -46,-154 L -16,-184 Z" fill="#f5e6c4" />
+    <path id="el_age_r" d="M 22,-192 L 54,-162 L 48,-154 L 14,-184 Z" fill="#f5e6c4" />
+    <circle id="el_h_l" cx="-50" cy="-158" r="5.5" fill="#f5d2be" />
+    <circle id="el_h_r" cx="52" cy="-158" r="5.5" fill="#f5d2be" />
+  </g>
+</svg>

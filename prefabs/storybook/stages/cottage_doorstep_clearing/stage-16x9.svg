@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="cdSky" x1="0" y1="0" x2="0" y2="560">
+      <stop offset="0%" stop-color="#1c4459" />
+      <stop offset="100%" stop-color="#4e8982" />
+    </linearGradient>
+    <radialGradient id="winWarm" cx="350" cy="430" r="140">
+      <stop offset="0%" stop-color="#ffd478" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#ffd478" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="sky" data-z="0" data-parallax="0.16" x="-320" y="-100" width="1920" height="690" fill="url(#cdSky)" />
+  <path id="hills" data-z="1" data-parallax="0.42" d="M -260,480 C 120,350 560,450 920,340 C 1180,270 1420,410 1580,360 L 1580,580 L -260,580 Z" fill="#26544e" />
+  <polygon id="bg_pine1" data-z="1.6" data-parallax="0.65" points="860,575 935,180 1010,575" fill="#1b3f38" />
+  <polygon id="bg_pine2" data-z="1.6" data-parallax="0.65" points="1020,575 1105,130 1190,575" fill="#15332d" />
+
+  <!-- Close-Up Timber Cottage Facade on Left ('parallax=0.90') -->
+  <g data-z="2.8" data-parallax="0.90">
+    <circle id="porch_glow" data-parent="c_win" data-light-beam="true" cx="350" cy="430" r="135" fill="url(#winWarm)" />
+    <rect id="c_wall" x="60" y="250" width="430" height="326" rx="8" fill="#6e472d" stroke="#3d2617" stroke-width="5" />
+    <polygon id="c_roof" points="18,268 275,95 532,268" fill="#8c3227" stroke="#4d1913" stroke-width="5" />
+    <path id="c_door" d="M 165,574 L 165,390 C 165,342 265,342 265,390 L 265,574 Z" fill="#3d2415" stroke="#26150c" stroke-width="4" />
+    <rect id="c_win" x="305" y="388" width="96" height="84" rx="8" fill="#ffd275" stroke="#3d2415" stroke-width="6" />
+  </g>
+
+  <rect id="ground" data-z="4" x="-320" y="564" width="1920" height="220" fill="#234734" />
+  <ellipse id="stone_step" data-z="4.2" cx="430" cy="588" rx="180" ry="22" fill="#636b66" />
+
+  <!-- Foreground Pine Silhouette ('parallax=1.35') -->
+  <polygon id="fg_pine_r" data-z="32" data-parallax="1.35" points="1180,740 1310,60 1440,740" fill="#0d211b" />
+</svg>

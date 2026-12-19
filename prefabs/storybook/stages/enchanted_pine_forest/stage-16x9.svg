@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="fSky" x1="0" y1="0" x2="0" y2="560">
+      <stop offset="0%" stop-color="#0f2538" />
+      <stop offset="65%" stop-color="#1e4959" />
+      <stop offset="100%" stop-color="#2e6b6b" />
+    </linearGradient>
+    <linearGradient id="fGround" x1="0" y1="540" x2="0" y2="720">
+      <stop offset="0%" stop-color="#214233" />
+      <stop offset="100%" stop-color="#11241c" />
+    </linearGradient>
+    <radialGradient id="cotGlow" cx="980" cy="462" r="140">
+      <stop offset="0%" stop-color="#ffcf70" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffcf70" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="sky" data-z="0" x="0" y="0" width="1280" height="580" fill="url(#fSky)" />
+  <circle id="f_moon" data-z="0.5" cx="260" cy="140" r="46" fill="#fff6d6" />
+
+  <!-- Distant Pine Ridges -->
+  <path id="ridge" data-z="1" d="M 0,460 L 140,360 L 290,440 L 460,340 L 650,430 L 820,330 L 1010,420 L 1280,350 L 1280,580 L 0,580 Z" fill="#183840" />
+  <polygon id="pine_1" data-z="2" points="120,565 180,210 240,565" fill="#102b28" />
+  <polygon id="pine_2" data-z="2" points="310,565 375,260 440,565" fill="#14332f" />
+  <polygon id="pine_3" data-z="2" points="580,565 650,240 720,565" fill="#112e2a" />
+  <polygon id="pine_4" data-z="2" points="1070,565 1140,215 1210,565" fill="#0e2623" />
+
+  <!-- Cozy Timber Dwarf Cottage -->
+  <g data-z="3">
+    <circle id="cot_light" data-parent="cot_win" data-light-beam="true" cx="980" cy="462" r="130" fill="url(#cotGlow)" />
+    <rect id="cot_wall" x="850" y="405" width="230" height="160" rx="6" fill="#5e3e28" stroke="#3b2617" stroke-width="4" />
+    <polygon id="cot_roof" points="824,415 965,310 1106,415" fill="#7a2c24" stroke="#471813" stroke-width="4" />
+    <rect id="cot_door" x="886" y="468" width="52" height="96" rx="22" fill="#3a2315" />
+    <rect id="cot_win" x="958" y="438" width="58" height="48" rx="6" fill="#ffcf6b" stroke="#402818" stroke-width="5" />
+  </g>
+
+  <rect id="ground" data-z="4" x="0" y="556" width="1280" height="164" fill="url(#fGround)" />
+  <path id="path" data-z="4.2" d="M 0,586 C 360,568 620,602 920,572 L 945,586 C 640,624 340,614 0,630 Z" fill="#6b563e" opacity="0.65" />
+</svg>

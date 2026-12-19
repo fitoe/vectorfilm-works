@@ -1,4 +1,10 @@
 node_modules/
+.vf-cache/
+legacy_archive/
+outputs/*/audio/
+outputs/*/qa_frames/
+outputs/*/*.mp4
+outputs/*/*.vf
 projects/*/batches/audio/
 projects/*/output/audio/
 projects/*/output/*.mp4

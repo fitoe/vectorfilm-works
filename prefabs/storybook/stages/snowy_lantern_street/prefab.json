@@ -1,0 +1,140 @@
+{
+  "schema": "vf-prefab.stage/v1",
+  "id": "snowy_lantern_street",
+  "style": "storybook",
+  "weather": "snow",
+  "background": [
+    11,
+    19,
+    43,
+    255
+  ],
+  "layouts": {
+    "16:9": {
+      "width": 1280,
+      "height": 720,
+      "ground_y": 576,
+      "svg": "stage-16x9.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            170,
+            582
+          ],
+          "scale": 0.94,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            445,
+            582
+          ],
+          "scale": 1,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            610,
+            582
+          ],
+          "scale": 1,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            790,
+            582
+          ],
+          "scale": 1,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            1100,
+            582
+          ],
+          "scale": 0.94,
+          "z": 10,
+          "facing": "right"
+        },
+        "focal_prop": {
+          "pos": [
+            315,
+            355
+          ],
+          "size": [
+            240,
+            200
+          ]
+        }
+      }
+    },
+    "9:16": {
+      "width": 720,
+      "height": 1280,
+      "ground_y": 964,
+      "svg": "stage-9x16.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            105,
+            972
+          ],
+          "scale": 0.9,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            235,
+            972
+          ],
+          "scale": 0.96,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            355,
+            972
+          ],
+          "scale": 0.98,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            495,
+            972
+          ],
+          "scale": 0.96,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            615,
+            972
+          ],
+          "scale": 0.9,
+          "z": 10,
+          "facing": "right"
+        },
+        "focal_prop": {
+          "pos": [
+            215,
+            680
+          ],
+          "size": [
+            230,
+            210
+          ]
+        }
+      }
+    }
+  }
+}

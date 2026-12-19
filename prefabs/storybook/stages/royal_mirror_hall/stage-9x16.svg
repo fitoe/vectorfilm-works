@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <radialGradient id="mirrorGlowV" cx="360" cy="480" r="240">
+      <stop offset="0%" stop-color="#6fffe9" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#6fffe9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="wall" data-z="0" data-parallax="0.18" x="-200" y="-80" width="1120" height="1040" fill="#201a38" />
+  <g data-z="3">
+    <ellipse id="mirror_aura" data-parent="mirror_surface" data-light-beam="true" cx="360" cy="480" rx="220" ry="220" fill="url(#mirrorGlowV)" />
+    <path id="mirror_frame" d="M 248,680 L 248,408 C 248,292 472,292 472,408 L 472,680 Z" fill="#c99636" stroke="#7d5613" stroke-width="5" />
+    <path id="mirror_surface" d="M 268,656 L 268,418 C 268,318 452,318 452,418 L 452,656 Z" fill="#0d2a42" stroke="#ffe082" stroke-width="2" />
+    <rect id="mirror_base" x="234" y="674" width="252" height="286" rx="8" fill="#4f3e61" stroke="#b8892d" stroke-width="3" />
+  </g>
+  <rect id="floor" data-z="4" x="-200" y="952" width="1120" height="360" fill="#231c38" />
+</svg>

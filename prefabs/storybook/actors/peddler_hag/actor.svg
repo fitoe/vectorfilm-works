@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -265 240 285">
+  <defs>
+    <linearGradient id="hagCloak" x1="0" y1="-235" x2="0" y2="-8">
+      <stop offset="0%" stop-color="#2c2738" />
+      <stop offset="100%" stop-color="#13101a" />
+    </linearGradient>
+    <linearGradient id="hagSkin" x1="-16" y1="-220" x2="20" y2="-162">
+      <stop offset="0%" stop-color="#dfd9ce" />
+      <stop offset="100%" stop-color="#b8ae9e" />
+    </linearGradient>
+  </defs>
+
+  <ellipse id="shadow" data-role="shadow" cx="0" cy="0" rx="52" ry="9" fill="rgba(8,6,16,0.50)" />
+
+  <!-- Hunched Tattered Black Cloak Back -->
+  <path id="back_cloak" data-role="back_cloak" data-deform="wind_gentle"
+        d="M -38,-204 C -62,-158 -64,-82 -56,-10 L 48,-10 C 54,-82 48,-154 24,-196 Z" fill="url(#hagCloak)" />
+  <path id="back_hair" data-role="back_hair"
+        d="M -28,-222 L 24,-222 L 28,-168 L -30,-168 Z" fill="#8e8a96" />
+
+  <g data-slot="pose" data-variant="idle" data-role="legs">
+    <ellipse id="hag_shoe_l" cx="-14" cy="-3" rx="10" ry="4.5" fill="#211814" />
+    <ellipse id="hag_shoe_r" cx="12" cy="-3" rx="10" ry="4.5" fill="#1a120e" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="legs">
+    <ellipse id="hag_wa_l" cx="-26" cy="-4" rx="10" ry="4.5" fill="#211814" />
+    <ellipse id="hag_wa_r" cx="20" cy="-3" rx="10" ry="4.5" fill="#1a120e" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="legs">
+    <ellipse id="hag_wb_l" cx="6" cy="-3" rx="10" ry="4.5" fill="#211814" />
+    <ellipse id="hag_wb_r" cx="-12" cy="-4" rx="10" ry="4.5" fill="#1a120e" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="legs">
+    <ellipse id="hag_g_l" cx="-14" cy="-3" rx="10" ry="4.5" fill="#211814" />
+    <ellipse id="hag_g_r" cx="12" cy="-3" rx="10" ry="4.5" fill="#1a120e" />
+  </g>
+
+  <path id="skirt" data-role="lower_garment"
+        d="M -36,-122 L 28,-122 L 42,-8 L -48,-8 Z" fill="#1c1826" />
+  <path id="neck" data-role="neck" d="M -6,-176 L 10,-176 L 10,-152 L -8,-152 Z" fill="url(#hagSkin)" />
+  <path id="torso" data-role="torso_garment"
+        d="M -38,-182 C -20,-196 18,-192 28,-172 L 30,-116 L -38,-116 Z" fill="url(#hagCloak)" />
+  <path id="shawl_fold" data-role="collar_front"
+        d="M -32,-178 C -10,-154 14,-154 26,-174 L 22,-142 C 6,-130 -14,-130 -30,-146 Z" fill="#322b42" />
+
+  <!-- Aged Scheming Face & Hooked Chin/Nose under Deep Hood -->
+  <path id="head_base" data-role="head_base"
+        d="M -18,-216 C -20,-196 -16,-174 -4,-164 C 6,-158 18,-162 22,-172 C 26,-186 24,-204 18,-216 Z" fill="url(#hagSkin)" />
+  <path id="hook_nose" data-role="face_shading"
+        d="M 10,-196 C 24,-192 26,-182 15,-180 Z" fill="#c4b8a6" />
+
+  <!-- Gleaming Emerald Eyes (Subtle visual signature of the disguised Queen!) -->
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <ellipse id="he_l" cx="-2" cy="-196" rx="4.2" ry="3.4" fill="#fffdf5" />
+    <ellipse id="he_r" cx="14" cy="-196" rx="3.8" ry="3.2" fill="#fffdf5" />
+    <circle id="hi_l" cx="-1.5" cy="-196" r="2.4" fill="#2da66f" />
+    <circle id="hi_r" cx="14.5" cy="-196" r="2.2" fill="#2da66f" />
+    <circle id="hp_l" cx="-1.2" cy="-196" r="1.1" fill="#120c1a" />
+    <circle id="hp_r" cx="14.8" cy="-196" r="1.0" fill="#120c1a" />
+  </g>
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="hb_l" d="M -7,-196 L 3,-196" fill="none" stroke="#2c2520" stroke-width="2.2" />
+    <path id="hb_r" d="M 10,-196 L 19,-196" fill="none" stroke="#2c2520" stroke-width="2.2" />
+  </g>
+
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="hbn_l" d="M -8,-204 L 4,-201" fill="none" stroke="#59535e" stroke-width="2.4" />
+    <path id="hbn_r" d="M 9,-201 L 20,-204" fill="none" stroke="#59535e" stroke-width="2.4" />
+  </g>
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="hbg_l" d="M -8,-203 C -3,-207 2,-206 4,-202" fill="none" stroke="#59535e" stroke-width="2.3" />
+    <path id="hbg_r" d="M 9,-202 C 13,-206 17,-207 20,-203" fill="none" stroke="#59535e" stroke-width="2.3" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="hbs_l" d="M -8,-206 L 4,-200" fill="none" stroke="#59535e" stroke-width="2.5" />
+    <path id="hbs_r" d="M 9,-200 L 20,-206" fill="none" stroke="#59535e" stroke-width="2.5" />
+  </g>
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="hbj_l" d="M -8,-204 C -3,-208 2,-208 4,-203" fill="none" stroke="#59535e" stroke-width="2.3" />
+    <path id="hbj_r" d="M 9,-203 C 13,-208 17,-208 20,-204" fill="none" stroke="#59535e" stroke-width="2.3" />
+  </g>
+
+  
+  <g transform="translate(6,-176)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth"
+          d="M -6.3,0 C -1.8,2.34 2.7,2.34 7.2,0"
+          fill="none" stroke="#783c4a" stroke-width="2.16" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth"
+          d="M -5.85,0.36 L 6.75,0.36"
+          fill="none" stroke="#783c4a" stroke-width="2.52" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -6.3,-1.35 C -1.8,-3.06 2.7,-3.06 7.2,-1.35 C 6.3,4.5 -5.4,4.5 -6.3,-1.35 Z"
+            fill="#561024" stroke="#783c4a" stroke-width="1.89" />
+      <rect id="mouth_B_teeth" x="-4.5" y="-1.26" width="9.9" height="2.16" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -7.2,-2.16 C -1.8,-4.32 3.6,-4.32 8.1,-2.16 C 7.2,7.56 -6.3,7.56 -7.2,-2.16 Z"
+            fill="#4a0d20" stroke="#783c4a" stroke-width="1.98" />
+      <rect id="mouth_C_teeth" x="-4.95" y="-1.98" width="10.8" height="2.7" fill="#fffdf9" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -8.1,-2.88 C -1.8,-5.76 3.6,-5.76 9,-2.88 C 8.55,11.34 -7.65,11.34 -8.1,-2.88 Z"
+            fill="#3d0919" stroke="#783c4a" stroke-width="2.16" />
+      <rect id="mouth_D_teeth" x="-5.4" y="-2.7" width="11.7" height="3.06" fill="#ffffff" />
+      <ellipse id="mouth_D_tongue" cx="0.45" cy="7.02" rx="4.86" ry="2.7" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.45" cy="2.52" rx="5.22" ry="5.76"
+               fill="#420b1c" stroke="#783c4a" stroke-width="2.07" />
+      <ellipse id="mouth_E_tongue" cx="0.45" cy="5.58" rx="3.24" ry="1.98" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -6.75,-1.08 L 7.65,-1.08 C 6.3,3.78 -5.4,3.78 -6.75,-1.08 Z"
+            fill="#4d0e22" stroke="#783c4a" stroke-width="1.8" />
+      <rect id="mouth_F_teeth" x="-4.95" y="-0.9" width="10.8" height="2.52" fill="#ffffff" />
+    </g>
+  </g>
+
+  <!-- Straggly Grey Locks & Deep Heavy Cowl Hood Over Forehead -->
+  <path id="grey_locks" data-role="front_hair"
+        d="M -22,-214 C -26,-194 -24,-172 -18,-158 L -12,-164 C -16,-180 -16,-198 -14,-214 Z" fill="#9ea0ab" />
+  <path id="hood_cowl" data-role="headgear"
+        d="M -38,-182 C -42,-226 -14,-244 26,-226 C 32,-214 28,-204 22,-206 C 6,-218 -14,-216 -22,-196 L -28,-172 Z"
+        fill="#1e1a29" stroke="#38314a" stroke-width="1.6" />
+
+  <!-- Wicker Basket + Gnarled Cane / Proffered Poisoned Apple -->
+  <g data-slot="pose" data-variant="idle" data-role="arm_front">
+    <line id="cane_i" x1="34" y1="-132" x2="40" y2="-2" stroke="#543822" stroke-width="5" />
+    <path id="arm_hi_l" d="M -24,-162 L -8,-126 L 0,-132 L -14,-164 Z" fill="#292336" />
+    <path id="basket_i" d="M -18,-126 L 16,-126 L 10,-98 L -12,-98 Z" fill="#9e6d3b" stroke="#5e3e1c" stroke-width="2" />
+    <circle id="b_ap1" cx="-4" cy="-128" r="5.5" fill="#d91e36" />
+    <circle id="b_ap2" cx="6" cy="-128" r="5.5" fill="#c41930" />
+  </g>
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_front">
+    <line id="cane_wa" x1="42" y1="-132" x2="50" y2="-2" stroke="#543822" stroke-width="5" />
+    <path id="basket_wa" d="M -14,-126 L 18,-126 L 12,-98 L -8,-98 Z" fill="#9e6d3b" />
+  </g>
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_front">
+    <line id="cane_wb" x1="28" y1="-132" x2="32" y2="-2" stroke="#543822" stroke-width="5" />
+    <path id="basket_wb" d="M -20,-126 L 14,-126 L 8,-98 L -14,-98 Z" fill="#9e6d3b" />
+  </g>
+  <g data-slot="pose" data-variant="gesture" data-role="arm_front">
+    <path id="basket_g" d="M -28,-124 L 4,-124 L -2,-98 L -22,-98 Z" fill="#9e6d3b" stroke="#5e3e1c" stroke-width="2" />
+    <path id="arm_hg_r" d="M 16,-160 L 52,-150 L 48,-140 L 12,-150 Z" fill="#292336" />
+    <circle id="hag_hand_r" cx="52" cy="-145" r="5" fill="#cfc7b8" />
+    <circle id="hag_offer_apple" cx="58" cy="-152" r="8.5" fill="#e61c38" stroke="#6e0716" stroke-width="1.2" />
+    <circle id="hag_offer_hi" cx="55.5" cy="-155" r="2.2" fill="#ffffff" />
+  </g>
+</svg>

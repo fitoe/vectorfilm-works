@@ -1,0 +1,1641 @@
+{
+  "schema": "vf-qa-manifest/v1",
+  "story_id": "little-match-girl",
+  "title": "卖火柴的小女孩",
+  "style": "storybook",
+  "built_at": "2026-12-19T14:00:39.749Z",
+  "masters": {
+    "16:9": {
+      "scene_file": "little-match-girl.json",
+      "cover_file": "cover-16x9.png",
+      "project": "little-match-girl",
+      "aspect": "16:9",
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "total_duration": 78.93,
+      "shots": [
+        {
+          "shot_id": "S01",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "girl",
+          "global_start": 2.6,
+          "duration": 4.51,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              3
+            ],
+            "end_pos": [
+              0,
+              2.83
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                170,
+                582
+              ],
+              "end_pos": [
+                170,
+                582
+              ],
+              "world_box": {
+                "x0": 124.88,
+                "x1": 215.12,
+                "y0": 341.36,
+                "y1": 582,
+                "head_top_y": 341.36,
+                "chest_y": 429.72,
+                "feet_y": 582,
+                "mouth_center": [
+                  175.64,
+                  388.36
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S02",
+          "shot_type": "establish_split_b",
+          "shot_size": "MS",
+          "primary_subject": "girl",
+          "global_start": 7.11,
+          "duration": 6.23,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -272,
+              76.55
+            ],
+            "end_pos": [
+              -329.6,
+              76.4
+            ],
+            "start_zoom": 1.3,
+            "end_zoom": 1.39
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                170,
+                582
+              ],
+              "end_pos": [
+                170,
+                582
+              ],
+              "world_box": {
+                "x0": 124.88,
+                "x1": 215.12,
+                "y0": 341.36,
+                "y1": 582,
+                "head_top_y": 341.36,
+                "chest_y": 429.72,
+                "feet_y": 582,
+                "mouth_center": [
+                  175.64,
+                  388.36
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "primary_subject": "girl",
+          "global_start": 13.34,
+          "duration": 8.34,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -118.4,
+              86.6
+            ],
+            "end_pos": [
+              -97.5,
+              96.68
+            ],
+            "start_zoom": 1.06,
+            "end_zoom": 1.12
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 2.04,
+              "start_pos": [
+                170,
+                582
+              ],
+              "end_pos": [
+                445,
+                582
+              ],
+              "world_box": {
+                "x0": 397,
+                "x1": 493,
+                "y0": 326,
+                "y1": 582,
+                "head_top_y": 326,
+                "chest_y": 420,
+                "feet_y": 582,
+                "mouth_center": [
+                  451,
+                  376
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "primary_subject": "girl",
+          "global_start": 21.68,
+          "duration": 7.51,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -195,
+              43.09
+            ],
+            "end_pos": [
+              -195,
+              43
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.53
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                445,
+                582
+              ],
+              "end_pos": [
+                445,
+                582
+              ],
+              "world_box": {
+                "x0": 397,
+                "x1": 493,
+                "y0": 326,
+                "y1": 582,
+                "head_top_y": 326,
+                "chest_y": 420,
+                "feet_y": 582,
+                "mouth_center": [
+                  451,
+                  376
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "primary_subject": "lit_match_macro",
+          "global_start": 29.19,
+          "duration": 7.19,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08
+          },
+          "actors": []
+        },
+        {
+          "shot_id": "S06",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "girl",
+          "global_start": 36.38,
+          "duration": 3.49,
+          "ground_y": 578,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              3
+            ],
+            "end_pos": [
+              0,
+              2.83
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                445,
+                584
+              ],
+              "end_pos": [
+                445,
+                584
+              ],
+              "world_box": {
+                "x0": 397,
+                "x1": 493,
+                "y0": 328,
+                "y1": 584,
+                "head_top_y": 328,
+                "chest_y": 422,
+                "feet_y": 584,
+                "mouth_center": [
+                  451,
+                  378
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 777.88,
+                "x1": 892.12,
+                "y0": 300.44,
+                "y1": 584,
+                "head_top_y": 300.44,
+                "chest_y": 398.36,
+                "feet_y": 584,
+                "mouth_center": [
+                  828.88,
+                  354.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S07",
+          "shot_type": "establish_split_b",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "girl",
+          "global_start": 39.87,
+          "duration": 4.82,
+          "ground_y": 578,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              4.56,
+              79.76
+            ],
+            "end_pos": [
+              4.56,
+              79.6
+            ],
+            "start_zoom": 1.18,
+            "end_zoom": 1.26
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                445,
+                584
+              ],
+              "end_pos": [
+                445,
+                584
+              ],
+              "world_box": {
+                "x0": 397,
+                "x1": 493,
+                "y0": 328,
+                "y1": 584,
+                "head_top_y": 328,
+                "chest_y": 422,
+                "feet_y": 584,
+                "mouth_center": [
+                  451,
+                  378
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 777.88,
+                "x1": 892.12,
+                "y0": 300.44,
+                "y1": 584,
+                "head_top_y": 300.44,
+                "chest_y": 398.36,
+                "feet_y": 584,
+                "mouth_center": [
+                  828.88,
+                  354.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "grandma",
+          "global_start": 44.69,
+          "duration": 7.51,
+          "ground_y": 578,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              4.56,
+              79.76
+            ],
+            "end_pos": [
+              4.56,
+              79.64
+            ],
+            "start_zoom": 1.18,
+            "end_zoom": 1.24
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                445,
+                584
+              ],
+              "end_pos": [
+                445,
+                584
+              ],
+              "world_box": {
+                "x0": 397,
+                "x1": 493,
+                "y0": 328,
+                "y1": 584,
+                "head_top_y": 328,
+                "chest_y": 422,
+                "feet_y": 584,
+                "mouth_center": [
+                  451,
+                  378
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 777.88,
+                "x1": 892.12,
+                "y0": 300.44,
+                "y1": 584,
+                "head_top_y": 300.44,
+                "chest_y": 398.36,
+                "feet_y": 584,
+                "mouth_center": [
+                  828.88,
+                  354.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "girl",
+          "global_start": 52.2,
+          "duration": 7.33,
+          "ground_y": 578,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -195,
+              27.35
+            ],
+            "end_pos": [
+              -195,
+              27.26
+            ],
+            "start_zoom": 1.68,
+            "end_zoom": 1.76
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                445,
+                584
+              ],
+              "end_pos": [
+                445,
+                584
+              ],
+              "world_box": {
+                "x0": 397,
+                "x1": 493,
+                "y0": 328,
+                "y1": 584,
+                "head_top_y": 328,
+                "chest_y": 422,
+                "feet_y": 584,
+                "mouth_center": [
+                  451,
+                  378
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 1.02,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 777.88,
+                "x1": 892.12,
+                "y0": 300.44,
+                "y1": 584,
+                "head_top_y": 300.44,
+                "chest_y": 398.36,
+                "feet_y": 584,
+                "mouth_center": [
+                  828.88,
+                  354.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S10",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "primary_subject": "grandma",
+          "global_start": 59.53,
+          "duration": 7.1,
+          "ground_y": 578,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              195,
+              26.91
+            ],
+            "end_pos": [
+              195,
+              26.81
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.53
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                445,
+                584
+              ],
+              "end_pos": [
+                445,
+                584
+              ],
+              "world_box": {
+                "x0": 397,
+                "x1": 493,
+                "y0": 328,
+                "y1": 584,
+                "head_top_y": 328,
+                "chest_y": 422,
+                "feet_y": 584,
+                "mouth_center": [
+                  451,
+                  378
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 1.02,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 777.88,
+                "x1": 892.12,
+                "y0": 300.44,
+                "y1": 584,
+                "head_top_y": 300.44,
+                "chest_y": 398.36,
+                "feet_y": 584,
+                "mouth_center": [
+                  828.88,
+                  354.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S11",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "girl",
+          "global_start": 66.63,
+          "duration": 4.07,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              3
+            ],
+            "end_pos": [
+              0,
+              2.83
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                610,
+                582
+              ],
+              "end_pos": [
+                610,
+                582
+              ],
+              "world_box": {
+                "x0": 562,
+                "x1": 658,
+                "y0": 326,
+                "y1": 582,
+                "head_top_y": 326,
+                "chest_y": 420,
+                "feet_y": 582,
+                "mouth_center": [
+                  616,
+                  376
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S12",
+          "shot_type": "establish_split_b",
+          "shot_size": "MS",
+          "primary_subject": "girl",
+          "global_start": 70.7,
+          "duration": 5.63,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -30,
+              67.95
+            ],
+            "end_pos": [
+              -30,
+              67.8
+            ],
+            "start_zoom": 1.3,
+            "end_zoom": 1.39
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                610,
+                582
+              ],
+              "end_pos": [
+                610,
+                582
+              ],
+              "world_box": {
+                "x0": 562,
+                "x1": 658,
+                "y0": 326,
+                "y1": 582,
+                "head_top_y": 326,
+                "chest_y": 420,
+                "feet_y": 582,
+                "mouth_center": [
+                  616,
+                  376
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "9:16": {
+      "scene_file": "little-match-girl-9x16.json",
+      "cover_file": "cover-9x16.png",
+      "project": "little-match-girl-9x16",
+      "aspect": "9:16",
+      "canvas": {
+        "width": 720,
+        "height": 1280
+      },
+      "total_duration": 78.93,
+      "shots": [
+        {
+          "shot_id": "S01",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "girl",
+          "global_start": 2.6,
+          "duration": 4.51,
+          "ground_y": 964,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              62.5
+            ],
+            "end_pos": [
+              0,
+              58.96
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.9,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                105,
+                972
+              ],
+              "end_pos": [
+                105,
+                972
+              ],
+              "world_box": {
+                "x0": 61.8,
+                "x1": 148.2,
+                "y0": 741.6,
+                "y1": 972,
+                "head_top_y": 741.6,
+                "chest_y": 826.2,
+                "feet_y": 972,
+                "mouth_center": [
+                  110.4,
+                  786.6
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S02",
+          "shot_type": "establish_split_b",
+          "shot_size": "MS",
+          "primary_subject": "girl",
+          "global_start": 7.11,
+          "duration": 6.23,
+          "ground_y": 964,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              -159.2,
+              205.8
+            ],
+            "end_pos": [
+              -191.6,
+              237.69
+            ],
+            "start_zoom": 1.22,
+            "end_zoom": 1.31
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.9,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                105,
+                972
+              ],
+              "end_pos": [
+                105,
+                972
+              ],
+              "world_box": {
+                "x0": 61.8,
+                "x1": 148.2,
+                "y0": 741.6,
+                "y1": 972,
+                "head_top_y": 741.6,
+                "chest_y": 826.2,
+                "feet_y": 972,
+                "mouth_center": [
+                  110.4,
+                  786.6
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "primary_subject": "girl",
+          "global_start": 13.34,
+          "duration": 8.34,
+          "ground_y": 964,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              -87.2,
+              77.8
+            ],
+            "end_pos": [
+              -62.5,
+              116.2
+            ],
+            "start_zoom": 1.02,
+            "end_zoom": 1.08
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 1.24,
+              "start_pos": [
+                105,
+                972
+              ],
+              "end_pos": [
+                235,
+                972
+              ],
+              "world_box": {
+                "x0": 188.92,
+                "x1": 281.08,
+                "y0": 726.24,
+                "y1": 972,
+                "head_top_y": 726.24,
+                "chest_y": 816.48,
+                "feet_y": 972,
+                "mouth_center": [
+                  240.76,
+                  774.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "primary_subject": "girl",
+          "global_start": 21.68,
+          "duration": 7.51,
+          "ground_y": 964,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              -125,
+              203.09
+            ],
+            "end_pos": [
+              -125,
+              200.9
+            ],
+            "start_zoom": 1.38,
+            "end_zoom": 1.45
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.96,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                235,
+                972
+              ],
+              "end_pos": [
+                235,
+                972
+              ],
+              "world_box": {
+                "x0": 188.92,
+                "x1": 281.08,
+                "y0": 726.24,
+                "y1": 972,
+                "head_top_y": 726.24,
+                "chest_y": 816.48,
+                "feet_y": 972,
+                "mouth_center": [
+                  240.76,
+                  774.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "primary_subject": "lit_match_macro",
+          "global_start": 29.19,
+          "duration": 7.19,
+          "ground_y": 964,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08
+          },
+          "actors": []
+        },
+        {
+          "shot_id": "S06",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "girl",
+          "global_start": 36.38,
+          "duration": 3.49,
+          "ground_y": 966,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              62.5
+            ],
+            "end_pos": [
+              0,
+              58.96
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                225,
+                974
+              ],
+              "end_pos": [
+                225,
+                974
+              ],
+              "world_box": {
+                "x0": 178.92,
+                "x1": 271.08,
+                "y0": 728.24,
+                "y1": 974,
+                "head_top_y": 728.24,
+                "chest_y": 818.48,
+                "feet_y": 974,
+                "mouth_center": [
+                  230.76,
+                  776.24
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                495,
+                974
+              ],
+              "end_pos": [
+                495,
+                974
+              ],
+              "world_box": {
+                "x0": 440.12,
+                "x1": 549.88,
+                "y0": 701.56,
+                "y1": 974,
+                "head_top_y": 701.56,
+                "chest_y": 795.64,
+                "feet_y": 974,
+                "mouth_center": [
+                  489.12,
+                  753.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S07",
+          "shot_type": "establish_split_b",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "girl",
+          "global_start": 39.87,
+          "duration": 4.82,
+          "ground_y": 966,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              4.4,
+              141.8
+            ],
+            "end_pos": [
+              4.4,
+              193
+            ],
+            "start_zoom": 1.12,
+            "end_zoom": 1.2
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                225,
+                974
+              ],
+              "end_pos": [
+                225,
+                974
+              ],
+              "world_box": {
+                "x0": 178.92,
+                "x1": 271.08,
+                "y0": 728.24,
+                "y1": 974,
+                "head_top_y": 728.24,
+                "chest_y": 818.48,
+                "feet_y": 974,
+                "mouth_center": [
+                  230.76,
+                  776.24
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                495,
+                974
+              ],
+              "end_pos": [
+                495,
+                974
+              ],
+              "world_box": {
+                "x0": 440.12,
+                "x1": 549.88,
+                "y0": 701.56,
+                "y1": 974,
+                "head_top_y": 701.56,
+                "chest_y": 795.64,
+                "feet_y": 974,
+                "mouth_center": [
+                  489.12,
+                  753.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "primary_subject": "grandma",
+          "global_start": 44.69,
+          "duration": 7.51,
+          "ground_y": 966,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              4.4,
+              141.8
+            ],
+            "end_pos": [
+              4.4,
+              180.2
+            ],
+            "start_zoom": 1.12,
+            "end_zoom": 1.18
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                225,
+                974
+              ],
+              "end_pos": [
+                225,
+                974
+              ],
+              "world_box": {
+                "x0": 178.92,
+                "x1": 271.08,
+                "y0": 728.24,
+                "y1": 974,
+                "head_top_y": 728.24,
+                "chest_y": 818.48,
+                "feet_y": 974,
+                "mouth_center": [
+                  230.76,
+                  776.24
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                495,
+                974
+              ],
+              "end_pos": [
+                495,
+                974
+              ],
+              "world_box": {
+                "x0": 440.12,
+                "x1": 549.88,
+                "y0": 701.56,
+                "y1": 974,
+                "head_top_y": 701.56,
+                "chest_y": 795.64,
+                "feet_y": 974,
+                "mouth_center": [
+                  489.12,
+                  753.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "primary_subject": "girl",
+          "global_start": 52.2,
+          "duration": 7.33,
+          "ground_y": 966,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              -135,
+              183.46
+            ],
+            "end_pos": [
+              -135,
+              181.48
+            ],
+            "start_zoom": 1.55,
+            "end_zoom": 1.63
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.96,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                225,
+                974
+              ],
+              "end_pos": [
+                225,
+                974
+              ],
+              "world_box": {
+                "x0": 178.92,
+                "x1": 271.08,
+                "y0": 728.24,
+                "y1": 974,
+                "head_top_y": 728.24,
+                "chest_y": 818.48,
+                "feet_y": 974,
+                "mouth_center": [
+                  230.76,
+                  776.24
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                495,
+                974
+              ],
+              "end_pos": [
+                495,
+                974
+              ],
+              "world_box": {
+                "x0": 440.12,
+                "x1": 549.88,
+                "y0": 701.56,
+                "y1": 974,
+                "head_top_y": 701.56,
+                "chest_y": 795.64,
+                "feet_y": 974,
+                "mouth_center": [
+                  489.12,
+                  753.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S10",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "primary_subject": "grandma",
+          "global_start": 59.53,
+          "duration": 7.1,
+          "ground_y": 966,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              135,
+              187.48
+            ],
+            "end_pos": [
+              135,
+              185.29
+            ],
+            "start_zoom": 1.38,
+            "end_zoom": 1.45
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                225,
+                974
+              ],
+              "end_pos": [
+                225,
+                974
+              ],
+              "world_box": {
+                "x0": 178.92,
+                "x1": 271.08,
+                "y0": 728.24,
+                "y1": 974,
+                "head_top_y": 728.24,
+                "chest_y": 818.48,
+                "feet_y": 974,
+                "mouth_center": [
+                  230.76,
+                  776.24
+                ]
+              }
+            },
+            {
+              "actor_id": "grandma",
+              "locomotion": "walk",
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                495,
+                974
+              ],
+              "end_pos": [
+                495,
+                974
+              ],
+              "world_box": {
+                "x0": 440.12,
+                "x1": 549.88,
+                "y0": 701.56,
+                "y1": 974,
+                "head_top_y": 701.56,
+                "chest_y": 795.64,
+                "feet_y": 974,
+                "mouth_center": [
+                  489.12,
+                  753.5
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S11",
+          "shot_type": "establish_split_a",
+          "shot_size": "ELS",
+          "primary_subject": "girl",
+          "global_start": 66.63,
+          "duration": 4.07,
+          "ground_y": 964,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              62.5
+            ],
+            "end_pos": [
+              0,
+              58.96
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.06
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                355,
+                972
+              ],
+              "end_pos": [
+                355,
+                972
+              ],
+              "world_box": {
+                "x0": 307.96,
+                "x1": 402.04,
+                "y0": 721.12,
+                "y1": 972,
+                "head_top_y": 721.12,
+                "chest_y": 813.24,
+                "feet_y": 972,
+                "mouth_center": [
+                  360.88,
+                  770.12
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S12",
+          "shot_type": "establish_split_b",
+          "shot_size": "MS",
+          "primary_subject": "girl",
+          "global_start": 70.7,
+          "duration": 5.63,
+          "ground_y": 964,
+          "safe_window": {
+            "top": 110,
+            "bottom": 1045
+          },
+          "camera": {
+            "start_pos": [
+              -5,
+              205.8
+            ],
+            "end_pos": [
+              -5,
+              226.22
+            ],
+            "start_zoom": 1.22,
+            "end_zoom": 1.31
+          },
+          "actors": [
+            {
+              "actor_id": "girl",
+              "locomotion": "walk",
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                355,
+                972
+              ],
+              "end_pos": [
+                355,
+                972
+              ],
+              "world_box": {
+                "x0": 307.96,
+                "x1": 402.04,
+                "y0": 721.12,
+                "y1": 972,
+                "head_top_y": 721.12,
+                "chest_y": 813.24,
+                "feet_y": 972,
+                "mouth_center": [
+                  360.88,
+                  770.12
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

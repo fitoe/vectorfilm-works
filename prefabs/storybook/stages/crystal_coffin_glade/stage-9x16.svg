@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-200" y="-80" width="1120" height="1040" fill="#15264a" />
+  <polygon id="moon_shaft" data-z="0.9" data-parallax="0.22" data-parent="moon_disc" data-light-beam="true" points="315,235 405,235 550,990 170,990" fill="rgba(215,238,255,0.13)" />
+  <circle id="moon_disc" data-z="1.0" data-parallax="0.22" cx="360" cy="220" r="54" fill="#fff9e6" />
+  <rect id="ground" data-z="4" x="-200" y="952" width="1120" height="360" fill="#223659" />
+</svg>

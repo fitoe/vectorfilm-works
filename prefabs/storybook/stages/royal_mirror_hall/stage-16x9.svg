@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="hallWall" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#161329" />
+      <stop offset="100%" stop-color="#2a2145" />
+    </linearGradient>
+    <linearGradient id="hallFloor" x1="0" y1="560" x2="0" y2="720">
+      <stop offset="0%" stop-color="#352a4a" />
+      <stop offset="100%" stop-color="#151122" />
+    </linearGradient>
+    <radialGradient id="mirrorGlow" cx="840" cy="300" r="245">
+      <stop offset="0%" stop-color="#6fffe9" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#6fffe9" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glassWin" x1="0" y1="80" x2="0" y2="450">
+      <stop offset="0%" stop-color="#29528f" />
+      <stop offset="100%" stop-color="#142347" />
+    </linearGradient>
+  </defs>
+
+  <rect id="wall" data-z="0" data-parallax="0.18" x="-320" y="-100" width="1920" height="700" fill="url(#hallWall)" />
+  <path id="win_l" data-z="1" data-parallax="0.48" d="M 150,455 L 150,175 C 150,90 300,90 300,175 L 300,455 Z" fill="url(#glassWin)" stroke="#5c4e7a" stroke-width="8" />
+  <path id="win_c" data-z="1" data-parallax="0.48" d="M 435,455 L 435,165 C 435,80 575,80 575,165 L 575,455 Z" fill="url(#glassWin)" stroke="#5c4e7a" stroke-width="8" />
+  <rect id="mid_pil_1" data-z="2" data-parallax="0.74" x="345" y="-60" width="48" height="640" fill="#221b38" />
+  <rect id="mid_pil_2" data-z="2" data-parallax="0.74" x="635" y="-60" width="48" height="640" fill="#221b38" />
+
+  <g data-z="3">
+    <ellipse id="mirror_aura" data-parent="mirror_surface" data-light-beam="true" cx="840" cy="300" rx="230" ry="230" fill="url(#mirrorGlow)" />
+    <path id="mirror_frame" d="M 738,496 L 738,248 C 738,144 942,144 942,248 L 942,496 Z" fill="#c99636" stroke="#7d5613" stroke-width="5" />
+    <path id="mirror_surface" d="M 756,474 L 756,256 C 756,166 924,166 924,256 L 924,474 Z" fill="#0d2a42" stroke="#ffe082" stroke-width="2" />
+    <rect id="mirror_base" x="720" y="490" width="240" height="86" rx="6" fill="#4f3e61" stroke="#b8892d" stroke-width="3" />
+  </g>
+
+  <rect id="floor" data-z="4" x="-320" y="568" width="1920" height="220" fill="url(#hallFloor)" />
+  <path id="carpet" data-z="4.2" d="M 120,576 L 1160,576 L 1280,720 L 0,720 Z" fill="#5e1730" stroke="#c99b42" stroke-width="3" />
+
+  <!-- Foreground Multiplane Gothic Columns & Velvet Drapes ('parallax=1.36') -->
+  <rect id="fg_col_l" data-z="32" data-parallax="1.36" x="-95" y="-80" width="155" height="820" fill="#120e1f" />
+  <path id="fg_drape_r" data-z="32" data-parallax="1.36" d="M 1190,-80 L 1420,-80 L 1420,760 L 1235,760 Z" fill="#451024" />
+</svg>

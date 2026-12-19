@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="sky" data-z="0" data-parallax="0.16" x="-200" y="-80" width="1120" height="1040" fill="#295c63" />
+  <rect id="c_wall" data-z="2.8" x="110" y="620" width="380" height="336" fill="#6e472d" />
+  <polygon id="c_roof" data-z="2.9" points="75,635 300,480 525,635" fill="#8c3227" />
+  <rect id="ground" data-z="4" x="-200" y="952" width="1120" height="360" fill="#234734" />
+</svg>

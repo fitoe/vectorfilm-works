@@ -1,0 +1,10 @@
+{
+  "schema": "vf-prefab.prop/v1",
+  "id": "lit_match_macro",
+  "style": "storybook",
+  "svg": "prop.svg",
+  "bounds": {
+    "width": 320,
+    "height": 320
+  }
+}

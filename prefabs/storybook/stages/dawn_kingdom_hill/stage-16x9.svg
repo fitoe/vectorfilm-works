@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="dkSky" x1="0" y1="0" x2="0" y2="560">
+      <stop offset="0%" stop-color="#2b3a67" />
+      <stop offset="48%" stop-color="#c96b7c" />
+      <stop offset="100%" stop-color="#ffd285" />
+    </linearGradient>
+    <radialGradient id="dawnHalo" cx="640" cy="430" r="360">
+      <stop offset="0%" stop-color="#fff3b8" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#ffb35c" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#dkSky)" />
+  <circle id="sun_halo" data-z="0.6" data-parallax="0.20" data-parent="dawn_sun" data-light-beam="true" cx="640" cy="430" r="350" fill="url(#dawnHalo)" />
+  <circle id="dawn_sun" data-z="0.8" data-parallax="0.20" cx="640" cy="430" r="82" fill="#fff7cc" />
+
+  <!-- Distant Fairy-Tale White Castle Tucked Cleanly Behind Sunrise Ridge ('parallax=0.40') -->
+  <g data-z="1.2" data-parallax="0.40">
+    <rect id="cas_main" x="920" y="340" width="96" height="110" fill="#ead4c5" stroke="#c49e92" stroke-width="2" />
+    <polygon id="cas_sp1" points="914,340 942,265 970,340" fill="#c96b7c" />
+    <polygon id="cas_sp2" points="966,340 994,245 1022,340" fill="#c96b7c" />
+  </g>
+  <path id="far_ridge" data-z="1.5" data-parallax="0.40"
+        d="M -260,540 C 120,420 460,460 760,410 C 1020,370 1280,450 1560,410 L 1560,580 L -260,580 Z" fill="#6b4e71" />
+
+  <!-- Rolling Green Wildflower Meadow Hill -->
+  <path id="meadow" data-z="4" d="M -320,565 C 180,535 760,540 1600,575 L 1600,760 L -320,760 Z" fill="#3a6b4c" />
+  <ellipse id="crest" data-z="4.2" cx="640" cy="586" rx="380" ry="30" fill="#4e8a5e" />
+
+  <!-- Foreground Blossom Silhouette ('parallax=1.34') -->
+  <circle id="fg_bush_l" data-z="32" data-parallax="1.34" cx="-30" cy="690" r="120" fill="#1e3d2b" />
+  <circle id="fg_bush_r" data-z="32" data-parallax="1.34" cx="1310" cy="690" r="120" fill="#1e3d2b" />
+</svg>

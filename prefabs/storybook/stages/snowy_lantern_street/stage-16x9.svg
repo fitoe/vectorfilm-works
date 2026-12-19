@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="nightSky" x1="640" y1="0" x2="640" y2="720">
+      <stop offset="0%" stop-color="#0b132b" />
+      <stop offset="100%" stop-color="#1d2d50" />
+    </linearGradient>
+    <linearGradient id="snowGround" x1="640" y1="548" x2="640" y2="720">
+      <stop offset="0%" stop-color="#cfdcf0" />
+      <stop offset="100%" stop-color="#7c92b8" />
+    </linearGradient>
+    <linearGradient id="moonRayGrad" x1="0" y1="0" x2="-180" y2="540">
+      <stop offset="0%" stop-color="#dcebff" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#dcebff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0" cy="0" r="145">
+      <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#ff9f2e" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="winWarm" x1="0" y1="-90" x2="0" y2="90">
+      <stop offset="0%" stop-color="#ffe8a3" />
+      <stop offset="100%" stop-color="#e08e3c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Far Sky & Twinkling Stars -->
+  <rect id="sky" data-z="-40" data-parallax="0.06" x="-160" y="-100" width="1600" height="920" fill="url(#nightSky)" />
+  <g data-z="-38" data-parallax="0.10">
+    <circle id="st1" cx="180" cy="88" r="2.5" fill="#eef6ff" />
+    <circle id="st2" cx="340" cy="132" r="1.8" fill="#eef6ff" />
+    <circle id="st3" cx="510" cy="72" r="2.8" fill="#eef6ff" />
+    <circle id="st4" cx="730" cy="106" r="2.0" fill="#eef6ff" />
+    <circle id="st5" cx="1120" cy="94" r="2.4" fill="#eef6ff" />
+  </g>
+
+  <!-- Parent Moon Node + Child Moonbeams (MATHEMATICALLY IMPOSSIBLE TO DRIFT!) -->
+  <circle id="moon_disc" data-z="-35" data-parallax="0.15" transform="translate(980,118)" cx="0" cy="0" r="46" fill="#fffbe8" />
+  <path id="moon_beams" data-parent="moon_disc" data-light-beam="true" data-z="-34" data-parallax="0.15"
+        d="M -28,18 L -380,540 L -240,540 L -4,28 Z M 4,28 L -170,540 L -40,540 L 28,22 Z" fill="url(#moonRayGrad)" />
+
+  <!-- Distant Victorian Rooftops -->
+  <path id="skyline" data-z="-26" data-parallax="0.35"
+        d="M -80,555 L -80,340 L 70,260 L 190,340 L 190,290 L 320,210 L 430,295 L 590,245 L 720,330 L 890,235 L 1030,320 L 1190,250 L 1360,345 L 1360,555 Z"
+        fill="#131e38" />
+
+  <!-- Midground Brick Corner Building & Warm Frosted Shop Window -->
+  <g data-z="-14" data-parallax="0.82">
+    <rect id="wall_brick" x="110" y="150" width="490" height="408" fill="#232942" />
+    <rect id="shop_frame" x="195" y="255" width="240" height="190" rx="10" fill="#3a2824" />
+    <rect id="shop_glass" x="210" y="270" width="210" height="160" rx="6" fill="url(#winWarm)" />
+    <line id="pane_v" x1="315" y1="270" x2="315" y2="430" stroke="#3a2824" stroke-width="6" />
+    <line id="pane_h" x1="210" y1="350" x2="420" y2="350" stroke="#3a2824" stroke-width="6" />
+    <path id="window_sill_snow" d="M 186,445 L 444,445 C 440,460 190,460 186,445 Z" fill="#e6f0ff" />
+  </g>
+
+  <!-- Wrought-Iron Gas Streetlamp with Parent-Bound Halo -->
+  <rect id="lamp_post" data-z="-8" data-parallax="0.92" x="886" y="265" width="12" height="295" fill="#181c2b" />
+  <polygon id="lamp_head" data-z="-7" data-parallax="0.92" transform="translate(892,248)" points="-20,-18 20,-18 14,20 -14,20" fill="#ffe799" />
+  <circle id="lamp_halo" data-parent="lamp_head" data-light-beam="true" data-z="-6" data-parallax="0.92" cx="0" cy="0" r="142" fill="url(#lampGlow)" />
+
+  <!-- Snowy Cobblestone Sidewalk -->
+  <rect id="ground_snow" data-z="-4" data-parallax="1.0" x="-160" y="552" width="1600" height="240" fill="url(#snowGround)" />
+  <path id="snow_drift" data-z="-3" data-parallax="1.0"
+        d="M -120,556 C 120,534 380,564 640,548 C 900,534 1140,562 1400,546 L 1400,582 L -120,582 Z" fill="#eef5ff" />
+</svg>

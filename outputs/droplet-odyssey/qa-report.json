@@ -1,0 +1,256 @@
+{
+  "ok": true,
+  "story_id": "droplet-odyssey",
+  "audited_at": "2026-12-19T14:01:05.585Z",
+  "summary": {
+    "framesRendered": 20,
+    "mouthChecksTotal": 8,
+    "mouthChecksPassed": 8,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "droplet-odyssey.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 74.87,
+            "stdDevLuma": 33.64
+          },
+          "frames": [
+            "16x9_S01_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "speaker": "sun",
+          "mouth_screen_px": [
+            901.14,
+            190.39
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 21,
+            "sampledPixels": 1849,
+            "changedPixels": 504,
+            "maxRgbDist": 371.24,
+            "meanRgbDist": 49.22
+          },
+          "frame_luma": {
+            "meanLuma": 80.33,
+            "stdDevLuma": 34.86
+          },
+          "frames": [
+            "16x9_S03_silent.png",
+            "16x9_S03_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "speaker": "droplet",
+          "mouth_screen_px": [
+            643.66,
+            505.11
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 37,
+            "sampledPixels": 5625,
+            "changedPixels": 905,
+            "maxRgbDist": 404.66,
+            "meanRgbDist": 34.2
+          },
+          "frame_luma": {
+            "meanLuma": 85.61,
+            "stdDevLuma": 31.92
+          },
+          "frames": [
+            "16x9_S04_silent.png",
+            "16x9_S04_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "frame_luma": {
+            "meanLuma": 33.94,
+            "stdDevLuma": 28.34
+          },
+          "frames": [
+            "16x9_S05_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S06",
+          "speaker": "sun",
+          "mouth_screen_px": [
+            640,
+            429.64
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 32,
+            "sampledPixels": 4225,
+            "changedPixels": 701,
+            "maxRgbDist": 365.98,
+            "meanRgbDist": 30.11
+          },
+          "frame_luma": {
+            "meanLuma": 93.63,
+            "stdDevLuma": 35.28
+          },
+          "frames": [
+            "16x9_S06_silent.png",
+            "16x9_S06_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "speaker": "droplet",
+          "mouth_screen_px": [
+            643.76,
+            509.51
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 38,
+            "sampledPixels": 5929,
+            "changedPixels": 939,
+            "maxRgbDist": 404.66,
+            "meanRgbDist": 33.35
+          },
+          "frame_luma": {
+            "meanLuma": 94.08,
+            "stdDevLuma": 89.3
+          },
+          "frames": [
+            "16x9_S08_silent.png",
+            "16x9_S08_vowel.png"
+          ]
+        }
+      ]
+    },
+    "9:16": {
+      "scene_file": "droplet-odyssey-9x16.json",
+      "canvas": [
+        720,
+        1280
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 69.59,
+            "stdDevLuma": 36.02
+          },
+          "frames": [
+            "9x16_S01_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "speaker": "sun",
+          "mouth_screen_px": [
+            510.91,
+            281.08
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 21,
+            "sampledPixels": 1849,
+            "changedPixels": 485,
+            "maxRgbDist": 288.69,
+            "meanRgbDist": 45.74
+          },
+          "frame_luma": {
+            "meanLuma": 77.27,
+            "stdDevLuma": 37.14
+          },
+          "frames": [
+            "9x16_S03_silent.png",
+            "9x16_S03_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S04",
+          "speaker": "droplet",
+          "mouth_screen_px": [
+            363.22,
+            732.28
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 32,
+            "sampledPixels": 4225,
+            "changedPixels": 717,
+            "maxRgbDist": 404.66,
+            "meanRgbDist": 36.13
+          },
+          "frame_luma": {
+            "meanLuma": 73.56,
+            "stdDevLuma": 32.58
+          },
+          "frames": [
+            "9x16_S04_silent.png",
+            "9x16_S04_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "frame_luma": {
+            "meanLuma": 34.84,
+            "stdDevLuma": 30.52
+          },
+          "frames": [
+            "9x16_S05_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S06",
+          "speaker": "sun",
+          "mouth_screen_px": [
+            360,
+            666.18
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 29,
+            "sampledPixels": 3481,
+            "changedPixels": 586,
+            "maxRgbDist": 365.98,
+            "meanRgbDist": 31.88
+          },
+          "frame_luma": {
+            "meanLuma": 88.42,
+            "stdDevLuma": 39.29
+          },
+          "frames": [
+            "9x16_S06_silent.png",
+            "9x16_S06_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "speaker": "droplet",
+          "mouth_screen_px": [
+            363.35,
+            737.7
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 33,
+            "sampledPixels": 4489,
+            "changedPixels": 754,
+            "maxRgbDist": 404.66,
+            "meanRgbDist": 35.74
+          },
+          "frame_luma": {
+            "meanLuma": 109.19,
+            "stdDevLuma": 95.21
+          },
+          "frames": [
+            "9x16_S08_silent.png",
+            "9x16_S08_vowel.png"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="vStratSky" x1="360" y1="0" x2="360" y2="1280">
+      <stop offset="0%" stop-color="#070b1e" />
+      <stop offset="55%" stop-color="#241754" />
+      <stop offset="100%" stop-color="#480ca8" />
+    </linearGradient>
+    <linearGradient id="vCloudDeck" x1="360" y1="910" x2="360" y2="1280">
+      <stop offset="0%" stop-color="#f8f9fa" />
+      <stop offset="100%" stop-color="#b8c0ff" />
+    </linearGradient>
+  </defs>
+
+  <rect id="sky" data-z="-40" data-parallax="0.06" x="-100" y="-100" width="920" height="1480" fill="url(#vStratSky)" />
+  <g data-z="-34" data-parallax="0.14">
+    <circle id="vks1" cx="110" cy="145" r="3.5" fill="#00f5d4" />
+    <circle id="vks2" cx="295" cy="235" r="4" fill="#fee440" />
+    <circle id="vks3" cx="540" cy="128" r="3.5" fill="#ff5277" />
+    <circle id="vks4" cx="615" cy="295" r="3.5" fill="#00bbf9" />
+  </g>
+  <path id="aurora" data-z="-28" data-parallax="0.24" data-deform="wave_soft"
+        d="M -80,440 C 140,340 340,510 560,390 C 660,340 740,380 800,360 L 800,475 C 680,505 540,435 410,495 C 220,575 60,445 -80,525 Z"
+        fill="rgba(0,245,212,0.24)" />
+
+  <g data-z="-8" data-parallax="0.94">
+    <circle id="vcd1" cx="115" cy="950" r="95" fill="#e9ecef" />
+    <circle id="vcd2" cx="285" cy="935" r="112" fill="#ffffff" />
+    <circle id="vcd3" cx="465" cy="942" r="115" fill="#f8f9fa" />
+    <circle id="vcd4" cx="635" cy="952" r="96" fill="#ffffff" />
+    <rect id="vcd_base" x="-100" y="945" width="920" height="390" fill="url(#vCloudDeck)" />
+  </g>
+</svg>

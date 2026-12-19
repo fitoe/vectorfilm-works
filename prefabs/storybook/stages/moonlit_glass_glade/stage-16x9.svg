@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="mgSky" x1="0" y1="0" x2="0" y2="570">
+      <stop offset="0%" stop-color="#0b132b" />
+      <stop offset="65%" stop-color="#1c2f59" />
+      <stop offset="100%" stop-color="#3a5a8c" />
+    </linearGradient>
+    <linearGradient id="mgFloor" x1="0" y1="560" x2="0" y2="720">
+      <stop offset="0%" stop-color="#6c8ab5" />
+      <stop offset="100%" stop-color="#223659" />
+    </linearGradient>
+    <radialGradient id="mgMoonHalo" cx="920" cy="148" r="190">
+      <stop offset="0%" stop-color="#eef7ff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#eef7ff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect id="sky" data-z="0" x="0" y="0" width="1280" height="580" fill="url(#mgSky)" />
+  <circle id="st1" data-z="0.4" cx="180" cy="95" r="2.2" fill="#ffffff" />
+  <circle id="st2" data-z="0.4" cx="420" cy="130" r="2.6" fill="#fff6d6" />
+  <circle id="st3" data-z="0.4" cx="690" cy="88" r="2.0" fill="#ffffff" />
+  <circle id="st4" data-z="0.4" cx="1110" cy="118" r="2.4" fill="#d9f0ff" />
+
+  <circle id="moon_halo" data-z="0.8" data-parent="moon_disc" data-light-beam="true" cx="920" cy="148" r="185" fill="url(#mgMoonHalo)" />
+  <polygon id="moon_shaft" data-z="0.9" data-parent="moon_disc" data-light-beam="true" points="870,165 965,165 760,610 460,610" fill="rgba(220,240,255,0.11)" />
+  <circle id="moon_disc" data-z="1" cx="920" cy="148" r="54" fill="#fff9e6" />
+
+  <!-- Ancient Moonlit Mountain Peaks & Birch Silhouette -->
+  <path id="peaks" data-z="2" d="M 0,480 L 210,330 L 420,460 L 660,310 L 890,440 L 1140,340 L 1280,440 L 1280,580 L 0,580 Z" fill="#1b2c4d" />
+  <path id="arch" data-z="2.5" d="M 520,574 L 520,380 C 520,280 760,280 760,380 L 760,574 L 728,574 L 728,390 C 728,318 552,318 552,390 L 552,574 Z" fill="#3b4d70" />
+
+  <rect id="ground" data-z="4" x="0" y="564" width="1280" height="156" fill="url(#mgFloor)" />
+  <ellipse id="dais" data-z="4.2" cx="640" cy="582" rx="290" ry="28" fill="rgba(226,240,255,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+</svg>

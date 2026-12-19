@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -160 420 180">
+  <!-- Translucent Faceted Crystal Lid Rendered IN FRONT OF Supine Occupant! -->
+  <polygon id="cc_glass_front" points="-168,-48 168,-48 142,-128 -142,-128"
+           fill="rgba(195,235,255,0.20)" stroke="#ffe082" stroke-width="3.2" />
+  <!-- Specular Diagonal Crystal Reflections -->
+  <polygon id="cc_gleam_1" points="-54,-48 -26,-48 -2,-126 -28,-126" fill="rgba(255,255,255,0.22)" />
+  <polygon id="cc_gleam_2" points="48,-48 64,-48 88,-126 74,-126" fill="rgba(255,255,255,0.18)" />
+  <!-- Gilded Facet Ribs & Top Crest (clear of occupant face!) -->
+  <line id="cc_rib_l" x1="-136" y1="-48" x2="-116" y2="-128" stroke="#f2c968" stroke-width="2.4" />
+  <line id="cc_rib_r" x1="112" y1="-48" x2="94" y2="-128" stroke="#f2c968" stroke-width="2.4" />
+  <line id="cc_ridge" x1="-142" y1="-128" x2="142" y2="-128" stroke="#fff0b3" stroke-width="3.5" />
+</svg>
