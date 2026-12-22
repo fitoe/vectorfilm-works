@@ -1,0 +1,15 @@
+# sc27_root_stumble_awakening [loc20_spring_awakening_glade] (dawn, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), prince@slot_right(vigil), dwarf_2@slot_left(vigil)
+silent (1.10s, dawn): 抬棺脚下绊到盘错松根，水晶棺猛然一震，毒苹果碎块滑落白雪唇边。
+* 1.35s WS @snow (vigil, rig=STUMBLE_JOLT): 晨光穿透春林，水晶棺在松根处陡然倾斜震晃，惊起林间飞尘。
+* 1.30s ECU_HANDS @snow (wonder, rig=IMPACT_SHAKE): 震动落下瞬间，那口毒苹果从她轻启的唇畔滚出，叮当落在苔地上。
+snow (idle, wonder, 0.80): 我这是在哪里……
+* 1.55s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 曦光轻抚白雪公主颤动的睫毛，她缓缓睁开清澈明亮的双眼。
+* 1.60s MCU @snow (gentle, rig=LOCKED): 她从水晶棺中轻轻撑起上身，双颊重新泛起温暖鲜活的红晕。
+prince (joy): 你终于醒来了！快跟我回宫殿，从此再无黑暗。
+* 1.50s TWO_SHOT @prince (joy, rig=LATERAL_TRACK): 王子欣喜地冲上前扶住她的肩膀，晨雾在两人周身化作金光。
+* 1.45s CU @prince (warm, rig=LOCKED): 王子眉眼间积郁已久的哀愁尽散，满是失而复得的喜悦与温柔。
+dwarf_2 (joy): 奇迹真的降临了，快把这好消息告诉所有伙伴！
+* 1.40s MS @dwarf_2 (joy, rig=LOCKED): 老二惊喜得几乎跳起来，挥动双手朝林间深处放声呼喊报喜。
+* 1.80s WS @snow (dawn, rig=CRANE_UP_FINALE): 镜头伴随朝阳缓升，春意满溢的松林空地被金色晨辉彻底点亮。

@@ -3,7 +3,7 @@
   "id": "royal_mirror_hall",
   "style": "storybook",
   "environment": "indoor",
-  "weather": "gold_dust",
+  "weather": "none",
   "post_process": {
     "warmth": -0.08,
     "vignette": 0.34,

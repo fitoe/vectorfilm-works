@@ -1,0 +1,20 @@
+# sc01_winter_wish [loc01_ebony_alcove] (gentle, fade)
+> cast: mother_q@slot_right(seated, gentle, held_item=rose)
+
+mother_q (gentle, 0.70): 这漫天飞雪真美，寒风也吹不散窗前那一抹温柔。
+* 1.60s ELS @mother_q (gentle, rig=CRANE_DOWN): 冬日宫殿内大雪纷飞，皇后静坐于乌木窗棂前低头缝纫。
+* 1.45s MS @mother_q (gentle, rig=LATERAL_TRACK): 她素手轻引银针，针线在冬日天光下泛着微芒。
+
+[insert: v8_needle_blood_snow] 旁白 (gentle, 0.75): 针尖轻刺指腹，三滴殷红的血珠悄然落在乌木窗外的白雪上。
+
+silent (1.10s, wonder): 皇后轻捧着红玫瑰与落雪，眼底泛起柔和的微光。
+* 1.35s ECU_HANDS @mother_q (wonder, rig=LOCKED): 染血的指尖轻轻抚过乌木窗沿上的白雪与红玫瑰。
+* 1.50s MCU @mother_q (gentle, rig=DRAMATIC_PUSH_CU): 皇后微微抬眼望向窗外飘雪，唇角牵起柔和的笑意。
+
+mother_q (warm, 0.75): 愿我能有个女儿，肌肤像白雪般纯洁，双唇像鲜血般红润。
+* 1.60s CU @mother_q (warm, rig=DRAMATIC_PUSH_CU): 她将红玫瑰轻贴胸口，目光落在雪色与血珠之间。
+* 1.40s ECU_EYES @mother_q (warm, rig=LOCKED): 柔和的眼神倒映着窗外纯白的雪光与殷红花影。
+
+mother_q (gentle, 0.70): 愿她有一头如乌木般漆黑的长发，在这寒冬里平安降生。
+* 1.55s MS @mother_q (gentle, rig=ISOLATION_PULL_OUT): 寒冬微风拂动她鬓角青丝，窗外落雪悄然成诗。
+* 1.75s WS @mother_q (wonder, rig=CRANE_UP_FINALE): 皇后静坐于乌木窗前轻声许愿，宫殿沐浴在宁静冬光里。

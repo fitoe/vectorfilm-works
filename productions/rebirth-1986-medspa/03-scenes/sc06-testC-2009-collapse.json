@@ -1,0 +1,65 @@
+{
+  "scene_id": "sc06_testC_2009_collapse",
+  "act": "Act 06 · 第六幕（附录 C 测试镜 C）",
+  "title": "2009年，老板失联（回到序幕但不切走）",
+  "script_shots": ["54"],
+  "era": "2009",
+  "time_place": "2009年 · 凌晨两点 · 渠道合作型医美机构办公室",
+  "target_duration_sec": 12,
+  "palette_cue": {
+    "style": "comic_ink_monochrome_era_light",
+    "ink_primary": "#0E1A33",
+    "ink_shadow": "#12151C",
+    "era_light": "#B8D4E3",
+    "accent_alert": "#B83B3B"
+  },
+  "atmosphere": "全片情绪支点②：与序幕形成严丝合缝的闭环呼应——惨白荧光灯、成山账本与客户退款单、刺耳座机铃声，但这一次不再用怀表逃走，而是正面承接崩盘后的荒诞与清醒。",
+  "dramatic_objective": {
+    "scene_goal": "验证2009年高压崩盘与自省质感：同样一通电话、同样冲进来的财务与镜中白发，但这次观众已经看完整条崩盘链条，喜剧转为沉重的现实主义拷问。",
+    "conflict": "带着四十年后的行业经验做出了增长，却唯独没看明白现金流与责任链。",
+    "turn": "坐倒在椅子里直面镜中渐白的两鬓，说出全片最痛的一句自省：“市场是做起来了，账却没看明白。”"
+  },
+  "soundscape": {
+    "ambience": "fluorescent_hum_cold_heavy",
+    "foley": ["black_landline_ring_sharp", "door_burst_open", "chair_creak_slump"]
+  },
+  "beats": [
+    {
+      "beat_id": "sc06_b1",
+      "script_shot": "54",
+      "shot_type": "MCU",
+      "duration_sec": 3.5,
+      "visual_focus": "冷白荧光灯下，办公桌堆满客户档案、退款申请及账本。白衬衫、松开深色领带的阿焜极度疲惫地接起黑色座机，随即中年女财务抱着账本推门冲入。",
+      "micro_acting": { "character": "akun", "action": "gasp", "detail": "握着听筒的手一顿，缓慢垂落把听筒放回座机。" },
+      "dialogue": null,
+      "audio_cue": "熟悉的前台座机铃声与推门声精准复现序幕记忆点。",
+      "emotion": "宿命闭环的窒息感"
+    },
+    {
+      "beat_id": "sc06_b2",
+      "script_shot": "54",
+      "shot_type": "ECU_INSERT",
+      "duration_sec": 4.0,
+      "visual_focus": "缓慢推镜至墙面镜子特写：阿焜直视镜中自己的眼睛，两鬓黑发肉眼可见地泛出灰白，震惊逐渐沉淀为无力与清醒。",
+      "micro_acting": { "character": "akun", "action": "freeze", "detail": "眼神不再闪躲，直面镜中疲惫沧桑的自己。" },
+      "dialogue": [
+        { "speaker": "akun", "voice_preset": "akun_male_40", "text": "我带着四十年后的经验回来……", "subtext": "前半句仍有不甘与荒诞。" }
+      ],
+      "audio_cue": "荧光灯嗡鸣中，声音低沉沙哑。",
+      "emotion": "震惊 → 幻灭"
+    },
+    {
+      "beat_id": "sc06_b3",
+      "script_shot": "54",
+      "shot_type": "MS",
+      "duration_sec": 4.5,
+      "visual_focus": "阿焜无力地向后坐倒在皮椅里，被满桌账本与退款单包围；惨白顶光将他孤零零压在画面中央，留出后续怀表再次亮起前的沉重停顿。",
+      "micro_acting": { "character": "akun", "action": "bow", "detail": "整个人泄气般跌入椅背，目光落在成堆账本上。" },
+      "dialogue": [
+        { "speaker": "akun", "voice_preset": "akun_male_40", "text": "市场是做起来了，账却没看明白。", "subtext": "第一次真正承认问题出在自己不懂经营底盘，而非时代不对。" }
+      ],
+      "audio_cue": "座椅嘎吱轻响 + 长达1.2秒的沉重静默余韵。",
+      "emotion": "沉重自省（通往镜55觉醒）"
+    }
+  ]
+}

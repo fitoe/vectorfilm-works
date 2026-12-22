@@ -1,0 +1,20 @@
+# sc20_brewing_venom_comb [loc18_alchemy_cauldron_cellar] (poison, fury, wipe)
+> cast: evil_q@center(idle, fury, held_item=comb, vfx=poison_mist)
+
+旁白 (fury): 魔烟翻涌，恶毒王后得知白雪未死，咬牙震怒。
+  * 1.40s WS @evil_q (ominous, rig=CRANE_DOWN): 幽暗炼金地窖绿雾弥漫，恶毒王后立于沸腾大锅前
+  * 1.50s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 得知白雪获救，她双眸骤缩燃起毒火
+
+evil_q (gesture, fury, 0.70, held_item=comb): 丝带竟没能要她的命！这回定叫她魂断梳下！
+  * 1.80s MCU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 王后攥紧发梳咬牙怒斥，绿火映亮扭曲侧脸
+  * 1.40s CU @evil_q (poison, rig=LOCKED): 腕部青筋暴起，手中精致发梳微微颤动反光
+
+silent (1.10s, poison): 王后俯身锅沿，将发梳缓缓浸入沸腾剧毒绿液。
+  * 1.60s MS @evil_q (poison, rig=LATERAL_TRACK): 王后冷面俯身，执梳探向翻滚冒泡的毒锅
+  * 1.80s ECU_HANDS @evil_q (poison, rig=LOCKED): 梳齿浸入翠绿魔液，毒泡滋滋炸开渗入梳身
+  * 1.50s CU @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 提起滴落绿液的毒梳，幽光流转寒气森森
+
+evil_q (raise_high, cold, 0.75, held_item=comb): 矮人们救得了一次，可救得了这索命毒梳吗？
+  * 1.80s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 王后高举毒梳阴恻冷笑，毒雾缠绕墨色长袖
+  * 1.30s ECU_MOUTH @evil_q (poison, rig=LOCKED): 嘴角勾起残忍弧度，低语化作阴冷诅咒
+  * 1.40s WS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 浓绿毒雾合拢吞没地窖身影，画面渐隐衔接下场

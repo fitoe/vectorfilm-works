@@ -1,0 +1,22 @@
+# sc02_royal_nursery [loc02_royal_nursery] (warm, joy, fade)
+> cast: mother_q@slot_left(seated, warm, held_item=rose), king@slot_right(lean_over, gentle)
+
+silent (0.90s, joy): 暖阁摇篮畔烛光摇曳，初生婴儿在雕花摇篮中安睡，王后与国王温柔凝望。
+  * 1.80s WS @mother_q (warm, rig=CRANE_DOWN): 暖阁摇篮纱幔低垂，壁炉柔光照亮摇篮畔父母与初生白雪
+  * 1.60s TWO_SHOT @king (joy, rig=LOCKED): 国王轻轻俯身凝望摇篮襁褓，与王后相视露出欣慰笑意
+
+mother_q (seated, warm, 0.70, held_item=rose): 你看她雪白的脸颊与黑发，就叫她白雪吧。
+  * 1.80s MCU @mother_q (warm, rig=DRAMATIC_PUSH_CU): 王后气色略显苍白，却眼神温柔地凝望摇篮中熟睡的白雪
+  * 1.50s ECU_HANDS @mother_q (gentle, rig=LOCKED): 王后指尖轻抚祝福红玫瑰，温柔守候摇篮畔
+
+king (lean_over, joy, 0.75): 她拥有世上最美的模样，愿平安喜乐常伴她成长。
+  * 1.80s MCU @king (joy, rig=LOCKED): 国王眼眶微润地笑望摇篮，神情满是初为人父的珍视
+  * 1.50s OTS @mother_q (gentle, rig=LOCKED): 越过国王肩头，见王后微笑着却难掩疲惫，轻倚软枕
+
+mother_q (seated, gentle, 0.65, held_item=rose): 只是我力气渐弱，往后请替我好好守护她。
+  * 1.80s CU @mother_q (sorrow, rig=DRAMATIC_PUSH_CU): 王后强撑微弱笑意望向国王，眼底闪过不舍的嘱托
+  * 1.50s MCU @king (sorrow, rig=LOCKED): 国王神色微凝，郑重将手覆上王后手背无声应诺
+
+silent (0.90s, gentle): 国王轻拥母女二人，摇篮纱帐在柔光里缓缓静落。
+  * 1.70s TWO_SHOT @king (warm, rig=ISOLATION_PULL_OUT): 镜头缓缓后拉，国王守护在王后与襁褓身侧
+  * 1.50s ENV_PILLOW @mother_q (gentle, rig=LOCKED): 窗外雪光映入暖阁摇篮，定格温柔静谧的时光

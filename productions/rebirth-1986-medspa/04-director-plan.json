@@ -1,0 +1,76 @@
+{
+  "project": "rebirth-1986-medspa",
+  "title": "重生之回到40年前做医美",
+  "phase": "pilot_lookdev_pack",
+  "visual_style": "comic_ink_monochrome_era_light",
+  "aspect": "2.39:1",
+  "resolution": { "width": 1280, "height": 720 },
+  "fps": 24,
+  "quality_gate_locks": {
+    "min_avg_layers_per_shot": 6.0,
+    "min_vfx_shot_ratio": 0.5,
+    "min_animated_shot_ratio": 0.25,
+    "require_articulated_or_morph_chars": true,
+    "min_duration_spread_sec": 2.0,
+    "max_safe_camera_zoom": 2.2,
+    "forbid_fake_ecu_zoom_over": 3.2
+  },
+  "continuity_rules": {
+    "protagonist_face_lock": "阿焜跨6年代100%同一张方瘦脸、短黑发与眉眼比例；仅切换年代服饰与2009镜中渐白鬓角。",
+    "screen_direction_180": "所有对话反打严格锁定180度轴线：阿焜居左（朝右）对话，对手/财务/路人居右（朝左）承接。",
+    "hero_prop_continuity": "古铜怀表表盖右下角裂纹恒定；幽蓝光仅作克制瞬间点缀；每次失败响三声短促金属滴答。"
+  },
+  "scenes": [
+    {
+      "scene_id": "sc00_prologue_2009",
+      "label": "序幕 · 2009深夜接盘（镜01-02）",
+      "era": "2009",
+      "lighting_mood": "冷白荧光灯顶光（#B8D4E3）+ 暗角压迫 + 怀表幽蓝微光（#38BDF8）",
+      "hero_moments": ["sc00_b4", "sc00_b5"],
+      "shots": [
+        { "id": "p01", "beat_ref": "sc00_b1", "duration_sec": 4.2, "framing": "ECU_INSERT", "camera": "slow_push_1.0_to_1.18", "layers": 7, "vfx": ["fluorescent_flicker", "dust_motes", "ring_vibration_lines"], "silent_beat": true },
+        { "id": "p02", "beat_ref": "sc00_b2", "duration_sec": 5.0, "framing": "MCU", "camera": "static_micro_breathe", "layers": 7, "vfx": ["cold_overhead_cone", "phone_wave_ink"], "silent_beat": false },
+        { "id": "p03", "beat_ref": "sc00_b3", "duration_sec": 4.5, "framing": "MS", "camera": "whip_pan_right_to_door", "layers": 8, "vfx": ["door_light_spill", "flying_paper_particles"], "silent_beat": false },
+        { "id": "p04", "beat_ref": "sc00_b4", "duration_sec": 5.8, "framing": "ECU_INSERT", "camera": "slow_push_1.0_to_1.22", "layers": 8, "vfx": ["mirror_glint", "hair_temple_gray_morph", "vignette_tighten"], "silent_beat": false },
+        { "id": "p05", "beat_ref": "sc00_b5", "duration_sec": 6.5, "framing": "ECU_INSERT", "camera": "rewind_pull_1.15_to_1.0", "layers": 9, "vfx": ["watch_cyan_beam", "three_tick_pulse_rings", "title_card_reveal"], "silent_beat": true }
+      ]
+    },
+    {
+      "scene_id": "sc02_testA_1987_street",
+      "label": "测试镜A · 1987第一次找客户（镜10）",
+      "era": "1987",
+      "lighting_mood": "灰黄清晨自然斜阳（#C8B078）+ 复古纸纹颗粒 + 多平面自行车流视差",
+      "hero_moments": ["sc02_b4"],
+      "shots": [
+        { "id": "tA01", "beat_ref": "sc02_b1", "duration_sec": 3.2, "framing": "MS", "camera": "gentle_track_right", "layers": 8, "vfx": ["morning_haze_beam", "fg_bicycle_parallax"], "silent_beat": false },
+        { "id": "tA02", "beat_ref": "sc02_b2", "duration_sec": 2.6, "framing": "MCU", "camera": "static_reaction", "layers": 7, "vfx": ["warm_dust_motes", "ink_halftone_shadow"], "silent_beat": false },
+        { "id": "tA03", "beat_ref": "sc02_b3", "duration_sec": 3.4, "framing": "MS", "camera": "slight_pan_follow", "layers": 8, "vfx": ["morning_haze_beam", "bg_bicycle_stream"], "silent_beat": false },
+        { "id": "tA04", "beat_ref": "sc02_b4", "duration_sec": 2.8, "framing": "CU", "camera": "slow_push_1.0_to_1.35", "layers": 7, "vfx": ["sun_glare_fade", "fg_bike_silhouette_pass"], "silent_beat": true }
+      ]
+    },
+    {
+      "scene_id": "sc05_testB_2002_crt_night",
+      "label": "测试镜B · 2002深夜不敢投广告（镜38）",
+      "era": "2002",
+      "lighting_mood": "深夜CRT冷蓝屏光（#2C7BE5）× 台灯局部暖黄（#D4A13E）× 门外幽暗空走廊",
+      "hero_moments": ["sc05_b2", "sc05_b3"],
+      "shots": [
+        { "id": "tB01", "beat_ref": "sc05_b1", "duration_sec": 3.4, "framing": "MCU", "camera": "slow_dolly_left", "layers": 8, "vfx": ["crt_blue_glow", "desk_lamp_warm_cone", "dust_motes"], "silent_beat": true },
+        { "id": "tB02", "beat_ref": "sc05_b2", "duration_sec": 4.2, "framing": "ECU_INSERT", "camera": "static_crt_scanline", "layers": 7, "vfx": ["crt_scanlines", "cursor_blink_glow"], "silent_beat": false },
+        { "id": "tB03", "beat_ref": "sc05_b3", "duration_sec": 4.4, "framing": "MCU", "camera": "slow_push_1.0_to_1.15", "layers": 8, "vfx": ["crt_blue_flicker", "vignette_anxiety"], "silent_beat": true }
+      ]
+    },
+    {
+      "scene_id": "sc06_testC_2009_collapse",
+      "label": "测试镜C · 2009老板失联闭环（镜54）",
+      "era": "2009",
+      "lighting_mood": "惨白荧光灯压顶（#B8D4E3）+ 红色退款单警示点缀（#B83B3B）",
+      "hero_moments": ["sc06_b2", "sc06_b3"],
+      "shots": [
+        { "id": "tC01", "beat_ref": "sc06_b1", "duration_sec": 3.5, "framing": "MCU", "camera": "slow_push_1.0_to_1.12", "layers": 8, "vfx": ["fluorescent_flicker", "door_light_spill"], "silent_beat": true },
+        { "id": "tC02", "beat_ref": "sc06_b2", "duration_sec": 4.0, "framing": "ECU_INSERT", "camera": "slow_push_1.0_to_1.25", "layers": 8, "vfx": ["mirror_glint", "hair_temple_gray_morph"], "silent_beat": false },
+        { "id": "tC03", "beat_ref": "sc06_b3", "duration_sec": 4.5, "framing": "MS", "camera": "slow_pull_1.12_to_1.0", "layers": 8, "vfx": ["cold_overhead_cone", "vignette_heavy"], "silent_beat": false }
+      ]
+    }
+  ]
+}

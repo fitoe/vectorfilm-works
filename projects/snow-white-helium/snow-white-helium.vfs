@@ -1,0 +1,533 @@
+---
+id: snow-white-helium
+title: 白雪公主
+subtitle: HELIUM STUDIO EDITION · 1:1 PURE-VECTOR ARCHITECTURE
+style: storybook
+narrator_voice: solar_warm
+cast:
+  mother_q: 善良王后 | v8_winter_queen | female_gentle
+  king: 国王 | noble_prince | male_deep
+  evil_q: 恶毒王后 | royal_queen (disguise=peddler_hag) | female_regal (disguise=female_crone)
+  mirror: 魔镜 | v8_oracle_glass (locomotion=none) | male_deep
+  snow: 白雪公主 | snow_white | female_gentle
+  hunter: 猎人 | royal_huntsman | male_deep
+  dwarf_1: 矮人长老 | forest_dwarf | male_deep
+  dwarf_2: 铁匠矮人 | v8_dwarf_smith | male_bright
+  dwarf_3: 乐天矮人 | v8_dwarf_merry | solar_warm
+  dwarf_4: 腼腆矮人 | v8_dwarf_bashful | male_bright
+  dwarf_5: 瞌睡矮人 | v8_dwarf_drowsy | male_deep
+  dwarf_6: 倔强矮人 | v8_dwarf_grump | male_deep
+  dwarf_7: 小七矮人 | v8_dwarf_young | child_gentle
+  prince: 王子 | noble_prince | male_bright
+locations:
+  loc01_ebony_alcove: winter_castle_window
+  loc02_royal_nursery: winter_castle_window
+  loc03_winter_memorial: cottage_doorstep_clearing
+  loc04_coronation_corridor: royal_mirror_hall
+  loc05_mirror_sanctum: royal_mirror_hall
+  loc06_castle_courtyard: cottage_doorstep_clearing
+  loc07_throne_order_hall: royal_mirror_hall
+  loc08_ravine_bridge: dark_thorn_woods
+  loc09_night_thorn_thicket: dark_thorn_woods
+  loc10_seven_snow_peaks: dawn_kingdom_hill
+  loc11_lit_cottage_night: cottage_doorstep_clearing
+  loc12_cottage_dining_hearth: dwarf_cottage_interior
+  loc13_cottage_attic_beds: dwarf_cottage_interior
+  loc14_dwarf_crystal_mine: queen_alchemy_dungeon
+  loc15_forest_lantern_trail: dark_thorn_woods
+  loc16_cottage_morning_yard: cottage_doorstep_clearing
+  loc17_cottage_window_ext: cottage_doorstep_clearing
+  loc18_alchemy_cauldron_cellar: queen_alchemy_dungeon
+  loc19_moonlit_coffin_glade: moonlit_glass_glade
+  loc20_spring_awakening_glade: moonlit_glass_glade
+  loc21_royal_wedding_banquet: dawn_kingdom_hill
+  loc22_dawn_kingdom_terrace: dawn_kingdom_hill
+---
+
+# sc01_winter_wish [loc01_ebony_alcove] (gentle, fade)
+> cast: mother_q@slot_right(seated, gentle, held_item=rose)
+
+silent (1.10s, gentle): 窗外飞雪无声，王后静坐乌木窗畔低头缝纫素锦。
+* 1.60s WS @mother_q (gentle, rig=CRANE_DOWN): 冬日王后倚坐乌木窗畔，细针轻引素白锦缎，窗外飞雪无声。
+* 1.45s MCU @mother_q (gentle, rig=LOCKED): 烛影轻摇映过王后温润侧颜，指尖随针脚缓缓起落。
+
+[insert: v8_needle_blood_snow] 旁白 (wonder, 0.75): 寒针忽刺指尖，三滴殷红鲜血坠落在窗台积雪上。
+
+mother_q (gentle): 血色落雪多么分明，乌木窗棂又映出沉静寒意。
+* 1.55s ECU_HANDS @mother_q (gentle, rig=LOCKED): 王后轻捧窗台红玫瑰，指尖一点微红与花瓣相映。
+* 1.50s CU @mother_q (warm, rig=DRAMATIC_PUSH_CU): 王后凝视窗外雪景与手中玫瑰，眼底浮起温柔希冀。
+
+mother_q (warm): 愿我有位女儿，肤白如雪，唇红如血，发黑似乌木。
+* 1.65s MCU @mother_q (warm, rig=DRAMATIC_PUSH_CU): 王后将红玫瑰轻贴胸前，低声向冬日天光许下心愿。
+* 1.80s WS @mother_q (wonder, rig=ISOLATION_PULL_OUT): 乌木窗边雪光温柔笼罩王后身影，宫室寂静而神圣。
+
+# sc02_royal_nursery [loc02_royal_nursery] (gentle, fade)
+> cast: mother_q@slot_left(idle, gentle), king@slot_right(stand, warm)
+
+mother_q (gentle): 看她睫毛轻颤，肌肤胜雪，就叫她白雪公主吧。
+* 1.60s TWO_SHOT @mother_q (gentle, rig=CRANE_DOWN): 烛光摇曳，王后与国王俯身守在皇家摇篮两侧
+* 1.45s MCU @mother_q (warm, rig=LOCKED): 王后含笑凝望摇篮中的婴孩，眼神柔和
+
+king (warm): 她生得如冬雪般纯净，我定以王冠之力护她周全。
+* 1.55s OTS @king (warm, rig=LATERAL_TRACK): 国王越过摇篮轻声起誓，神情坚定温柔
+* 1.35s ECU_HANDS @king (gentle, rig=LOCKED): 国王宽厚的手轻轻抚过摇篮雕花木沿
+
+silent (1.10s, sorrow): 王后轻咳掩口，苍白手指攥紧摇篮丝绸边缘。
+* 1.40s CU @mother_q (sorrow, rig=DRAMATIC_PUSH_CU): 烛影映出王后日渐消瘦的面颊与虚弱喘息
+* 1.50s ECU_HANDS @mother_q (sorrow, rig=LOCKED): 她颤抖的指尖慢慢滑向国王伸来的掌心
+
+mother_q (gentle): 若我先随冬风远去，请别让她独自面对寒夜。
+* 1.65s TWO_SHOT @king (sorrow, rig=ISOLATION_PULL_OUT): 国王紧握王后双手，两人静静相偎于摇篮旁
+* 1.75s ENV_PILLOW @mother_q (gentle, rig=LOCKED): 壁灯烛火微微晃动，摇篮边花束映出安静光晕
+
+# sc03_snow_memorial [loc03_winter_memorial] (sorrow, fade)
+> cast: king@slot_left(stand, sorrow), snow@slot_right(stand, sorrow)
+king (sorrow): 冬雪落满了石碑，母后就在这片安静里睡着了。
+* 1.55s WS @king (sorrow, rig=CRANE_DOWN): 寒冬庭院中父女二人静立在纪念石碑前，白雪覆盖松柏与碑拱。
+* 1.45s MCU @king (sorrow, rig=LOCKED): 国王垂眸望着石碑上的铭文，肩头落着细雪，神色沉重。
+snow (sorrow): 父王，我把她最喜欢的红玫瑰带来了，会很冷吗？
+* 1.40s MS @snow (sorrow, rig=LATERAL_TRACK): 小白雪双手捧着鲜红玫瑰走近石碑，仰起脸轻声询问。
+* 1.35s ECU_HANDS @snow (sorrow, rig=LOCKED): 冻得微微发红的小手稳稳托着花茎，玫瑰花瓣衬着白雪。
+silent (1.10s, sorrow): 白雪俯身把红玫瑰轻轻放在石碑底座上，退回国王身侧。
+* 1.60s CU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪低头轻放红玫瑰，睫毛微微颤动，眼底噙着晶莹泪光。
+* 1.50s TWO_SHOT @king (sorrow, rig=LOCKED): 国王俯身揽住白雪的肩膀，父女并肩在冷风中默默致哀。
+king (gentle): 不冷了，只要我们还记得她，这朵花就永远开着。
+* 1.65s OTS @king (gentle, rig=LOCKED): 越过国王肩头望向石碑前孤立的红玫瑰与静默的小白雪。
+* 1.85s ELS @snow (sorrow, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，父女相依的身影融进苍茫雪色与庭院拱门之中。
+
+# sc04_new_queen_coronation [loc04_coronation_corridor] (cold, fade)
+> cast: evil_q@entry_left(stand, cold), king@slot_right(idle, vigil)
+silent (1.10s, cold): 皇冠落定冷光骤亮，新王后踏上御阶，国王侧立阴影之中。
+* 1.60s WS @evil_q (cold, rig=CRANE_DOWN): 暮色长廊壁烛摇曳，新王后披风拂地缓缓走向中央王座。
+* 1.40s TWO_SHOT @king (vigil, rig=LATERAL_TRACK): 国王立于右侧微倾上身，眼神不安地追随新王后步履。
+evil_q (cold): 既然戴上这顶王冠，整座王宫便只认我一人的光芒。
+* 1.50s MS @evil_q (cold, rig=LOCKED): 新王后驻足王座阶前，下颌微扬，冷眼扫视两侧盾牌与佩剑。
+* 1.45s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 暮光切过王冠锋利轮廓，她唇角浮起一丝傲慢冷笑。
+king (vigil): 宫中烛火尚暖，王后又何必执意逼退所有旧日星辰。
+* 1.55s OTS @king (vigil, rig=LOCKED): 越过新王后披风肩线，国王眉宇紧锁低声试探劝慰。
+* 1.35s CU @king (vigil, rig=ISOLATION_PULL_OUT): 摇曳烛影映在国王眼底，显出几分难以掩饰的隐忧。
+evil_q (ominous): 世间容不下第二张绝色面孔，敢争辉者，终将化为尘埃。
+* 1.50s ECU_EYES @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 新王后目光骤寒，瞳孔里倒映出跃动的壁烛冷焰。
+* 1.65s WS @evil_q (ominous, rig=CRANE_UP_FINALE): 新王后转身端坐王座，阴影拉长笼罩整个暮色长廊。
+
+# sc05_courtyard_song [loc06_castle_courtyard] (warm, fade)
+> cast: snow@slot_left(idle, joy, held_item=bouquet)
+snow (joy): 春日的玫瑰开得真好，轻轻哼着歌，采下一束带回窗边。
+* 1.60s WS @snow (joy, rig=CRANE_DOWN): 庭院春花盛开，白雪立于左侧花圃前捧着花束轻晃哼唱
+* 1.45s ECU_HANDS @snow (gentle, rig=LOCKED): 白雪轻拢玫瑰与郁金香花束，指尖拂过花篮边缘的花瓣
+> enter: prince@entry_right->slot_right(warm)
+silent (1.10s, gentle): 门廊外脚步轻响，白雪抬眼回望，王子驻足致意。
+* 1.40s TWO_SHOT @prince (warm, rig=LATERAL_TRACK): 王子自右侧缓步停在花丛旁，白雪自左侧回身与他目光相接
+* 1.30s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 白雪眸光微微发亮，嘴角带着腼腆又清澈的笑意望向来人
+prince (warm): 抱歉打扰了，你的歌声像春风一样，让整座庭院都亮了起来。
+* 1.65s OTS @prince (warm, rig=LOCKED): 越过白雪肩头，王子手按胸口礼貌颔首，语气温和诚挚
+* 1.50s MCU @prince (gentle, rig=DRAMATIC_PUSH_CU): 春日暖光洒在王子肩上，他注视花束与白雪，笑意渐深
+snow (gentle): 殿下过奖啦，这束花刚沾着晨露，愿它带给你好心情。
+* 1.55s MCU @snow (joy, rig=LOCKED): 白雪怀抱花束微微前倾，脸颊泛起暖意，柔声回应王子
+* 1.75s TWO_SHOT @snow (warm, rig=ISOLATION_PULL_OUT): 两人隔着盛放的玫瑰与郁金香相对微笑，庭院静谧明亮
+
+# sc06_first_mirror_oracle [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@slot_left(proud, cold), mirror@pedestal_top(still, ominous)
+evil_q (cold): 魔镜啊魔镜，请告诉我，如今这王国里究竟谁最美丽？
+* 1.65s WS @evil_q (cold, rig=CRANE_DOWN): 幽暗柱廊下烛光摇曳，恶皇后昂首立于左阶仰望高台魔镜
+* 1.45s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 恶皇后轻抬下巴勾起冷笑，目光锐利逼视镜面等待回答
+mirror (ominous): 皇后啊，您固然美艳，但白雪公主比您还要美上千倍！
+* 1.55s OTS @mirror (ominous, rig=LATERAL_TRACK): 越过恶皇后披风肩线推向高台，镜面幽光翻涌浮现虚影
+* 1.75s CU @mirror (ominous, rig=DRAMATIC_PUSH_CU): 魔镜深处冷光骤盛，低沉回响清晰吐露白雪公主的名字
+silent (1.10s, fury): 恶皇后指节攥紧泛白，瞳孔骤缩，周身烛火随怒意剧烈摇曳。
+* 1.35s ECU_HANDS @evil_q (fury, rig=IMPACT_SHAKE): 恶皇后五指猛然攥紧长裙与镶金权柄，指节因暴怒发白
+* 1.45s ECU_EYES @evil_q (fury, rig=DRAMATIC_PUSH_CU): 恶皇后瞳孔骤缩燃起妒火，壁灯烛影在她眼底剧烈颤动
+evil_q (fury): 不可能！那丫头竟敢夺走我的荣光，绝不能留她活在世上！
+* 1.60s TWO_SHOT @evil_q (fury, rig=STUMBLE_JOLT): 恶皇后猛然逼近石阶指向魔镜，暗红裙摆如怒焰般甩动
+* 1.80s CU @evil_q (fury, rig=ISOLATION_PULL_OUT): 恶皇后咬牙切齿冷声立誓，四周哥特立柱沉入压抑阴影
+
+# sc07_throne_kill_order [loc07_throne_order_hall] (ominous, fade)
+> cast: evil_q@center(stand, ominous), hunter@entry_right->slot_right(kneel, vigil)
+evil_q (ominous): 猎人，把白雪公主带进幽暗深林，莫让她再回到王宫。
+* 1.60s WS @evil_q (ominous, rig=CRANE_DOWN): 暮色王座高台烛火摇曳，恶皇后俯视步入殿中的猎人。
+* 1.45s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 恶皇后指尖扣紧王座扶手，冷冽目光锁住阶下身影。
+hunter (vigil): 陛下，公主年幼无辜，您当真要我在深林里除掉她？
+* 1.50s MS @hunter (vigil, rig=LATERAL_TRACK): 猎人自右侧入口行至阶前单膝跪地，盾剑冷光映着盔甲。
+* 1.40s CU @hunter (cold, rig=LOCKED): 猎人仰首微震，紧攥腰间短匕的指节泛白。
+evil_q (fury): 若她活着回来，你便替她葬身荒野，切勿心生怜悯！
+* 1.35s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 恶皇后眸光骤寒，壁灯暗影在额前猛然晃动。
+* 1.55s OTS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 越过恶皇后肩头望去，阶下猎人被迫深深俯首。
+silent (1.10s, cold): 猎人默然垂首领命，王座烛影在刀剑盾牌间缓缓拉长。
+* 1.45s ECU_HANDS @hunter (cold, rig=LOCKED): 猎人缓缓收紧按在匕首柄上的手掌，指缝隐没于阴影。
+* 1.85s TWO_SHOT @hunter (ominous, rig=ISOLATION_PULL_OUT): 镜头自王座与猎人之间徐徐后拉，暮色大殿愈显森冷。
+
+# sc08_ravine_mercy [loc08_ravine_bridge] (ominous, fade)
+> cast: snow@slot_left(fear, sorrow), hunter@slot_right(stand, cold)
+hunter (cold): 别抖了，王后命我在此取你的性命。
+* 1.55s TWO_SHOT @hunter (ominous, rig=LOCKED): 秋林石桥上落叶纷飞，猎人握紧匕首逼近发抖的白雪。
+* 1.40s MCU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪退至石桥护栏旁，双手护胸，眼中蓄满惊惧。
+silent (1.10s, sorrow): 匕首哐当坠落石桥，猎人双膝跪地低头颤声忏悔。
+* 1.35s ECU_HANDS @hunter (sorrow, rig=STUMBLE_JOLT): 猎人指尖剧烈颤抖，匕首脱手砸落于青石桥面。
+* 1.50s MS @hunter (sorrow, rig=CRANE_DOWN): 猎人跪倒在落叶与石桥间，低垂双肩满脸愧疚。
+hunter (sorrow): 她嫉妒你的美貌，派我来夺走你的心。
+* 1.45s OTS @hunter (ominous, rig=LOCKED): 越过白雪颤抖的肩头，猎人神情痛苦地吐露王后密谋。
+* 1.35s ECU_EYES @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪瞳孔骤缩，泪水滑落脸颊，难以置信地望向猎人。
+hunter (vigil): 快往深山里逃吧，千万别再回头看！
+* 1.60s WS @snow (vigil, rig=LATERAL_TRACK): 猎人指向林间深处，白雪提起裙摆越过石桥向山林奔去。
+* 1.75s ELS @hunter (cold, rig=ISOLATION_PULL_OUT): 秋色松林与孤寂石桥笼罩暮雾，猎人独自跪望白雪背影远去。
+
+# sc09_thorn_night_flight [loc09_night_thorn_thicket] (ominous, fade)
+> cast: snow@entry_left->center(run, ominous)
+
+snow (ominous, 0.90): 荆棘刮破了裙摆，喘口气，我不能停在这里。
+* 1.55s WS @snow (ominous, rig=LATERAL_TRACK): 白雪从左侧林口踉跄奔入枯木与暗影松林之间。
+* 1.40s MS @snow (cold, rig=LATERAL_TRACK): 她急促喘息着拨开低垂的松枝，裙角被乱石与枯木绊住。
+
+silent (1.10s, ominous): 脚下枯根猛地一绊，白雪重重跌进落叶堆里。
+* 1.35s MS @snow (ominous, rig=STUMBLE_JOLT): 白雪脚踩暗石失去平衡，双手慌忙扑向地面落叶。
+* 1.45s ECU_EYES @snow (cold, rig=IMPACT_SHAKE): 她惊恐地抬头望向幽暗树冠，瞳孔在寒夜微光里颤抖。
+
+snow (sorrow, 0.85): 别怕，夜再黑，也要一步一步走出去。
+* 1.50s CU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 她按住发颤的胸口，在冰冷树影下慢慢收拢惊惶。
+* 1.40s ECU_HANDS @snow (vigil, rig=LOCKED): 沾着泥土与碎叶的双手撑住地面岩石，缓缓握紧。
+
+snow (vigil, 0.92): 既然回不了头，那就迎着黑夜往前走！
+* 1.50s MCU @snow (vigil, rig=CRANE_DOWN): 白雪咬紧牙关站起身，目光坚定望向右前方林间暗道。
+* 1.75s WS @snow (vigil, rig=ISOLATION_PULL_OUT): 瘦小的身影穿过黑松与荆棘乱木，义无反顾向林深处跑去。
+
+# sc10_seven_peaks_dawn [loc10_seven_snow_peaks] (dawn, fade)
+> cast: snow@entry_left->slot_right(walk, dawn)
+snow (cold, 0.72): 呼，翻过这七座雪峰，我的双脚快冻僵了，前面还有路吗？
+* 1.75s ELS @snow (dawn, rig=LATERAL_TRACK): 白雪公主自左侧山隘缓缓踏雪而上，身后七座雪峰层叠延展。
+* 1.45s MCU @snow (cold, rig=STUMBLE_JOLT): 她迎着晨风缩紧肩头，呼出的白雾在冷冽空气中迅速消散。
+silent (1.10s, dawn): 白雪公主攀上高耸山脊，扶着覆霜岩石喘息，微光正染红远方雪线。
+* 1.60s WS @snow (dawn, rig=CRANE_DOWN): 镜头从破晓云海俯压向高耸山脊，雪线映出淡金色晨光。
+* 1.40s ECU_HANDS @snow (cold, rig=LOCKED): 她冻红的双手死死撑住覆霜岩石，指节因用力而微微发白。
+snow (wonder, 0.78): 看啊！山谷尽头的冷杉林间，竟升起了一缕细细的温暖炊烟！
+* 1.50s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 疲惫的双眸骤然亮起，瞳孔里映出远方山谷的微弱晨光。
+* 1.85s ENV_PILLOW @snow (dawn, rig=ISOLATION_PULL_OUT): 视线顺着山坡落向冷杉林深处，一缕细小炊烟正笔直升起。
+snow (warm, 0.74): 那里一定有人家，哪怕只剩最后一丝力气，我也要走下去！
+* 1.55s MS @snow (warm, rig=LOCKED): 白雪公主扶着树干缓缓站直，长舒一口气望向山谷方向。
+* 1.90s WS @snow (wonder, rig=CRANE_UP_FINALE): 她转身踏上右侧下行雪坡，破晓光芒洒满整片绵延山脊。
+
+# sc11_lit_cottage_door [loc11_lit_cottage_night] (warm, fade)
+> cast: snow@center(stand, wonder)
+snow (wonder): 暮色里竟藏着一扇亮灯的小木门，像在等谁归来。
+  * 1.60s WS @snow (warm, rig=LATERAL_TRACK): 暮色林间小径微亮，红灯笼映着木屋檐角，白雪缓缓走近门廊
+  * 1.45s MS @snow (wonder, rig=LOCKED): 她停在木门前仰望门缝暖光，轻轻提着裙摆稳住呼吸
+silent (1.10s, gentle): 白雪抬手轻叩温润的木门三下，门内却安静得只有灯影摇曳。
+  * 1.40s ECU_HANDS @snow (gentle, rig=LOCKED): 冻得微红的指尖轻扣松木门板，细尘在暖光里轻轻浮起
+  * 1.55s CU @snow (vigil, rig=DRAMATIC_PUSH_CU): 她侧耳贴近门框屏息聆听，眼里映出跳动的橘黄灯火
+snow (gentle): 请问有人在家吗？我是迷路的旅人，只借一方避风。
+  * 1.50s MCU @snow (gentle, rig=LOCKED): 白雪轻声朝门缝开口，呼出的白雾很快消散在灯影中
+  * 1.35s MS @snow (warm, rig=LATERAL_TRACK): 门扉未锁悄然虚掩一条缝，暖光斜洒在她的肩头与发梢
+snow (wonder): 哇，里面好整洁，七只小杯子排成一列真可爱。
+  * 1.65s OTS @snow (wonder, rig=DRAMATIC_PUSH_CU): 越过她轻推木门的肩头望去，屋内整洁温馨得像童话书页
+  * 1.75s ECU_EYES @snow (joy, rig=LOCKED): 白雪眸子里满是惊奇的微光，唇角忍不住轻轻扬起
+
+# sc12_seven_little_bowls [loc12_cottage_dining_hearth] (warm, fade)
+> cast: snow@center(stand, warm)
+snow (wonder): 哇，七只小木碗排得整整齐齐，还有热汤和面包呢！
+  * 1.65s WS @snow (warm, rig=CRANE_DOWN): 烛光映亮木屋壁炉，雪白站在长桌前惊叹地望着七只小碗。
+  * 1.45s MCU @snow (wonder, rig=DRAMATIC_PUSH_CU): 雪白俯身凑近桌面，眼眸弯弯地轻数着整齐排列的餐具。
+snow (warm): 每只碗我只尝一小口，再掰一点松软的白面包吧。
+  * 1.55s MS @snow (gentle, rig=LOCKED): 雪白捧起小木碗(held_item=bowl)轻吹热气，浅尝一口鲜美热汤。
+  * 1.35s ECU_HANDS @snow (warm, rig=LOCKED): 纤细手指掰下小小一块面包，放回木盘时动作格外轻柔。
+silent (1.10s, gentle): 她拾起墙角扫帚，细心扫净壁炉旁的木屑与灰尘。
+  * 1.60s MS @snow (gentle, rig=LATERAL_TRACK): 雪白握着扫帚(held_item=broom)沿石炉旁轻快清扫地面碎屑。
+  * 1.40s ENV_PILLOW @snow (warm, rig=LOCKED): 烛火在壁炉台上跳动，整洁的木桌与暖光交织出安宁气息。
+snow (joy): 屋子扫得干干净净，主人回来一定会觉得暖心极了。
+  * 1.50s MCU @snow (joy, rig=DRAMATIC_PUSH_CU): 雪白倚着扫帚微微喘气，脸颊被炉火映得红扑扑的。
+  * 1.75s WS @snow (warm, rig=ISOLATION_PULL_OUT): 温暖烛光笼罩整座木屋餐厅，雪白满意地环顾焕然一新的家。
+
+# sc13_asleep_across_beds [loc13_cottage_attic_beds] (warm, fade)
+> cast: snow@slot_left(idle, warm)
+
+snow (warm, 0.90): 呀，阁楼里整整齐齐摆着七张小床，真暖和。
+  * 1.55s WS @snow (warm, rig=CRANE_DOWN): 烛光摇曳，白雪步入阁楼望向七张小床
+  * 1.45s MS @snow (gentle, rig=LATERAL_TRACK): 她轻手轻脚走过床沿，眸色渐显困倦
+
+snow (gentle, 0.85): 忙了一整晚，我的眼皮快打架了，好想睡一会儿。
+  * 1.60s MCU @snow (gentle, rig=DRAMATIC_PUSH_CU): 她抬手掩嘴轻打哈欠，肩头微微放松
+  * 1.40s ECU_EYES @snow (warm, rig=LOCKED): 长睫缓缓垂落，烛光在瞳底轻轻晕开
+
+snow (gentle, 0.78): 谢谢你们的小床，晚安，好梦……
+  * 1.50s MCU @snow (gentle, rig=LOCKED): 烛火微暖映着她的脸庞，她轻声道着晚安缓缓躺下
+  * 1.55s ENV_PILLOW @snow (warm, rig=LOCKED): 温暖烛光静静洒在整齐排列的七张小木床上
+
+> move: snow@center(lying_supine, gentle)
+silent (1.10s, gentle): 她在第七张小床上横躺下来，呼吸渐渐轻柔平稳。
+  * 1.60s MS @snow (gentle, rig=CRANE_DOWN): 她横卧小床之上，双手安稳交叠于胸前安然入睡
+  * 1.85s WS @snow (gentle, rig=CRANE_UP_FINALE): 少女安然沉睡，阁楼窗影安静而温柔
+
+# sc14_dwarf_gem_mine [loc14_dwarf_crystal_mine] (warm, fade)
+> cast: dwarf_1@slot_left(idle, joy), dwarf_2@center(idle, warm), dwarf_3@slot_right(idle, gentle), dwarf_7@exit_right(idle, warm)
+
+silent (1.10s, wonder): 洞壁晶脉微光闪烁，矮人们停下手中的镐锤轻声喘息。
+* 1.45s WS @dwarf_1 (wonder, rig=CRANE_DOWN): 镜头自发光晶脉缓落，照亮矿洞内收工的矮人们。
+* 1.35s ECU_HANDS @dwarf_2 (warm, rig=LOCKED): 满是石屑的手放下铁锤，轻轻擦去宝石上的浮尘。
+
+dwarf_1 (joy): 这一篓宝石颗颗透亮，足够家里添置过冬的暖衣！
+* 1.50s MS @dwarf_1 (joy, rig=DRAMATIC_PUSH_CU): 矮人一肩扛矿镐，捧起闪亮晶石咧嘴欢笑。
+* 1.30s MCU @dwarf_2 (joy, rig=LOCKED): 矮人二探头望向宝石，眼底映出细碎星光。
+
+dwarf_2 (warm): 我的锤子都敲钝啦，天黑透了山路可不好走。
+* 1.45s TWO_SHOT @dwarf_2 (warm, rig=LATERAL_TRACK): 矮人二与矮人一并肩收拾地上的矿石与工具。
+* 1.35s MS @dwarf_3 (gentle, rig=LOCKED): 矮人三高举矿灯，暖黄光晕扫过洞壁烛台。
+
+dwarf_3 (gentle): 大家提好矿灯排成队，咱们高高兴兴回家喽！
+* 1.55s MS @dwarf_7 (warm, rig=LATERAL_TRACK): 矮人七提着矿灯转身招呼同伴，迈向右侧出口。
+* 1.80s WS @dwarf_3 (joy, rig=CRANE_UP_FINALE): 四名矮人随矿灯暖光排成一列，欢快走出水晶矿洞。
+
+# sc15_lantern_march_home [loc15_forest_lantern_trail] (warm, fade)
+> cast: dwarf_1@slot_right(walk, warm, held_item=lantern), dwarf_2@center(walk, joy), dwarf_4@slot_left(walk, warm), dwarf_7@entry_left(walk, joy)
+
+dwarf_1 (joy): 提稳这盏红灯笼，月光下松林小路可好走多啦。
+* 1.60s WS @dwarf_1 (warm, rig=LATERAL_TRACK): 四名矮人踏着月色松针小路排成一队欢快前行
+* 1.45s MCU @dwarf_1 (joy, rig=LOCKED): dwarf_1高举发光的红灯笼，暖光照亮林间岩石与蘑菇
+
+dwarf_2 (joy): 今天矿脉收获真不错，回去喝碗热汤最舒服。
+* 1.50s TWO_SHOT @dwarf_2 (joy, rig=LATERAL_TRACK): dwarf_2与dwarf_4并肩轻快迈步，彼此笑语不断
+* 1.40s MCU @dwarf_4 (warm, rig=LOCKED): dwarf_4摸了摸鼓囊囊的背囊，点头赞同并加快脚步
+
+silent (1.10s, wonder): 领头矮人忽然驻足，抬手指向林间远方那缕袅袅炊烟。
+* 1.55s CU @dwarf_1 (wonder, rig=DRAMATIC_PUSH_CU): dwarf_1眼睛微亮，提灯的手停在半空望向林梢
+* 1.65s ELS @dwarf_7 (wonder, rig=CRANE_UP_FINALE): 月夜松林尽头的小屋烟囱升起一缕轻盈白烟
+
+dwarf_7 (wonder): 怪了，家里没人呀，烟囱怎么自己冒起烟来？
+* 1.45s MS @dwarf_7 (wonder, rig=LOCKED): dwarf_7踮起脚尖向前张望，脸上露出又惊又喜的神情
+* 1.50s WS @dwarf_1 (warm, rig=LATERAL_TRACK): 四人彼此对视一眼，提着灯笼朝小屋方向加快脚步
+
+# sc16_awakening_pact [loc12_cottage_dining_hearth] (warm, fade)
+> cast: snow@center(sit, gentle), dwarf_1@slot_left(idle, warm), dwarf_3@entry_left(idle, joy), dwarf_6@slot_right(idle, warm), dwarf_7@exit_right(idle, gentle)
+dwarf_1 (warm): 炉火正暖，孩子别怕，先喝口热汤压压惊。
+  * 1.50s WS @dwarf_1 (warm, rig=CRANE_DOWN): 壁炉烛光映亮木屋餐桌，矮人们围拢在白雪公主身旁递汤。
+  * 1.35s TWO_SHOT @snow (gentle, rig=LOCKED): 矮人笑着把木勺递到桌前，白雪公主双手轻接碗沿。
+snow (sorrow): 王后派猎人来害我，我实在无处可去了。
+  * 1.65s MCU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪公主垂下眼眸，指尖微微发抖地讲述王后的毒计。
+  * 1.40s OTS @dwarf_3 (vigil, rig=LOCKED): 越过白雪肩头，矮人们敛去笑意，神情凝重地倾听。
+silent (1.10s, warm): 矮人们互看一眼，默默握紧她的双手，围炉筑起守护。
+  * 1.30s ECU_HANDS @snow (gentle, rig=LOCKED): 几双粗糙温暖的手轻覆在白雪微凉的掌背上。
+  * 1.55s MS @dwarf_6 (warm, rig=LATERAL_TRACK): 矮人们依次点头，站到炉火与木门之间悄然护住她。
+dwarf_7 (joy): 那就安心住下吧，以后我们就是你的一家人！
+  * 1.45s CU @dwarf_7 (joy, rig=LOCKED): 小矮人咧嘴露出真诚笑容，郑重拍了拍胸口立下约定。
+  * 1.80s WS @snow (warm, rig=ISOLATION_PULL_OUT): 烛火与炉光柔和拥住餐桌，众人相视而笑宛如至亲。
+
+# sc17_morning_farewell [loc16_cottage_morning_yard] (warm, fade)
+> cast: snow@slot_left(stand, warm), dwarf_1@center(stand, vigil), dwarf_2@slot_right(stand, warm), dwarf_7@exit_right(stand, vigil)
+dwarf_1 (vigil): 天亮了，我们去矿山干活，你在家千万别给陌生人开门。
+* 1.60s WS @dwarf_1 (dawn, rig=CRANE_DOWN): 晨光洒满小屋前院郁金香，矮人一号扛起矿镐站定。
+* 1.45s MCU @dwarf_1 (vigil, rig=DRAMATIC_PUSH_CU): 矮人一号皱紧眉头抬手叮嘱，神情格外郑重。
+dwarf_2 (warm): 后母心肠毒辣，不管谁来敲门，都得把门闩紧紧扣好。
+* 1.50s TWO_SHOT @dwarf_2 (warm, rig=LOCKED): 矮人二号与七号并肩上前，轻拍行囊叮嘱白雪。
+* 1.35s ECU_HANDS @snow (vigil, rig=DRAMATIC_PUSH_CU): 白雪双手攥紧木柄扫帚，指节微微发白。
+snow (gentle): 你们放心去吧，我一定守好木门，绝不放陌生人进来。
+* 1.55s OTS @snow (gentle, rig=LOCKED): 越过门廊木柱，白雪站在门前用力点头应允。
+* 1.40s CU @dwarf_7 (vigil, rig=LATERAL_TRACK): 矮人七号回头望了一眼紧闭木门，脚步微顿。
+silent (1.10s, warm): 三位矮人挥手踏出前院，白雪握紧扫帚目送他们远去。
+* 1.75s TWO_SHOT @dwarf_1 (warm, rig=LATERAL_TRACK): 矮人一号领头迈向右侧山路，同伴回头挥手道别。
+* 1.85s ELS @snow (gentle, rig=ISOLATION_PULL_OUT): 镜头缓拉，白雪立在小屋门廊下静静守望院门。
+
+# sc18_mirror_second_truth [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@slot_left(poised, ominous), mirror@pedestal_top(idle, cold)
+evil_q (ominous): 魔镜啊魔镜，如今这世间，谁才是最美的女人？
+* 1.60s WS @evil_q (ominous, rig=CRANE_DOWN): 烛火摇曳的哥特石柱间，王后立于阶前冷冷仰视魔镜。
+* 1.45s OTS @evil_q (ominous, rig=LOCKED): 越过王后披风肩线，镜面泛起森寒幽光。
+mirror (cold): 王后虽美，七峰之外小矮人屋里的白雪公主更美千倍。
+* 1.55s CU @mirror (cold, rig=DRAMATIC_PUSH_CU): 镜中浮现白霜般的冷面，低声吐露残酷真相。
+* 1.50s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 王后瞳孔骤缩，眼底寒光瞬间炸裂成怒焰。
+silent (1.10s, fury): 王后指节泛白骤然攥紧黑袍，咬牙在烛影中来回踱步。
+* 1.35s ECU_HANDS @evil_q (fury, rig=STUMBLE_JOLT): 王后苍白指节青筋暴起，死死攥裂黑袍边缘。
+* 1.65s MS @evil_q (fury, rig=LATERAL_TRACK): 她甩袖在壁灯摇晃的暗影中狠狠转过身。
+evil_q (fury): 猎人竟敢欺我！我要亲手伪装成老妪，去结果了她！
+* 1.60s MCU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 王后唇角扯出阴冷笑意，指尖轻抚黑袍领口。
+* 1.85s TWO_SHOT @mirror (ominous, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，幽暗殿堂只余王后背影与冷光魔镜。
+
+# sc19_silk_ribbon_trap [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(gesture, ominous, form=disguise, held_item=ribbon), snow@center(idle, warm)
+evil_q (ominous): 姑娘，来看看这根华丽的丝带，我免费替你系上吧。
+* 1.60s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 伪装的王后在木屋窗前抖开彩丝带诱惑白雪。
+* 1.45s MCU @snow (warm, rig=DRAMATIC_PUSH_CU): 白雪好奇地倾身向前，伸手接过丝带。
+silent (1.10s, ominous): 假扮小贩的王后猛然勒紧丝带，白雪窒息倒地。
+* 1.35s ECU_HANDS @evil_q (fury, rig=IMPACT_SHAKE): 枯瘦的手指骤然发力，丝带死死勒紧腰身。
+* 1.50s MS @snow (sorrow, rig=STUMBLE_JOLT): 白雪喘息一滞，仰面倒地陷入昏迷（lying_supine）。
+> exit: evil_q
+> enter: dwarf_1@entry_right->slot_right(vigil), dwarf_2@entry_right->slot_left(vigil)
+dwarf_1 (vigil): 不好，她被这根丝带勒住气了，快帮我拿剪刀来！
+* 1.45s WS @dwarf_1 (vigil, rig=LATERAL_TRACK): 两个小矮人急奔到窗前，迅速围住倒地的白雪。
+* 1.40s ECU_HANDS @dwarf_1 (vigil, rig=DRAMATIC_PUSH_CU): 小矮人咬紧牙关，果断剪断勒紧的丝带。
+snow (warm): 咳咳……胸口终于松开了，谢谢你们救了我。
+* 1.55s MCU @snow (warm, rig=CRANE_UP_FINALE): 白雪剧烈咳嗽后缓缓坐起（seated），大口呼吸。
+* 1.65s TWO_SHOT @dwarf_2 (gentle, rig=LOCKED): 两个小矮人扶住白雪，神情紧张又如释重负。
+
+# sc20_brewing_venom_comb [loc18_alchemy_cauldron_cellar] (ominous, fade)
+> cast: evil_q@slot_right(reach, ominous, held_item=potion)
+silent (1.10s, ominous): 幽绿药气翻涌升腾，皇后紧盯沸腾的铸铁大釜，缓缓举起毒瓶倾倒。
+* 1.55s WS @evil_q (ominous, rig=CRANE_DOWN): 镜头自地窖石顶缓降，幽绿釜火映亮皇后瘦削侧影与满架药瓶。
+* 1.40s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 皇后指节收紧，将翡翠药瓶倾斜，浓绿毒液滴入沸腾铁釜。
+evil_q (ominous, 0.85): 一滴毒液便足以封喉，白雪啊，这次看你那帮矮人还怎么救你。
+* 1.60s MCU @evil_q (ominous, rig=LOCKED): 蒸汽自大釜上升掠过皇后苍白下颌，她冷眼凝视翻滚的绿波。
+* 1.35s ECU_EYES @evil_q (cold, rig=DRAMATIC_PUSH_CU): 幽绿火光在她瞳孔里跳动，唇角缓缓扯出一抹阴鸷笑意。
+[insert: v8_ribbon_venom_comb] 旁白 (ominous, 0.75): 镶珠发梳浸入幽绿毒汤，细密齿尖顿时挂满致命寒光。
+evil_q (fury, 0.90): 收好这把绝命发梳，只要它触碰你的发梢，一切便彻底终结。
+* 1.50s CU @evil_q (fury, rig=IMPACT_SHAKE): 皇后猛地提起滴液发梳，釜中绿火骤然窜起照亮冷硬面庞。
+* 1.75s MS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 镜头缓缓后拉，皇后将毒梳攥于掌心，独坐石窖暗影深处。
+
+# sc21_poison_comb_deception [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(form=disguise, held_item=comb, idle, ominous), snow@center(idle, gentle)
+
+evil_q (ominous): 好姑娘，快来看看吧，这把金梳子最配你如墨的长发。
+* 1.55s TWO_SHOT @evil_q (ominous, rig=LOCKED): 伪装老妪的evil_q凑近木窗，高举手中泛着幽光的毒梳诱骗snow。
+* 1.40s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 枯瘦手指紧握雕刻繁复的毒梳，梳齿边缘隐约闪烁着冰冷寒芒。
+
+snow (gentle): 矮人叮嘱别开门，可这梳子真美，我只隔窗试一下。
+* 1.45s OTS @snow (gentle, rig=LATERAL_TRACK): snow站在窗前犹豫片刻，终究难掩好奇，微微俯身向窗沿靠拢。
+* 1.35s MCU @evil_q (ominous, rig=DRAMATIC_PUSH_CU): evil_q眼底闪过阴鸷笑意，借着窗框遮挡悄然扬起握梳右手。
+
+evil_q (fury): 蠢丫头，戴上这把毒梳，你就永远别想再醒过来！
+* 1.35s ECU_EYES @snow (cold, rig=IMPACT_SHAKE): evil_q猛然将毒梳刺入发间，snow瞳孔骤缩，眼神瞬间涣散失焦。
+* 1.65s WS @snow (fury, rig=STUMBLE_JOLT): snow无力滑落窗框，呈lying_supine仰卧昏迷，evil_q趁乱狂笑转身逃离。
+
+> exit: evil_q
+
+silent (1.10s, sorrow): 邪恶王后狂笑逃离，窗前只剩雪儿仰卧昏迷，毒梳落于发间。
+* 1.55s MS @snow (sorrow, rig=CRANE_DOWN): 木屋窗外重归寂静，snow一动不动仰卧昏迷在窗前地面。
+* 1.80s ELS @snow (cold, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，玫瑰与常青树映衬着孤零零昏睡的snow与紧闭木窗。
+
+# sc22_dwarfs_pull_comb [loc16_cottage_morning_yard] (vigil, fade)
+> cast: snow@center(lying_supine, sorrow), dwarf_1@entry_right->slot_right(vigil, vigil), dwarf_3@entry_left->slot_left(vigil, vigil)
+dwarf_1 (vigil): 快看！雪儿倒在院子里，发间竟插着这把毒梳！
+  * 1.45s WS @dwarf_1 (vigil, rig=LATERAL_TRACK): 矮人一与矮人三从两侧急冲入庭院，围向躺倒的白雪。
+  * 1.55s MCU @dwarf_1 (vigil, rig=DRAMATIC_PUSH_CU): 矮人一俯身拨开黑发，目光死死盯住发间毒梳。
+silent (1.10s, sorrow): 矮人三颤抖着拔出毒梳，白雪胸口微颤缓缓睁眼。
+  * 1.60s ECU_HANDS @dwarf_3 (vigil, rig=LOCKED): 矮人三双手发颤，咬牙将染毒的银梳从发丝间拔出。
+  * 1.50s ECU_EYES @snow (gentle, rig=CRANE_DOWN): 白雪长睫轻颤，缓缓睁开双眸，泪光在眼眶凝聚。
+snow (joy): 谢谢你们又救了我，刚才那位老妇人硬把梳子插在我头上！
+  * 1.65s MS @snow (gentle, rig=LOCKED): 白雪撑地坐起，泪水顺着脸颊滑落，紧紧握住矮人的手。
+  * 1.50s TWO_SHOT @snow (warm, rig=DRAMATIC_PUSH_CU): 白雪感激哭泣，矮人一与矮人三守在身旁轻声宽慰。
+dwarf_3 (vigil): 那必是恶毒王后伪装！今后绝不可再给陌生人开门！
+  * 1.55s CU @dwarf_3 (vigil, rig=IMPACT_SHAKE): 矮人三狠狠攥紧拳头，神色冷峻地向白雪立下誓言。
+  * 1.80s WS @dwarf_1 (vigil, rig=CRANE_UP_FINALE): 春日庭院郁金香轻摇，两名矮人挺立在白雪两侧戒备守护。
+
+# sc23_crafting_poison_apple [loc18_alchemy_cauldron_cellar] (ominous, fade)
+> cast: evil_q@slot_right(stir, ominous)
+evil_q (ominous): 滚沸吧，翡翠毒汤，让最美的苹果藏下最致命的咒怨。
+* 1.60s WS @evil_q (ominous, rig=CRANE_DOWN): 幽绿釜烟升腾，王后立于石窖沸釜旁俯身搅动药汤。
+* 1.45s MCU @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 烛火映出她冷笑的侧脸，目光死死锁住釜心波纹。
+[insert: v8_half_red_apple] 旁白 (ominous, 0.75): 半边雪白无害，半边鲜红致命，剧毒已悄然浸入果肉。
+silent (1.10s, ominous): 王后指尖夹起淬毒的红白苹果，对着幽绿火光缓缓转动审视。
+* 1.50s ECU_HANDS @evil_q (ominous, rig=LOCKED): 苍白指节稳稳托起poison_apple，毒汁沿果蒂缓缓滑落。
+* 1.35s ECU_EYES @evil_q (cold, rig=DRAMATIC_PUSH_CU): 瞳孔倒映猩红果皮，唇角一点点勾起冰冷而狂喜的弧度。
+evil_q (fury): 只需一口，她便会沉睡不醒，世间再无人胜我一分！
+* 1.55s MS @evil_q (ominous, rig=IMPACT_SHAKE): 她高举poison_apple面向石窖暗影，披风在骤起的绿焰中翻卷。
+* 1.75s CU @evil_q (cold, rig=ISOLATION_PULL_OUT): 毒果紧贴心口闪烁冷光，王后在死寂地牢中露出森然笑意。
+
+# sc24_half_apple_bite [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(idle, ominous, form=disguise, held_item=poison_apple), snow@center(idle, gentle, held_item=apple)
+evil_q (ominous): 姑娘，我先咬白的一半，这红彤彤的半边送给你尝尝甜头吧。
+* 1.50s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 乔装的恶皇后倚在木窗边，递出泛着红光的半边毒苹果。
+* 1.45s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 枯瘦的手指捏着鲜红果肉，轻轻推向窗外白雪的掌心。
+snow (gentle): 谢谢好心的婆婆，既然您先尝过了，那我便放心咬上一口。
+* 1.40s MS @snow (gentle, rig=LOCKED): 白雪公主微笑着接过半边红苹果，双手捧到唇边。
+* 1.35s CU @snow (gentle, rig=DRAMATIC_PUSH_CU): 她毫无防备地启唇，轻轻咬下那片鲜红欲滴的果肉。
+silent (1.10s, cold): 白雪骤然捂住咽喉，苹果脱手滚落，整个人仰面倒在窗前草地。
+* 1.30s ECU_EYES @snow (cold, rig=STUMBLE_JOLT): 白雪双眸骤然失神，身形剧烈一晃，苹果从指间滑落。
+* 1.75s WS @snow (sorrow, rig=CRANE_DOWN): 她无力地仰面倒下，静静躺卧在木屋窗外的玫瑰与草丛间。
+evil_q (fury): 白得像雪，红得似血，这回再也没有哪个小矮人能把你救活了！
+* 1.55s MCU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 恶皇后伏在窗棂上俯视地面，唇角勾起阴冷狂喜的笑意。
+* 1.85s WS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 她得意地冷笑后退，窗外只剩倒卧不动的白雪与沉寂林影。
+
+# sc25_crystal_coffin_vigil [loc19_moonlit_coffin_glade] (vigil, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), dwarf_1@slot_left(sorrow, held_item=lantern), dwarf_7@slot_right(weep)
+dwarf_1 (sorrow): 月光落满水晶棺，她的面容仍像睡着一样安详。
+  * 1.60s WS @snow (vigil, rig=CRANE_DOWN): 月下松林空地静谧无声，水晶棺安放中央，双矮人分立两侧守夜。
+  * 1.45s MCU @dwarf_1 (sorrow, rig=LOCKED): 老矮人稳稳提着风灯，暖黄灯影映在水晶棺边缘。
+dwarf_7 (sorrow): 哪怕再过许多四季，我们也绝不让她埋进冰冷泥土。
+  * 1.50s MCU @dwarf_7 (sorrow, rig=DRAMATIC_PUSH_CU): 幼矮人俯身拭泪，指尖轻轻贴上冰凉透亮的水晶棺盖。
+  * 1.35s ECU_HANDS @dwarf_7 (sorrow, rig=LOCKED): 颤抖的小手停在棺缘玫瑰旁，月光在水晶折射微芒。
+silent (1.10s, vigil): 晚风掠过林间松针，风灯微晃，两道矮小身影并肩守候。
+  * 1.70s TWO_SHOT @dwarf_1 (vigil, rig=LATERAL_TRACK): 镜头横移扫过守夜双人，风灯微光与清冷月色交叠。
+  * 1.40s CU @snow (gentle, rig=LOCKED): 白雪公主安然仰卧在水晶棺内，长睫静垂，面色如初。
+dwarf_1 (vigil): 今夜就让我陪着她吧，等黎明升起再换弟兄来守。
+  * 1.55s MS @dwarf_1 (vigil, rig=LOCKED): 老矮人轻声抚过棺沿，缓缓将风灯搁在身侧石台旁。
+  * 1.85s ELS @snow (vigil, rig=CRANE_UP_FINALE): 镜头缓缓拉升，松林环抱月下水晶棺与守夜微光。
+
+# sc26_prince_vow_at_bier [loc19_moonlit_coffin_glade] (sorrow, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), dwarf_1@slot_left(sorrow), prince@entry_right->slot_right(sorrow)
+silent (1.10s, sorrow): 月色洒满水晶棺林间空地，王子放缓脚步停在棺前屏息凝望。
+* 1.45s WS @prince (sorrow, rig=LATERAL_TRACK): 王子自右侧林影步入月光空地，目光直落中央水晶棺。
+* 1.55s CU @snow (cold, rig=CRANE_DOWN): 棺中白雪静卧仰面如生，冷白月色掠过她合上的双眸。
+prince (sorrow): 难道世上真有如此纯净的容颜，连沉睡都让人不忍移开眼？
+* 1.50s MCU @prince (wonder, rig=DRAMATIC_PUSH_CU): 王子轻俯身望向棺盖内侧，眼神从惊愕渐渐化作心痛。
+* 1.60s OTS @prince (sorrow, rig=LOCKED): 越过王子肩头望去，矮人低首守在棺侧，玫瑰静卧苔地。
+prince (sorrow): 请把水晶棺交给我带回王宫，没有她我寸步也无法离开。
+* 1.55s TWO_SHOT @prince (sorrow, rig=DRAMATIC_PUSH_CU): 王子隔棺望向矮人，双手微举恳切倾诉，语气颤抖而坚定。
+* 1.40s ECU_HANDS @prince (sorrow, rig=LOCKED): 王子指尖轻触冰凉水晶棺沿，随即克制地收拢成祈求姿态。
+dwarf_1 (vigil): 她是我们发誓守护的姑娘，绝不能轻易交给陌生人带走。
+* 1.65s MCU @dwarf_1 (vigil, rig=LOCKED): 矮人扶住棺侧石沿抬眼迎视王子，神情悲痛却寸步不让。
+* 1.75s WS @snow (sorrow, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，两人隔着中央水晶棺对峙于清冷月下林地。
+
+# sc27_root_stumble_awakening [loc20_spring_awakening_glade] (dawn, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), prince@slot_right(vigil), dwarf_2@slot_left(vigil)
+
+silent (1.10s, vigil): 树根绊脚剧震，白雪喉间毒苹果碎块陡然松脱滚落。
+* 1.45s WS @snow (vigil, rig=STUMBLE_JOLT): 抬棺脚步被树根绊住，水晶棺剧烈一震，花瓣纷飞。
+* 1.60s ECU_HANDS @snow (cold, rig=IMPACT_SHAKE): 仰卧的白雪颈侧微颤，毒苹果碎块自唇边滚出。
+
+snow (idle, wonder, 0.80): 我这是在哪里……
+* 1.50s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 晨光穿透林隙，白雪长睫轻颤，缓缓睁开双眸。
+* 1.65s MCU @snow (dawn, rig=LOCKED): 她在水晶棺中微微抬头，目光清澈而迷茫地环顾。
+
+prince (bow, joy, 0.85): 感谢苍天，你终于醒过来了，快让我扶你起身！
+* 1.50s MCU @prince (joy, rig=DRAMATIC_PUSH_CU): 王子惊喜俯身，双手小心托住白雪肩膀。
+* 1.70s TWO_SHOT @snow (warm, rig=LATERAL_TRACK): 两人隔着棺沿四目相对，林间晨雾渐渐散开。
+
+dwarf_2 (idle, warm, 0.85): 太好了！快告诉弟兄们，白雪公主真的复活了！
+* 1.45s MS @dwarf_2 (joy, rig=LOCKED): 小矮人捂嘴欢呼，激动得几乎原地跳起。
+* 1.85s WS @snow (dawn, rig=CRANE_UP_FINALE): 春日晨光照亮林间花丛，众人围在水晶棺旁喜极而泣。
+
+# sc28_mirror_wedding_shock [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@slot_left(idle, cold), mirror@pedestal_top(idle, ominous)
+
+evil_q (cold): "魔镜，如今世上再无对手，最美的人可是我？"
+* 1.45s WS @evil_q (ominous, rig=CRANE_DOWN): 幽暗石柱回廊间烛火摇曳，王后昂首立于台前。
+* 1.55s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 王后唇角冷笑，指尖轻抚披风俯视镜面。
+
+mirror (ominous): "王后，你固然很美，但那位年轻新娘美你千倍。"
+* 1.60s OTS @mirror (ominous, rig=LOCKED): 越过王后肩头，石台魔镜泛起冰冷幽光。
+* 1.75s CU @mirror (cold, rig=DRAMATIC_PUSH_CU): 镜面涟漪层层扩散，浮现年轻王妃的模糊轮廓。
+
+silent (1.10s, fury): 王后脸色骤变，攥紧披风的手指剧烈颤抖，踉跄退后半步。
+* 1.35s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 王后瞳孔猛地收缩，眼底浮现骇人的阴翳。
+* 1.50s ECU_HANDS @evil_q (fury, rig=STUMBLE_JOLT): 她指节发白死死扣住披风，肩背剧烈起伏。
+
+evil_q (fury): "不可能！她早就死了，绝不能让她活过今夜！"
+* 1.45s TWO_SHOT @evil_q (fury, rig=IMPACT_SHAKE): 王后暴怒指向魔镜，烛火随声波骤然矮了半寸。
+* 1.85s CU @evil_q (fury, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，王后在空旷回廊中面容扭曲。
+
+# sc29_banquet_iron_shoes [loc21_royal_wedding_banquet] (fury, fade)
+> cast: prince@slot_left(stand, vigil), snow@center(stand, warm), evil_q@entry_right->slot_right(walk, ominous)
+evil_q (ominous, 0.85): 不可能！白雪公主怎么可能还活着，站在婚礼宴席中央？
+* 1.50s WS @evil_q (ominous, rig=LATERAL_TRACK): 烛火摇曳的宴席间，王后步入厅堂骤然僵立。
+* 1.45s ECU_EYES @evil_q (fury, rig=DRAMATIC_PUSH_CU): 她死死盯着白雪公主，瞳孔因惊骇剧烈收缩。
+snow (cold, 0.80): 恶毒的嫉妒终会反噬自己，王后，今日便是你的审判。
+* 1.60s TWO_SHOT @snow (vigil, rig=LOCKED): 王子护在白雪公主身侧，两人神色坚定望向右侧。
+* 1.50s MCU @snow (cold, rig=DRAMATIC_PUSH_CU): 白雪公主目光清冷而威严，声音回荡在宴厅中。
+[insert: v8_red_iron_shoes] 旁白 (fury, 0.85): 烧红的铁鞋映出贪婪终局，恶毒王后仓皇败退。
+silent (1.10s, fury): 恶毒王后面如死灰，踉跄退后半步，仓皇转身逃出大殿。
+* 1.40s CU @evil_q (fury, rig=STUMBLE_JOLT): 王后惊恐低头退缩，脚步凌乱撞开烛台余光。
+* 1.85s WS @evil_q (sorrow, rig=ISOLATION_PULL_OUT): 她掩面仓皇逃向右门，身影湮没在长厅暗影中。
+> exit: evil_q
+
+# sc30_dawn_kingdom_finale [loc22_dawn_kingdom_terrace] (dawn, fade)
+> cast: snow@center(stand, joy, held_item=bouquet), prince@slot_left(stand, joy), king@slot_right(stand, warm), dwarf_1@depth_far_left(wave, joy), dwarf_7@depth_far_right(wave, joy)
+king (warm): 破晓的钟声响起了，愿这片土地从此永沐和平与光明。
+  * 1.50s WS @king (dawn, rig=CRANE_DOWN): 金色晨曦洒满城堡露台，国王微笑张开双臂迎接黎明。
+  * 1.45s MCU @king (warm, rig=LOCKED): 国王眼神温和而坚定，望向身旁重聚的亲人与朋友。
+prince (joy): 白雪，你的善良唤醒了每个人，也让整座王国重获新生。
+  * 1.55s TWO_SHOT @prince (joy, rig=LATERAL_TRACK): 王子含笑望向白雪，两人并肩立于晨风拂过的石栏前。
+  * 1.40s ECU_HANDS @snow (gentle, rig=LOCKED): 白雪轻捧鲜艳花束，指尖泛着柔和的金色晨光。
+snow (joy): 谢谢你们一直守在身旁，往后每个清晨都会充满欢笑。
+  * 1.50s MCU @snow (joy, rig=DRAMATIC_PUSH_CU): 白雪笑容明朗动人，抬眼望向远方闪耀的金色王国。
+  * 1.45s MS @dwarf_1 (joy, rig=LATERAL_TRACK): 远侧的矮人们挥舞双臂欢呼，露台洋溢着喜悦气氛。
+silent (1.10s, joy): 众人相视微笑，白雪高举花束，晨光照亮金色露台与远方群山。
+  * 1.50s WS @snow (wonder, rig=LOCKED): 五人齐聚晨光之中，花束与玫瑰在微风里轻轻摇曳。
+  * 1.95s ELS @snow (dawn, rig=CRANE_UP_FINALE): 镜头自露台徐徐升空，金色王国与破晓天际尽收眼底。

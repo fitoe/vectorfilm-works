@@ -1,0 +1,18 @@
+# sc18_mirror_second_truth [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@slot_left(idle, ominous), mirror@pedestal_top(idle, cold)
+
+evil_q (ominous): 魔镜啊魔镜，告诉我，如今这世上谁才是最美的人？
+* 1.55s WS @evil_q (ominous, rig=CRANE_DOWN): 幽暗哥特石柱间烛火摇曳，邪恶王后立于左侧仰望高台魔镜。
+* 1.40s OTS @mirror (cold, rig=LOCKED): 越过王后披风肩头望向石台，镜面泛起冰冷如霜的微光。
+
+mirror (cold): 王后虽美，可七座山外的小矮人家中，白雪公主更胜一筹。
+* 1.65s MCU @mirror (cold, rig=DRAMATIC_PUSH_CU): 魔镜表面银雾翻涌，浮现出七座山峦外森林木屋的虚影。
+* 1.35s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 邪恶王后的瞳孔骤然收缩，眼底瞬间燃起阴毒而狂怒的火光。
+
+silent (1.10s, fury): 幽蓝镜光骤冷，邪恶王后死死盯着镜面，指节因怒火发白。
+* 1.45s ECU_HANDS @evil_q (fury, rig=STUMBLE_JOLT): 王后垂在身侧的双手猛然攥紧长袍，指节泛白微微颤抖。
+* 1.50s TWO_SHOT @evil_q (ominous, rig=ISOLATION_PULL_OUT): 冰冷镜光与王后黑影在石柱大厅拉长，杀意在静默中悄然蔓延。
+
+evil_q (fury): 竟还活着！这次我要亲自乔装成老妇，叫她插翅难飞。
+* 1.40s CU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 邪恶王后冷笑一声，抬手缓缓拂过暗紫色斗篷的兜帽边缘。
+* 1.60s MS @evil_q (ominous, rig=LOCKED): 她转身步入阴影深处，嘴角勾起谋划伪装的阴森弧度。

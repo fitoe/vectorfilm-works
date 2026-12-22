@@ -1,0 +1,11 @@
+# sc06_order_lungs_and_liver [loc05_throne_command_hall] (ominous, fade)
+> cast: evil_q@center(seated, cold), hunter@slot_left(standing, solemn)
+silent (1.10s, ominous): 嫉妒令王后昼夜难安，她在阴暗的大殿里召来一名忠诚的猎人。
+* 1.50s WS @evil_q (ominous, rig=CRANE_DOWN): 暮色斜切入阴暗宫殿，镜头缓缓下压，王后独坐中央王座，阴影将大殿割裂成冷暗两半。
+* 1.50s TWO_SHOT @hunter (solemn, rig=LATERAL_TRACK): 镜头横向跟移至左侧站立的猎人，他垂首肃立在王座斜前方，气氛沉重压抑。
+evil_q (commanding, cold): 把这孩子带进森林杀掉，再把她的肺和肝带回来给我做凭据！
+* 1.50s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 镜头冷硬推进至王后侧颜，她眼神阴鸷地俯视阶下，声线低沉不容违抗。
+* 1.50s ECU_EYES @evil_q (enraged, rig=LOCKED): 昏暗暮光只照亮王后眼底一抹寒芒，残酷的杀意在狭长瞳仁中骤然定格。
+hunter (bowed, solemn): 遵命，王后陛下。我这就带白雪公主前往深林。
+* 1.50s OTS @hunter (solemn, rig=LOCKED): 越过王后肩线俯拍猎人低垂的身形，他单手抚胸应命，姿态沉默而恭顺。
+* 1.50s MS @hunter (solemn, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，猎人孤立在王座长影之下，暮色越发暗沉预示深林危机。

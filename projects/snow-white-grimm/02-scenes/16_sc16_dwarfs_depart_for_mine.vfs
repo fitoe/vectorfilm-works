@@ -1,0 +1,11 @@
+# sc16_dwarfs_depart_for_mine [loc14_mountain_ore_mine] (determined, fade)
+> cast: dwarf_1@slot_left(working, determined), dwarf_2@center(working, worried), dwarf_5@slot_right(working, focused), dwarf_7@entry_left(standing, watchful)
+silent (1.10s, atmospheric): 清晨山谷雾气未散，小矮人们扛起镐头和铁锤走进矿洞挖金矿。
+* 1.50s ELS @dwarf_1 (determined, rig=CRANE_DOWN): 远景从洞口幽暗岩穹缓缓俯落，雾气缭绕的山腹深处闪烁着微弱晶脉光芒，小矮人们鱼贯步入矿洞。
+* 1.50s WS @dwarf_2 (focused, rig=LATERAL_TRACK): 洞内全景横向滑轨扫过闪亮的矿脉岩壁，众人各就其位挥起镐头与铁锤开始劳作。
+dwarf_1 (working, determined, held_item=pick): 大家多加紧些，早点挖完金矿就能早点回家照看白雪公主。
+* 1.50s MS @dwarf_1 (determined, rig=IMPACT_SHAKE): 中景随老大挥镐击中金矿岩壁微微震动，碎屑与星点金光在矿灯下迸溅。
+* 1.50s MCU @dwarf_1 (determined, rig=DRAMATIC_PUSH_CU): 镜头推向老大额角带汗却神色坚定的面庞，他喘息着回头催促身后的同伴加快进度。
+dwarf_2 (working, worried, held_item=hammer): 不知她有没有记牢叮嘱，把木屋的门闩牢牢插紧了。
+* 1.50s TWO_SHOT @dwarf_2 (worried, rig=LOCKED): 双人镜头定格老二停下铁锤望向洞口方向的身影，身旁的同伴闻言也放慢了动作。
+* 1.50s ECU_EYES @dwarf_2 (worried, rig=ISOLATION_PULL_OUT): 从老二满是忧虑的双眼缓慢拉远，幽深矿洞将四人的身影包裹在不安的寂静与晶光之中。

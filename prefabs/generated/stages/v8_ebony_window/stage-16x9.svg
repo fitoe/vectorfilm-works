@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#1a1526" />
+      <stop offset="100%" stop-color="#2a213b" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#261c2e" />
+      <stop offset="100%" stop-color="#1b1322" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#dceeff" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#dceeff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  
+  <rect id="ch_back_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="#1a1526" />
+  <rect id="ch_wainscot" data-z="1.3" data-parallax="0.60" x="-220" y="420" width="1720" height="156" fill="#221a30" />
+  <rect id="ch_chair_rail" data-z="1.35" data-parallax="0.60" x="-220" y="414" width="1720" height="8" fill="#d4a853" />
+  
+  <rect id="ch_pil_l_shaft" data-z="1.7" data-parallax="0.68" x="76" y="-40" width="54" height="616" fill="#3a2b4c" />
+  <rect id="ch_pil_l_shade" data-z="1.71" data-parallax="0.68" x="105" y="-40" width="25" height="616" fill="#221a30" />
+  <rect id="ch_pil_l_flute1" data-z="1.72" data-parallax="0.68" x="86" y="-12" width="4" height="560" fill="rgba(255,248,230,0.12)" />
+  <rect id="ch_pil_l_cap" data-z="1.73" data-parallax="0.68" x="66" y="12" width="74" height="14" rx="3" fill="#d4a853" />
+  <rect id="ch_pil_l_plinth1" data-z="1.73" data-parallax="0.68" x="66" y="548" width="74" height="14" rx="2" fill="#221a30" />
+  <rect id="ch_pil_l_plinth2" data-z="1.74" data-parallax="0.68" x="60" y="562" width="86" height="14" rx="2" fill="#d4a853" />
+  
+  <rect id="ch_pil_r_shaft" data-z="1.7" data-parallax="0.68" x="1130" y="-40" width="54" height="616" fill="#3a2b4c" />
+  <rect id="ch_pil_r_shade" data-z="1.71" data-parallax="0.68" x="1159" y="-40" width="25" height="616" fill="#221a30" />
+  <rect id="ch_pil_r_flute1" data-z="1.72" data-parallax="0.68" x="1140" y="-12" width="4" height="560" fill="rgba(255,248,230,0.12)" />
+  <rect id="ch_pil_r_cap" data-z="1.73" data-parallax="0.68" x="1120" y="12" width="74" height="14" rx="3" fill="#d4a853" />
+  <rect id="ch_pil_r_plinth1" data-z="1.73" data-parallax="0.68" x="1120" y="548" width="74" height="14" rx="2" fill="#221a30" />
+  <rect id="ch_pil_r_plinth2" data-z="1.74" data-parallax="0.68" x="1114" y="562" width="86" height="14" rx="2" fill="#d4a853" />
+  <path id="ebony_win_sky" data-z="1.5" data-parallax="0.64" d="M 455,436 L 455,196 C 455,96 640,68 640,68 C 640,68 825,96 825,196 L 825,436 Z" fill="#132542" />
+  <circle id="win_moon" data-z="1.52" data-parallax="0.62" cx="695" cy="154" r="28" fill="#eef6ff" />
+  <circle id="win_flk_1" data-z="1.54" data-parallax="0.63" cx="515" cy="168" r="3.2" fill="#f0f7ff" />
+  <circle id="win_flk_2" data-z="1.54" data-parallax="0.63" cx="585" cy="134" r="2.6" fill="#f0f7ff" />
+  <circle id="win_flk_3" data-z="1.54" data-parallax="0.63" cx="548" cy="224" r="3.4" fill="#e2effe" />
+  <circle id="win_flk_4" data-z="1.54" data-parallax="0.63" cx="748" cy="212" r="3.0" fill="#f0f7ff" />
+  <circle id="win_flk_5" data-z="1.54" data-parallax="0.63" cx="688" cy="296" r="3.5" fill="#e2effe" />
+  <circle id="win_flk_6" data-z="1.54" data-parallax="0.63" cx="512" cy="322" r="2.8" fill="#f0f7ff" />
+  <circle id="win_flk_7" data-z="1.54" data-parallax="0.63" cx="765" cy="316" r="2.6" fill="#f0f7ff" />
+  <path id="win_snow_hill" data-z="1.55" data-parallax="0.63" d="M 455,392 C 535,355 675,368 825,342 L 825,436 L 455,436 Z" fill="#8fb0d4" />
+  <path id="ebony_win_frame" data-z="1.8" data-parallax="0.66" d="M 445,442 L 445,194 C 445,86 640,56 640,56 C 640,56 835,86 835,194 L 835,442 Z" fill="none" stroke="#110e17" stroke-width="18" />
+  <rect id="ebony_mullion_v" data-z="1.82" data-parallax="0.66" x="634" y="64" width="12" height="374" fill="#110e17" />
+  <rect id="ebony_mullion_h" data-z="1.82" data-parallax="0.66" x="450" y="252" width="380" height="10" fill="#110e17" />
+  <rect id="ebony_sill" data-z="1.9" data-parallax="0.68" x="415" y="436" width="450" height="22" rx="4" fill="#191421" stroke="#d4a853" stroke-width="2" />
+  <path id="velvet_drape_l" data-z="2.1" data-parallax="0.72" data-deform="wind_gentle" d="M 385,38 L 468,38 C 455,195 446,340 425,568 L 368,568 C 382,360 384,195 385,38 Z" fill="#8c1d3b" />
+  <path id="velvet_drape_r" data-z="2.1" data-parallax="0.72" data-deform="wind_gentle" d="M 812,38 L 895,38 C 896,195 898,360 912,568 L 855,568 C 834,340 825,195 812,38 Z" fill="#8c1d3b" />
+  <polygon id="win_light_shaft" data-z="2.5" data-parallax="0.64" data-parent="ebony_win_sky" data-light-beam="true" points="468,130 785,130 620,576 235,576" fill="rgba(214,234,255,0.11)" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <rect id="floor_skirting" data-z="4.05" x="-320" y="564" width="1920" height="6" fill="#d4a853" />
+  <polygon id="floor_runner" data-z="4.1" points="470,568 810,568 960,740 320,740" fill="rgba(140,29,59,0.34)" />
+  <polygon id="floor_runner_trim" data-z="4.12" points="484,568 494,568 352,740 336,740" fill="rgba(217,177,95,0.35)" />
+  <polygon id="floor_runner_trim_r" data-z="4.12" points="786,568 796,568 944,740 928,740" fill="rgba(217,177,95,0.35)" />
+  <path id="fg_arch_l" data-z="32" data-parallax="1.34" data-blur="2.2" d="M -140,760 L -140,-90 L 110,-90 C 35,-10 8,120 4,290 L 4,760 Z" fill="#0e0a17" />
+  <path id="fg_arch_r" data-z="32" data-parallax="1.34" data-blur="2.2" d="M 1420,760 L 1420,-90 L 1170,-90 C 1245,-10 1272,120 1276,290 L 1276,760 Z" fill="#0e0a17" />
+</svg>

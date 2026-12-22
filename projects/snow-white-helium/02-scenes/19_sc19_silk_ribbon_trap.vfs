@@ -1,0 +1,16 @@
+# sc19_silk_ribbon_trap [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(gesture, ominous, form=disguise, held_item=ribbon), snow@center(idle, warm)
+evil_q (ominous): 姑娘，来看看这根华丽的丝带，我免费替你系上吧。
+* 1.60s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 伪装的王后在木屋窗前抖开彩丝带诱惑白雪。
+* 1.45s MCU @snow (warm, rig=DRAMATIC_PUSH_CU): 白雪好奇地倾身向前，伸手接过丝带。
+silent (1.10s, ominous): 假扮小贩的王后猛然勒紧丝带，白雪窒息倒地。
+* 1.35s ECU_HANDS @evil_q (fury, rig=IMPACT_SHAKE): 枯瘦的手指骤然发力，丝带死死勒紧腰身。
+* 1.50s MS @snow (sorrow, rig=STUMBLE_JOLT): 白雪喘息一滞，仰面倒地陷入昏迷（lying_supine）。
+> exit: evil_q
+> enter: dwarf_1@entry_right->slot_right(vigil), dwarf_2@entry_right->slot_left(vigil)
+dwarf_1 (vigil): 不好，她被这根丝带勒住气了，快帮我拿剪刀来！
+* 1.45s WS @dwarf_1 (vigil, rig=LATERAL_TRACK): 两个小矮人急奔到窗前，迅速围住倒地的白雪。
+* 1.40s ECU_HANDS @dwarf_1 (vigil, rig=DRAMATIC_PUSH_CU): 小矮人咬紧牙关，果断剪断勒紧的丝带。
+snow (warm): 咳咳……胸口终于松开了，谢谢你们救了我。
+* 1.55s MCU @snow (warm, rig=CRANE_UP_FINALE): 白雪剧烈咳嗽后缓缓坐起（seated），大口呼吸。
+* 1.65s TWO_SHOT @dwarf_2 (gentle, rig=LOCKED): 两个小矮人扶住白雪，神情紧张又如释重负。

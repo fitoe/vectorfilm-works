@@ -1,0 +1,14 @@
+# sc14_dwarf_gem_mine [loc14_dwarf_crystal_mine] (wonder, fade)
+> cast: dwarf_1@slot_left(standing, joy, held_item=pick), dwarf_2@center(standing, joy, held_item=hammer), dwarf_3@slot_right(standing, warm, held_item=lantern), dwarf_7@exit_right(standing, gentle, held_item=lantern)
+dwarf_1 (joy): 大家快看，这簇宝石矿脉终于被我们凿出来了，亮晶晶的真漂亮。
+* 1.50s WS @dwarf_1 (wonder, rig=LATERAL_TRACK): 幽蓝洞壁映满璀璨晶簇，dwarf_1高举铁镐指向闪耀的矿脉。
+* 1.35s MCU @dwarf_1 (joy, rig=LOCKED): 他抹去额头汗珠，眼神里满是收获的喜悦。
+dwarf_2 (joy): 嘿嘿，我的小锤子今天立大功啦，这一筐宝石够我们忙活好几天。
+* 1.40s MS @dwarf_2 (warm, rig=DRAMATIC_PUSH_CU): dwarf_2晃了晃手中的矿锤，轻敲石壁溅起细碎星光。
+* 1.30s ECU_HANDS @dwarf_2 (wonder, rig=LOCKED): 沾满石粉的双手稳稳捧起一颗刚敲下的棱面宝石。
+dwarf_3 (warm): 天色已经深了，山风开始转凉，大家收拾灯盏一起回家吧。
+* 1.45s TWO_SHOT @dwarf_3 (warm, rig=LATERAL_TRACK): dwarf_3与dwarf_7并肩提亮灯笼，暖光扫过洞窟深处。
+* 1.35s MCU @dwarf_7 (gentle, rig=LOCKED): dwarf_7高举灯盏招呼同伴，微笑着点点头指向洞口。
+silent (1.10s, warm): 四道暖黄灯影在晶壁间轻晃，小矮人们肩并肩朝矿洞出口走去。
+* 1.55s MS @dwarf_7 (gentle, rig=LATERAL_TRACK): 摇曳的灯火映出他们轻快踏实的步伐，宝石微光在身后闪动。
+* 1.80s ELS @dwarf_1 (wonder, rig=ISOLATION_PULL_OUT): 宏大的水晶矿洞缓缓隐入夜色，归家的灯影在石道尽头渐远。

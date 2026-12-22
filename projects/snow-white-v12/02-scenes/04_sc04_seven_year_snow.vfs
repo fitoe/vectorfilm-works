@@ -1,0 +1,15 @@
+# sc04_seven_year_snow [loc04_palace_corridor] (warm, fade)
+> cast: king@slot_left(standing_gentle, warm), snow@center(standing_radiant, joyful)
+旁白 (warm): 白雪公主一天天长大，到了七岁时，美丽得像晴朗的白昼，远远胜过王后本人。
+* 1.50s ELS @snow (warm, rig=CRANE_DOWN): 明亮阳光洒满皇家白色长廊，镜头缓缓下摇至中央亭亭玉立的七岁白雪公主。
+* 1.50s MS @snow (joyful, rig=LATERAL_TRACK): 镜头横向轻移，白雪公主沐浴在晨光中回眸浅笑，宛如晴朗白昼。
+king (standing_gentle, warm, held_item=none): 我的女儿一天比一天美丽，真是王国最珍贵的明珠。
+* 1.50s TWO_SHOT @king (warm, rig=LOCKED): 双人构图，国王微笑立于长廊左侧，目光满含慈爱地望着身旁的白雪公主。
+* 1.50s MCU @king (warm, rig=LOCKED): 中近景国王欣慰颔首，柔光照亮他温和而自豪的面庞。
+snow (cheerful, joyful, held_item=none): 父王，今天的阳光真温暖，我想去廊外看看盛开的花朵。
+* 1.50s MCU @snow (joyful, rig=DRAMATIC_PUSH_CU): 镜头轻推白雪公主灿烂的笑颜，她扬起小脸向父王欢快倾诉。
+* 1.50s OTS @snow (warm, rig=LOCKED): 越过国王肩头拍摄白雪公主，阳光在长廊拱窗间映出她明媚灵动的身影。
+> enter: evil_q@exit_right->slot_right(lurking, envious)
+旁白 (ominous): 新王后躲在远处廊柱后暗暗窥视，嫉妒得脸色发青，恨意渐渐滋长。
+* 1.50s MS @evil_q (envious, rig=ISOLATION_PULL_OUT): 镜头骤然切换至长廊阴影处并缓缓拉远，新王后躲在廊柱后冷冷窥视远方父女。
+* 1.50s ECU_EYES @evil_q (envious, rig=DRAMATIC_PUSH_CU): 极近特写推向新王后阴沉的双眸，脸色发青，嫉妒与恨意悄然滋长。

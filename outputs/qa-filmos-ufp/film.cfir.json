@@ -1,0 +1,497 @@
+{
+  "ir_version": "cfir/2.0",
+  "id": "snow_white_ufp_demo",
+  "title": "Snow White — Decoupled Studio Previs",
+  "fps": 24,
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "cast": [
+    {
+      "id": "queen",
+      "name": "皇后",
+      "archetype": "antagonist",
+      "body_profile": "tall_adult",
+      "default_wardrobe": "obsidian_gown",
+      "voice_preset": "narrator_warm"
+    },
+    {
+      "id": "snow_white",
+      "name": "白雪公主",
+      "archetype": "protagonist",
+      "body_profile": "teen",
+      "default_wardrobe": "royal_cloak",
+      "voice_preset": "narrator_warm"
+    },
+    {
+      "id": "huntsman",
+      "name": "猎人",
+      "archetype": "supporting",
+      "body_profile": "standard_adult",
+      "default_wardrobe": "forest_leather",
+      "voice_preset": "narrator_warm"
+    }
+  ],
+  "stages": [
+    {
+      "id": "mirror_hall",
+      "name": "mirror hall",
+      "time_of_day": "night",
+      "weather": "clear",
+      "acoustic_space": "mirror_hall",
+      "lighting": {
+        "key_azimuth_deg": 35,
+        "key_elevation_deg": 45,
+        "color_temp_k": 4100,
+        "contrast_ratio": 3.4,
+        "lut_preset": "teal_orange_noir"
+      }
+    },
+    {
+      "id": "deep_forest",
+      "name": "deep forest",
+      "time_of_day": "day",
+      "weather": "clear",
+      "acoustic_space": "deep_forest",
+      "lighting": {
+        "key_azimuth_deg": 35,
+        "key_elevation_deg": 45,
+        "color_temp_k": 5600,
+        "contrast_ratio": 2.4,
+        "lut_preset": "storybook_gouache"
+      }
+    },
+    {
+      "id": "dwarf_glade",
+      "name": "dwarf glade",
+      "time_of_day": "day",
+      "weather": "clear",
+      "acoustic_space": "dwarf_glade",
+      "lighting": {
+        "key_azimuth_deg": 35,
+        "key_elevation_deg": 45,
+        "color_temp_k": 5600,
+        "contrast_ratio": 2.4,
+        "lut_preset": "storybook_gouache"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "scene_id": "sc01",
+      "stage_id": "mirror_hall",
+      "duration": 2.5,
+      "time_of_day": "night",
+      "mood": "ominous",
+      "intensity": 0.85,
+      "shot_size": "MLS",
+      "lens_mm": 45,
+      "is_hero_moment": false,
+      "camera": {
+        "yaw_deg": 45,
+        "pitch_deg": -10,
+        "roll_deg": 0,
+        "zoom_start": 1.28,
+        "zoom_end": 1.34,
+        "pan_start": [
+          50,
+          -54.1
+        ],
+        "pan_end": [
+          50,
+          -54.1
+        ],
+        "movement": "push_in"
+      },
+      "blocking": [
+        {
+          "actor_id": "queen",
+          "stage_pos": [
+            0,
+            0.35,
+            0
+          ],
+          "facing_yaw_deg": 45,
+          "wardrobe": "obsidian_gown",
+          "prop_in_hand": null
+        }
+      ],
+      "acting": [
+        {
+          "actor_id": "queen",
+          "action": "command",
+          "emotion": "ominous",
+          "intensity": 0.85,
+          "look_target": "camera",
+          "lip_sync_visemes": [
+            {
+              "t": 0.12,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 0.277,
+              "viseme": "oh",
+              "weight": 0.66
+            },
+            {
+              "t": 0.434,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 0.591,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 0.749,
+              "viseme": "oh",
+              "weight": 0.66
+            },
+            {
+              "t": 0.906,
+              "viseme": "oh",
+              "weight": 0.66
+            },
+            {
+              "t": 1.063,
+              "viseme": "aa",
+              "weight": 0.58
+            },
+            {
+              "t": 1.22,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 1.377,
+              "viseme": "aa",
+              "weight": 0.58
+            },
+            {
+              "t": 1.534,
+              "viseme": "aa",
+              "weight": 0.58
+            },
+            {
+              "t": 1.691,
+              "viseme": "ih",
+              "weight": 0.82
+            },
+            {
+              "t": 1.849,
+              "viseme": "ih",
+              "weight": 0.82
+            },
+            {
+              "t": 2.006,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 2.163,
+              "viseme": "aa",
+              "weight": 0.58
+            },
+            {
+              "t": 2.32,
+              "viseme": "neutral",
+              "weight": 0
+            }
+          ]
+        }
+      ],
+      "speaker_id": "queen",
+      "dialogue": "魔镜啊魔镜，谁才是这世上最美的人？",
+      "narration": "",
+      "subtitle": "魔镜啊魔镜，谁才是这世上最美的人？",
+      "vfx_cue": null,
+      "sfx_cues": []
+    },
+    {
+      "id": "S02",
+      "scene_id": "sc02",
+      "stage_id": "deep_forest",
+      "duration": 2.5,
+      "time_of_day": "day",
+      "mood": "sorrow",
+      "intensity": 0.75,
+      "shot_size": "FS",
+      "lens_mm": 35,
+      "is_hero_moment": false,
+      "camera": {
+        "yaw_deg": -25,
+        "pitch_deg": 4,
+        "roll_deg": 0,
+        "zoom_start": 1.05,
+        "zoom_end": 1.05,
+        "pan_start": [
+          -65.14,
+          -9.01
+        ],
+        "pan_end": [
+          -37.14,
+          -9.01
+        ],
+        "movement": "pan_horizontal"
+      },
+      "blocking": [
+        {
+          "actor_id": "huntsman",
+          "stage_pos": [
+            -0.35,
+            0.32,
+            0
+          ],
+          "facing_yaw_deg": 25,
+          "wardrobe": "forest_leather",
+          "prop_in_hand": null
+        },
+        {
+          "actor_id": "snow_white",
+          "stage_pos": [
+            0.32,
+            0.38,
+            0
+          ],
+          "facing_yaw_deg": -25,
+          "wardrobe": "royal_cloak",
+          "prop_in_hand": null
+        }
+      ],
+      "acting": [
+        {
+          "actor_id": "huntsman",
+          "action": "stride_pose_hold",
+          "emotion": "sorrow",
+          "intensity": 0.75,
+          "look_target": "co_star",
+          "lip_sync_visemes": []
+        },
+        {
+          "actor_id": "snow_white",
+          "action": "plead",
+          "emotion": "sorrow",
+          "intensity": 0.75,
+          "look_target": "camera",
+          "lip_sync_visemes": []
+        }
+      ],
+      "speaker_id": null,
+      "dialogue": "",
+      "narration": "猎人带着公主走入密林深处，终究不忍下手。",
+      "subtitle": "猎人带着公主走入密林深处，终究不忍下手。",
+      "vfx_cue": null,
+      "sfx_cues": []
+    },
+    {
+      "id": "S03",
+      "scene_id": "sc02",
+      "stage_id": "deep_forest",
+      "duration": 2.5,
+      "time_of_day": "day",
+      "mood": "fury",
+      "intensity": 0.95,
+      "shot_size": "CU",
+      "lens_mm": 85,
+      "is_hero_moment": true,
+      "camera": {
+        "yaw_deg": 0,
+        "pitch_deg": 3,
+        "roll_deg": 0,
+        "zoom_start": 2.55,
+        "zoom_end": 2.81,
+        "pan_start": [
+          0,
+          -42.77
+        ],
+        "pan_end": [
+          0,
+          -42.77
+        ],
+        "movement": "push_in"
+      },
+      "blocking": [
+        {
+          "actor_id": "snow_white",
+          "stage_pos": [
+            0,
+            0.25,
+            0
+          ],
+          "facing_yaw_deg": 0,
+          "wardrobe": "royal_cloak",
+          "prop_in_hand": null
+        }
+      ],
+      "acting": [
+        {
+          "actor_id": "snow_white",
+          "action": "gasp",
+          "emotion": "fury",
+          "intensity": 0.95,
+          "look_target": "camera",
+          "lip_sync_visemes": [
+            {
+              "t": 0.12,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 0.277,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 0.434,
+              "viseme": "aa",
+              "weight": 0.58
+            },
+            {
+              "t": 0.591,
+              "viseme": "ih",
+              "weight": 0.82
+            },
+            {
+              "t": 0.749,
+              "viseme": "aa",
+              "weight": 0.58
+            },
+            {
+              "t": 0.906,
+              "viseme": "ee",
+              "weight": 0.74
+            },
+            {
+              "t": 1.063,
+              "viseme": "ee",
+              "weight": 0.74
+            },
+            {
+              "t": 1.22,
+              "viseme": "ee",
+              "weight": 0.74
+            },
+            {
+              "t": 1.377,
+              "viseme": "ou",
+              "weight": 0.9
+            },
+            {
+              "t": 1.534,
+              "viseme": "ih",
+              "weight": 0.82
+            },
+            {
+              "t": 1.691,
+              "viseme": "aa",
+              "weight": 0.58
+            },
+            {
+              "t": 1.849,
+              "viseme": "ee",
+              "weight": 0.74
+            },
+            {
+              "t": 2.006,
+              "viseme": "oh",
+              "weight": 0.66
+            },
+            {
+              "t": 2.163,
+              "viseme": "ee",
+              "weight": 0.74
+            },
+            {
+              "t": 2.32,
+              "viseme": "neutral",
+              "weight": 0
+            }
+          ]
+        }
+      ],
+      "speaker_id": "snow_white",
+      "dialogue": "求求你放我逃进森林吧，我绝不再回王宫！",
+      "narration": "",
+      "subtitle": "求求你放我逃进森林吧，我绝不再回王宫！",
+      "vfx_cue": null,
+      "sfx_cues": []
+    },
+    {
+      "id": "S04",
+      "scene_id": "sc03",
+      "stage_id": "dwarf_glade",
+      "duration": 2.5,
+      "time_of_day": "day",
+      "mood": "wonder",
+      "intensity": 0.8,
+      "shot_size": "WS",
+      "lens_mm": 28,
+      "is_hero_moment": false,
+      "camera": {
+        "yaw_deg": 0,
+        "pitch_deg": 6,
+        "roll_deg": 0,
+        "zoom_start": 0.92,
+        "zoom_end": 0.86,
+        "pan_start": [
+          19.06,
+          35.08
+        ],
+        "pan_end": [
+          19.06,
+          35.08
+        ],
+        "movement": "pull_out"
+      },
+      "blocking": [
+        {
+          "actor_id": "snow_white",
+          "stage_pos": [
+            -0.15,
+            0.45,
+            0
+          ],
+          "facing_yaw_deg": 25,
+          "wardrobe": "royal_cloak",
+          "prop_in_hand": null
+        }
+      ],
+      "acting": [
+        {
+          "actor_id": "snow_white",
+          "action": "discover",
+          "emotion": "wonder",
+          "intensity": 0.8,
+          "look_target": "camera",
+          "lip_sync_visemes": []
+        }
+      ],
+      "speaker_id": null,
+      "dialogue": "",
+      "narration": "穿过荆棘与迷雾，林间空地上出现了一座亮着灯火的小木屋。",
+      "subtitle": "穿过荆棘与迷雾，林间空地上出现了一座亮着灯火的小木屋。",
+      "vfx_cue": null,
+      "sfx_cues": []
+    }
+  ],
+  "director_notes": {
+    "hero_moment_ids": [
+      "S03"
+    ],
+    "recommended_lut": "storybook_gouache",
+    "target_renderer": "external-2d-stage-engine",
+    "dimension_mode": "2.5d_parallax",
+    "capability_adaptations_count": 6
+  },
+  "editorial": {
+    "otio_file": "timeline.otio",
+    "fcpxml_file": "timeline.fcpxml",
+    "lut_file": "storybook_gouache.cube",
+    "master_audio_file": null
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "ir_version": "vf-ir/1.0",
+  "id": "snow_white_ufp_demo",
+  "title": "Snow White — Decoupled Studio Previs",
+  "pipeline_route": "filmos_universal",
+  "fps": 24,
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "scene_id": "sc01",
+      "duration": 2.5,
+      "location": "mirror_hall",
+      "time_of_day": "night",
+      "mood": "ominous",
+      "intensity": 0.85,
+      "shot_size": "MLS",
+      "camera": {
+        "yaw_deg": 72,
+        "pitch_deg": -28,
+        "movement": "orbit_3d"
+      },
+      "actors": [
+        {
+          "id": "queen",
+          "action": "command",
+          "stage_pos": [
+            0,
+            0.35,
+            0
+          ],
+          "yaw": 68
+        }
+      ],
+      "layers": [],
+      "dialogue": "魔镜啊魔镜，谁才是这世上最美的人？",
+      "speaker_id": "queen"
+    },
+    {
+      "id": "S02",
+      "scene_id": "sc02",
+      "duration": 2.5,
+      "location": "deep_forest",
+      "time_of_day": "day",
+      "mood": "sorrow",
+      "intensity": 0.75,
+      "shot_size": "FS",
+      "camera": {
+        "yaw_deg": -20,
+        "pitch_deg": 4,
+        "movement": "pan_horizontal"
+      },
+      "actors": [
+        {
+          "id": "huntsman",
+          "action": "walk",
+          "stage_pos": [
+            -0.35,
+            0.32,
+            0
+          ],
+          "yaw": 25
+        },
+        {
+          "id": "snow_white",
+          "action": "plead",
+          "stage_pos": [
+            0.32,
+            0.38,
+            0
+          ],
+          "yaw": -25
+        }
+      ],
+      "layers": [],
+      "narration": "猎人带着公主走入密林深处，终究不忍下手。"
+    },
+    {
+      "id": "S03",
+      "scene_id": "sc02",
+      "duration": 2.5,
+      "location": "deep_forest",
+      "time_of_day": "day",
+      "mood": "fury",
+      "intensity": 0.95,
+      "shot_size": "CU",
+      "is_hero_moment": true,
+      "camera": {
+        "yaw_deg": 12,
+        "pitch_deg": 3,
+        "movement": "push_in"
+      },
+      "actors": [
+        {
+          "id": "snow_white",
+          "action": "gasp",
+          "stage_pos": [
+            0,
+            0.25,
+            0
+          ],
+          "yaw": 10
+        }
+      ],
+      "layers": [],
+      "dialogue": "求求你放我逃进森林吧，我绝不再回王宫！",
+      "speaker_id": "snow_white"
+    },
+    {
+      "id": "S04",
+      "scene_id": "sc03",
+      "duration": 2.5,
+      "location": "dwarf_glade",
+      "time_of_day": "day",
+      "mood": "wonder",
+      "intensity": 0.8,
+      "shot_size": "WS",
+      "camera": {
+        "yaw_deg": 0,
+        "pitch_deg": 6,
+        "movement": "pull_out"
+      },
+      "actors": [
+        {
+          "id": "snow_white",
+          "action": "discover",
+          "stage_pos": [
+            -0.15,
+            0.45,
+            0
+          ],
+          "yaw": 20
+        }
+      ],
+      "layers": [],
+      "narration": "穿过荆棘与迷雾，林间空地上出现了一座亮着灯火的小木屋。"
+    }
+  ],
+  "audio_tracks": [],
+  "cast": [
+    {
+      "id": "queen",
+      "name": "皇后",
+      "archetype": "antagonist",
+      "body_profile": "tall_adult",
+      "default_wardrobe": "obsidian_gown"
+    },
+    {
+      "id": "snow_white",
+      "name": "白雪公主",
+      "archetype": "protagonist",
+      "body_profile": "teen",
+      "default_wardrobe": "royal_cloak"
+    },
+    {
+      "id": "huntsman",
+      "name": "猎人",
+      "archetype": "supporting",
+      "body_profile": "standard_adult",
+      "default_wardrobe": "forest_leather"
+    }
+  ]
+}

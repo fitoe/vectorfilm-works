@@ -1,0 +1,14 @@
+# sc5_dark_alchemy [poison_cellar] (poison, ominous, fade)
+> cast: evil_q@center(hold_light, poison, held_item=potion)
+silent (0.86s, +evil_q(held_item=potion), poison, 0.88): 幽绿毒雾翻涌与魔药微动作先导
+  * 0.44s ECU_HANDS @evil_q (hand=clutch, held_item=potion): 修长五指死死扣住泛着幽绿荧光的剧毒魔药瓶
+  * 0.42s ECU_EYES @evil_q (low_angle): 仰拍地窖冷绿火光映入王后阴鸷燃烧的双瞳
+旁白 (+evil_q@center(hold_light, poison, held_item=potion), ominous, 0.60): 可魔镜再次道出了真相。暴怒的王后潜入地下暗室，在幽绿翻涌的药锅前调配致命的毒计。
+  * 1.50s ELS @evil_q: 幽深石拱地下暗室中，王后孤身立于翻滚绿雾的炼金药锅前
+  * 1.25s MCU @evil_q (low_angle, roll=-2.8): 微倾仰角逼近王后被毒雾映照得冷酷扭曲的面庞
+  * 0.46s ECU_HANDS @evil_q (hand=cup, held_item=potion): 双手捧起沸腾冒泡的毒液魔药徐徐倾入锅中
+[insert: v8_ribbon_venom_comb] 旁白 (ominous, 0.74, vfx=poison_mist): 她先用彩带勒紧公主的束衣，又将浸满毒液的发梳藏入衣袖——幸而小矮人两度赶回，才险险救下公主性命。
+evil_q (@center, raise_high, fury, 0.88, vfx=magic_burst, held_item=poison_apple): 那就尝尝这颗半红半白的毒苹果吧！白的一半香甜无害，红的一半藏着剧毒——这一次再无人能救她！
+  * 0.45s ECU_HANDS @evil_q (hand=clutch, held_item=poison_apple): 五指紧扣半红半白的致命毒苹果将殷红果面转向镜头
+  * 0.38s ECU_MOUTH @evil_q (low_angle): 仰拍王后红唇勾起一抹残酷阴冷的狞笑
+  * 1.75s CU @evil_q (low_angle, roll=-3.5, rig=DRAMATIC_PUSH_CU): 魔焰爆裂中倾斜仰角急速推近王后高举毒苹果狂笑的特写

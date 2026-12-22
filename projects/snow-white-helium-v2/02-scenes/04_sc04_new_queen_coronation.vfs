@@ -1,0 +1,18 @@
+# sc04_new_queen_coronation [loc04_coronation_corridor] (ominous, fade)
+> cast: king@slot_left(idle, vigil), evil_q@slot_right(idle, cold)
+
+evil_q (cold, 0.80): 这座宫殿终于有了新的女主人，余晖只该照亮我的王冠。
+* 1.65s ELS @evil_q (ominous, rig=CRANE_DOWN): 暮色长廊尽头王座高耸，新皇后踏着冷傲步伐步入殿中。
+* 1.45s MS @evil_q (cold, rig=LATERAL_TRACK): 她微抬下颌扫视高台王座，冰冷目光里满是傲慢与野心。
+
+king (vigil, 0.68): 愿你以宽容善待白雪，这王座真正的重量从来不是美貌。
+* 1.50s OTS @king (vigil, rig=LOCKED): 国王站在长廊左侧，越过王座阴影不安地凝视着新皇后。
+* 1.40s MCU @king (sorrow, rig=DRAMATIC_PUSH_CU): 暮色映在他紧锁的眉间，眼底藏着难以言说的忧虑。
+
+silent (1.10s, ominous): 新皇后冷笑一声缓缓转身，暗紫裙摆拖过暮色长廊的石砖。
+* 1.35s ECU_EYES @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 她狭长的眼眸骤然眯起，瞳孔里掠过一丝寒冽锋芒。
+* 1.55s TWO_SHOT @evil_q (cold, rig=LOCKED): 两人隔着王座高台沉默对峙，暮色将长廊拉出森冷暗影。
+
+evil_q (fury, 0.85): 在我的王国里，绝不允许有任何人的美貌敢与我比肩。
+* 1.60s CU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 新皇后唇角勾起冷峭弧度，指尖暗暗攥紧权杖与裙摆。
+* 1.75s WS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 残阳沉入长廊尽头，王座旁的冷傲身影吞没了最后一缕暖光。

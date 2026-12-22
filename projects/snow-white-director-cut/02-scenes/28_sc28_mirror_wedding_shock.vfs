@@ -1,0 +1,19 @@
+# sc28_mirror_wedding_shock [loc05_mirror_sanctum] (fury, ominous, wipe)
+> cast: evil_q@slot_left(idle, cold), mirror@pedestal_top(idle, ominous)
+
+silent (0.85s, cold): 盛装王后踏入秘殿驻足镜前，傲然整理华服
+  * 1.30s WS @evil_q (cold, rig=LOCKED): 幽暗魔镜秘殿，盛装王后立于左侧
+  * 1.50s MS @evil_q (cold, rig=LATERAL_TRACK): 王后缓步傲立，仰望高台魔镜
+
+evil_q (raise_high, cold, 0.75): 魔镜啊魔镜，盛装赴宴前再说一遍，谁是世上最美？
+  * 1.90s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 王后扬眉冷笑，指尖轻挑华袍
+  * 1.90s OTS @mirror (ominous, rig=LOCKED): 越肩仰拍高台魔镜泛起幽绿微光
+
+mirror (idle, ominous, 0.70): 您固然娇艳，可邻国婚宴上的新王后比您美上一千倍！
+  * 2.20s CU @mirror (ominous, rig=DRAMATIC_PUSH_CU): 魔镜幽光骤盛，低沉回响震荡秘殿
+  * 2.30s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 镜面寒芒映入王后骤然收缩的双瞳
+
+evil_q (recoil, fury, 0.85): 比我美一千倍？我倒要亲赴婚宴，看清她究竟是谁！
+  * 1.60s MS @evil_q (fury, rig=IMPACT_SHAKE): 王后踉跄后退，妒火扭曲冷艳面容
+  * 1.40s ECU_HANDS @evil_q (fury, rig=LOCKED): 戴戒十指猛攥锦袍，指节泛白
+  * 1.50s TWO_SHOT @evil_q (ominous, rig=ISOLATION_PULL_OUT): 王后拂袖转身奔向殿外，魔镜冷眼目送

@@ -1,0 +1,14 @@
+# sc08_ravine_mercy [loc08_ravine_bridge] (sorrow, fade)
+> cast: hunter@slot_left(stand, vigil, held_item=dagger), snow@slot_right(tremble, sorrow)
+snow (sorrow): 猎人先生，你为何拔出短刃？我到底做错了什么事？
+* 1.50s WS @snow (ominous, rig=CRANE_DOWN): 秋叶卷过石桥峡谷，寒风中猎人与颤抖的白雪相对而立
+* 1.35s MCU @snow (sorrow, rig=LOCKED): 白雪扶着石栏踉跄后退，惊恐的眼泪在眼眶打转
+silent (1.10s, sorrow): 猎人双手剧烈颤抖，短刃当啷坠地，他颓然单膝跪在石桥上。
+* 1.45s ECU_HANDS @hunter (sorrow, rig=STUMBLE_JOLT): 猎人松开颤抖的五指，寒光短刃重重坠落青石桥面
+* 1.40s MS @hunter (sorrow, rig=LOCKED): 猎人满怀悔恨单膝跪下，垂首不敢直视白雪双眼
+hunter (sorrow): 公主，我下不了手！恶皇后要我取你性命，快逃吧！
+* 1.55s CU @hunter (sorrow, rig=DRAMATIC_PUSH_CU): 猎人抬头声带哽咽，痛楚地吐露恶皇后的阴谋
+* 1.30s ECU_EYES @snow (sorrow, rig=LOCKED): 白雪瞳孔微颤，难以置信地望向桥对岸的王宫方向
+hunter (vigil): 往群山深处一直跑，别再回头，愿森林庇护善良的你。
+* 1.50s OTS @snow (vigil, rig=LATERAL_TRACK): 从猎人肩头望去，白雪抹去泪水望向幽深松林
+* 1.65s ELS @snow (sorrow, rig=ISOLATION_PULL_OUT): 苍茫秋林与石桥渐远，少女纤细身影向深山奔去

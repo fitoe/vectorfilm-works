@@ -1,0 +1,20 @@
+# sc21_poison_comb_deception [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(form=disguise, held_item=comb, idle, ominous), snow@center(idle, gentle)
+
+evil_q (ominous): 好姑娘，快来看看吧，这把金梳子最配你如墨的长发。
+* 1.55s TWO_SHOT @evil_q (ominous, rig=LOCKED): 伪装老妪的evil_q凑近木窗，高举手中泛着幽光的毒梳诱骗snow。
+* 1.40s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 枯瘦手指紧握雕刻繁复的毒梳，梳齿边缘隐约闪烁着冰冷寒芒。
+
+snow (gentle): 矮人叮嘱别开门，可这梳子真美，我只隔窗试一下。
+* 1.45s OTS @snow (gentle, rig=LATERAL_TRACK): snow站在窗前犹豫片刻，终究难掩好奇，微微俯身向窗沿靠拢。
+* 1.35s MCU @evil_q (ominous, rig=DRAMATIC_PUSH_CU): evil_q眼底闪过阴鸷笑意，借着窗框遮挡悄然扬起握梳右手。
+
+evil_q (fury): 蠢丫头，戴上这把毒梳，你就永远别想再醒过来！
+* 1.35s ECU_EYES @snow (cold, rig=IMPACT_SHAKE): evil_q猛然将毒梳刺入发间，snow瞳孔骤缩，眼神瞬间涣散失焦。
+* 1.65s WS @snow (fury, rig=STUMBLE_JOLT): snow无力滑落窗框，呈lying_supine仰卧昏迷，evil_q趁乱狂笑转身逃离。
+
+> exit: evil_q
+
+silent (1.10s, sorrow): 邪恶王后狂笑逃离，窗前只剩雪儿仰卧昏迷，毒梳落于发间。
+* 1.55s MS @snow (sorrow, rig=CRANE_DOWN): 木屋窗外重归寂静，snow一动不动仰卧昏迷在窗前地面。
+* 1.80s ELS @snow (cold, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，玫瑰与常青树映衬着孤零零昏睡的snow与紧闭木窗。

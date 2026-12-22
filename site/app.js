@@ -1,320 +1,215 @@
-/* VF-Framework v5 — Editorial Cinema Site Interactions */
+/* VF-Framework Light Product Landing Page — ES5 & WeChat Compatible */
+(function () {
+  var SCENES = [
+    { src: "./assets/showcase/snow-white-mirror.png", alt: "白雪公主 · 魔镜对峙", note: "绘本童话 · 七幕 56 镜 · 全量配音配乐" },
+    { src: "./assets/showcase/snow-white-coffin.png", alt: "白雪公主 · 水晶棺守望", note: "双层透明容器遮挡 · 躺姿与守望光束" },
+    { src: "./assets/showcase/match-girl-cover.png", alt: "卖火柴的小女孩", note: "寒夜微光 · 暖色情绪幻象转场" },
+    { src: "./assets/showcase/droplet-scene.png", alt: "一滴水的旅程", note: "动态柱状图与流程图 · 科普动画" }
+  ];
 
-const HERO_SCENES = [
-  {
-    src: "./assets/art/bg_winter_kingdom.png",
-    tag: "场景氛围 · CONCEPT ART",
-    title: "冬日王国 · 乌木窗前",
-  },
-  {
-    src: "./assets/art/bg_mirror_hall.png",
-    tag: "场景氛围 · CONCEPT ART",
-    title: "魔镜大殿 · 哥特拱顶",
-  },
-  {
-    src: "./assets/art/bg_dark_forest.png",
-    tag: "场景氛围 · CONCEPT ART",
-    title: "暗夜密林 · 银月光束",
-  },
-  {
-    src: "./assets/art/bg_cottage_interior.png",
-    tag: "场景氛围 · CONCEPT ART",
-    title: "暖炉木屋 · 体积斜光",
-  },
-  {
-    src: "./assets/art/bg_starlit_summit.png",
-    tag: "场景氛围 · CONCEPT ART",
-    title: "极光圣坛 · 山巅夜幕",
-  },
-];
+  var STAGES = [
+    {
+      img: "./assets/showcase/snow-white-mirror.png",
+      title: "锁定戏剧冲突与全片色板",
+      desc: "在进入分镜之前先确立核心冲突与情绪走势，避免后半段风格漂移或忘掉前文伏笔。"
+    },
+    {
+      img: "./assets/art/bg_dark_forest.png",
+      title: "拆解场次节拍与昼夜色温",
+      desc: "把故事按戏剧张力拆为独立场次，规划冷暖氛围对比与自然转场节奏。"
+    },
+    {
+      img: "./assets/showcase/snow-white-coffin.png",
+      title: "单场隔离分镜，调度精准不降智",
+      desc: "每场只读取当场活跃角色与精简上下文，角色站位与变装形态跨镜头自然延续。"
+    },
+    {
+      img: "./assets/showcase/match-girl-cover.png",
+      title: "0.35s – 0.85s 电影微蒙太奇",
+      desc: "自动把关键表演拆成眼神极特写、手部握持、过肩正反打与空镜留白，用画面讲戏。"
+    },
+    {
+      img: "./assets/art/bg_royal_cathedral.png",
+      title: "自动审片与 -16 LUFS 广播级母带",
+      desc: "自动检查轴线、构图与字幕安全区，通过后合成多声线配音与配乐闪避，直出 MP4 与 .vf。"
+    }
+  ];
 
-const SCRIPT_SAMPLES = {
-  guofeng: {
-    file: "bamboo-pavilion.vfs",
-    code: `---
-id: bamboo-pavilion
-title: 听雨亭剑影录
-style: storybook
-cast:
-  scholar: 青衫书生 | guofeng_scholar | solar_warm
-  crane: 云间白鹤 | cloud_crane | child_gentle
----
-# sc1 [bamboo_mist_valley] (gentle, fade)
-> cast: scholar@slot_left, crane@slot_right
-旁白 (vfx=petal_wind): 水墨竹林深处，书生手持折扇驻足溪畔。
-scholar (gesture, 0.78): 听闻亭台藏着古卷，随白鹤一探究竟！`,
-  },
-  fairy: {
-    file: "sneewittchen-v5.vfs",
-    code: `# sc2_oracle_verdict [obsidian_oracle_hall] (ominous, fade)
-> cast: queen@entry_left->slot_left, oracle@slot_right
-queen (raise_high, fury, 0.65): 魔镜啊魔镜，谁是这国家最美的女人？
-oracle (gesture, ominous, vision=maiden): 白雪公主比您美上一千倍！
-queen (recoil, fury, 0.88, +ranger@entry_right->slot_right(kneel)): 猎人，带她去密林深处！
+  var PROMPTS = {
+    short: {
+      text: "帮我用纯矢量拍一部忠于原著的《快乐王子》七幕童话短片，配齐多声线配音、交响配乐和电影微蒙太奇镜头，拍完发到天马岛。",
+      result: "自动完成五级分镜、角色舞台造物、广播级混音与 .vf / MP4 交付。"
+    },
+    fresh: {
+      text: "放弃之前的旧素材，用最新框架帮我完全从零重做一版《白雪公主》，所有角色、场景和道具都要全新生成。",
+      result: "100% 跳过旧素材，全新合成角色、变装形态与多层景深舞台。"
+    },
+    patch: {
+      text: "把第 4 个镜头推近成面部特写，加一点倾斜压迫感和闪电特效，其他镜头完全不要动。",
+      result: "0.15 秒原位热修单个镜头，保留原有配音、口型与全片节拍。"
+    },
+    series: {
+      text: "把这个故事大纲拆成 12 集国风奇幻连续剧，建立共享角色服装变体和跨集连贯性账本，先帮我做出第 1 集。",
+      result: "自动启用共享 IP 圣经、服装变体与跨集防穿帮门禁。"
+    }
+  };
 
-# sc7_glass_vigil [sapphire_glass_barrow] (vigil, cold, fade)
-> setpiece: bier=gilded_glass_bier@center
-> cast: maiden@center(lying_supine, sorrow), miner@slot_left(weep)
-旁白: 小矮人们打造了一口透明水晶棺，日夜守望。`,
-  },
-  science: {
-    file: "droplet-journey.vfs",
-    code: `---
-id: droplet-journey
-title: 一滴水的旅程
-style: kurzgesagt
-cast:
-  drop: 小水滴 | droplet_hero | child_gentle
-  sun: 太阳 | sun_core | solar_warm
----
-# sc1 [ocean_horizon_mg] (wonder, fade)
-> cast: drop@slot_left, sun@slot_right
-[chart: bar | 串行=72s, 并发=11s, 热缓=1.4s]
-旁白: 原生支持动态矢量图表与 WebGPU 物理粒子。`,
-  },
-};
+  function swapImage(imgEl, nextSrc, nextAlt) {
+    if (!imgEl || imgEl.getAttribute("src") === nextSrc) return;
+    imgEl.classList.add("fading");
+    window.setTimeout(function () {
+      imgEl.src = nextSrc;
+      if (nextAlt) imgEl.alt = nextAlt;
+      imgEl.onload = function () { imgEl.classList.remove("fading"); };
+      window.setTimeout(function () { imgEl.classList.remove("fading"); }, 140);
+    }, 100);
+  }
 
-const FALLBACK_WORKS = [
-  {
-    title: "白雪公主 · 魔镜对峙",
-    style: "Storybook",
-    shot_count: 52,
-    duration: 257,
-    cover_url: "./assets/showcase/snow-white-mirror.png",
-    featured: true,
-    badge: "WEBGPU LIVE",
-  },
-  {
-    title: "白雪公主 · 水晶棺守望",
-    style: "Storybook",
-    shot_count: 52,
-    duration: 257,
-    cover_url: "./assets/showcase/snow-white-coffin.png",
-    badge: "WEBGPU LIVE",
-  },
-  {
-    title: "卖火柴的小女孩",
-    style: "Storybook",
-    shot_count: 14,
-    duration: 64,
-    cover_url: "./assets/showcase/match-girl-cover.png",
-    badge: "WEBGPU LIVE",
-  },
-  {
-    title: "一滴水的旅程",
-    style: "Kurzgesagt",
-    shot_count: 12,
-    duration: 59,
-    cover_url: "./assets/showcase/droplet-scene.png",
-    badge: "MOTION GRAPHIC",
-  },
-];
+  // 1. Hero switcher
+  var heroImg = document.getElementById("hero-img");
+  var heroNote = document.getElementById("hero-note");
+  var heroSw = document.getElementById("hero-switcher");
+  if (heroSw && heroImg) {
+    heroSw.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".h-tab") : null;
+      if (!btn) return;
+      var item = SCENES[Number(btn.getAttribute("data-idx"))];
+      if (!item) return;
 
-// Sticky nav glass transition
-const siteNav = document.getElementById("site-nav");
-const updateNav = () => siteNav?.classList.toggle("scrolled", window.scrollY > 36);
-window.addEventListener("scroll", updateNav, { passive: true });
-updateNav();
-
-// Hero scene crossfade switcher
-const heroImg = document.getElementById("hero-img");
-const heroTag = document.getElementById("hero-tag");
-const heroTitle = document.getElementById("hero-title");
-const heroSwitcher = document.getElementById("hero-switcher");
-
-heroSwitcher?.addEventListener("click", (e) => {
-  const btn = e.target.closest(".switch-item");
-  if (!btn) return;
-  const item = HERO_SCENES[Number(btn.dataset.idx)];
-  if (!item || !heroImg) return;
-  heroSwitcher.querySelectorAll(".switch-item").forEach((b) => {
-    const active = b === btn;
-    b.classList.toggle("active", active);
-    b.setAttribute("aria-selected", String(active));
-  });
-  heroImg.classList.add("fading");
-  window.setTimeout(() => {
-    heroImg.src = item.src;
-    heroImg.alt = `${item.title}场景美术`;
-    if (heroTag) heroTag.textContent = item.tag;
-    if (heroTitle) heroTitle.textContent = item.title;
-    heroImg.onload = () => heroImg.classList.remove("fading");
-    window.setTimeout(() => heroImg.classList.remove("fading"), 120);
-  }, 160);
-});
-
-// Preload hero assets for crisp transitions
-HERO_SCENES.forEach((s) => {
-  const img = new Image();
-  img.src = s.src;
-});
-
-// Lightbox modal
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const lightboxCaption = document.getElementById("lightbox-caption");
-const lightboxLinks = document.getElementById("lightbox-links");
-
-function openLightbox({ src, caption, linksHtml = "" }) {
-  if (!lightbox || !lightboxImg) return;
-  lightboxImg.src = src;
-  lightboxImg.alt = caption || "预览画面";
-  if (lightboxCaption) lightboxCaption.textContent = caption || "";
-  if (lightboxLinks) lightboxLinks.innerHTML = linksHtml;
-  lightbox.hidden = false;
-  document.body.style.overflow = "hidden";
-}
-
-function closeLightbox() {
-  if (!lightbox) return;
-  lightbox.hidden = true;
-  document.body.style.overflow = "";
-}
-
-document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
-document.getElementById("lightbox-backdrop")?.addEventListener("click", closeLightbox);
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
-});
-
-// Bind concept world cards
-document.querySelectorAll("[data-lightbox]").forEach((el) => {
-  el.addEventListener("click", () => {
-    openLightbox({
-      src: el.getAttribute("data-lightbox") || "",
-      caption: el.getAttribute("data-caption") || "",
+      var all = heroSw.querySelectorAll(".h-tab");
+      for (var i = 0; i < all.length; i++) {
+        var act = all[i] === btn;
+        all[i].classList.toggle("active", act);
+        all[i].setAttribute("aria-selected", act ? "true" : "false");
+      }
+      if (heroNote) heroNote.textContent = item.note;
+      swapImage(heroImg, item.src, item.alt);
     });
-  });
-});
+  }
 
-// Render screening room works
-function renderWorks(works, isLive) {
-  const grid = document.getElementById("live-works-grid");
-  if (!grid) return;
+  // 2. Five-stage director interactive showcase
+  var stageBar = document.getElementById("stage-bar");
+  var stageImg = document.getElementById("stage-img");
+  var stageCapTitle = document.getElementById("stage-cap-title");
+  var stageCapDesc = document.getElementById("stage-cap-desc");
 
-  grid.innerHTML = works
-    .map((w, idx) => {
-      const styleLbl =
-        w.style === "kurzgesagt" || w.style === "Kurzgesagt" ? "Kurzgesagt" : "Storybook";
-      const badge = w.badge || (isLive ? "WEBGPU LIVE" : "SHOWCASE");
-      const featuredCls = idx === 0 && (w.featured || works.length >= 3) ? " featured" : "";
-      const linksHtml = isLive
-        ? `<a href="${w.studio_url}" target="_blank" rel="noopener">Studio 预览 ↗</a>
-           ${w.mp4_url ? `<a href="${w.mp4_url}" download>下载 MP4</a>` : ""}
-           ${w.vf_url ? `<a href="${w.vf_url}" download>下载 .VF</a>` : ""}`
-        : "";
+  if (stageBar) {
+    stageBar.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".pipe-item") : null;
+      if (!btn) return;
+      var item = STAGES[Number(btn.getAttribute("data-lv"))];
+      if (!item) return;
 
-      return `
-        <article class="film-card${featuredCls}">
-          <div class="film-poster" data-work-idx="${idx}">
-            <img src="${w.cover_url}" alt="${w.title}" loading="lazy" />
-            <span class="film-badge">${badge}</span>
-          </div>
-          <div class="film-meta">
-            <strong>${w.title}</strong>
-            <span>${w.shot_count} 镜 · ${Math.round(Number(w.duration) || 0)}s · ${styleLbl}</span>
-          </div>
-          ${linksHtml ? `<div class="film-links">${linksHtml}</div>` : ""}
-        </article>`;
-    })
-    .join("");
+      var all = stageBar.querySelectorAll(".pipe-item");
+      for (var i = 0; i < all.length; i++) {
+        var act = all[i] === btn;
+        all[i].classList.toggle("active", act);
+        all[i].setAttribute("aria-selected", act ? "true" : "false");
+      }
+      if (stageCapTitle) stageCapTitle.textContent = item.title;
+      if (stageCapDesc) stageCapDesc.textContent = item.desc;
+      swapImage(stageImg, item.img, item.title);
+    });
+  }
 
-  grid.querySelectorAll("[data-work-idx]").forEach((poster) => {
-    poster.addEventListener("click", () => {
-      const w = works[Number(poster.getAttribute("data-work-idx"))];
-      if (!w) return;
-      const linksHtml = isLive
-        ? `<a href="${w.studio_url}" target="_blank" rel="noopener">Studio 预览 ↗</a>
-           ${w.mp4_url ? `<a href="${w.mp4_url}" download>MP4</a>` : ""}
-           ${w.vf_url ? `<a href="${w.vf_url}" download>.VF</a>` : ""}`
-        : "";
-      openLightbox({
-        src: w.cover_url,
-        caption: `${w.title} — ${w.shot_count} 镜 · ${Math.round(Number(w.duration) || 0)}s`,
-        linksHtml,
+  // 3. Prompt switcher + WeChat-safe copy
+  var promptTabs = document.getElementById("prompt-tabs");
+  var promptText = document.getElementById("prompt-text");
+  var promptResult = document.getElementById("prompt-result");
+  var copyBtn = document.getElementById("copy-btn");
+  var curKey = "short";
+
+  function renderPrompt(key) {
+    var item = PROMPTS[key];
+    if (!item) return;
+    curKey = key;
+    if (promptText) promptText.textContent = "“" + item.text + "”";
+    if (promptResult) promptResult.textContent = item.result;
+  }
+  renderPrompt("short");
+
+  if (promptTabs) {
+    promptTabs.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".p-tab") : null;
+      if (!btn) return;
+      var tabs = promptTabs.querySelectorAll(".p-tab");
+      for (var i = 0; i < tabs.length; i++) {
+        var act = tabs[i] === btn;
+        tabs[i].classList.toggle("active", act);
+        tabs[i].setAttribute("aria-selected", act ? "true" : "false");
+      }
+      renderPrompt(btn.getAttribute("data-key"));
+    });
+  }
+
+  function execCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function copyWithFallback(text, done) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(execCopy(text)); });
+    } else {
+      done(execCopy(text));
+    }
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var raw = PROMPTS[curKey] ? PROMPTS[curKey].text : "";
+      copyWithFallback(raw, function (ok) {
+        copyBtn.textContent = ok ? "已复制，直接发给 AI" : "请长按上方文字复制";
+        window.setTimeout(function () {
+          copyBtn.textContent = "复制这句话";
+        }, ok ? 1600 : 2500);
       });
     });
-  });
-}
-
-(async () => {
-  try {
-    const r = await fetch("/api/works");
-    if (r.ok) {
-      const d = await r.json();
-      if (d?.works?.length) {
-        renderWorks(d.works, true);
-        return;
-      }
-    }
-  } catch {
-    // Static hosting fallback (GitHub Pages)
   }
-  renderWorks(FALLBACK_WORKS, false);
-})();
 
-// Screenplay sample tabs
-const scriptCode = document.getElementById("script-code");
-const scriptFilename = document.getElementById("script-filename");
-const scriptTabs = document.getElementById("script-tabs");
+  // 4. Lightbox
+  var lb = document.getElementById("lightbox");
+  var lbBg = document.getElementById("lightbox-bg");
+  var lbClose = document.getElementById("lightbox-close");
+  var lbImg = document.getElementById("lightbox-img");
+  var lbCap = document.getElementById("lightbox-cap");
 
-function setScriptSample(key) {
-  const sample = SCRIPT_SAMPLES[key];
-  if (!sample) return;
-  if (scriptFilename) scriptFilename.textContent = sample.file;
-  if (scriptCode) scriptCode.textContent = sample.code;
-}
-setScriptSample("guofeng");
-
-scriptTabs?.addEventListener("click", (e) => {
-  const btn = e.target.closest(".s-tab");
-  if (!btn) return;
-  scriptTabs.querySelectorAll(".s-tab").forEach((b) => {
-    const active = b === btn;
-    b.classList.toggle("active", active);
-    b.setAttribute("aria-selected", String(active));
-  });
-  setScriptSample(btn.dataset.script);
-});
-
-// Copy CLI quickstart
-document.getElementById("copy-cli-btn")?.addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
-  const text = document.getElementById("cli-block")?.textContent || "";
-  try {
-    await navigator.clipboard.writeText(text);
-    btn.textContent = "已复制";
-    window.setTimeout(() => {
-      btn.textContent = "复制命令";
-    }, 1500);
-  } catch {
-    btn.textContent = "复制失败";
+  function closeLb() {
+    if (!lb) return;
+    lb.hidden = true;
+    document.body.style.overflow = "";
   }
-});
 
-// Scroll reveal animation (responsive on hash jumps & fast scrolling)
-const revealEls = [...document.querySelectorAll(".reveal")];
-const revealVisible = () => {
-  const vh = window.innerHeight || 900;
-  for (const el of revealEls) {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < vh * 0.96 && rect.bottom > 0) {
-      el.classList.add("in");
-    }
-  }
-};
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        observer.unobserve(entry.target);
-      }
+  var cards = document.querySelectorAll(".bento-card");
+  for (var j = 0; j < cards.length; j++) {
+    cards[j].addEventListener("click", function () {
+      if (!lb || !lbImg) return;
+      lbImg.src = this.getAttribute("data-src") || "";
+      lbImg.alt = this.getAttribute("data-cap") || "";
+      if (lbCap) lbCap.textContent = this.getAttribute("data-cap") || "";
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
     });
-  },
-  { threshold: 0.02, rootMargin: "0px 0px -10px 0px" }
-);
-revealEls.forEach((el) => observer.observe(el));
-window.addEventListener("hashchange", () => window.setTimeout(revealVisible, 60));
-window.addEventListener("load", revealVisible);
-revealVisible();
+  }
+
+  if (lbClose) lbClose.addEventListener("click", closeLb);
+  if (lbBg) lbBg.addEventListener("click", closeLb);
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lb && !lb.hidden) closeLb();
+  });
+})();

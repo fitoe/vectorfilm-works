@@ -1,0 +1,22 @@
+# sc22_dwarfs_pull_comb [loc16_cottage_morning_yard] (sorrow, warm, cut)
+> cast: snow@center(lying_supine, poison), dwarf_1@entry_left(idle, sorrow), dwarf_2@flank_l1(recoil, sorrow), dwarf_4@flank_l2(recoil, sorrow), dwarf_6@flank_r1(idle, sorrow)
+
+silent (1.20s, sorrow): 暮色篱院中四名矮人疾步赶回，惊见白雪公主倒卧在地。
+  * 1.40s WS @dwarf_1 (sorrow, rig=LATERAL_TRACK): 傍晚余晖中四名矮人疾步奔回篱院，望见院中异状骤停。
+  * 1.50s TWO_SHOT @snow (poison, rig=DRAMATIC_PUSH_CU): 众人围拢俯望，镜头推向仰卧昏迷的公主与散落乌发。
+
+dwarf_1 (lean_over, fury, 0.75, held_item=comb): 发间有根毒梳！快让开，我这就替她拔出来！
+  * 1.30s ECU_HANDS @dwarf_1 (vigil, rig=LOCKED): 矮人一俯身拨开乌发，指尖精准捏住卡在发间的毒梳。
+  * 1.35s CU @dwarf_1 (fury, rig=IMPACT_SHAKE): 咬牙猛力拔出毒梳高举半空，身旁矮人惊喘后退。
+
+snow (weep, sorrow, 0.70): 咳……是我又贪看那老妇人的发梳，险些害了自己。
+  * 1.25s ECU_EYES @snow (sorrow, rig=LOCKED): 公主睫毛轻颤缓缓睁眼，泪水顺着苍白脸颊滑落。
+  * 1.55s MCU @snow (sorrow, rig=CRANE_DOWN): 公主虚弱坐起掩面泣诉自责，众矮人急忙蹲身搀扶。
+
+dwarf_2 (gesture, fury, 0.75): 那定是恶毒王后乔装加害！今后任何人绝不许再开窗！
+  * 1.40s MS @dwarf_2 (fury, rig=STUMBLE_JOLT): 矮人二气愤挥拳指向篱外，矮人四紧皱眉头频频点头。
+  * 1.40s OTS @dwarf_4 (vigil, rig=LOCKED): 越过矮人四肩头望向公主，神情严厉地伸手叮嘱。
+
+dwarf_6 (gesture, vigil, 0.70): 记住，以后无论谁来敲窗递物，都绝不可接手！
+  * 1.45s MCU @dwarf_6 (vigil, rig=LOCKED): 矮人六神色凝重地竖指立规，目光扫过篱院木窗。
+  * 1.50s WS @snow (warm, rig=ISOLATION_PULL_OUT): 众人将公主护在院中，暮色下篱院归于警惕戒备。

@@ -77,8 +77,12 @@
     <path id="bn_r" d="M 8,-263 L 20,-266" fill="none" stroke="#1e1529" stroke-width="2.3" />
   </g>
   <g data-slot="expression" data-variant="sorrow" data-role="brows">
-    <path id="bs_l" d="M -13,-268 L 4,-262" fill="none" stroke="#1e1529" stroke-width="2.5" />
-    <path id="bs_r" d="M 8,-262 L 21,-268" fill="none" stroke="#1e1529" stroke-width="2.5" />
+    <path id="bs_l" d="M -13,-262 L 4,-268" fill="none" stroke="#1e1529" stroke-width="2.3" />
+    <path id="bs_r" d="M 8,-268 L 21,-262" fill="none" stroke="#1e1529" stroke-width="2.3" />
+  </g>
+  <g data-slot="expression" data-variant="fury" data-role="brows">
+    <path id="bf_l" d="M -14,-270 L 4,-260" fill="none" stroke="#1e1529" stroke-width="2.8" />
+    <path id="bf_r" d="M 8,-260 L 22,-270" fill="none" stroke="#1e1529" stroke-width="2.8" />
   </g>
   <g data-slot="expression" data-variant="gentle" data-role="brows">
     <path id="bg_l" d="M -12,-265 C -6,-269 0,-269 4,-265" fill="none" stroke="#1e1529" stroke-width="2.2" />

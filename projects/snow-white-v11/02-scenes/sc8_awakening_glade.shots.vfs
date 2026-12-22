@@ -1,0 +1,17 @@
+# sc8_awakening_glade [coffin_glade] (radiant, wonder, iris)
+> setpiece: bier=v8_glass_bier@center
+> cast: prince@entry_left->slot_left(gesture, wonder), snow@center(lying_supine, sorrow)
+旁白 (wonder, 0.76, vfx=shatter_burst): 随从抬起水晶棺前行时，不小心被树根绊倒。剧烈一晃，卡在公主喉间的毒苹果碎片竟滑落出来！
+  * 0.46s ECU_FEET @prince: 树根绊住前行脚步
+  * 1.35s WS @prince (rig=STUMBLE_JOLT): 水晶棺剧烈颠簸震动
+  * 0.48s ECU_MOUTH @snow: 卡在喉间的毒苹果碎片滑出双唇
+  * 1.30s CU @snow (rig=DRAMATIC_PUSH_CU): 公主睫毛轻颤重获生机
+snow (@slot_right, raise_high, wonder, 0.84, vfx=magic_burst, revive=true): 天啊……我睡了多久？这里是什么地方？
+  * 0.44s ECU_EYES @snow (wonder): 澄澈双眸温柔睁开
+  * 1.45s MCU @snow (wonder): 苏醒环顾林间晨光
+  * 0.58s CU @prince (joy, reaction): 王子惊喜屏息凝望
+prince (gesture, joy, 0.88): 你已经平安地回到我身边了！请随我登上黎明之国，成为我的新王后吧！
+  * 0.46s ECU_HANDS @prince (hand=graceful): 温柔伸出迎接之手
+  * 1.50s TWO_SHOT @prince -> @snow: 晨光下深情相对
+  * 1.15s OTS @prince -> @snow: 许下黎明之国的誓言
+  * 0.62s CU @snow (joy, reaction): 白雪公主含笑颔首

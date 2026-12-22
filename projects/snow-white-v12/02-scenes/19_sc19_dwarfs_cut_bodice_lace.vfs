@@ -1,0 +1,15 @@
+# sc19_dwarfs_cut_bodice_lace [loc16_cottage_lace_doorstep] (urgent, fade)
+> cast: snow@center(lying_supine, unconscious), dwarf_1@flank_l1(kneeling, alarmed), dwarf_2@flank_r1(kneeling, alarmed), dwarf_3@flank_l2(kneeling, alarmed), dwarf_4@flank_r2(kneeling, alarmed), dwarf_5@flank_l3(kneeling, alarmed), dwarf_6@flank_r3(kneeling, alarmed), dwarf_7@flank_l4(kneeling, alarmed)
+旁白 (alarmed): 傍晚不久，七个小矮人挖矿回来，看见心爱的白雪公主倒在地上纹丝不动，吓得魂飞魄散。
+* 1.50s WS @snow (alarmed, rig=IMPACT_SHAKE): 暮色斜照小屋门廊，两个小矮人急奔至仰卧门前的白雪公主两侧骤然刹步。
+* 1.50s CU @snow (pale, rig=DRAMATIC_PUSH_CU): 镜头下推俯瞰白雪公主紧闭的双眼与毫无血色的双颊，气息微弱。
+dwarf_2 (kneeling, urgent): 快拿剪刀来，她的胸衣系带勒得太死，都快喘不上气了！
+* 1.50s MCU @dwarf_2 (urgent, rig=STUMBLE_JOLT): dwarf_2俯身摸到紧绷的胸衣系带，脸色剧变急声呼喊。
+* 1.50s TWO_SHOT @dwarf_1 (urgent, rig=LOCKED): dwarf_1与dwarf_2隔着昏迷的白雪公主慌乱翻找工具，动作紧凑压迫。
+旁白 (relieved): 他们把她扶起，发现胸衣系带勒得死紧，连忙剪断系带；白雪公主这才微微喘出一口气，慢慢苏醒过来。
+* 1.50s ECU_HANDS @dwarf_2 (focused, rig=LOCKED): 颤抖的手指稳住勒紧的彩带，剪刀锋芒一闪干脆剪断死结。
+* 1.50s ECU_EYES @snow (relieved, rig=CRANE_DOWN): 白雪公主胸口微微起伏吸入一口长气，睫毛轻颤缓缓睁开双眼。
+> move: snow@center(sitting)
+dwarf_1 (serious, worried): 那卖货老妇正是恶毒的王后！以后千万别再放任何人进屋！
+* 1.50s MCU @dwarf_1 (worried, rig=DRAMATIC_PUSH_CU): dwarf_1眉头紧锁正色告诫，暮色暖光勾勒出他坚毅焦急的轮廓。
+* 1.50s WS @snow (sober, rig=ISOLATION_PULL_OUT): 镜头缓缓拉离小屋门廊，坐起的白雪公主与守在左右的小矮人被林间薄暮笼罩。

@@ -1,0 +1,21 @@
+# sc27_shrub_stumble_awakening [loc20_shrub_trail_awakening] (dawn, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, serene, mounted_on=crystal_coffin), prince@slot_right(vigil, alert), dwarf_2@slot_left(walking, startled)
+
+silent (1.10s, tense): 抬棺人被灌木树根绊了一下，棺木剧震，毒苹果块从喉咙里震了出来。
+* 1.50s WS @snow (tense, rig=STUMBLE_JOLT): 晨雾松林小径上抬棺人踉跄绊上灌木树根，画面随剧烈晃动定格在震动的透明水晶棺。
+* 1.50s CU @snow (shocked, rig=IMPACT_SHAKE): 近景捕捉白雪公主受震轻咳，一点猩红毒苹果块自唇齿间跃落而出，晨光骤然透亮。
+
+> move: snow@center(sitting_up)
+
+snow (sitting_up, bewildered, held_item=none): 天哪，我怎么了，我在哪儿呀？
+* 1.50s ECU_EYES @snow (bewildered, rig=DRAMATIC_PUSH_CU): 极近景聚焦白雪公主颤动的睫毛与缓缓睁开的双眸，晨曦映亮她初醒的瞳孔。
+* 1.50s MCU @snow (bewildered, rig=LOCKED): 她在水晶棺中扶额坐起，困惑地环顾四周松林与守在身旁的王子与矮人。
+
+prince (kneeling, overjoyed, held_item=none): 你和我在一起！我爱你胜过一切，随我回父王城堡做新娘吧！
+* 1.50s MCU @prince (overjoyed, rig=DRAMATIC_PUSH_CU): 右侧中近景，prince难掩狂喜地迎上前，向白雪公主伸出双手深情邀约。
+* 1.50s OTS @snow (warm, rig=LOCKED): 越过prince肩头望向沐浴在破晓金光中的snow，她紧绷的眉眼渐渐舒展。
+
+snow (sitting_up, warm, held_item=none): 谢谢你唤醒我，我愿意随你回到城堡，与你相守。
+* 1.50s TWO_SHOT @snow (warm, rig=LATERAL_TRACK): 镜头轻柔横移，将执手相望的snow与prince收入温暖晨光之中，左后侧dwarf_2欣慰颔首。
+* 1.50s WS @snow (hopeful, rig=CRANE_UP_FINALE): 机位缓缓抬升，松林间金光穿叶而下，照亮水晶棺旁重获新生的二人身影。

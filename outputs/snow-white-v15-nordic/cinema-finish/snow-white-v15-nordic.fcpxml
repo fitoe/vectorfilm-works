@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat720p24" frameDuration="1/24s" width="1280" height="720"/>
+    <asset id="v1" name="S00_TITLE" src="file://./S00_TITLE.mp4" start="0s" duration="62/24s" hasVideo="1"/>
+    <asset id="v2" name="S01" src="file://./S01.mp4" start="0s" duration="103/24s" hasVideo="1"/>
+    <asset id="v3" name="S02" src="file://./S02.mp4" start="0s" duration="139/24s" hasVideo="1"/>
+    <asset id="v4" name="S03" src="file://./S03.mp4" start="0s" duration="100/24s" hasVideo="1"/>
+    <asset id="v5" name="S04" src="file://./S04.mp4" start="0s" duration="95/24s" hasVideo="1"/>
+    <asset id="v6" name="S05" src="file://./S05.mp4" start="0s" duration="91/24s" hasVideo="1"/>
+    <asset id="v7" name="S06" src="file://./S06.mp4" start="0s" duration="129/24s" hasVideo="1"/>
+    <asset id="v8" name="S07" src="file://./S07.mp4" start="0s" duration="128/24s" hasVideo="1"/>
+    <asset id="v9" name="S08" src="file://./S08.mp4" start="0s" duration="64/24s" hasVideo="1"/>
+    <asset id="v10" name="S09" src="file://./S09.mp4" start="0s" duration="61/24s" hasVideo="1"/>
+    <asset id="v11" name="S10" src="file://./S10.mp4" start="0s" duration="67/24s" hasVideo="1"/>
+    <asset id="v12" name="S11" src="file://./S11.mp4" start="0s" duration="68/24s" hasVideo="1"/>
+    <asset id="v13" name="S12" src="file://./S12.mp4" start="0s" duration="98/24s" hasVideo="1"/>
+    <asset id="v14" name="S13" src="file://./S13.mp4" start="0s" duration="52/24s" hasVideo="1"/>
+    <asset id="v15" name="S14" src="file://./S14.mp4" start="0s" duration="81/24s" hasVideo="1"/>
+    <asset id="v16" name="S15" src="file://./S15.mp4" start="0s" duration="104/24s" hasVideo="1"/>
+    <asset id="v17" name="S16" src="file://./S16.mp4" start="0s" duration="73/24s" hasVideo="1"/>
+    <asset id="v18" name="S17" src="file://./S17.mp4" start="0s" duration="56/24s" hasVideo="1"/>
+    <asset id="v19" name="S18" src="file://./S18.mp4" start="0s" duration="90/24s" hasVideo="1"/>
+    <asset id="v20" name="S19" src="file://./S19.mp4" start="0s" duration="101/24s" hasVideo="1"/>
+    <asset id="v21" name="S20" src="file://./S20.mp4" start="0s" duration="66/24s" hasVideo="1"/>
+    <asset id="v22" name="S21" src="file://./S21.mp4" start="0s" duration="96/24s" hasVideo="1"/>
+    <asset id="v23" name="S22" src="file://./S22.mp4" start="0s" duration="38/24s" hasVideo="1"/>
+    <asset id="v24" name="S23" src="file://./S23.mp4" start="0s" duration="106/24s" hasVideo="1"/>
+    <asset id="v25" name="S24" src="file://./S24.mp4" start="0s" duration="119/24s" hasVideo="1"/>
+    <asset id="v26" name="S25" src="file://./S25.mp4" start="0s" duration="49/24s" hasVideo="1"/>
+    <asset id="v27" name="S26" src="file://./S26.mp4" start="0s" duration="116/24s" hasVideo="1"/>
+    <asset id="v28" name="S27" src="file://./S27.mp4" start="0s" duration="121/24s" hasVideo="1"/>
+    <asset id="v29" name="S28" src="file://./S28.mp4" start="0s" duration="94/24s" hasVideo="1"/>
+    <asset id="v30" name="S29" src="file://./S29.mp4" start="0s" duration="113/24s" hasVideo="1"/>
+    <asset id="v31" name="S30" src="file://./S30.mp4" start="0s" duration="79/24s" hasVideo="1"/>
+    <asset id="v32" name="S31" src="file://./S31.mp4" start="0s" duration="53/24s" hasVideo="1"/>
+    <asset id="v33" name="S32" src="file://./S32.mp4" start="0s" duration="116/24s" hasVideo="1"/>
+    <asset id="v34" name="S33" src="file://./S33.mp4" start="0s" duration="46/24s" hasVideo="1"/>
+    <asset id="v35" name="S34" src="file://./S34.mp4" start="0s" duration="78/24s" hasVideo="1"/>
+    <asset id="v36" name="S35" src="file://./S35.mp4" start="0s" duration="94/24s" hasVideo="1"/>
+    <asset id="v37" name="S36" src="file://./S36.mp4" start="0s" duration="80/24s" hasVideo="1"/>
+    <asset id="v38" name="S37" src="file://./S37.mp4" start="0s" duration="112/24s" hasVideo="1"/>
+    <asset id="v39" name="S38" src="file://./S38.mp4" start="0s" duration="127/24s" hasVideo="1"/>
+    <asset id="v40" name="S39" src="file://./S39.mp4" start="0s" duration="143/24s" hasVideo="1"/>
+    <asset id="v41" name="S40" src="file://./S40.mp4" start="0s" duration="72/24s" hasVideo="1"/>
+    <asset id="v42" name="S41" src="file://./S41.mp4" start="0s" duration="108/24s" hasVideo="1"/>
+    <asset id="v43" name="S42" src="file://./S42.mp4" start="0s" duration="61/24s" hasVideo="1"/>
+    <asset id="v44" name="S43" src="file://./S43.mp4" start="0s" duration="84/24s" hasVideo="1"/>
+    <asset id="v45" name="S44" src="file://./S44.mp4" start="0s" duration="73/24s" hasVideo="1"/>
+    <asset id="v46" name="S45" src="file://./S45.mp4" start="0s" duration="12/24s" hasVideo="1"/>
+    <asset id="v47" name="S46" src="file://./S46.mp4" start="0s" duration="11/24s" hasVideo="1"/>
+    <asset id="v48" name="S47" src="file://./S47.mp4" start="0s" duration="230/24s" hasVideo="1"/>
+    <asset id="v49" name="S48" src="file://./S48.mp4" start="0s" duration="96/24s" hasVideo="1"/>
+    <asset id="v50" name="S49" src="file://./S49.mp4" start="0s" duration="73/24s" hasVideo="1"/>
+    <asset id="v51" name="S50" src="file://./S50.mp4" start="0s" duration="90/24s" hasVideo="1"/>
+    <asset id="v52" name="S51" src="file://./S51.mp4" start="0s" duration="53/24s" hasVideo="1"/>
+    <asset id="v53" name="S52" src="file://./S52.mp4" start="0s" duration="108/24s" hasVideo="1"/>
+    <asset id="v54" name="S53" src="file://./S53.mp4" start="0s" duration="117/24s" hasVideo="1"/>
+    <asset id="v55" name="S54" src="file://./S54.mp4" start="0s" duration="122/24s" hasVideo="1"/>
+    <asset id="v56" name="S55" src="file://./S55.mp4" start="0s" duration="116/24s" hasVideo="1"/>
+    <asset id="v57" name="S56" src="file://./S56.mp4" start="0s" duration="93/24s" hasVideo="1"/>
+    <asset id="v58" name="S57" src="file://./S57.mp4" start="0s" duration="99/24s" hasVideo="1"/>
+    <asset id="v59" name="S58" src="file://./S58.mp4" start="0s" duration="83/24s" hasVideo="1"/>
+    <asset id="v60" name="S59" src="file://./S59.mp4" start="0s" duration="119/24s" hasVideo="1"/>
+    <asset id="v61" name="S60" src="file://./S60.mp4" start="0s" duration="45/24s" hasVideo="1"/>
+    <asset id="v62" name="S61" src="file://./S61.mp4" start="0s" duration="58/24s" hasVideo="1"/>
+    <asset id="v63" name="S62" src="file://./S62.mp4" start="0s" duration="69/24s" hasVideo="1"/>
+    <asset id="v64" name="S63" src="file://./S63.mp4" start="0s" duration="86/24s" hasVideo="1"/>
+    <asset id="v65" name="S64" src="file://./S64.mp4" start="0s" duration="77/24s" hasVideo="1"/>
+    <asset id="v66" name="S65" src="file://./S65.mp4" start="0s" duration="87/24s" hasVideo="1"/>
+    <asset id="v67" name="S66" src="file://./S66.mp4" start="0s" duration="111/24s" hasVideo="1"/>
+    <asset id="v68" name="S67" src="file://./S67.mp4" start="0s" duration="82/24s" hasVideo="1"/>
+    <asset id="v69" name="S99_END" src="file://./S99_END.mp4" start="0s" duration="62/24s" hasVideo="1"/>
+    <asset id="a1" name="bgm_score" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a2" name="vo_S01_b01" src="file://" start="0s" duration="203/24s" hasAudio="1"/>
+    <asset id="a3" name="vo_S03_b02" src="file://" start="0s" duration="163/24s" hasAudio="1"/>
+    <asset id="a4" name="vo_S05_b03" src="file://" start="0s" duration="186/24s" hasAudio="1"/>
+    <asset id="a5" name="vo_S07_b04" src="file://" start="0s" duration="172/24s" hasAudio="1"/>
+    <asset id="a6" name="vo_S09_b05" src="file://" start="0s" duration="117/24s" hasAudio="1"/>
+    <asset id="a7" name="vo_S11_b06" src="file://" start="0s" duration="156/24s" hasAudio="1"/>
+    <asset id="a8" name="vo_S13_b07" src="file://" start="0s" duration="123/24s" hasAudio="1"/>
+    <asset id="a9" name="vo_S15_b08" src="file://" start="0s" duration="157/24s" hasAudio="1"/>
+    <asset id="a10" name="vo_S17_b09" src="file://" start="0s" duration="46/24s" hasAudio="1"/>
+    <asset id="a11" name="vo_S18_b10" src="file://" start="0s" duration="171/24s" hasAudio="1"/>
+    <asset id="a12" name="vo_S20_b11" src="file://" start="0s" duration="151/24s" hasAudio="1"/>
+    <asset id="a13" name="vo_S22_b12" src="file://" start="0s" duration="134/24s" hasAudio="1"/>
+    <asset id="a14" name="vo_S24_b13" src="file://" start="0s" duration="153/24s" hasAudio="1"/>
+    <asset id="a15" name="vo_S26_b14" src="file://" start="0s" duration="218/24s" hasAudio="1"/>
+    <asset id="a16" name="vo_S28_b15" src="file://" start="0s" duration="84/24s" hasAudio="1"/>
+    <asset id="a17" name="vo_S29_b16" src="file://" start="0s" duration="158/24s" hasAudio="1"/>
+    <asset id="a18" name="vo_S31_b17" src="file://" start="0s" duration="17/24s" hasAudio="1"/>
+    <asset id="a19" name="vo_S32_b18" src="file://" start="0s" duration="143/24s" hasAudio="1"/>
+    <asset id="a20" name="vo_S34_b19" src="file://" start="0s" duration="161/24s" hasAudio="1"/>
+    <asset id="a21" name="vo_S36_b20" src="file://" start="0s" duration="69/24s" hasAudio="1"/>
+    <asset id="a22" name="vo_S37_b21" src="file://" start="0s" duration="224/24s" hasAudio="1"/>
+    <asset id="a23" name="vo_S39_b22" src="file://" start="0s" duration="195/24s" hasAudio="1"/>
+    <asset id="a24" name="vo_S41_b23" src="file://" start="0s" duration="158/24s" hasAudio="1"/>
+    <asset id="a25" name="vo_S43_b24" src="file://" start="0s" duration="138/24s" hasAudio="1"/>
+    <asset id="a26" name="vo_S45_b25" src="file://" start="0s" duration="243/24s" hasAudio="1"/>
+    <asset id="a27" name="vo_S48_b26" src="file://" start="0s" duration="85/24s" hasAudio="1"/>
+    <asset id="a28" name="vo_S49_b27" src="file://" start="0s" duration="130/24s" hasAudio="1"/>
+    <asset id="a29" name="vo_S51_b28" src="file://" start="0s" duration="12/24s" hasAudio="1"/>
+    <asset id="a30" name="vo_S52_b29" src="file://" start="0s" duration="91/24s" hasAudio="1"/>
+    <asset id="a31" name="vo_S53_b30" src="file://" start="0s" duration="201/24s" hasAudio="1"/>
+    <asset id="a32" name="vo_S55_b31" src="file://" start="0s" duration="175/24s" hasAudio="1"/>
+    <asset id="a33" name="vo_S57_b32" src="file://" start="0s" duration="72/24s" hasAudio="1"/>
+    <asset id="a34" name="vo_S58_b33" src="file://" start="0s" duration="168/24s" hasAudio="1"/>
+    <asset id="a35" name="vo_S60_b34" src="file://" start="0s" duration="70/24s" hasAudio="1"/>
+    <asset id="a36" name="vo_S62_b35" src="file://" start="0s" duration="122/24s" hasAudio="1"/>
+    <asset id="a37" name="vo_S64_b36" src="file://" start="0s" duration="144/24s" hasAudio="1"/>
+    <asset id="a38" name="vo_S66_b37" src="file://" start="0s" duration="178/24s" hasAudio="1"/>
+    <asset id="a39" name="amb_S01_wind" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a40" name="amb_S07_hall" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a41" name="sfx_S10_omen" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a42" name="sfx_S13_cloth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a43" name="amb_S15_hall" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a44" name="sfx_S15_cloth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a45" name="amb_S18_hearth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a46" name="amb_S26_hearth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a47" name="sfx_S26_steps" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a48" name="sfx_S31_cloth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a49" name="amb_S32_hearth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a50" name="sfx_S38_door" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a51" name="amb_S39_hall" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a52" name="sfx_S39_omen" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a53" name="sfx_S40_omen" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a54" name="sfx_S42_omen" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a55" name="amb_S43_hearth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a56" name="sfx_S49_bite" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a57" name="sfx_S51_omen" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a58" name="amb_S53_wind" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a59" name="sfx_S53_cloth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a60" name="sfx_S54_cloth" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+    <asset id="a61" name="sfx_S57_steps" src="file://" start="0s" duration="48/24s" hasAudio="1"/>
+  </resources>
+  <library>
+    <event name="snow-white-v15-nordic">
+      <project name="snow-white-v15-nordic">
+        <sequence format="r1" duration="6104/24s" tcStart="0s" tcFormat="NDF">
+          <spine>
+            <asset-clip name="S00_TITLE" ref="v1" offset="0/24s" duration="62/24s" start="0s"/>
+            <asset-clip name="S01" ref="v2" offset="62/24s" duration="103/24s" start="0s"/>
+            <asset-clip name="S02" ref="v3" offset="165/24s" duration="139/24s" start="0s"/>
+            <asset-clip name="S03" ref="v4" offset="304/24s" duration="100/24s" start="0s"/>
+            <asset-clip name="S04" ref="v5" offset="404/24s" duration="95/24s" start="0s"/>
+            <asset-clip name="S05" ref="v6" offset="499/24s" duration="91/24s" start="0s"/>
+            <asset-clip name="S06" ref="v7" offset="590/24s" duration="129/24s" start="0s"/>
+            <asset-clip name="S07" ref="v8" offset="719/24s" duration="128/24s" start="0s"/>
+            <asset-clip name="S08" ref="v9" offset="847/24s" duration="64/24s" start="0s"/>
+            <asset-clip name="S09" ref="v10" offset="911/24s" duration="61/24s" start="0s"/>
+            <asset-clip name="S10" ref="v11" offset="972/24s" duration="67/24s" start="0s"/>
+            <asset-clip name="S11" ref="v12" offset="1039/24s" duration="68/24s" start="0s"/>
+            <asset-clip name="S12" ref="v13" offset="1107/24s" duration="98/24s" start="0s"/>
+            <asset-clip name="S13" ref="v14" offset="1205/24s" duration="52/24s" start="0s"/>
+            <asset-clip name="S14" ref="v15" offset="1257/24s" duration="81/24s" start="0s"/>
+            <asset-clip name="S15" ref="v16" offset="1338/24s" duration="104/24s" start="0s"/>
+            <asset-clip name="S16" ref="v17" offset="1442/24s" duration="73/24s" start="0s"/>
+            <asset-clip name="S17" ref="v18" offset="1515/24s" duration="56/24s" start="0s"/>
+            <asset-clip name="S18" ref="v19" offset="1571/24s" duration="90/24s" start="0s"/>
+            <asset-clip name="S19" ref="v20" offset="1661/24s" duration="101/24s" start="0s"/>
+            <asset-clip name="S20" ref="v21" offset="1762/24s" duration="66/24s" start="0s"/>
+            <asset-clip name="S21" ref="v22" offset="1828/24s" duration="96/24s" start="0s"/>
+            <asset-clip name="S22" ref="v23" offset="1924/24s" duration="38/24s" start="0s"/>
+            <asset-clip name="S23" ref="v24" offset="1962/24s" duration="106/24s" start="0s"/>
+            <asset-clip name="S24" ref="v25" offset="2068/24s" duration="119/24s" start="0s"/>
+            <asset-clip name="S25" ref="v26" offset="2187/24s" duration="49/24s" start="0s"/>
+            <asset-clip name="S26" ref="v27" offset="2236/24s" duration="116/24s" start="0s"/>
+            <asset-clip name="S27" ref="v28" offset="2352/24s" duration="121/24s" start="0s"/>
+            <asset-clip name="S28" ref="v29" offset="2473/24s" duration="94/24s" start="0s"/>
+            <asset-clip name="S29" ref="v30" offset="2567/24s" duration="113/24s" start="0s"/>
+            <asset-clip name="S30" ref="v31" offset="2680/24s" duration="79/24s" start="0s"/>
+            <asset-clip name="S31" ref="v32" offset="2759/24s" duration="53/24s" start="0s"/>
+            <asset-clip name="S32" ref="v33" offset="2812/24s" duration="116/24s" start="0s"/>
+            <asset-clip name="S33" ref="v34" offset="2928/24s" duration="46/24s" start="0s"/>
+            <asset-clip name="S34" ref="v35" offset="2974/24s" duration="78/24s" start="0s"/>
+            <asset-clip name="S35" ref="v36" offset="3052/24s" duration="94/24s" start="0s"/>
+            <asset-clip name="S36" ref="v37" offset="3146/24s" duration="80/24s" start="0s"/>
+            <asset-clip name="S37" ref="v38" offset="3226/24s" duration="112/24s" start="0s"/>
+            <asset-clip name="S38" ref="v39" offset="3338/24s" duration="127/24s" start="0s"/>
+            <asset-clip name="S39" ref="v40" offset="3465/24s" duration="143/24s" start="0s"/>
+            <asset-clip name="S40" ref="v41" offset="3608/24s" duration="72/24s" start="0s"/>
+            <asset-clip name="S41" ref="v42" offset="3680/24s" duration="108/24s" start="0s"/>
+            <asset-clip name="S42" ref="v43" offset="3788/24s" duration="61/24s" start="0s"/>
+            <asset-clip name="S43" ref="v44" offset="3849/24s" duration="84/24s" start="0s"/>
+            <asset-clip name="S44" ref="v45" offset="3933/24s" duration="73/24s" start="0s"/>
+            <asset-clip name="S45" ref="v46" offset="4006/24s" duration="12/24s" start="0s"/>
+            <asset-clip name="S46" ref="v47" offset="4018/24s" duration="11/24s" start="0s"/>
+            <asset-clip name="S47" ref="v48" offset="4029/24s" duration="230/24s" start="0s"/>
+            <asset-clip name="S48" ref="v49" offset="4259/24s" duration="96/24s" start="0s"/>
+            <asset-clip name="S49" ref="v50" offset="4355/24s" duration="73/24s" start="0s"/>
+            <asset-clip name="S50" ref="v51" offset="4428/24s" duration="90/24s" start="0s"/>
+            <asset-clip name="S51" ref="v52" offset="4518/24s" duration="53/24s" start="0s"/>
+            <asset-clip name="S52" ref="v53" offset="4571/24s" duration="108/24s" start="0s"/>
+            <asset-clip name="S53" ref="v54" offset="4679/24s" duration="117/24s" start="0s"/>
+            <asset-clip name="S54" ref="v55" offset="4796/24s" duration="122/24s" start="0s"/>
+            <asset-clip name="S55" ref="v56" offset="4918/24s" duration="116/24s" start="0s"/>
+            <asset-clip name="S56" ref="v57" offset="5034/24s" duration="93/24s" start="0s"/>
+            <asset-clip name="S57" ref="v58" offset="5127/24s" duration="99/24s" start="0s"/>
+            <asset-clip name="S58" ref="v59" offset="5226/24s" duration="83/24s" start="0s"/>
+            <asset-clip name="S59" ref="v60" offset="5309/24s" duration="119/24s" start="0s"/>
+            <asset-clip name="S60" ref="v61" offset="5428/24s" duration="45/24s" start="0s"/>
+            <asset-clip name="S61" ref="v62" offset="5473/24s" duration="58/24s" start="0s"/>
+            <asset-clip name="S62" ref="v63" offset="5531/24s" duration="69/24s" start="0s"/>
+            <asset-clip name="S63" ref="v64" offset="5600/24s" duration="86/24s" start="0s"/>
+            <asset-clip name="S64" ref="v65" offset="5686/24s" duration="77/24s" start="0s"/>
+            <asset-clip name="S65" ref="v66" offset="5763/24s" duration="87/24s" start="0s"/>
+            <asset-clip name="S66" ref="v67" offset="5850/24s" duration="111/24s" start="0s"/>
+            <asset-clip name="S67" ref="v68" offset="5961/24s" duration="82/24s" start="0s"/>
+            <asset-clip name="S99_END" ref="v69" offset="6043/24s" duration="62/24s" start="0s"/>
+            <asset-clip name="bgm_score" lane="-1" ref="a1" offset="0/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="vo_S01_b01" lane="-1" ref="a2" offset="72/24s" duration="203/24s" start="0s"/>
+            <asset-clip name="vo_S03_b02" lane="-1" ref="a3" offset="307/24s" duration="163/24s" start="0s"/>
+            <asset-clip name="vo_S05_b03" lane="-1" ref="a4" offset="504/24s" duration="186/24s" start="0s"/>
+            <asset-clip name="vo_S07_b04" lane="-1" ref="a5" offset="714/24s" duration="172/24s" start="0s"/>
+            <asset-clip name="vo_S09_b05" lane="-1" ref="a6" offset="914/24s" duration="117/24s" start="0s"/>
+            <asset-clip name="vo_S11_b06" lane="-1" ref="a7" offset="1042/24s" duration="156/24s" start="0s"/>
+            <asset-clip name="vo_S13_b07" lane="-1" ref="a8" offset="1208/24s" duration="123/24s" start="0s"/>
+            <asset-clip name="vo_S15_b08" lane="-1" ref="a9" offset="1348/24s" duration="157/24s" start="0s"/>
+            <asset-clip name="vo_S17_b09" lane="-1" ref="a10" offset="1518/24s" duration="46/24s" start="0s"/>
+            <asset-clip name="vo_S18_b10" lane="-1" ref="a11" offset="1581/24s" duration="171/24s" start="0s"/>
+            <asset-clip name="vo_S20_b11" lane="-1" ref="a12" offset="1765/24s" duration="151/24s" start="0s"/>
+            <asset-clip name="vo_S22_b12" lane="-1" ref="a13" offset="1926/24s" duration="134/24s" start="0s"/>
+            <asset-clip name="vo_S24_b13" lane="-1" ref="a14" offset="2073/24s" duration="153/24s" start="0s"/>
+            <asset-clip name="vo_S26_b14" lane="-1" ref="a15" offset="2245/24s" duration="218/24s" start="0s"/>
+            <asset-clip name="vo_S28_b15" lane="-1" ref="a16" offset="2476/24s" duration="84/24s" start="0s"/>
+            <asset-clip name="vo_S29_b16" lane="-1" ref="a17" offset="2572/24s" duration="158/24s" start="0s"/>
+            <asset-clip name="vo_S31_b17" lane="-1" ref="a18" offset="2762/24s" duration="17/24s" start="0s"/>
+            <asset-clip name="vo_S32_b18" lane="-1" ref="a19" offset="2806/24s" duration="143/24s" start="0s"/>
+            <asset-clip name="vo_S34_b19" lane="-1" ref="a20" offset="2977/24s" duration="161/24s" start="0s"/>
+            <asset-clip name="vo_S36_b20" lane="-1" ref="a21" offset="3149/24s" duration="69/24s" start="0s"/>
+            <asset-clip name="vo_S37_b21" lane="-1" ref="a22" offset="3231/24s" duration="224/24s" start="0s"/>
+            <asset-clip name="vo_S39_b22" lane="-1" ref="a23" offset="3474/24s" duration="195/24s" start="0s"/>
+            <asset-clip name="vo_S41_b23" lane="-1" ref="a24" offset="3682/24s" duration="158/24s" start="0s"/>
+            <asset-clip name="vo_S43_b24" lane="-1" ref="a25" offset="3857/24s" duration="138/24s" start="0s"/>
+            <asset-clip name="vo_S45_b25" lane="-1" ref="a26" offset="4008/24s" duration="243/24s" start="0s"/>
+            <asset-clip name="vo_S48_b26" lane="-1" ref="a27" offset="4262/24s" duration="85/24s" start="0s"/>
+            <asset-clip name="vo_S49_b27" lane="-1" ref="a28" offset="4359/24s" duration="130/24s" start="0s"/>
+            <asset-clip name="vo_S51_b28" lane="-1" ref="a29" offset="4521/24s" duration="12/24s" start="0s"/>
+            <asset-clip name="vo_S52_b29" lane="-1" ref="a30" offset="4574/24s" duration="91/24s" start="0s"/>
+            <asset-clip name="vo_S53_b30" lane="-1" ref="a31" offset="4674/24s" duration="201/24s" start="0s"/>
+            <asset-clip name="vo_S55_b31" lane="-1" ref="a32" offset="4924/24s" duration="175/24s" start="0s"/>
+            <asset-clip name="vo_S57_b32" lane="-1" ref="a33" offset="5123/24s" duration="72/24s" start="0s"/>
+            <asset-clip name="vo_S58_b33" lane="-1" ref="a34" offset="5232/24s" duration="168/24s" start="0s"/>
+            <asset-clip name="vo_S60_b34" lane="-1" ref="a35" offset="5432/24s" duration="70/24s" start="0s"/>
+            <asset-clip name="vo_S62_b35" lane="-1" ref="a36" offset="5535/24s" duration="122/24s" start="0s"/>
+            <asset-clip name="vo_S64_b36" lane="-1" ref="a37" offset="5681/24s" duration="144/24s" start="0s"/>
+            <asset-clip name="vo_S66_b37" lane="-1" ref="a38" offset="5854/24s" duration="178/24s" start="0s"/>
+            <asset-clip name="amb_S01_wind" lane="-1" ref="a39" offset="62/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S07_hall" lane="-1" ref="a40" offset="719/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S10_omen" lane="-1" ref="a41" offset="974/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S13_cloth" lane="-1" ref="a42" offset="1207/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S15_hall" lane="-1" ref="a43" offset="1338/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S15_cloth" lane="-1" ref="a44" offset="1368/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S18_hearth" lane="-1" ref="a45" offset="1571/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S26_hearth" lane="-1" ref="a46" offset="2235/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S26_steps" lane="-1" ref="a47" offset="2257/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S31_cloth" lane="-1" ref="a48" offset="2761/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S32_hearth" lane="-1" ref="a49" offset="2812/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S38_door" lane="-1" ref="a50" offset="3340/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S39_hall" lane="-1" ref="a51" offset="3464/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S39_omen" lane="-1" ref="a52" offset="3494/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S40_omen" lane="-1" ref="a53" offset="3610/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S42_omen" lane="-1" ref="a54" offset="3789/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S43_hearth" lane="-1" ref="a55" offset="3848/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S49_bite" lane="-1" ref="a56" offset="4356/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S51_omen" lane="-1" ref="a57" offset="4520/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="amb_S53_wind" lane="-1" ref="a58" offset="4679/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S53_cloth" lane="-1" ref="a59" offset="4709/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S54_cloth" lane="-1" ref="a60" offset="4798/24s" duration="48/24s" start="0s"/>
+            <asset-clip name="sfx_S57_steps" lane="-1" ref="a61" offset="5129/24s" duration="48/24s" start="0s"/>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

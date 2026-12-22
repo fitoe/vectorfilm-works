@@ -1,0 +1,27 @@
+# sc6_apple_deception [cabin_yard] (ominous, fade)
+> cast: snow@slot_left(idle, gentle), evil_q(form=disguise, held_item=poison_apple)
+silent (0.88s, gentle): 晨雾林间木屋门前的宁静空镜留白
+  * 0.88s ENV_PILLOW (empty): 林间微风轻拂寂静的木屋门扉与篱边野花
+旁白 (+snow@slot_left(idle, gentle), +evil_q@entry_right->slot_right(hold_light, poison, form=disguise, held_item=poison_apple), ominous, 0.58): 第三次，王后披上破旧斗篷乔装老妇，提着一篮鲜红饱满的苹果，悄无声息地敲响了木屋门扉。
+  * 1.65s WS @evil_q (rig=LATERAL_TRACK): 披着破旧斗篷的乔装老妇提着果篮穿过林影，悄无声息逼近木屋门扉
+  * 0.45s ECU_HANDS @evil_q (hand=clutch, held_item=poison_apple): 枯瘦手指在果篮边紧扣那颗色泽艳红的毒苹果
+  * 1.35s OTS @evil_q -> @snow: 越过老妇佝偻肩头望向门前礼貌驻足的白雪公主
+snow (@slot_left, gesture, sorrow, 0.58, +evil_q@slot_right(hold_light, poison, form=disguise, held_item=poison_apple)): 不行啊，小矮人们反复叮嘱我，绝对不能放陌生人进屋。
+  * 1.40s MCU @snow: 平视镜头下白雪公主隔着门槛轻声婉拒，神态谨慎守礼
+  * 0.44s ECU_HANDS @snow (hand=open): 少女轻抬手掌在胸前做出礼貌推辞的温柔手势
+  * 1.25s CU @evil_q (reaction): 低垂帽檐阴影下老妇眼底掠过一丝狡诈笑意
+evil_q (@slot_right, lean_over, poison, 0.82, form=disguise, held_item=poison_apple, +snow@slot_left(idle, sorrow)): 那我就不进屋啦。来，我先当面咬下白色这一半，最甜最红的半边留给你尝尝！
+  * 0.44s ECU_MOUTH @evil_q: 老妇当面咬下无毒的白色半边果肉假意示范
+  * 1.65s OTS @evil_q -> @snow (low_angle): 老妇压低身形俯身递出鲜红半边苹果步步诱哄
+  * 0.42s ECU_EYES @snow (wonder, reaction): 少女清澈瞳孔映出诱人红果，戒心悄然松动
+[insert: v8_half_red_apple] 旁白 (poison, 0.86, vfx=poison_mist): 见老妇果真吃下白苹果，白雪公主终于放下戒心，伸手接过红苹果轻轻咬了一口。
+snow (@slot_left, recoil, sorrow, 0.92, vfx=shockwave, held_item=poison_apple, +evil_q@slot_right(idle, poison, form=disguise, held_item=poison_apple)): 啊——！
+  * 0.36s ECU_EYES @snow: 剧毒发作瞬间少女瞳孔骤然紧缩、高光剧烈震颤
+  * 0.38s ECU_HANDS @snow (hand=open, held_item=poison_apple): 颤抖的五指猛然张开，咬过一口的毒苹果脱手滑落
+  * 0.65s CU @snow (high_angle, roll=-3.5, rig=IMPACT_SHAKE): 剧烈震动俯拍少女痛苦仰首惊呼的失衡特写
+  * 0.40s CU @evil_q (low_angle, reaction): 仰拍老妇兜帽下得逞后冷酷诡谲的凝视
+旁白 (+snow@slot_left(lying_supine, sorrow), +evil_q@slot_right(idle, sorrow, form=disguise, held_item=poison_apple), sorrow, 0.78, vfx=teardrops): 毒果刚沾唇边，她便失去生机缓缓倒下。这一次，小矮人们用尽办法也无法将她唤醒。
+  * 0.44s ECU_MOUTH @snow: 毒果刚沾红唇，少女轻微的呼吸骤然停滞
+  * 0.46s ECU_HANDS @snow (hand=relaxed): 纤细手指失去全部生机，软软垂落草地
+  * 1.65s WS @snow (high_angle, roll=-2.8): 倾斜俯拍木屋门前少女失去知觉缓缓倒下的凄美身影
+  * 2.10s ELS @snow (rig=ISOLATION_PULL_OUT): 镜头缓缓拉远抽离，寂静林间空地只余沉睡不醒的白雪公主

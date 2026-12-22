@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-21T06:05:21.325Z",
+  "fs": {
+    "routeA": {
+      "file": "routeA_fs.svg",
+      "total_ms": 1075,
+      "size_kb": 1554,
+      "tri_count": 19368,
+      "ink_strokes": 406
+    },
+    "routeB": {
+      "file": "routeB_fs.svg",
+      "trace_ms": 93,
+      "total_ms": 1043,
+      "size_kb": 43,
+      "path_count": 58
+    },
+    "routeC": {
+      "file": "routeC_fs.png",
+      "total_ms": 950,
+      "size_kb": 238
+    }
+  },
+  "cu": {
+    "routeA": {
+      "file": "routeA_cu.svg",
+      "total_ms": 1019,
+      "size_kb": 964,
+      "tri_count": 12120,
+      "ink_strokes": 199
+    },
+    "routeB": {
+      "file": "routeB_cu.svg",
+      "trace_ms": 106,
+      "total_ms": 1056,
+      "size_kb": 56,
+      "path_count": 84
+    },
+    "routeC": {
+      "file": "routeC_cu.png",
+      "total_ms": 950,
+      "size_kb": 382
+    }
+  }
+}

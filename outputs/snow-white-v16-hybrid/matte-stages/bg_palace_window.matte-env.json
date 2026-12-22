@@ -1,0 +1,33 @@
+{
+  "sampleCount": 358,
+  "ambientTint": [
+    108,
+    89,
+    68,
+    255
+  ],
+  "keyLightTint": [
+    171,
+    155,
+    133,
+    255
+  ],
+  "rimLightTint": [
+    195,
+    175,
+    147,
+    190
+  ],
+  "fogColor": [
+    140,
+    122,
+    101,
+    115
+  ],
+  "contactShadowColor": [
+    64,
+    53,
+    42,
+    165
+  ]
+}

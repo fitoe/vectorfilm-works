@@ -1,0 +1,15 @@
+# sc07_throne_kill_order [loc07_throne_order_hall] (cold, fade)
+> cast: evil_q@center(seated, cold)
+> enter: hunter@entry_right->slot_right(vigil)
+silent (1.10s, ominous): 暮色斜照王座大厅，猎人自右侧门廊大步踏入单膝跪地。
+* 1.50s WS @evil_q (cold, rig=CRANE_DOWN): 残阳染红高耸石柱，恶皇后冷漠端坐中央王座之上
+* 1.40s MS @hunter (vigil, rig=LATERAL_TRACK): 猎人手按腰间短刃步入阴影，在王座右侧肃立行礼
+evil_q (cold): 把白雪公主带进幽暗深林，决不许她再活着踏出一步。
+* 1.55s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 恶皇后指尖轻叩王座扶手，语气冰冷不容置疑
+* 1.35s OTS @hunter (ominous, rig=LOCKED): 从恶皇后肩后望向猎人，他低垂的眉峰微微颤动
+hunter (vigil): 皇后陛下，公主年幼无辜，您真的要下如此狠心的命令？
+* 1.45s CU @hunter (vigil, rig=LOCKED): 猎人抬眼望向王座，眼神里压抑着不安与犹疑
+* 1.35s ECU_HANDS @hunter (vigil, rig=LOCKED): 猎人垂在身侧的手指攥紧皮革刀柄，指节泛白
+evil_q (fury): 少废话！敢违抗王命，明天倒在深林里的就是你！
+* 1.50s CU @evil_q (fury, rig=IMPACT_SHAKE): 恶皇后骤然起身厉声喝令，披风如黑翼般翻卷
+* 1.60s TWO_SHOT @evil_q (ominous, rig=ISOLATION_PULL_OUT): 昏暗大殿将两人拉远，杀意在王座与猎人间凝固

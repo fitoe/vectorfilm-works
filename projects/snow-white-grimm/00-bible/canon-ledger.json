@@ -1,0 +1,182 @@
+{
+  "schema": "vf-canon-ledger/v1",
+  "source_title": "白雪公主 (Sneewittchen, KHM 53)",
+  "source_author": "格林兄弟 (Brothers Grimm, 1857)",
+  "first_appearance_locks": {
+    "prince": 26
+  },
+  "required_motifs": [
+    {
+      "id": "m01_ebony_three_blood",
+      "description": "乌木窗框刺破手指三滴血落雪",
+      "keywords": [
+        "乌木",
+        "三滴"
+      ]
+    },
+    {
+      "id": "m02_mirror_thousand_times",
+      "description": "魔镜宣告白雪美上一千倍",
+      "keywords": [
+        "魔镜",
+        "千倍"
+      ]
+    },
+    {
+      "id": "m03_wild_boar_proof",
+      "description": "猎人放走白雪并杀小野猪取肺肝交差",
+      "keywords": [
+        "野猪"
+      ]
+    },
+    {
+      "id": "m04_seven_mountains",
+      "description": "翻过七座山抵达小木屋",
+      "keywords": [
+        "七座山"
+      ]
+    },
+    {
+      "id": "m05_each_of_seven_plates_beds",
+      "description": "从每只小盘吃一点并试到第七张小床",
+      "keywords": [
+        "第七张",
+        "每只",
+        "每一只"
+      ]
+    },
+    {
+      "id": "m06_dwarfs_who_sat_litany",
+      "description": "七矮人点灯排比追问谁坐过椅子吃过盘子",
+      "keywords": [
+        "小椅子",
+        "小盘子"
+      ]
+    },
+    {
+      "id": "m07_housekeeping_pact_warning",
+      "description": "料理家务约定并叮嘱勿放任何人进屋",
+      "keywords": [
+        "家务",
+        "任何人进"
+      ]
+    },
+    {
+      "id": "m08_bodice_lace_peddler",
+      "description": "乔装杂货老妇勒紧胸衣系带致白雪窒息",
+      "keywords": [
+        "系带",
+        "胸衣"
+      ]
+    },
+    {
+      "id": "m09_poisoned_comb",
+      "description": "第二次巫术毒梳子插发致晕与拔梳获救",
+      "keywords": [
+        "毒梳",
+        "梳子"
+      ]
+    },
+    {
+      "id": "m10_farmer_wife_half_apple",
+      "description": "扮农妇切开苹果自吃白半边递给红半边",
+      "keywords": [
+        "白的一半",
+        "红的一半",
+        "切成两半"
+      ]
+    },
+    {
+      "id": "m11_glass_coffin_gold_name",
+      "description": "透明水晶棺刻金字写明国王女儿",
+      "keywords": [
+        "金字"
+      ]
+    },
+    {
+      "id": "m12_three_birds_mourning",
+      "description": "猫头鹰、乌鸦与白鸽飞来守灵哀悼",
+      "keywords": [
+        "猫头鹰",
+        "乌鸦",
+        "白鸽"
+      ]
+    },
+    {
+      "id": "m13_shrub_stumble_dislodge",
+      "description": "抬棺被灌木树根绊倒震出喉间毒苹果块",
+      "keywords": [
+        "绊",
+        "喉"
+      ]
+    },
+    {
+      "id": "m14_red_hot_iron_shoes_death",
+      "description": "炭火烧红的铁鞋被迫跳舞直至倒地",
+      "keywords": [
+        "铁鞋"
+      ]
+    }
+  ],
+  "verbatim_anchors": [
+    {
+      "id": "v01_snow_blood_ebony",
+      "must_include_any": [
+        "白得像雪",
+        "红得像血"
+      ]
+    },
+    {
+      "id": "v02_mirror_wall_verse",
+      "must_include_any": [
+        "墙上的魔镜"
+      ]
+    },
+    {
+      "id": "v03_who_sat_chair",
+      "must_include_any": [
+        "谁坐过我的小椅子"
+      ]
+    },
+    {
+      "id": "v04_who_lay_bed",
+      "must_include_any": [
+        "谁躺过我的小床"
+      ]
+    },
+    {
+      "id": "v05_peddler_cry",
+      "must_include_any": [
+        "好货色"
+      ]
+    },
+    {
+      "id": "v06_all_gold_in_world",
+      "must_include_any": [
+        "全世界的金子"
+      ]
+    },
+    {
+      "id": "v07_where_am_i",
+      "must_include_any": [
+        "我在哪儿"
+      ]
+    },
+    {
+      "id": "v08_young_new_queen",
+      "must_include_any": [
+        "年轻的新王后"
+      ]
+    }
+  ],
+  "forbidden_tropes": [
+    {
+      "id": "fb01_modern_preachy_lecture",
+      "keywords": [
+        "嫉妒终会反噬",
+        "今日便是你的审判"
+      ],
+      "reason": "Modern soap-opera preaching not in Brothers Grimm"
+    }
+  ]
+}

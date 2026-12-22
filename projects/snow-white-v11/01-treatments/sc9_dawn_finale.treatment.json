@@ -1,0 +1,103 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc9_dawn_finale",
+  "index": 9,
+  "location": "dawn_ridge",
+  "beat_count": 2,
+  "peak_tension": 0.78,
+  "mean_tension": 0.75,
+  "pacing_profile": "dramatic_escalation",
+  "target_asl_sec": [
+    0.85,
+    1.85
+  ],
+  "target_min_shots": 5,
+  "require_sub_second": true,
+  "require_pillow_shot": false,
+  "visual_motifs": [
+    "prop:v8_red_iron_shoes",
+    "held:goblet",
+    "held:rose"
+  ],
+  "location_spec": {
+    "id": "dawn_ridge",
+    "prefab": "dawn_kingdom_hill",
+    "stage_traits": {
+      "biome": "mountain_summit",
+      "layout": "summit_observatory",
+      "orig_prefab": "v8_dawn_summit"
+    }
+  },
+  "setpieces": [],
+  "transition_in": "fade",
+  "prev_scene_hook": "sc8_awakening_glade ended on prince: \"你已经平安地回到我身边了！请随我登上黎明之国，成为我的新王后吧！\" (mood=joy)",
+  "next_scene_lead": "FINALE_END",
+  "active_cast": [
+    {
+      "id": "prince",
+      "name": "王子",
+      "prefab": "noble_prince",
+      "voice": "male_bright",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b33",
+      "kind": "insert",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "fury",
+      "intensity": 0.78,
+      "text": "恶毒王后受邀赴宴，骇然认出新王后正是白雪公主——在格林原版结局里，嫉妒化作烧红的铁鞋，令她自食恶果。",
+      "prop": "v8_red_iron_shoes",
+      "vfx": "fire_sparks",
+      "actors": []
+    },
+    {
+      "id": "b34",
+      "kind": "finale",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "dawn",
+      "intensity": 0.72,
+      "text": "从此，善良的白雪公主与王子并肩治理着王国，破晓的曙光永远照耀着这片宁静自由的土地。",
+      "actors": [
+        {
+          "id": "prince",
+          "anchor": "slot_left",
+          "pose": "gesture",
+          "mood": "joy",
+          "held_item": "goblet"
+        },
+        {
+          "id": "snow",
+          "anchor": "slot_right",
+          "pose": "gesture",
+          "mood": "joy",
+          "held_item": "rose"
+        }
+      ]
+    }
+  ]
+}

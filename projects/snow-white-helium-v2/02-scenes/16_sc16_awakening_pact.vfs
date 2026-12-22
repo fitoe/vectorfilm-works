@@ -1,0 +1,14 @@
+# sc16_awakening_pact [loc12_cottage_dining_hearth] (warm, fade)
+> cast: dwarf_1@slot_left(standing, warm), dwarf_3@entry_left(standing, gentle), dwarf_6@slot_right(standing, warm), dwarf_7@exit_right(standing, gentle), snow@center(standing, gentle)
+dwarf_1 (warm): 别害怕，孩子，快到壁炉边暖暖身子，这里就是你最安全的家。
+* 1.50s WS @dwarf_1 (warm, rig=LATERAL_TRACK): 壁炉柴火噼啪跃动，四位小矮人围在长桌旁向雪儿露出真诚笑意。
+* 1.35s MCU @dwarf_3 (gentle, rig=LOCKED): dwarf_3轻轻递上一盏热茶，眼神温和地安抚着微紧张的雪儿。
+snow (sorrow): 王后因为嫉妒派猎人害我，我逃进森林才误打误撞来到这里。
+* 1.45s CU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 烛光映着雪儿微红的眼眶，她低垂双手轻声诉说王后的毒计。
+* 1.35s OTS @snow (vigil, rig=LOCKED): 越过雪儿颤动的肩头， dwarf_6与dwarf_7神情渐渐凝重下来。
+dwarf_7 (warm): 只要你愿意留下来照料小屋，我们一定像家人一样守护你。
+* 1.40s TWO_SHOT @dwarf_7 (warm, rig=LOCKED): dwarf_7与dwarf_6并肩点头，脸上重新浮现出坚定而温暖的笑容。
+* 1.35s MCU @dwarf_6 (joy, rig=LATERAL_TRACK): dwarf_6拍了拍胸脯，热情地把桌上的木碗往雪儿面前推近几分。
+silent (1.10s, warm): 暖黄炉火映照着五张微笑的脸庞，小屋内流淌着久违的安心与温情。
+* 1.55s ECU_HANDS @snow (gentle, rig=LOCKED): 雪儿捧住温热的茶盏，指尖不再颤抖，唇角缓缓绽开浅笑。
+* 1.85s WS @snow (warm, rig=CRANE_UP_FINALE): 镜头自餐桌缓缓升起，壁炉火光将雪儿与小矮人们融进同一片暖意之中。

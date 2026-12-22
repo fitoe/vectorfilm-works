@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -175 280 190">
+  <path id="ch_back" data-z="0" d="M -52,-10 L -52,-138 C -52,-162 -6,-172 -6,-172 C -6,-172 40,-162 40,-138 L 40,-10 Z" fill="#261923" stroke="#b5893a" stroke-width="3.2" />
+  <path id="ch_inlay" data-z="0.5" d="M -40,-44 L -40,-132 C -40,-150 -6,-158 -6,-158 C -6,-158 28,-150 28,-132 L 28,-44 Z" fill="#5e162a" />
+  <rect id="ch_cushion" data-z="1" x="-56" y="-58" width="114" height="18" rx="6" fill="#8c1d3b" stroke="#d4a853" stroke-width="1.8" />
+  <rect id="ch_leg_l" data-z="0" x="-50" y="-42" width="12" height="44" rx="2" fill="#1c1219" />
+  <rect id="ch_leg_r" data-z="0" x="42" y="-42" width="12" height="44" rx="2" fill="#1c1219" />
+</svg>

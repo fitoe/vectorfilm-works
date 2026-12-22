@@ -1,0 +1,14 @@
+# sc14_dwarfs_find_sleeping_snow [loc13_seven_beds_chamber] (tender, fade)
+> cast: snow@center(lying_supine, gentle), dwarf_6@flank_l1(idle, wonder), dwarf_7@flank_r1(idle, wonder), dwarf_1@flank_l2(idle, gentle), dwarf_2@flank_r2(idle, gentle), dwarf_3@flank_l3(idle, gentle), dwarf_4@flank_r3(idle, gentle), dwarf_5@flank_l4(idle, gentle)
+dwarf_6 (inspecting, surprised, held_item=lantern): 你们快瞧，谁躺过我的小床？
+* 1.50s WS @dwarf_6 (surprised, rig=LATERAL_TRACK): 阁楼卧室全景沿七张排开的小床缓慢横移，烛光将床柱影子拉长投在木墙上。
+* 1.50s MCU @dwarf_6 (surprised, rig=DRAMATIC_PUSH_CU): 镜头推向老六俯身打量凌乱被褥的脸庞，他提灯的手轻轻停在半空。
+dwarf_7 (pointing, amazed, held_item=lantern): 大家快来呀，我的小床上睡着一个小姑娘！
+* 1.50s OTS @dwarf_7 (amazed, rig=CRANE_DOWN): 越过老七肩头缓缓俯拍，柔和灯影正好落在床上熟睡的白雪公主面容上。
+* 1.50s CU @snow (sleeping, rig=LOCKED): 静止特写白雪公主安详闭目的睡颜，乌黑长发散落枕边，呼吸轻缓均匀。
+silent (1.10s, tender): 七个小矮人举起小灯轻轻围拢，生怕惊醒床上熟睡的白雪公主。
+* 1.50s MS @snow (sleeping, rig=LATERAL_TRACK): 中景缓慢环绕围拢在床边的小矮人们，众人屏住呼吸，纷纷放轻脚步将灯笼微微下压。
+* 1.50s ENV_PILLOW @snow (sleeping, rig=LOCKED): 静物空镜凝视暖黄烛光映照的枕畔与薄被，阁楼内弥漫着安宁温暖的静谧感。
+dwarf_1 (whispering, gentle, held_item=lantern): 我的天哪，这孩子多美啊！让她安安稳稳睡到天亮吧。
+* 1.50s TWO_SHOT @dwarf_1 (gentle, rig=LOCKED): 双人镜头定格老大轻声示意同伴噤声，暖光照亮他温和而怜爱的眉眼。
+* 1.50s ELS @snow (sleeping, rig=CRANE_UP_FINALE): 大远景自小床缓缓升起拉远，七点微弱温暖的灯火守护着木屋深处安睡的少女。

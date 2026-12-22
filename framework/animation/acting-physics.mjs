@@ -23,7 +23,11 @@ const easeOutCubic = (t) => {
 /**
  * Computes fully baked `{ position, scale, rotation }` tracks for an Actor `SymbolInstance`.
  */
-export function buildActorPerformanceTransform(pa, shotDuration, { partner = null, visemeKeyframes = null, seedIdx = 0 } = {}) {
+export function buildActorPerformanceTransform(
+  pa,
+  shotDuration,
+  { partner = null, visemeKeyframes = null, speakerAccentTime = null, speakerIntensity = 0.5, seedIdx = 0 } = {}
+) {
   const dur = r2(shotDuration);
   const flipSign = pa.facing === "left" ? -1 : 1;
   const endS = pa.scale || 1.0;
@@ -205,7 +209,32 @@ export function buildActorPerformanceTransform(pa, shotDuration, { partner = nul
     tCursor = r2(Math.min(dur, swT + 0.40));
   }
 
-  // 3. Volume-Conserving Continuous Breathing Cycle
+  // 3. Volume-Conserving Continuous Breathing Cycle (or Action-Reaction Listener Micro-Flinch / Lean!)
+  if (
+    !Array.isArray(visemeKeyframes) &&
+    typeof speakerAccentTime === "number" &&
+    speakerAccentTime > 0.06 &&
+    speakerAccentTime + 0.5 < dur &&
+    tCursor <= speakerAccentTime
+  ) {
+    const reactT = r2(speakerAccentTime + 0.14);
+    const m = String(pa.mood || "").toLowerCase();
+    const isThreatened = speakerIntensity >= 0.72 || /ominous|fury|poison|cold/.test(m);
+    const shiftX = r2(baseX + flipSign * (isThreatened ? -4.5 : 3.2) * endS);
+    const tiltDelta = isThreatened ? -1.4 : 1.1;
+    posKfs.push(
+      [r2(Math.max(tCursor, reactT - 0.02)), [baseX, baseY]],
+      [r2(reactT + 0.16), [shiftX, baseY], "ease_out"],
+      [r2(Math.min(dur, reactT + 0.62)), [r2(baseX + (shiftX - baseX) * 0.55), baseY], "ease_in_out"]
+    );
+    rotKfs.push(
+      [r2(Math.max(tCursor, reactT - 0.02)), gazeTilt],
+      [r2(reactT + 0.16), r2(gazeTilt + flipSign * tiltDelta), "ease_out"],
+      [r2(Math.min(dur, reactT + 0.62)), gazeTilt, "ease_in_out"]
+    );
+    tCursor = r2(Math.min(dur, reactT + 0.62));
+  }
+
   let bt = r2(tCursor + 0.95 + (seedIdx % 3) * 0.35);
   while (bt + 1.25 < dur) {
     scaleKfs.push([r2(bt), [r3(endS * 0.996 * flipSign), r3(endS * 1.012)], "ease_in_out"]);

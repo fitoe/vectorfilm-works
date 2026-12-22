@@ -11,5 +11,6 @@
     ],
     "occupant_scale": 0.96,
     "required_posture": "seated"
-  }
+  },
+  "kitbash_version": 5
 }

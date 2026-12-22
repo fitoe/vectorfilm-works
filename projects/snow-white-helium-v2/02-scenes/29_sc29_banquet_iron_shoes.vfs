@@ -1,0 +1,22 @@
+# sc29_banquet_iron_shoes [loc21_royal_wedding_banquet] (fury, fade)
+> cast: prince@slot_left(stand, warm), snow@center(stand, warm)
+> enter: evil_q@entry_right->slot_right(recoil, fury)
+
+evil_q (fury, 0.85): 不可能！你明明早已死在毒苹果下，怎会站在这里？
+* 1.50s MCU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 恶毒王后骤然僵立于长桌右端，双瞳剧烈收缩。
+* 1.40s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 烛光映在王后颤抖的瞳孔里，妒火瞬间化作惊骇。
+
+snow (cold, 0.80): 毒计终究瞒不住良善，今天的审判为你而设。
+* 1.60s TWO_SHOT @snow (cold, rig=LOCKED): 白雪与王子并立于烛火长桌前，神色沉静而坚定。
+* 1.45s CU @snow (cold, rig=DRAMATIC_PUSH_CU): 白雪抬眼直视王后，眉宇间褪去柔弱尽显庄重。
+
+prince (fury, 0.88): 卫兵，将那双烧红的铁鞋呈到她的面前。
+* 1.55s MS @prince (fury, rig=LATERAL_TRACK): 王子冷峻抬手指向门廊方向，披风随动作微扬。
+* 1.35s OTS @evil_q (ominous, rig=STUMBLE_JOLT): 王后踉跄后退半步，指尖死死扣住华丽披肩。
+
+[insert: v8_red_iron_shoes] 旁白 (fury, 0.85): 烧红的铁鞋映出贪婪终局，恶毒王后仓皇败退。
+
+silent (1.10s, ominous): 宴会厅烛影剧烈摇曳，恶毒王后在众目睽睽下惊恐转身，仓皇逃离。
+* 1.70s WS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 王后捂面避开灼热视线，孤零零地倒退向右侧出口。
+* 1.50s ECU_HANDS @evil_q (fury, rig=STUMBLE_JOLT): 颤抖的双手扯乱裙摆，仓皇间撞翻桌角高脚杯。
+> exit: evil_q

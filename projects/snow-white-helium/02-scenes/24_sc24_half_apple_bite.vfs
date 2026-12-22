@@ -1,0 +1,14 @@
+# sc24_half_apple_bite [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(idle, ominous, form=disguise, held_item=poison_apple), snow@center(idle, gentle, held_item=apple)
+evil_q (ominous): 姑娘，我先咬白的一半，这红彤彤的半边送给你尝尝甜头吧。
+* 1.50s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 乔装的恶皇后倚在木窗边，递出泛着红光的半边毒苹果。
+* 1.45s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 枯瘦的手指捏着鲜红果肉，轻轻推向窗外白雪的掌心。
+snow (gentle): 谢谢好心的婆婆，既然您先尝过了，那我便放心咬上一口。
+* 1.40s MS @snow (gentle, rig=LOCKED): 白雪公主微笑着接过半边红苹果，双手捧到唇边。
+* 1.35s CU @snow (gentle, rig=DRAMATIC_PUSH_CU): 她毫无防备地启唇，轻轻咬下那片鲜红欲滴的果肉。
+silent (1.10s, cold): 白雪骤然捂住咽喉，苹果脱手滚落，整个人仰面倒在窗前草地。
+* 1.30s ECU_EYES @snow (cold, rig=STUMBLE_JOLT): 白雪双眸骤然失神，身形剧烈一晃，苹果从指间滑落。
+* 1.75s WS @snow (sorrow, rig=CRANE_DOWN): 她无力地仰面倒下，静静躺卧在木屋窗外的玫瑰与草丛间。
+evil_q (fury): 白得像雪，红得似血，这回再也没有哪个小矮人能把你救活了！
+* 1.55s MCU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 恶皇后伏在窗棂上俯视地面，唇角勾起阴冷狂喜的笑意。
+* 1.85s WS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 她得意地冷笑后退，窗外只剩倒卧不动的白雪与沉寂林影。

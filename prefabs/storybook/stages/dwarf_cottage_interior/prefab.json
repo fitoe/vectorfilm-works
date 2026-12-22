@@ -3,7 +3,7 @@
   "id": "dwarf_cottage_interior",
   "style": "storybook",
   "environment": "indoor",
-  "weather": "gold_dust",
+  "weather": "none",
   "post_process": {
     "warmth": 0.45,
     "vignette": 0.28,

@@ -1,0 +1,862 @@
+{
+  "scenes": [
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "严冬鹅毛大雪纷飞，王后坐在乌木窗框旁静静缝补针线。"
+        },
+        {
+          "kind": "insert",
+          "prop": "v8_needle_blood_snow",
+          "speaker": "旁白",
+          "text": "她抬头望雪，针尖刺破手指，三滴鲜血落在雪白窗台上，映着乌木窗框。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "mother_q",
+          "text": "但愿我能生个孩子，白得像雪，红得像血，头发黑得像乌木窗框！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "王后轻抚染血的指尖，望着漫天雪景，心中悄悄藏下温柔的期盼。"
+        }
+      ],
+      "id": "sc01_ebony_blood_wish",
+      "location": "loc01_ebony_window",
+      "source_span": "P01"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "不久王后生下小女儿，肤白似雪，颊红似血，发黑如乌木。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "mother_q",
+          "text": "孩子就叫白雪公主吧……请你代我好好疼爱她。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "king",
+          "text": "放心安息吧，我会用一生守护我们的白雪公主。"
+        }
+      ],
+      "id": "sc02_birth_and_passing",
+      "location": "loc02_royal_cradle_room",
+      "source_span": "P01"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "一年后国王另娶新后，她虽容貌绝美，却骄傲自负，容不得他人胜过自己。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "mirror",
+          "text": "王后啊，全国上下数你最美丽。"
+        }
+      ],
+      "id": "sc03_vain_queen_mirror",
+      "location": "loc03_queen_mirror_hall",
+      "source_span": "P02"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "七岁的白雪公主宛如晴朗白昼，在长廊里亭亭玉立，光彩照人。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "king",
+          "text": "我的女儿一天比一天美丽，真是王国最珍贵的明珠。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "父王，今天的阳光真温暖，我想去廊外看看盛开的花朵。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "新王后躲在远处廊柱后暗暗窥视，嫉妒得脸色发青，恨意渐渐滋长。"
+        }
+      ],
+      "id": "sc04_seven_year_snow",
+      "location": "loc04_palace_corridor",
+      "source_span": "P03"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "mirror",
+          "text": "王后啊，你在这里固然最美，可是白雪公主比你美上一千倍！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "王后闻言大吃一惊，嫉妒得脸色发黄发绿，心口翻江倒海。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "比我美上一千倍？绝不能让她活在这世上，遮蔽我的光芒！"
+        }
+      ],
+      "id": "sc05_mirror_thousand_fairer",
+      "location": "loc03_queen_mirror_hall",
+      "source_span": "P03"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "嫉妒令王后昼夜难安，她在阴暗的大殿里召来一名忠诚的猎人。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "把这孩子带进森林杀掉，再把她的肺和肝带回来给我做凭据！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "hunter",
+          "text": "遵命，王后陛下。我这就带白雪公主前往深林。"
+        }
+      ],
+      "id": "sc06_order_lungs_and_liver",
+      "location": "loc05_throne_command_hall",
+      "source_span": "P04"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "幽深的森林里树影斑驳，猎人缓缓停下脚步，咬牙拔出腰间的猎刀。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "好猎人，饶了我吧！我逃进大森林深处，再也不回家！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "见她如此美丽又可怜，猎人心头一软，缓缓垂下了握刀的手。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "hunter",
+          "text": "快跑吧，可怜的孩子，往森林深处逃去，再也不要回来。"
+        }
+      ],
+      "id": "sc07_huntsman_spares_snow",
+      "location": "loc06_deep_forest_clearing",
+      "source_span": "P04"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "灌木丛中忽地蹿出一头小野猪，猎人眼神一凝，反手挥刀将它刺倒。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "hunter",
+          "text": "就用这头小野猪的肺和肝去欺骗王后，但愿那孩子能平安活下去。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "猎人默默包好野猪的肺和肝，回头望了眼密林深处，转身踏上归途。"
+        }
+      ],
+      "id": "sc08_wild_boar_deception",
+      "location": "loc07_wild_boar_thicket",
+      "source_span": "P04"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "白雪公主独自在密林中奔逃，尖石和荆棘划破衣裙，脚步不敢停歇。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "凶猛的野兽从她身旁飞快跑过，却没有伤害这位孤苦无助的孩子。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "好累啊……可我必须继续往前跑，翻过七座山，才能躲开王后。"
+        }
+      ],
+      "id": "sc09_flight_over_seven_mountains",
+      "location": "loc09_thorn_beast_woods",
+      "source_span": "P05"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "傍晚夕阳西沉，精疲力竭的白雪公主终于翻越了第七座山岭。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "瞧，山谷下面竟有一间小小木屋，也许有人能收留我过夜！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "她眼里燃起一丝希望，提起破损的裙摆，急匆匆朝小木屋奔去。"
+        }
+      ],
+      "id": "sc10_cottage_beyond_peaks",
+      "location": "loc10_seven_mountains_ridge",
+      "source_span": "P05"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "白雪公主推门而入，铺着白布的小桌上摆着七只小盘子和七只小酒杯。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "我不想吃光一个人的食物，就在每只小盘里吃一点蔬菜和面包吧。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "她又从每只小杯里轻轻抿了一滴酒，终于感到没那么饥渴了。"
+        }
+      ],
+      "id": "sc11_each_of_seven_plates",
+      "location": "loc12_seven_plates_hearth",
+      "source_span": "P05"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "屋里靠墙并排摆着七张雪白的小床，她挨个试躺，不是太长就是太短。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "前面几张都不合身，只有这第七张小床睡起来刚刚合适！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "她轻轻钻进第七张小床，拉好雪白的被褥，很快沉沉睡去。"
+        }
+      ],
+      "id": "sc12_trying_seven_beds",
+      "location": "loc13_seven_beds_chamber",
+      "source_span": "P05"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "奇怪，谁坐过我的小椅子？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_2",
+          "text": "唉，谁吃过我小盘子里的东西？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_3",
+          "text": "快看，谁掰过我的小面包？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_4",
+          "text": "糟了，谁喝过我小杯子里的酒？"
+        }
+      ],
+      "id": "sc13_dwarfs_who_sat_plates",
+      "location": "loc12_seven_plates_hearth",
+      "source_span": "P06"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_6",
+          "text": "你们快瞧，谁躺过我的小床？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_7",
+          "text": "大家快来呀，我的小床上睡着一个小姑娘！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "七个小矮人举起小灯轻轻围拢，生怕惊醒床上熟睡的白雪公主。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "我的天哪，这孩子多美啊！让她安安稳稳睡到天亮吧。"
+        }
+      ],
+      "id": "sc14_dwarfs_find_sleeping_snow",
+      "location": "loc13_seven_beds_chamber",
+      "source_span": "P06"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "继母要杀我，好心猎人放我逃过七座山，我才来到你们的木屋。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_3",
+          "text": "若你愿意料理家务，做饭、铺床、洗衣、缝补，就留在这里吧。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "我愿意！我一定把木屋收拾得干干净净，报答你们的收留。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "当心你的继母，她很快会找到这里，千万不要让任何人进屋！"
+        }
+      ],
+      "id": "sc15_housekeeping_pact_warning",
+      "location": "loc12_seven_plates_hearth",
+      "source_span": "P07"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "清晨山谷雾气未散，小矮人们扛起镐头和铁锤走进矿洞挖金矿。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "大家多加紧些，早点挖完金矿就能早点回家照看白雪公主。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_2",
+          "text": "不知她有没有记牢叮嘱，把木屋的门闩牢牢插紧了。"
+        }
+      ],
+      "id": "sc16_dwarfs_depart_for_mine",
+      "location": "loc14_mountain_ore_mine",
+      "source_span": "P07"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "mirror",
+          "text": "王后啊，你在这里固然最美，翻过七座山，小矮人家的白雪公主比你美千倍！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "王后大惊失色，这才明白猎人用野猪肝肺骗了她，白雪公主还活着。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "好个欺君的猎人！既然如此，我就亲自乔装成杂货老妇去除了她。"
+        }
+      ],
+      "id": "sc17_mirror_beyond_seven_mountains",
+      "location": "loc03_queen_mirror_hall",
+      "source_span": "P08"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "好货色！便宜卖啦！快来瞧瞧五彩丝制的胸衣系带呀！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "这位老妇人看起来不像坏人，我开开门买一根系带应该没事。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "老妇人假意替她系紧胸衣系带，猛地死死勒住，白雪公主顿时倒地窒息。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "你曾经是最美的人，现在可完啦！"
+        }
+      ],
+      "id": "sc18_peddler_bodice_lace_trap",
+      "location": "loc16_cottage_lace_doorstep",
+      "source_span": "P09"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "傍晚小矮人们赶回家，见白雪公主倒在地上纹丝不动，吓得魂飞魄散。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_2",
+          "text": "快拿剪刀来，她的胸衣系带勒得太死，都快喘不上气了！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "小矮人连忙剪断系带，白雪公主这才微微吸了口气，慢慢苏醒过来。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "那卖货老妇正是恶毒的王后！以后千万别再放任何人进屋！"
+        }
+      ],
+      "id": "sc19_dwarfs_cut_bodice_lace",
+      "location": "loc16_cottage_lace_doorstep",
+      "source_span": "P10"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "王后回宫再问魔镜，得知白雪公主依然活着，气得血液直涌心口。"
+        },
+        {
+          "kind": "insert",
+          "prop": "v8_ribbon_venom_comb",
+          "speaker": "旁白",
+          "text": "密室烛火摇曳，王后施展巫术淬炼出一把泛着幽光的致命毒梳子。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "这一回换身装扮带上这把毒梳子，看你还能不能再逃出我的手心！"
+        }
+      ],
+      "id": "sc20_witchcraft_poison_comb",
+      "location": "loc17_witchcraft_poison_cellar",
+      "source_span": "P11"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "好货色！便宜卖啦！快来看这把精巧漂亮的梳子！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "走开吧，小矮人叮嘱过，我不能让任何人进来！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "孩子，隔着门看一看总可以吧，又不要你买下。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "白雪公主经不住诱惑开门，毒梳刚插进发间，她便倒地不省人事。"
+        }
+      ],
+      "id": "sc21_poison_comb_collapse",
+      "location": "loc15_cottage_morning_porch",
+      "source_span": "P11"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "傍晚小矮人们及时赶回，发现白雪公主晕倒在门廊上。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_3",
+          "text": "快看她发间！这里插着一把邪恶的毒梳子，快拔出来！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "毒梳被立刻拔出，白雪公主长长叹了口气，缓缓睁开眼睛。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "太危险了！以后无论谁敲门，你都绝不可再开门！"
+        }
+      ],
+      "id": "sc22_dwarfs_pull_out_comb",
+      "location": "loc15_cottage_morning_porch",
+      "source_span": "P11"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "白雪公主非死不可，就算搭上我的性命也在所不惜！"
+        },
+        {
+          "kind": "insert",
+          "prop": "v8_half_red_apple",
+          "speaker": "旁白",
+          "text": "密室里她制成毒苹果，白的一半无毒，剧毒只涂在红的一半上。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "这一回扮成乡下农妇送去，我倒要看看谁还能救她！"
+        }
+      ],
+      "id": "sc23_secret_half_red_apple",
+      "location": "loc17_witchcraft_poison_cellar",
+      "source_span": "P12"
+    },
+    {
+      "beats": [
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "我不敢接你的苹果，小矮人禁止我收陌生人的东西。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "瞧，我把苹果切成两半，红的一半归你，白的一半我自己吃！"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "农妇当面咬下白的一半，白雪公主再也忍不住接过红的一半咬了一口。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "毒苹果刚入口，她便倒在地上断了气，王后得意冷笑匆匆离去。"
+        }
+      ],
+      "id": "sc24_farmer_wife_cuts_apple",
+      "location": "loc18_cottage_casement_window",
+      "source_span": "P12"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "小矮人们恸哭三天，见她脸颊红润如生，不忍将她埋入漆黑泥土。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "我们打造透明水晶棺，用金字写上她的名字，写明她是一位公主。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_7",
+          "text": "我们把它抬上山顶，日夜轮流守卫这可爱的孩子。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "森林里的猫头鹰、乌鸦与白鸽也依次飞来，在山顶哀悼守灵。"
+        }
+      ],
+      "id": "sc25_glass_coffin_birds_vigil",
+      "location": "loc19_mountain_glass_coffin",
+      "source_span": "P13"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "一位王子走进山林，看见水晶棺里睡美人般皎洁的白雪公主，读了金字铭文。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "prince",
+          "text": "把这口水晶棺让给我吧，你们要多少金子我都愿意给！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "dwarf_1",
+          "text": "就算把全世界的金子给我们，我们也不卖！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "prince",
+          "text": "那就当作礼物送给我吧，看不见她我活不下去，我会珍爱敬重她。"
+        }
+      ],
+      "id": "sc26_prince_reads_gold_coffin",
+      "location": "loc19_mountain_glass_coffin",
+      "source_span": "P14"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "抬棺人被灌木树根绊了一下，棺木剧震，毒苹果块从喉咙里震了出来。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "天哪，我怎么了，我在哪儿呀？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "prince",
+          "text": "你和我在一起！我爱你胜过一切，随我回父王城堡做新娘吧！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "谢谢你唤醒我，我愿意随你回到城堡，与你相守。"
+        }
+      ],
+      "id": "sc27_shrub_stumble_awakening",
+      "location": "loc20_shrub_trail_awakening",
+      "source_span": "P15"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "盛大婚礼请柬送进旧宫，盛装打扮的继母再次走到魔镜面前。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "mirror",
+          "text": "王后啊，你在这里固然最美，可是那位年轻的新王后比你美上一千倍！"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "evil_q",
+          "text": "我倒要亲自去宴会大厅看看，这年轻的新王后究竟是谁！"
+        }
+      ],
+      "id": "sc28_wedding_invitation_mirror",
+      "location": "loc03_queen_mirror_hall",
+      "source_span": "P16"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "王后踏进大厅认出新娘竟是白雪公主，吓得呆立当场动弹不得。"
+        },
+        {
+          "kind": "insert",
+          "prop": "v8_red_iron_shoes",
+          "speaker": "旁白",
+          "text": "炭火早已烧红一双铁鞋，铁钳夹来放在恶毒王后面前。"
+        },
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "她被迫穿上烧红的铁鞋不停跳起舞来，直至力竭倒地毙命。"
+        }
+      ],
+      "id": "sc29_red_hot_iron_shoes",
+      "location": "loc21_wedding_coal_hall",
+      "source_span": "P16"
+    },
+    {
+      "beats": [
+        {
+          "kind": "silent",
+          "prop": "",
+          "speaker": "silent",
+          "text": "晨光洒满城堡露台，钟声悠扬，盛大的皇家婚礼洋溢着欢笑。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "prince",
+          "text": "愿这灿烂的晨光，见证我们一生一世的幸福与平安。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "snow",
+          "text": "谢谢父王，也谢谢七位善良的小矮人，一直守护着我。"
+        },
+        {
+          "kind": "dialogue",
+          "prop": "",
+          "speaker": "king",
+          "text": "祝你们白头偕老，这片王国从此永远安宁喜乐。"
+        }
+      ],
+      "id": "sc30_grimm_wedding_celebration",
+      "location": "loc22_royal_castle_terrace",
+      "source_span": "P16"
+    }
+  ]
+}

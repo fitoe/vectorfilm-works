@@ -1,0 +1,23 @@
+# sc19_silk_ribbon_trap [loc17_cottage_window_sill] (ominous, sorrow, fade)
+> cast: evil_q@slot_left(gesture, ominous, form=disguise, held_item=ribbon), snow@center(idle, warm), dwarf_1@exit_right(idle, vigil), dwarf_2@flank_r1(idle, vigil)
+
+evil_q (gesture, ominous, 0.70, form=disguise, held_item=ribbon): 甜心姑娘，这五彩丝带最衬你雪白脖颈，快让我替你系紧些！
+  * 1.50s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 乔装老妇倚窗兜售五彩丝带，白雪好奇凑近窗台
+  * 1.30s ECU_HANDS @evil_q (ominous, rig=LOCKED): 枯瘦指尖展开艳丽丝带，阴影悄然笼罩白雪肩头
+
+snow (lying_supine, sorrow, 0.65): 唔……好紧……喘不过气……
+  * 1.30s ECU_HANDS @evil_q (fury, rig=IMPACT_SHAKE): 乔装老妇骤然死死勒紧丝带，指节狰狞暴起
+  * 1.25s CU @snow (sorrow, rig=STUMBLE_JOLT): 白雪呼吸骤停无力挣扎，双眸瞬间失神
+  * 1.45s MS @snow (sorrow, rig=CRANE_DOWN): 白雪仰面跌倒木屋窗前，昏迷横卧地面
+
+[insert: v8_ribbon_venom_comb] 旁白 (ominous, 0.75): 丝带锁喉，白雪昏倒；暮色降临，矮人归来剪断束缚。
+  * 1.40s CU @snow (cold, rig=LOCKED): 微距特写五彩丝带深勒颈间，白雪毫无生气
+  * 1.40s ELS @dwarf_1 (vigil, rig=LATERAL_TRACK): 暮色渐浓罩住山林木屋，矮人急步归来
+
+dwarf_1 (lean_over, vigil, 0.75): 快剪断丝带！白雪，坚持住，我们回来了！
+  * 1.35s WS @dwarf_1 (vigil, rig=LATERAL_TRACK): 矮人一哥与二哥冲入木屋，惊呼扑向倒地白雪
+  * 1.35s ECU_HANDS @dwarf_1 (vigil, rig=LOCKED): 利刃迅速剪断勒喉丝带，解开致命死结
+
+snow (seated, warm, 0.65): 咳咳……谢谢你们，刚才那老妇竟想勒死我……
+  * 1.50s TWO_SHOT @snow (warm, rig=DRAMATIC_PUSH_CU): 白雪剧烈咳嗽缓缓坐起，矮人二哥轻拍她后背
+  * 1.40s MCU @dwarf_2 (sorrow, rig=LOCKED): 矮人二哥紧锁眉头叮嘱，往后切莫再开窗见客

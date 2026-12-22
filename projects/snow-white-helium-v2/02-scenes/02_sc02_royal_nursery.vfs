@@ -1,0 +1,18 @@
+# sc02_royal_nursery [loc02_royal_nursery] (warm, fade)
+> cast: king@slot_left(idle, warm), mother_q@slot_right(idle, gentle)
+
+mother_q (gentle, 0.65): 你看她睡得多安稳，就叫她白雪吧，像冬窗外那场初雪。
+* 1.55s WS @mother_q (warm, rig=CRANE_DOWN): 烛光摇曳的寝殿内，国王与皇后并肩立在皇家摇篮两侧。
+* 1.45s CU @mother_q (gentle, rig=DRAMATIC_PUSH_CU): 皇后俯身轻抚襁褓边缘，唇边浮起虚弱却温柔的笑意。
+
+king (warm, 0.72): 我们的女儿果然像雪般纯洁，唇若玫瑰，发如乌木。
+* 1.60s TWO_SHOT @king (warm, rig=LATERAL_TRACK): 国王低头凝视摇篮里的婴孩，宽厚手掌轻轻覆上皇后的肩。
+* 1.40s ECU_HANDS @king (gentle, rig=LOCKED): 国王与皇后的指尖在摇篮沿边轻触，映着温暖烛芒。
+
+silent (1.10s, sorrow): 烛火摇曳间，皇后轻咳一声倚向摇篮，脸色渐渐苍白。
+* 1.35s MCU @mother_q (sorrow, rig=LOCKED): 皇后眼底微光渐黯，扶着摇篮的手指微微颤抖。
+* 1.50s OTS @king (sorrow, rig=DRAMATIC_PUSH_CU): 国王越过摇篮紧张望向皇后，眉心瞬间紧锁。
+
+king (sorrow, 0.78): 别怕，我会一生守护白雪，不让这世间寒风伤她分毫。
+* 1.65s TWO_SHOT @king (sorrow, rig=ISOLATION_PULL_OUT): 国王握紧皇后冰凉的手，两人身影在摇曳烛影里紧紧相依。
+* 1.75s WS @king (vigil, rig=CRANE_UP_FINALE): 摇篮静卧在殿堂中央，柔和烛光笼罩着初生的白雪与双亲。

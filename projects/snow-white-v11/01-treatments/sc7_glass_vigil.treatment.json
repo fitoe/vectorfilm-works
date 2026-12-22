@@ -1,0 +1,422 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc7_glass_vigil",
+  "index": 7,
+  "location": "coffin_glade",
+  "beat_count": 4,
+  "peak_tension": 0.7,
+  "mean_tension": 0.56,
+  "pacing_profile": "dramatic_escalation",
+  "target_asl_sec": [
+    0.85,
+    1.85
+  ],
+  "target_min_shots": 10,
+  "require_sub_second": true,
+  "require_pillow_shot": false,
+  "visual_motifs": [],
+  "location_spec": {
+    "id": "coffin_glade",
+    "prefab": "moonlit_glass_glade",
+    "stage_traits": {
+      "biome": "forest_woods",
+      "layout": "glade_sanctuary",
+      "weather": "none",
+      "orig_prefab": "v8_silver_glade"
+    }
+  },
+  "setpieces": [
+    {
+      "id": "bier",
+      "prefab": "crystal_coffin",
+      "anchor": "center"
+    }
+  ],
+  "transition_in": "fade",
+  "prev_scene_hook": "sc6_apple_deception ended on narrator: \"毒果刚沾唇边，她便失去生机缓缓倒下。这一次，小矮人们用尽办法也无法将\" (mood=sorrow)",
+  "next_scene_lead": "sc8_awakening_glade @ coffin_glade: 随从抬起水晶棺前行时，不小心被树根绊倒。剧烈一晃，卡在公主喉间的毒苹果碎",
+  "active_cast": [
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle",
+      "entry_state": {
+        "vitality": "unconscious",
+        "posture": "lying_supine",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_1",
+      "name": "矮人长老",
+      "prefab": "forest_dwarf",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_2",
+      "name": "铁匠矮人",
+      "prefab": "v8_dwarf_smith",
+      "voice": "male_bright",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_3",
+      "name": "乐天矮人",
+      "prefab": "v8_dwarf_merry",
+      "voice": "solar_warm",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_4",
+      "name": "腼腆矮人",
+      "prefab": "v8_dwarf_bashful",
+      "voice": "male_bright",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_5",
+      "name": "瞌睡矮人",
+      "prefab": "v8_dwarf_drowsy",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_6",
+      "name": "倔强矮人",
+      "prefab": "v8_dwarf_grump",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_7",
+      "name": "小七矮人",
+      "prefab": "v8_dwarf_young",
+      "voice": "child_gentle",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "prince",
+      "name": "王子",
+      "prefab": "noble_prince",
+      "voice": "male_bright",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b26",
+      "kind": "narration",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "cold",
+      "intensity": 0.44,
+      "text": "七个小矮人不忍将她葬入冰冷泥土，便打造了一口透明水晶棺，围在银月照耀的林间空地日夜守望。",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "center",
+          "pose": "lying_supine",
+          "mood": "sorrow",
+          "posture": "lying_supine",
+          "vitality": "unconscious",
+          "mounted_on": "bier"
+        },
+        {
+          "id": "dwarf_1",
+          "anchor": "flank_l1",
+          "pose": "weep",
+          "mood": "sorrow"
+        },
+        {
+          "id": "dwarf_2",
+          "anchor": "flank_l2",
+          "pose": "weep",
+          "mood": "sorrow"
+        },
+        {
+          "id": "dwarf_3",
+          "anchor": "flank_l3",
+          "pose": "weep",
+          "mood": "sorrow"
+        },
+        {
+          "id": "dwarf_4",
+          "anchor": "flank_l4",
+          "pose": "weep",
+          "mood": "sorrow"
+        },
+        {
+          "id": "dwarf_5",
+          "anchor": "flank_r2",
+          "pose": "weep",
+          "mood": "sorrow"
+        },
+        {
+          "id": "dwarf_6",
+          "anchor": "flank_r3",
+          "pose": "weep",
+          "mood": "sorrow"
+        },
+        {
+          "id": "dwarf_7",
+          "anchor": "flank_r4",
+          "pose": "weep",
+          "mood": "sorrow"
+        }
+      ]
+    },
+    {
+      "id": "b27",
+      "kind": "enter",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "wonder",
+      "intensity": 0.54,
+      "text": "四季流转，公主的容颜依旧洁白红润，宛如静静安睡。直到一位王子路过山林，被她的纯美深深打动。",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "center",
+          "pose": "lying_supine",
+          "mood": "wonder",
+          "posture": "lying_supine",
+          "vitality": "unconscious",
+          "mounted_on": "bier"
+        },
+        {
+          "id": "dwarf_1",
+          "anchor": "flank_l1",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_2",
+          "anchor": "flank_l2",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_3",
+          "anchor": "flank_l3",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_4",
+          "anchor": "flank_l4",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_5",
+          "anchor": "flank_r2",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_6",
+          "anchor": "flank_r3",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_7",
+          "anchor": "flank_r4",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "prince",
+          "from": "entry_right",
+          "move_to": "flank_r1",
+          "pose": "idle",
+          "mood": "wonder"
+        }
+      ]
+    },
+    {
+      "id": "b28",
+      "kind": "dialogue",
+      "speaker": "prince",
+      "silent": false,
+      "mood": "gentle",
+      "intensity": 0.7,
+      "text": "没有她我无法活下去，请将水晶棺托付给我，我愿用一生珍爱并守护她！",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "center",
+          "pose": "lying_supine",
+          "mood": "wonder",
+          "posture": "lying_supine",
+          "vitality": "unconscious",
+          "mounted_on": "bier"
+        },
+        {
+          "id": "dwarf_1",
+          "anchor": "flank_l1",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_2",
+          "anchor": "flank_l2",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_3",
+          "anchor": "flank_l3",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_4",
+          "anchor": "flank_l4",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_5",
+          "anchor": "flank_r2",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_6",
+          "anchor": "flank_r3",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_7",
+          "anchor": "flank_r4",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "prince",
+          "anchor": "flank_r1",
+          "pose": "kneel",
+          "mood": "gentle",
+          "posture": "kneeling"
+        }
+      ]
+    },
+    {
+      "id": "b29",
+      "kind": "dialogue",
+      "speaker": "dwarf_1",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.58,
+      "text": "见您如此赤诚，我们七兄弟就把公主托付给您吧。",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "center",
+          "pose": "lying_supine",
+          "mood": "wonder",
+          "posture": "lying_supine",
+          "vitality": "unconscious",
+          "mounted_on": "bier"
+        },
+        {
+          "id": "dwarf_1",
+          "anchor": "flank_l1",
+          "pose": "gesture",
+          "mood": "sorrow"
+        },
+        {
+          "id": "dwarf_2",
+          "anchor": "flank_l2",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_3",
+          "anchor": "flank_l3",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_4",
+          "anchor": "flank_l4",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_5",
+          "anchor": "flank_r2",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_6",
+          "anchor": "flank_r3",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_7",
+          "anchor": "flank_r4",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "prince",
+          "anchor": "flank_r1",
+          "pose": "kneel",
+          "mood": "gentle",
+          "posture": "kneeling"
+        }
+      ]
+    }
+  ]
+}

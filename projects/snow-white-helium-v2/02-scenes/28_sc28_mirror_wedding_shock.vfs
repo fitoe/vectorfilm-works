@@ -1,0 +1,14 @@
+# sc28_mirror_wedding_shock [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@slot_left(cold), mirror@pedestal_top(ominous)
+evil_q (cold): 魔镜啊魔镜，如今这世上最美的人，终于只有我了吧！
+* 1.50s WS @evil_q (cold, rig=LOCKED): 幽暗哥特石柱大殿中，王后立于左侧高昂下颌，俯视高台上的魔镜。
+* 1.45s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 烛火映亮她冷傲的眉眼，嘴角扬起自以为胜券在握的弧度。
+mirror (ominous): 尊贵的王后固然美丽，可年轻的王后新娘比您美一千倍！
+* 1.60s MS @mirror (ominous, rig=DRAMATIC_PUSH_CU): 高台顶端的魔镜表面翻涌银白寒雾，幽光随着宣判骤然绽放。
+* 1.40s OTS @evil_q (ominous, rig=IMPACT_SHAKE): 镜面回声震荡石柱，冷光直直劈向王后僵硬的面庞。
+silent (1.10s, cold): 阴冷镜光骤然劈亮石柱大殿，王后傲慢的笑意在脸上彻底凝固。
+* 1.35s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 她瞳孔骤然紧缩，眼底的得意在刹那间化作惊骇与裂纹般的妒火。
+* 1.50s ECU_HANDS @evil_q (fury, rig=LOCKED): 她垂在黑袍两侧的十指猛然攥紧，指节因极度惊怒而微微颤抖。
+evil_q (fury): 不可能！她早就死了，快说这一切都是你在欺骗我！
+* 1.55s CU @evil_q (fury, rig=STUMBLE_JOLT): 王后失控地踉跄上前一步，披风翻卷间面容扭曲得近乎狰狞。
+* 1.85s ELS @mirror (ominous, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，魔镜依旧冰冷高踞石台，将失魂的王后吞入深邃暗影。

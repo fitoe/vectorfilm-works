@@ -1,0 +1,180 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc2_mirror_prophecy",
+  "index": 2,
+  "location": "mirror_hall",
+  "beat_count": 4,
+  "peak_tension": 0.92,
+  "mean_tension": 0.73,
+  "pacing_profile": "micro_montage_climax",
+  "target_asl_sec": [
+    0.48,
+    1.35
+  ],
+  "target_min_shots": 14,
+  "require_sub_second": true,
+  "require_pillow_shot": false,
+  "visual_motifs": [],
+  "location_spec": {
+    "id": "mirror_hall",
+    "prefab": "royal_mirror_hall",
+    "stage_traits": {
+      "biome": "castle_hall",
+      "layout": "grand_hall",
+      "hasPedestal": true,
+      "orig_prefab": "v8_oracle_chamber"
+    }
+  },
+  "setpieces": [],
+  "transition_in": "fade",
+  "prev_scene_hook": "sc1_snow_wish ended on narrator: \"不久，白雪公主来到了人间，善良的王后却悄然辞世。一年后，王国迎来了容\" (mood=sorrow)",
+  "next_scene_lead": "sc3_deep_ravine @ thorn_woods: 寒风呼啸着穿过险峻的石桥与松林，猎人缓缓拔出腰间利刃。白雪公主惊恐地连连",
+  "active_cast": [
+    {
+      "id": "evil_q",
+      "name": "恶毒王后",
+      "prefab": "royal_queen",
+      "voice": "female_regal",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "mirror",
+      "name": "魔镜",
+      "prefab": "v8_oracle_glass",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "hunter",
+      "name": "猎人",
+      "prefab": "royal_huntsman",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b05",
+      "kind": "enter",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "ominous",
+      "intensity": 0.5,
+      "text": "新王后常在空旷幽深的大殿里对着一面神镜问话。岁岁年年，白雪公主长到七岁，容颜比晨曦更加明丽动人。",
+      "actors": [
+        {
+          "id": "evil_q",
+          "from": "entry_left",
+          "move_to": "slot_left",
+          "pose": "idle",
+          "mood": "ominous"
+        },
+        {
+          "id": "mirror",
+          "anchor": "pedestal_top",
+          "pose": "idle",
+          "mood": "ominous"
+        }
+      ]
+    },
+    {
+      "id": "b06",
+      "kind": "dialogue",
+      "speaker": "evil_q",
+      "silent": false,
+      "mood": "fury",
+      "intensity": 0.72,
+      "text": "魔镜啊魔镜，高悬的魔镜，这片王国里谁才是最美的女人？",
+      "actors": [
+        {
+          "id": "evil_q",
+          "anchor": "slot_left",
+          "pose": "raise_high",
+          "mood": "fury"
+        },
+        {
+          "id": "mirror",
+          "anchor": "pedestal_top",
+          "pose": "idle",
+          "mood": "ominous"
+        }
+      ]
+    },
+    {
+      "id": "b07",
+      "kind": "dialogue",
+      "speaker": "mirror",
+      "silent": false,
+      "mood": "ominous",
+      "intensity": 0.78,
+      "text": "王后陛下，殿中无人能及您，可白雪公主比您还要美上一千倍！",
+      "vfx": "magic_burst",
+      "pip_vision": {
+        "actor_id": "snow"
+      },
+      "actors": [
+        {
+          "id": "evil_q",
+          "anchor": "slot_left",
+          "pose": "idle",
+          "mood": "fury"
+        },
+        {
+          "id": "mirror",
+          "anchor": "pedestal_top",
+          "pose": "gesture",
+          "mood": "ominous"
+        }
+      ]
+    },
+    {
+      "id": "b08",
+      "kind": "dialogue",
+      "speaker": "evil_q",
+      "silent": false,
+      "mood": "fury",
+      "intensity": 0.92,
+      "text": "绝不能容她继续活在世上！猎人，立刻押她深入黑林，取回她的肺和肝向我复命！",
+      "vfx": "lightning",
+      "actors": [
+        {
+          "id": "evil_q",
+          "anchor": "slot_left",
+          "pose": "recoil",
+          "mood": "fury"
+        },
+        {
+          "id": "mirror",
+          "anchor": "pedestal_top",
+          "pose": "idle",
+          "mood": "ominous"
+        },
+        {
+          "id": "hunter",
+          "from": "entry_right",
+          "move_to": "slot_right",
+          "pose": "kneel",
+          "mood": "fury"
+        }
+      ]
+    }
+  ]
+}

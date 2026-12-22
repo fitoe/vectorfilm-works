@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mirror_hall",
+    "name": "mirror hall",
+    "time_of_day": "night",
+    "weather": "clear",
+    "acoustic_space": "mirror_hall",
+    "lighting": {
+      "key_azimuth_deg": 35,
+      "key_elevation_deg": 45,
+      "color_temp_k": 4100,
+      "contrast_ratio": 3.4,
+      "lut_preset": "teal_orange_noir"
+    }
+  },
+  {
+    "id": "deep_forest",
+    "name": "deep forest",
+    "time_of_day": "day",
+    "weather": "clear",
+    "acoustic_space": "deep_forest",
+    "lighting": {
+      "key_azimuth_deg": 35,
+      "key_elevation_deg": 45,
+      "color_temp_k": 5600,
+      "contrast_ratio": 2.4,
+      "lut_preset": "storybook_gouache"
+    }
+  },
+  {
+    "id": "dwarf_glade",
+    "name": "dwarf glade",
+    "time_of_day": "day",
+    "weather": "clear",
+    "acoustic_space": "dwarf_glade",
+    "lighting": {
+      "key_azimuth_deg": 35,
+      "key_elevation_deg": 45,
+      "color_temp_k": 5600,
+      "contrast_ratio": 2.4,
+      "lut_preset": "storybook_gouache"
+    }
+  }
+]

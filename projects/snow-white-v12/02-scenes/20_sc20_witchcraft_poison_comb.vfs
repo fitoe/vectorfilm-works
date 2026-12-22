@@ -1,0 +1,9 @@
+# sc20_witchcraft_poison_comb [loc17_witchcraft_poison_cellar] (sinister, fade)
+> cast: evil_q@center(standing, furious)
+旁白 (furious): 恶毒王后回到宫中再问魔镜，得知白雪公主还活着，气得浑身血液直往心口涌，便用巫术打造了一把毒梳子。
+* 1.50s WS @evil_q (furious, rig=CRANE_DOWN): 幽绿炼金地窖石壁阴冷，左侧药架林立、右侧大釜翻涌，镜头自穹顶压向釜前王后。
+* 1.50s ECU_EYES @evil_q (furious, rig=IMPACT_SHAKE): 釜底绿焰映入王后怒火燃烧的眼眸，血色翻涌杀意骤起。
+[insert: v8_ribbon_venom_comb] 旁白 (ominous, 0.75): 密室烛火摇曳，王后施展巫术淬炼出一把泛着幽光的致命毒梳子。
+evil_q (menacing, triumphant, held_item=poison_comb): 这一回换身装扮带上这把毒梳子，看你还能不能再逃出我的手心！
+* 1.50s MCU @evil_q (triumphant, rig=DRAMATIC_PUSH_CU): 王后高举泛着幽绿寒光的毒梳子，镜头疾推锁定她冷酷扭曲的笑意。
+* 1.50s WS @evil_q (sinister, rig=ISOLATION_PULL_OUT): 沸腾药釜蒸汽升腾，镜头向石砌密室深处拉远，王后与毒光一同隐入幽绿暗影。

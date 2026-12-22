@@ -1,0 +1,22 @@
+# sc27_root_stumble_awakening [loc20_spring_awakening_glade] (radiant, joy, iris)
+> setpiece: bier=crystal_coffin@center
+> cast: snow@center(lying_supine, vigil), prince@slot_left(lean_over, wonder), dwarf_1@flank_l1(hold_light, vigil), dwarf_2@flank_l2(idle, vigil), dwarf_5@flank_r2(idle, vigil)
+
+silent (1.20s, radiant): 晨曦洒满花林，矮人抬起水晶棺缓步穿行树根间。
+  * 1.40s ENV_PILLOW @snow (radiant, rig=CRANE_DOWN): 晨光穿透春晓花林，花瓣轻落林间小径
+  * 1.40s WS @dwarf_1 (vigil, rig=LATERAL_TRACK): 矮人抬着水晶棺前行，脚下盘根错节
+
+旁白 (wonder, 0.85, vfx=shatter_burst): 树根一绊，水晶棺剧晃，毒苹果自白雪唇间滑出！
+  * 1.25s ECU_FEET @dwarf_2 (ominous, rig=STUMBLE_JOLT): 矮人靴尖踢中盘曲树根，众人身形猛地一倾
+  * 1.30s MS @snow (poison, rig=IMPACT_SHAKE): 剧烈震荡掀开棺盖微光，白雪微张双唇
+  * 1.30s ECU_MOUTH @snow (radiant, rig=DRAMATIC_PUSH_CU): 致命毒果滑落出唇，碎光迸散林间
+
+snow (gesture, wonder, 0.75, revive=true, vfx=magic_burst): 啊……这春风好暖，请问我这是在哪儿？
+  * 1.30s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 白雪长睫轻颤睁开双眸，魔法金辉自周身绽放
+  * 1.40s MS @snow (radiant, rig=ISOLATION_PULL_OUT): 她轻盈起身立于右侧花影中，环顾春日花林
+  * 1.40s MCU @prince (joy, rig=LOCKED): 左侧王子屏息凝望，眼中瞬间涌满惊喜
+
+prince (gesture, joy, 0.80): 你醒了！愿你与我携手，共赴黎明之国的永恒婚约！
+  * 1.30s ECU_HANDS @prince (warm, rig=LOCKED): 王子伸手轻握白雪指尖，花瓣拂过交叠掌心
+  * 1.50s TWO_SHOT @prince (joy, rig=LOCKED): 王子居左牵手许诺，白雪居右含笑仰望
+  * 1.50s WS @snow (dawn, rig=CRANE_UP_FINALE): 花瓣漫天飞舞，众矮人在春晓林间欢呼祝福

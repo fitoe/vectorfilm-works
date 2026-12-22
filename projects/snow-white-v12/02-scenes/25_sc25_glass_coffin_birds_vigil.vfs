@@ -1,0 +1,20 @@
+# sc25_glass_coffin_birds_vigil [loc19_mountain_glass_coffin] (solemn, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, serene, mounted_on=crystal_coffin), dwarf_1@flank_l1(mourning, sorrow), dwarf_2@flank_r1(mourning, sorrow), dwarf_3@flank_l2(mourning, sorrow), dwarf_4@flank_r2(mourning, sorrow), dwarf_5@flank_l3(mourning, sorrow), dwarf_6@flank_r3(mourning, sorrow), dwarf_7@flank_l4(vigil, sorrow)
+
+旁白 (solemn): 夜晚小矮人回家，发现白雪公主倒在地上毫无呼吸，解开衣带、梳理头发、用水和酒洗擦，都毫无用处。
+* 1.50s WS @snow (solemn, rig=CRANE_DOWN): 月光洒向山脊水晶空地，镜头自高处缓缓下摇至中央水晶棺与两侧俯首哀泣的矮人。
+* 1.50s CU @snow (serene, rig=DRAMATIC_PUSH_CU): 缓慢推近白雪公主面庞，月华折射下双颊红润如生，神色安详沉静。
+旁白 (solemn): 他们围坐恸哭了三天，见她脸颊依旧红润如生，不忍将她埋入漆黑的泥土。
+
+dwarf_1 (mourning, solemn, held_item=none): 我们打造透明水晶棺，用金字写上她的名字，写明她是一位公主。
+* 1.50s MCU @dwarf_1 (solemn, rig=LOCKED): 左侧中近景固定机位，dwarf_1手扶棺沿轻声诉说，眼角微湿却神情肃穆。
+* 1.50s ECU_HANDS @dwarf_1 (solemn, rig=LATERAL_TRACK): 镜头横向轻滑过水晶棺边缘，停留在映着月光的铭文轮廓与矮人轻拭棺盖的双手。
+
+dwarf_7 (vigil, determined, held_item=none): 我们把它抬上山顶，日夜轮流守卫这可爱的孩子。
+* 1.50s MCU @dwarf_7 (determined, rig=LOCKED): 右侧中近景，dwarf_7挺直身姿望向山顶夜空，目光坚定地立下守灵之誓。
+* 1.50s TWO_SHOT @dwarf_1 (solemn, rig=LATERAL_TRACK): 横移构图将分立水晶棺两侧的dwarf_1与dwarf_7收于一镜，二人隔棺相对默契颔首。
+
+旁白 (serene): 小矮人把水晶棺抬上山顶轮流守卫；森林里的鸟儿也飞来哀悼她，先是猫头鹰，接着是乌鸦，最后是白鸽。
+* 1.50s ELS @snow (serene, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远展现月夜山巅全景，猫头鹰、乌鸦与白鸽自林际依次掠过月光盘旋落定。
+* 1.50s ENV_PILLOW @snow (serene, rig=CRANE_UP_FINALE): 空镜自水晶棺前静谧的花影与林鸟剪影缓缓升起，融入清冷浩瀚的月夜山脊。

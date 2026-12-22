@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "mode": "vector",
+  "story_id": "snow-white-v12",
+  "audited_at": "2026-12-20T23:55:44.258Z",
+  "summary": {
+    "aspects": [
+      "16:9"
+    ],
+    "framesRendered": 0,
+    "mouthChecksTotal": 0,
+    "mouthChecksPassed": 0,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "snow-white-v12.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": []
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# sc28_wedding_invitation_mirror [loc03_queen_mirror_hall] (ominous, fade)
+> cast: evil_q@center(standing, proud), mirror@pedestal_top(still, cold)
+
+silent (1.10s, ominous): 盛大婚礼请柬送进旧宫，盛装打扮的继母再次走到魔镜面前。
+* 1.50s WS @evil_q (ominous, rig=LATERAL_TRACK): 幽暗哥特回廊内，盛装的evil_q曳着华服长裙穿过柱影，横移镜头跟拍她停步于魔镜高台前。
+* 1.50s ECU_HANDS @evil_q (proud, rig=LOCKED): 极近景定格在她戴满宝石的指尖，慢条斯理地抚过烫金婚礼请柬的边缘。
+
+evil_q (standing, arrogant, held_item=none): 魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？
+* 1.50s OTS @mirror (ominous, rig=DRAMATIC_PUSH_CU): 越过evil_q高耸的冠饰肩影推向高台上的魔镜，镜面暗波微漾泛起幽绿冷光。
+* 1.50s MCU @evil_q (arrogant, rig=LOCKED): 仰拍中近景展现evil_q微抬下巴的傲慢姿态，期待着熟悉的赞颂。
+
+mirror (still, cold, held_item=none): 王后啊，你在这里固然最美，可是那位年轻的新王后比你美上一千倍！
+* 1.50s CU @mirror (cold, rig=DRAMATIC_PUSH_CU): 镜头冷峻推近高台魔镜中央，幽冷微光随低沉回音剧烈涟漪。
+* 1.50s ECU_EYES @evil_q (horrified, rig=IMPACT_SHAKE): 镜音落下瞬间镜头震颤，极近景捕捉evil_q瞳孔骤缩、嫉恨与惊惧交织的眼神。
+
+evil_q (turning, furious, held_item=none): 我倒要亲自去宴会大厅看看，这年轻的新王后究竟是谁！
+* 1.50s MCU @evil_q (furious, rig=STUMBLE_JOLT): evil_q踉跄半步随即咬牙转身，华丽裙摆在冷光中翻卷出阴鸷弧度。
+* 1.50s WS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，空旷死寂的大殿中仅留evil_q愤然离去的背影与高台上冰冷伫立的魔镜。

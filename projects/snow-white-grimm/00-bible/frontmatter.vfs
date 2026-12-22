@@ -1,0 +1,45 @@
+---
+id: snow-white-grimm
+title: 白雪公主
+subtitle: 格林童话原著忠实版 · BROTHERS GRIMM KHM 53
+style: storybook
+narrator_voice: solar_warm
+cast:
+  mother_q: 善良王后 | v8_winter_queen | female_gentle
+  king: 国王 | noble_prince | male_deep
+  evil_q: 继母王后 | royal_queen (disguise=peddler_hag) | female_regal (disguise=female_crone)
+  mirror: 魔镜 | v8_oracle_glass (locomotion=none) | male_deep
+  snow: 白雪公主 | snow_white | female_gentle
+  hunter: 猎人 | royal_huntsman | male_deep
+  dwarf_1: 第一矮人 | forest_dwarf | male_deep
+  dwarf_2: 第二矮人 | v8_dwarf_smith | male_bright
+  dwarf_3: 第三矮人 | v8_dwarf_merry | solar_warm
+  dwarf_4: 第四矮人 | v8_dwarf_bashful | male_bright
+  dwarf_5: 第五矮人 | v8_dwarf_drowsy | male_deep
+  dwarf_6: 第六矮人 | v8_dwarf_grump | male_deep
+  dwarf_7: 第七矮人 | v8_dwarf_young | child_gentle
+  prince: 王子 | noble_prince | male_bright
+locations:
+  loc01_ebony_window: winter_castle_window
+  loc02_royal_cradle_room: winter_castle_window
+  loc03_queen_mirror_hall: royal_mirror_hall
+  loc04_palace_corridor: royal_mirror_hall
+  loc05_throne_command_hall: royal_mirror_hall
+  loc06_deep_forest_clearing: dark_thorn_woods
+  loc07_wild_boar_thicket: dark_thorn_woods
+  loc08_queen_trophy_chamber: royal_mirror_hall
+  loc09_thorn_beast_woods: dark_thorn_woods
+  loc10_seven_mountains_ridge: dawn_kingdom_hill
+  loc11_dwarf_cottage_door: cottage_doorstep_clearing
+  loc12_seven_plates_hearth: dwarf_cottage_interior
+  loc13_seven_beds_chamber: dwarf_cottage_interior
+  loc14_mountain_ore_mine: queen_alchemy_dungeon
+  loc15_cottage_morning_porch: cottage_doorstep_clearing
+  loc16_cottage_lace_doorstep: cottage_doorstep_clearing
+  loc17_witchcraft_poison_cellar: queen_alchemy_dungeon
+  loc18_cottage_casement_window: cottage_doorstep_clearing
+  loc19_mountain_glass_coffin: moonlit_glass_glade
+  loc20_shrub_trail_awakening: moonlit_glass_glade
+  loc21_wedding_coal_hall: dawn_kingdom_hill
+  loc22_royal_castle_terrace: dawn_kingdom_hill
+---

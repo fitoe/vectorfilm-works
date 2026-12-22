@@ -1,0 +1,14 @@
+# sc17_mirror_beyond_seven_mountains [loc03_queen_mirror_hall] (ominous, fade)
+> cast: evil_q@slot_left(commanding, proud), mirror@pedestal_top(idle, eerie)
+evil_q (commanding, proud): 魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？
+* 1.50s WS @evil_q (proud, rig=LOCKED): 哥特式柱廊长厅暗夜沉寂，王后立于左侧高光带，面向石台魔镜扬袖发问。
+* 1.50s OTS @evil_q (proud, rig=DRAMATIC_PUSH_CU): 越过王后披风肩线缓推向高台魔镜，镜面泛起冷冽幽光。
+mirror (idle, eerie): 王后啊，你在这里固然最美，翻过七座山，小矮人家的白雪公主比你美千倍！
+* 1.50s CU @mirror (eerie, rig=DRAMATIC_PUSH_CU): 镜头逼近高台镜面中央，冷光波纹层层荡开映出七山之外的森影。
+* 1.50s TWO_SHOT @evil_q (shocked, rig=IMPACT_SHAKE): 镜光猛然骤闪震颤，左侧王后身形一僵与右侧魔镜形成压迫对峙。
+silent (1.10s, shocked): 王后大惊失色，这才明白猎人用野猪肝肺骗了她，白雪公主还活着。
+* 1.50s ECU_EYES @evil_q (shocked, rig=STUMBLE_JOLT): 王后瞳孔剧烈收缩，冷汗沿眉骨滑落，画面随呼吸微微失衡晃动。
+* 1.50s ECU_HANDS @evil_q (furious, rig=LOCKED): 王后五指死死攥紧暗红披风边缘，指节在烛影下泛出惨白。
+evil_q (menacing, furious): 好个欺君的猎人！既然如此，我就亲自乔装成杂货老妇去除了她。
+* 1.50s MCU @evil_q (furious, rig=DRAMATIC_PUSH_CU): 暗夜烛火自下而上削亮王后冷峻侧脸，镜头疾推锁定其阴鸷笑意。
+* 1.50s WS @evil_q (menacing, rig=ISOLATION_PULL_OUT): 镜头向柱廊深处拉远，王后孤影与高台魔镜一同沉入浓重暗影。

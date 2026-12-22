@@ -1,0 +1,187 @@
+{
+  "schema": "vf-continuity-ledger/v1",
+  "story_id": "snow-white-grimm",
+  "series_id": null,
+  "episode_id": "snow-white-grimm",
+  "sequence_id": null,
+  "exported_at": "2026-12-20T15:16:16.348Z",
+  "world": {
+    "time_of_day": "dusk",
+    "last_scene_location": "loc22_royal_castle_terrace"
+  },
+  "actors": {
+    "mother_q": {
+      "id": "mother_q",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "gentle",
+      "last_location": "loc02_royal_cradle_room"
+    },
+    "king": {
+      "id": "king",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "evil_q": {
+      "id": "evil_q",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "fury",
+      "last_location": "loc21_wedding_coal_hall"
+    },
+    "mirror": {
+      "id": "mirror",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "cold",
+      "last_location": "loc03_queen_mirror_hall"
+    },
+    "snow": {
+      "id": "snow",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": "bouquet",
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "hunter": {
+      "id": "hunter",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "gentle",
+      "last_location": "loc07_wild_boar_thicket"
+    },
+    "dwarf_1": {
+      "id": "dwarf_1",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "dwarf_2": {
+      "id": "dwarf_2",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "dwarf_3": {
+      "id": "dwarf_3",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "dwarf_4": {
+      "id": "dwarf_4",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "dwarf_5": {
+      "id": "dwarf_5",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "dwarf_6": {
+      "id": "dwarf_6",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "dwarf_7": {
+      "id": "dwarf_7",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    },
+    "prince": {
+      "id": "prince",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "joy",
+      "last_location": "loc22_royal_castle_terrace"
+    }
+  },
+  "props": {
+    "v8_needle_blood_snow": {
+      "id": "v8_needle_blood_snow",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "loc01_ebony_window"
+    },
+    "v8_ribbon_venom_comb": {
+      "id": "v8_ribbon_venom_comb",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "loc17_witchcraft_poison_cellar"
+    },
+    "fallen_apple_macro": {
+      "id": "fallen_apple_macro",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "loc17_witchcraft_poison_cellar"
+    },
+    "v8_red_iron_shoes": {
+      "id": "v8_red_iron_shoes",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "loc21_wedding_coal_hall"
+    },
+    "bouquet": {
+      "id": "bouquet",
+      "status": "intact",
+      "holder_id": "snow",
+      "last_location": "loc22_royal_castle_terrace"
+    }
+  },
+  "continuity_warnings": []
+}

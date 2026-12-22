@@ -33,6 +33,9 @@ export const KITBASH_PALETTES = Object.freeze({
   sage_linen:      { primary: "#587d68", primaryDark: "#324a3c", secondary: "#f2ebd9", secDark: "#bfb399", cape: "#3d5245", hair: "#6b4c35", skin0: "#fff3e8", skin1: "#e5c2ab", eye: "#385746" },
   navy_brass:      { primary: "#1f3252", primaryDark: "#101b2e", secondary: "#e0b354", secDark: "#9c7422", cape: "#152238", hair: "#8c96a6", skin0: "#f5e4d7", skin1: "#d9b8a0", eye: "#263e63" },
   terracotta_sand: { primary: "#b85233", primaryDark: "#732e19", secondary: "#ede0c8", secDark: "#baa888", cape: "#5c2b1c", hair: "#2e2018", skin0: "#f2d6c2", skin1: "#cfa68a", eye: "#4a2c1d" },
+  emerald_copper:  { primary: "#2b6e57", primaryDark: "#163d2f", secondary: "#e39a54", secDark: "#9e5f23", cape: "#1d4537", hair: "#7a3b1e", skin0: "#fae8d8", skin1: "#deb89c", eye: "#274d3d" },
+  ochre_moss:      { primary: "#b88428", primaryDark: "#734f12", secondary: "#6a8759", secDark: "#415735", cape: "#543b12", hair: "#d9c59a", skin0: "#fcf0e3", skin1: "#e3c3a8", eye: "#4d3918" },
+  plum_amber:      { primary: "#6e3862", primaryDark: "#3d1b36", secondary: "#f0b85d", secDark: "#a87625", cape: "#42203b", hair: "#4a332a", skin0: "#fae9dc", skin1: "#dfc0aa", eye: "#452940" },
   cyan_neon_mg:    { primary: "#00d4ff", primaryDark: "#0066cc", secondary: "#ffffff", secDark: "#a6eaff", cape: "#004c99", hair: "#00ffff", skin0: "#40e8ff", skin1: "#0088ee", eye: "#0d1b38" },
   solar_coral_mg:  { primary: "#ffb703", primaryDark: "#fb8500", secondary: "#fff3b0", secDark: "#e07a5f", cape: "#d62828", hair: "#ffd166", skin0: "#ffe169", skin1: "#f77f00", eye: "#2b1608" },
 });
@@ -72,9 +75,26 @@ function buildVisemeGroup(mx, my, lipHex = "#c43654", scale = 1.0) {
   </g>`;
 }
 
+function buildSupineVisemeGroup(mx, my, lipHex = "#c43654") {
+  // Oriented for an upward-gazing supine profile head (crown at left, chin at right, nose/lips facing up!)
+  return `
+  <g transform="translate(${mx},${my})">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth" d="M -2.2,-3.2 C -0.4,-1.8 1.2,-0.2 2.4,1.8" fill="none" stroke="${lipHex}" stroke-width="2.1" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth" d="M -2.0,-3.1 L 2.2,1.9" fill="none" stroke="${lipHex}" stroke-width="2.3" />
+    <ellipse id="mouth_B" data-slot="mouth" data-variant="B" data-role="mouth" cx="0.2" cy="-0.6" rx="2.1" ry="3.0" fill="#521024" stroke="${lipHex}" stroke-width="1.7" />
+    <ellipse id="mouth_C" data-slot="mouth" data-variant="C" data-role="mouth" cx="0.4" cy="-0.5" rx="2.6" ry="3.6" fill="#470c1f" stroke="${lipHex}" stroke-width="1.8" />
+    <ellipse id="mouth_D" data-slot="mouth" data-variant="D" data-role="mouth" cx="0.5" cy="-0.4" rx="3.1" ry="4.2" fill="#3b0818" stroke="${lipHex}" stroke-width="1.9" />
+    <ellipse id="mouth_E" data-slot="mouth" data-variant="E" data-role="mouth" cx="0.3" cy="-0.5" rx="2.4" ry="2.8" fill="#400a1b" stroke="${lipHex}" stroke-width="1.8" />
+    <ellipse id="mouth_F" data-slot="mouth" data-variant="F" data-role="mouth" cx="0.2" cy="-0.6" rx="1.9" ry="3.1" fill="#4a0d21" stroke="${lipHex}" stroke-width="1.7" />
+  </g>`;
+}
+
+const KITBASH_GENERATOR_VERSION = 5;
+
 function writePrefabFiles(targetDir, manifest, svgMap) {
   fs.mkdirSync(targetDir, { recursive: true });
-  fs.writeFileSync(path.join(targetDir, "prefab.json"), JSON.stringify(manifest, null, 2), "utf8");
+  const stamped = { ...manifest, kitbash_version: KITBASH_GENERATOR_VERSION };
+  fs.writeFileSync(path.join(targetDir, "prefab.json"), JSON.stringify(stamped, null, 2), "utf8");
   for (const [fileName, content] of Object.entries(svgMap)) {
     fs.writeFileSync(path.join(targetDir, fileName), content.trim() + "\n", "utf8");
   }
@@ -315,49 +335,67 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
   // Non-humanoid creature & enchanted object rigs (`magic_mirror` / `quadruped` / `avian`)
   if (recipe.creature === "magic_mirror" || archetype === "magic_mirror") {
     const outDir = path.join(prefabsRootDir, "generated", "actors", id);
-    const mirrorSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -180 220 200">
+    const mirrorSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -200 240 220">
   <defs>
-    <radialGradient id="mirGlass" cx="0" cy="-86" r="78">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
-      <stop offset="65%" stop-color="#1e293b" stop-opacity="0.92" />
-      <stop offset="100%" stop-color="#0f172a" />
+    <linearGradient id="mirGold" x1="-70" y1="-182" x2="72" y2="6">
+      <stop offset="0%" stop-color="#f6d57a" />
+      <stop offset="100%" stop-color="#8c5e14" />
+    </linearGradient>
+    <radialGradient id="mirGlass" cx="-6" cy="-96" r="82">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.76" />
+      <stop offset="100%" stop-color="#091322" />
     </radialGradient>
+    <linearGradient id="mirMask" x1="-24" y1="-132" x2="26" y2="-44">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.74" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.34" />
+    </linearGradient>
   </defs>
-  <ellipse id="frame_outer" data-role="back_cloak" cx="0" cy="-86" rx="68" ry="86" fill="#d4a347" stroke="#785214" stroke-width="5" />
-  <ellipse id="frame_glass" data-role="torso_garment" cx="0" cy="-86" rx="56" ry="74" fill="url(#mirGlass)" stroke="#7dd3fc" stroke-width="2.5" />
-  <ellipse id="mask_face" data-role="head_base" cx="0" cy="-88" rx="34" ry="44" fill="rgba(186,230,253,0.28)" stroke="#bae6fd" stroke-width="1.8" />
+  <ellipse id="mir_base_shadow" data-role="shadow" cx="0" cy="2" rx="64" ry="8" fill="rgba(6,10,20,0.45)" />
+  <path id="frame_ped_foot" data-role="back_cloak" d="M -54,2 L -36,-16 L 36,-16 L 54,2 Z" fill="url(#mirGold)" stroke="#5c3b09" stroke-width="2.2" />
+  <path id="frame_crown" data-role="back_cloak" d="M -38,-162 L -20,-184 L 0,-196 L 20,-184 L 38,-162 Z" fill="url(#mirGold)" stroke="#5c3b09" stroke-width="2.2" />
+  <ellipse id="frame_outer" data-role="back_cloak" cx="0" cy="-88" rx="72" ry="88" fill="url(#mirGold)" stroke="#5c3b09" stroke-width="3.5" />
+  <ellipse id="frame_bevel" data-role="back_cloak" cx="0" cy="-88" rx="63" ry="79" fill="#3b2608" />
+  <circle id="gem_top" data-role="headgear" cx="0" cy="-180" r="6.5" fill="#10b981" stroke="#fef08a" stroke-width="1.6" />
+  <circle id="gem_l" data-role="headgear" cx="-67" cy="-88" r="5" fill="#10b981" />
+  <circle id="gem_r" data-role="headgear" cx="67" cy="-88" r="5" fill="#10b981" />
+  <ellipse id="frame_glass" data-role="torso_garment" cx="0" cy="-88" rx="57" ry="73" fill="url(#mirGlass)" stroke="#67e8f9" stroke-width="2.2" />
+  <polygon id="glass_glint" data-role="collar_front" points="-38,-142 -18,-152 34,-34 14,-24" fill="rgba(224,247,250,0.12)" />
+  <path id="mask_face" data-role="head_base" d="M -30,-112 C -32,-136 32,-136 30,-112 C 31,-84 20,-54 0,-46 C -20,-54 -31,-84 -30,-112 Z" fill="url(#mirMask)" stroke="#a5f3fc" stroke-width="1.6" />
+  <path id="mask_nose" data-role="face_shading" d="M 0,-104 L -4,-78 L 4,-76 Z" fill="rgba(14,116,144,0.42)" />
   <g data-slot="eyes" data-variant="open" data-role="eyes">
-    <ellipse id="me_l" cx="-13" cy="-96" rx="7" ry="4.5" fill="#e0f2fe" />
-    <ellipse id="me_r" cx="13" cy="-96" rx="7" ry="4.5" fill="#e0f2fe" />
-    <circle id="ir_l" cx="-13" cy="-96" r="2.8" fill="#0284c7" />
-    <circle id="ir_r" cx="13" cy="-96" r="2.8" fill="#0284c7" />
+    <path id="me_l" d="M -22,-98 C -17,-104 -9,-104 -5,-98 C -9,-93 -17,-93 -22,-98 Z" fill="#ecfeff" />
+    <path id="me_r" d="M 5,-98 C 9,-104 17,-104 22,-98 C 17,-93 9,-93 5,-98 Z" fill="#ecfeff" />
+    <circle id="ir_l" cx="-13.5" cy="-98" r="3.2" fill="#0284c7" />
+    <circle id="ir_r" cx="13.5" cy="-98" r="3.2" fill="#0284c7" />
+    <circle id="ct_l" cx="-14.5" cy="-99" r="1.2" fill="#ffffff" />
+    <circle id="ct_r" cx="12.5" cy="-99" r="1.2" fill="#ffffff" />
   </g>
   <g data-slot="eyes" data-variant="blink" data-role="eyes">
-    <path id="mb_l" d="M -20,-96 L -6,-96" fill="none" stroke="#bae6fd" stroke-width="2.4" />
-    <path id="mb_r" d="M 6,-96 L 20,-96" fill="none" stroke="#bae6fd" stroke-width="2.4" />
+    <path id="mb_l" d="M -21,-98 C -16,-95 -10,-95 -6,-98" fill="none" stroke="#bae6fd" stroke-width="2.4" />
+    <path id="mb_r" d="M 6,-98 C 10,-95 16,-95 21,-98" fill="none" stroke="#bae6fd" stroke-width="2.4" />
   </g>
   <g data-slot="expression" data-variant="neutral" data-role="brows">
-    <path id="mbr_n1" d="M -21,-106 L -6,-104" fill="none" stroke="#bae6fd" stroke-width="2.2" />
-    <path id="mbr_n2" d="M 6,-104 L 21,-106" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+    <path id="mbr_n1" d="M -22,-108 C -16,-111 -10,-110 -5,-107" fill="none" stroke="#e0f2fe" stroke-width="2.2" />
+    <path id="mbr_n2" d="M 5,-107 C 10,-110 16,-111 22,-108" fill="none" stroke="#e0f2fe" stroke-width="2.2" />
   </g>
   <g data-slot="expression" data-variant="gentle" data-role="brows">
-    <path id="mbr_g1" d="M -21,-106 C -15,-110 -10,-110 -6,-106" fill="none" stroke="#bae6fd" stroke-width="2.2" />
-    <path id="mbr_g2" d="M 6,-106 C 10,-110 15,-110 21,-106" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+    <path id="mbr_g1" d="M -22,-108 C -16,-113 -10,-113 -5,-108" fill="none" stroke="#e0f2fe" stroke-width="2.2" />
+    <path id="mbr_g2" d="M 5,-108 C 10,-113 16,-113 22,-108" fill="none" stroke="#e0f2fe" stroke-width="2.2" />
   </g>
   <g data-slot="expression" data-variant="fury" data-role="brows">
-    <path id="mbr_f1" d="M -21,-110 L -5,-103" fill="none" stroke="#bae6fd" stroke-width="2.6" />
-    <path id="mbr_f2" d="M 5,-103 L 21,-110" fill="none" stroke="#bae6fd" stroke-width="2.6" />
+    <path id="mbr_f1" d="M -22,-112 L -5,-104" fill="none" stroke="#e0f2fe" stroke-width="2.6" />
+    <path id="mbr_f2" d="M 5,-104 L 22,-112" fill="none" stroke="#e0f2fe" stroke-width="2.6" />
   </g>
   <g data-slot="expression" data-variant="sorrow" data-role="brows">
-    <path id="mbr_s1" d="M -21,-103 L -6,-109" fill="none" stroke="#bae6fd" stroke-width="2.2" />
-    <path id="mbr_s2" d="M 6,-109 L 21,-103" fill="none" stroke="#bae6fd" stroke-width="2.2" />
+    <path id="mbr_s1" d="M -22,-104 L -5,-111" fill="none" stroke="#e0f2fe" stroke-width="2.2" />
+    <path id="mbr_s2" d="M 5,-111 L 22,-104" fill="none" stroke="#e0f2fe" stroke-width="2.2" />
   </g>
-  ${buildVisemeGroup(0, -68, "#7dd3fc", 1.1)}
+  ${buildVisemeGroup(0, -68, "#7dd3fc", 1.05)}
   <g data-slot="pose" data-variant="idle" data-role="arm_front">
-    <circle id="aura_i" cx="0" cy="-168" r="5" fill="#fde68a" />
+    <circle id="aura_i" cx="0" cy="-180" r="3.5" fill="#fef08a" />
   </g>
   <g data-slot="pose" data-variant="gesture" data-role="arm_front">
-    <circle id="aura_g" cx="0" cy="-168" r="8" fill="#fef08a" />
+    <circle id="aura_g" cx="0" cy="-180" r="6" fill="#fef9c3" />
   </g>
 </svg>`;
     writePrefabFiles(outDir, {
@@ -366,7 +404,7 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
       style: "storybook",
       svg: "actor.svg",
       traits: { locomotion: "none", mount_anchor: "pedestal" },
-      bounds: { width: 136, height: 172, head_top_y: -172, chest_y: -86, focus_x: 0, mouth_box: [-16, -80, 16, -54] },
+      bounds: { width: 148, height: 196, head_top_y: -196, chest_y: -88, focus_x: 0, mouth_box: [-16, -80, 16, -54] },
       poses: ["idle", "gesture"],
       default_slots: { pose: "idle", mouth: "X", eyes: "open", expression: "neutral" },
     }, { "actor.svg": mirrorSvg });
@@ -380,7 +418,7 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
   }
 
   // ============================================================================
-  // Combinatorial Storybook Humanoid Rig (7 Physiques x 5 Hairs x 5 Outfits x 7 Headgears x 11 Theatrical Poses!)
+  // Illustrated Storybook Humanoid Rig (Cel-Shaded Anatomy, Tapered Limbs, Layered Garments & Hair)
   // ============================================================================
   const physique = recipe.physique || (
     archetype === "child" ? "petite_child"
@@ -398,7 +436,7 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
     : physique === "stocky" ? 0.89
     : physique === "broad" ? 1.04
     : 1.0;
-  const tw = (physique === "broad" || physique === "dwarf_stocky") ? 31 : physique === "stocky" ? 29 : physique === "slender" ? 21 : 24;
+  const tw = (physique === "broad" || physique === "dwarf_stocky") ? 30 : physique === "stocky" ? 28 : physique === "slender" ? 21 : 24;
   const hw = (physique === "broad" || physique === "dwarf_stocky" || physique === "petite_child") ? 23 : 21;
 
   const isMasculineArchetype = ["guardian", "artisan", "noble_youth", "modern_pro", "modern_casual"].includes(archetype);
@@ -407,7 +445,7 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
     : ["short_swept", "long_flowing", "twin_braids", "scholar_bun", "wavy_bob"];
   const hairStyle = recipe.hair || (
     archetype === "maiden" || archetype === "monarch"
-      ? ["long_flowing", "twin_braids", "scholar_bun"][hashInt(`${id}_hr`, 3)]
+      ? ["long_flowing", "wavy_bob", "scholar_bun"][hashInt(`${id}_hr`, 3)]
       : hairStyles[hashInt(`${id}_hr`, hairStyles.length)]
   );
 
@@ -425,7 +463,7 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
   const facial = recipe.facial || (
     archetype === "modern_pro" ? (hashInt(`${id}_fc`, 2) === 0 ? "glasses" : "none")
     : archetype === "elder" ? (hashInt(`${id}_fc`, 2) === 0 ? "beard" : "glasses")
-    : physique === "stocky" && hashInt(`${id}_fc`, 2) === 0 ? "beard"
+    : (physique === "stocky" || physique === "dwarf_stocky") && hashInt(`${id}_fc`, 2) === 0 ? "beard"
     : "none"
   );
 
@@ -439,53 +477,89 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
   );
 
   const isModern = outfit === "suit" || outfit === "hoodie";
-  const hasCloak = recipe.cloak !== false && !isModern && (outfit === "robe" || outfit === "armor" || headgear === "hood" || (outfit !== "hanfu" && hashInt(`${id}_ck`, 2) === 0));
+  const hasCloak = recipe.cloak !== false && !isModern && (
+    outfit === "robe" || outfit === "armor" || headgear === "hood" || archetype === "monarch" || (outfit !== "hanfu" && hashInt(`${id}_ck`, 2) === 0)
+  );
 
   const cloakSvg = hasCloak
     ? `<path id="back_cloak" data-role="back_cloak" data-deform="wind_gentle"
-        d="M ${-tw},-200 C ${-tw - 24},-152 ${-tw - 30},-84 ${-tw - 22},-20 L ${tw + 20},-20 C ${tw + 28},-84 ${tw + 22},-152 ${tw},-200 Z" fill="${pal.cape}" />`
+        d="M ${-tw - 2},-198 C ${-tw - 26},-150 ${-tw - 36},-82 ${-tw - 28},-14 C ${-tw - 6},-8 ${tw + 6},-8 ${tw + 26},-14 C ${tw + 34},-82 ${tw + 24},-150 ${tw + 2},-198 Z" fill="${pal.cape}" />
+       <path id="back_cloak_fold" data-role="back_cloak" data-deform="wind_gentle"
+        d="M ${-tw + 4},-194 C ${-tw - 12},-146 ${-tw - 18},-82 ${-tw - 12},-14 L ${tw + 8},-14 C ${tw + 14},-82 ${tw + 10},-146 ${tw - 4},-194 Z" fill="rgba(10,8,20,0.22)" />`
     : "";
 
   const backHairSvg = hairStyle === "long_flowing"
     ? `<path id="back_hair" data-role="back_hair" data-deform="wind_gentle"
-        d="M -27,-258 C -40,-212 -42,-154 -28,-126 L 28,-126 C 42,-154 40,-212 27,-258 Z" fill="${pal.hair}" />`
+        d="M -27,-258 C -42,-216 -46,-156 -32,-120 C -22,-112 -10,-124 0,-116 C 12,-124 24,-112 34,-120 C 46,-156 42,-216 27,-258 Z" fill="${pal.hair}" />
+       <path id="back_hair_shade" data-role="back_hair"
+        d="M -20,-248 C -28,-208 -30,-162 -20,-128 L 20,-128 C 30,-162 28,-208 20,-248 Z" fill="rgba(8,6,16,0.24)" />`
     : hairStyle === "twin_braids"
-      ? `<path id="braid_l" data-role="back_hair" d="M -24,-238 C -34,-204 -32,-166 -24,-144 C -18,-166 -18,-204 -18,-238 Z" fill="${pal.hair}" />
-         <path id="braid_r" data-role="back_hair" d="M 24,-238 C 34,-204 32,-166 24,-144 C 18,-166 18,-204 18,-238 Z" fill="${pal.hair}" />`
-      : `<path id="back_hair" data-role="back_hair"
-          d="M -26,-256 C -33,-232 -31,-206 -20,-198 L 20,-198 C 31,-206 33,-232 24,-256 Z" fill="${pal.hair}" />`;
+      ? `<path id="braid_l" data-role="back_hair" d="M -23,-240 C -35,-214 -36,-184 -28,-160 C -34,-146 -28,-132 -22,-126 C -16,-134 -14,-148 -18,-160 C -14,-184 -15,-214 -17,-240 Z" fill="${pal.hair}" />
+         <path id="braid_r" data-role="back_hair" d="M 23,-240 C 35,-214 36,-184 28,-160 C 34,-146 28,-132 22,-126 C 16,-134 14,-148 18,-160 C 14,-184 15,-214 17,-240 Z" fill="${pal.hair}" />`
+      : hairStyle === "wavy_bob"
+        ? `<path id="back_hair" data-role="back_hair"
+            d="M -27,-256 C -38,-230 -39,-198 -26,-184 C -18,-178 18,-178 26,-184 C 39,-198 38,-230 25,-256 Z" fill="${pal.hair}" />`
+        : `<path id="back_hair" data-role="back_hair"
+            d="M -26,-256 C -33,-232 -31,-206 -20,-198 L 20,-198 C 31,-206 33,-232 24,-256 Z" fill="${pal.hair}" />`;
 
+  const hasCoveringHeadgear = !["none", "ribbon", "hairpin_bun", "headphones"].includes(headgear);
   const frontHairSvg = hairStyle === "scholar_bun"
-    ? `<circle id="hair_bun" data-role="headgear" cx="-4" cy="-284" r="13" fill="${pal.hair}" />
-       <path id="front_hair" data-role="front_hair" d="M -25,-250 C -26,-282 26,-282 26,-250 C 14,-266 -12,-266 -25,-250 Z" fill="${pal.hair}" />`
+    ? `${hasCoveringHeadgear ? "" : `<circle id="hair_bun" data-role="headgear" cx="-5" cy="-285" r="13.5" fill="${pal.hair}" />\n       <path id="bun_band" data-role="headgear" d="M -17,-279 C -10,-274 0,-274 7,-279" fill="none" stroke="${pal.secondary}" stroke-width="2.6" />`}
+       <path id="front_hair" data-role="front_hair" d="M ${-hw - 4},-246 C ${-hw - 6},-284 ${hw + 6},-284 ${hw + 4},-248 C 16,-265 4,-268 -6,-261 C -15,-265 -20,-257 ${-hw - 4},-246 Z" fill="${pal.hair}" />
+       <path id="hair_sheen" data-role="front_hair" d="M -16,-269 C -6,-276 8,-276 17,-268 C 7,-271 -6,-271 -16,-269 Z" fill="rgba(255,255,255,0.18)" />`
     : hairStyle === "short_swept"
-      ? `<path id="front_hair" data-role="front_hair" d="M -25,-248 C -28,-284 28,-284 27,-252 L 16,-244 L 8,-258 L -6,-246 L -14,-258 Z" fill="${pal.hair}" />`
+      ? `<path id="front_hair" data-role="front_hair" d="M ${-hw - 4},-246 C ${-hw - 7},-285 ${hw + 7},-285 ${hw + 5},-250 C 19,-258 14,-250 10,-245 C 6,-257 0,-258 -5,-248 C -10,-258 -17,-258 ${-hw - 4},-246 Z" fill="${pal.hair}" />
+         <path id="hair_sheen" data-role="front_hair" d="M -15,-270 C -4,-277 10,-276 18,-268 C 8,-272 -5,-272 -15,-270 Z" fill="rgba(255,255,255,0.18)" />`
       : `<path id="front_hair" data-role="front_hair"
-          d="M -25,-250 C -26,-282 26,-282 26,-250 C 18,-264 6,-266 -6,-260 C -14,-264 -20,-260 -25,-250 Z" fill="${pal.hair}" />`;
+          d="M ${-hw - 4},-236 C ${-hw - 8},-264 ${-hw - 2},-284 2,-283 C ${hw + 4},-283 ${hw + 7},-262 ${hw + 4},-242 C 20,-256 11,-266 1,-263 C -9,-266 -17,-254 ${-hw - 4},-236 Z" fill="${pal.hair}" />
+         <path id="hair_sheen" data-role="front_hair" d="M -16,-269 C -5,-277 9,-277 18,-268 C 8,-272 -6,-272 -16,-269 Z" fill="rgba(255,255,255,0.18)" />`;
 
   const facialSvg = facial === "beard"
-    ? `<path id="beard" data-role="collar_front" d="M -16,-224 C -18,-196 -8,-178 4,-176 C 16,-178 22,-196 20,-224 C 12,-214 -6,-214 -16,-224 Z" fill="${pal.hair}" />`
-    : facial === "glasses"
-      ? `<circle id="gl_l" data-role="brows" cx="-4" cy="-244" r="8.5" fill="none" stroke="${pal.secondary}" stroke-width="1.8" />
-         <circle id="gl_r" data-role="brows" cx="15" cy="-244" r="8.0" fill="none" stroke="${pal.secondary}" stroke-width="1.8" />
-         <line id="gl_b" data-role="brows" x1="4.5" y1="-244" x2="7" y2="-244" stroke="${pal.secondary}" stroke-width="1.8" />`
-      : "";
+    ? `<path id="beard" data-role="collar_front" d="M -17,-226 C -20,-196 -10,-174 4,-172 C 18,-174 24,-196 21,-226 C 14,-215 8,-213 4,-213 C -2,-213 -9,-215 -17,-226 Z" fill="${pal.hair}" />
+       <path id="mustache" data-role="mouth" d="M -9,-225 C -3,-230 3,-228 5,-225 C 7,-228 13,-230 18,-225 C 12,-221 7,-222 5,-223 C 3,-222 -3,-221 -9,-225 Z" fill="${pal.hair}" />`
+    : facial === "braided_beard"
+      ? `<path id="beard_br_l" data-role="collar_front" d="M -16,-225 C -19,-198 -14,-172 -5,-164 C 0,-172 2,-194 0,-214 C -6,-214 -11,-217 -16,-225 Z" fill="${pal.hair}" />
+         <path id="beard_br_r" data-role="collar_front" d="M 4,-214 C 3,-194 6,-172 12,-164 C 20,-172 23,-198 20,-225 C 14,-217 9,-214 4,-214 Z" fill="${pal.hair}" />
+         <rect id="beard_ring_l" data-role="collar_front" x="-9" y="-176" width="6" height="4" rx="1" fill="${pal.secondary}" />
+         <rect id="beard_ring_r" data-role="collar_front" x="8" y="-176" width="6" height="4" rx="1" fill="${pal.secondary}" />
+         <path id="mustache" data-role="mouth" d="M -9,-225 C -3,-230 3,-228 5,-225 C 7,-228 13,-230 18,-225 C 12,-221 7,-222 5,-223 C 3,-222 -3,-221 -9,-225 Z" fill="${pal.hair}" />`
+      : facial === "short_beard"
+        ? `<path id="beard_sh" data-role="collar_front" d="M -15,-224 C -16,-204 -6,-192 4,-191 C 15,-192 21,-204 19,-224 C 13,-214 8,-212 4,-212 C -2,-212 -8,-214 -15,-224 Z" fill="${pal.hair}" />`
+        : facial === "glasses_beard"
+          ? `<path id="beard" data-role="collar_front" d="M -17,-226 C -21,-192 -10,-168 4,-166 C 18,-168 24,-192 21,-226 C 14,-215 8,-213 4,-213 C -2,-213 -9,-215 -17,-226 Z" fill="${pal.hair}" />
+             <path id="mustache" data-role="mouth" d="M -9,-225 C -3,-230 3,-228 5,-225 C 7,-228 13,-230 18,-225 C 12,-221 7,-222 5,-223 C 3,-222 -3,-221 -9,-225 Z" fill="${pal.hair}" />
+             <circle id="gl_l" data-role="brows" cx="-4" cy="-244" r="8.2" fill="rgba(255,255,255,0.12)" stroke="${pal.secondary}" stroke-width="1.9" />
+             <circle id="gl_r" data-role="brows" cx="15" cy="-244" r="7.8" fill="rgba(255,255,255,0.12)" stroke="${pal.secondary}" stroke-width="1.9" />
+             <line id="gl_b" data-role="brows" x1="4.2" y1="-244" x2="7.2" y2="-244" stroke="${pal.secondary}" stroke-width="1.9" />`
+          : facial === "glasses"
+            ? `<circle id="gl_l" data-role="brows" cx="-4" cy="-244" r="8.5" fill="rgba(255,255,255,0.10)" stroke="${pal.secondary}" stroke-width="1.8" />
+               <circle id="gl_r" data-role="brows" cx="15" cy="-244" r="8.0" fill="rgba(255,255,255,0.10)" stroke="${pal.secondary}" stroke-width="1.8" />
+               <line id="gl_b" data-role="brows" x1="4.5" y1="-244" x2="7" y2="-244" stroke="${pal.secondary}" stroke-width="1.8" />`
+            : "";
 
   const headgearSvg = headgear === "crown"
-    ? `<path id="crown" data-role="headgear" d="M -21,-274 L -17,-300 L -7,-284 L 0,-310 L 7,-284 L 17,-300 L 21,-274 Z" fill="${pal.secondary}" stroke="${pal.secDark}" stroke-width="1.4" />`
+    ? `<path id="crown" data-role="headgear" d="M -22,-272 L -20,-298 L -11,-283 L -5,-304 L 2,-284 L 9,-308 L 15,-284 L 21,-297 L 23,-272 Z" fill="${pal.secondary}" stroke="${pal.secDark}" stroke-width="1.5" />
+       <rect id="crown_band" data-role="headgear" x="-22" y="-276" width="45" height="6" rx="2" fill="${pal.secDark}" />
+       <circle id="crown_gem_c" data-role="headgear" cx="9" cy="-288" r="2.6" fill="#e11d48" />
+       <circle id="crown_gem_l" data-role="headgear" cx="-5" cy="-287" r="2.2" fill="#38bdf8" />`
     : headgear === "hood"
-      ? `<path id="hood" data-role="headgear" d="M -31,-232 C -34,-286 34,-288 31,-232 C 18,-266 -16,-266 -31,-232 Z" fill="${pal.cape}" />`
+      ? `<path id="hood" data-role="headgear" d="M -32,-226 C -37,-288 36,-290 32,-228 C 23,-264 11,-273 0,-273 C -12,-273 -23,-262 -32,-226 Z" fill="${pal.cape}" />
+         <path id="hood_trim" data-role="headgear" d="M -30,-230 C -22,-264 -11,-273 0,-273 C 11,-273 22,-264 30,-232" fill="none" stroke="${pal.secDark}" stroke-width="2.4" />`
       : headgear === "brimmed_hat"
-        ? `<ellipse id="hat_brim" data-role="headgear" cx="0" cy="-270" rx="42" ry="8" fill="${pal.primaryDark}" />
-           <path id="hat_cone" data-role="headgear" d="M -24,-270 L -6,-314 L 18,-298 L 24,-270 Z" fill="${pal.primary}" />`
+        ? `<ellipse id="hat_brim" data-role="headgear" cx="0" cy="-270" rx="43" ry="8.5" fill="${pal.primaryDark}" />
+           <path id="hat_cone" data-role="headgear" d="M -24,-270 C -18,-296 -10,-312 -2,-318 C 8,-306 18,-292 24,-270 Z" fill="${pal.primary}" />
+           <rect id="hat_band" data-role="headgear" x="-23" y="-276" width="46" height="6" rx="2" fill="${pal.secondary}" />`
         : headgear === "feather_cap"
-          ? `<path id="cap_base" data-role="headgear" d="M -26,-264 C -22,-288 22,-288 26,-264 Z" fill="${pal.primary}" />
-             <path id="cap_plume" data-role="headgear" d="M -14,-278 C -34,-304 -46,-302 -36,-278 Z" fill="${pal.secondary}" />`
+          ? `<path id="cap_base" data-role="headgear" d="M -26,-263 C -24,-290 24,-290 26,-263 C 10,-270 -10,-270 -26,-263 Z" fill="${pal.primary}" />
+             <path id="cap_brim" data-role="headgear" d="M -27,-263 C -10,-272 14,-272 28,-262 L 24,-258 C 10,-266 -10,-266 -25,-258 Z" fill="${pal.primaryDark}" />
+             <path id="cap_plume" data-role="headgear" d="M -12,-276 C -30,-306 -48,-308 -40,-282 C -32,-274 -20,-272 -12,-276 Z" fill="${pal.secondary}" />`
           : headgear === "helm"
-            ? `<path id="helm_dome" data-role="headgear" d="M -26,-254 C -28,-292 28,-292 26,-254 L 18,-262 L -18,-262 Z" fill="${pal.secondary}" stroke="${pal.secDark}" stroke-width="1.6" />`
+            ? `<path id="helm_dome" data-role="headgear" d="M -26,-252 C -29,-294 29,-294 26,-252 L 19,-262 L 2,-256 L -18,-262 Z" fill="${pal.secondary}" stroke="${pal.secDark}" stroke-width="1.6" />
+               <path id="helm_crest" data-role="headgear" d="M -4,-288 C -2,-304 8,-304 10,-286 Z" fill="${pal.primary}" />`
             : headgear === "ribbon"
-              ? `<polygon id="rib_l" data-role="headgear" points="-16,-278 -32,-290 -28,-270" fill="${pal.secondary}" />
-                 <polygon id="rib_r" data-role="headgear" points="-12,-278 4,-290 0,-270" fill="${pal.secondary}" />`
+              ? `<path id="rib_band" data-role="headgear" d="M -23,-264 C -12,-282 14,-282 24,-264" fill="none" stroke="#d62839" stroke-width="3.6" />
+                 <path id="rib_l" data-role="headgear" d="M -12,-277 C -26,-292 -34,-282 -24,-270 Z" fill="#e63946" />
+                 <path id="rib_r" data-role="headgear" d="M -10,-277 C 2,-292 10,-282 0,-270 Z" fill="#e63946" />`
               : headgear === "hairpin_bun"
                 ? `<circle id="ef_bun" data-role="headgear" cx="-2" cy="-286" r="14" fill="${pal.hair}" />
                    <line id="ef_pin" data-role="headgear" x1="-26" y1="-292" x2="24" y2="-280" stroke="${pal.secondary}" stroke-width="3.2" />
@@ -499,24 +573,36 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
                     : headgear === "baseball_cap"
                       ? `<path id="cap_cr" data-role="headgear" d="M -25,-262 C -24,-288 22,-288 24,-262 Z" fill="${pal.primary}" />
                          <path id="cap_vis" data-role="headgear" d="M 4,-264 L 40,-258 L 36,-253 L 0,-260 Z" fill="${pal.primaryDark}" />`
-                      : "";
+                      : headgear === "pointed_cap"
+                        ? `<path id="pt_cap" data-role="headgear" d="M -26,-260 C -26,-294 -12,-320 -26,-314 C -8,-328 18,-306 26,-260 C 10,-268 -10,-268 -26,-260 Z" fill="${pal.primary}" stroke="${pal.primaryDark}" stroke-width="1.4" />
+                           <path id="pt_brim" data-role="headgear" d="M -27,-259 C -10,-268 12,-268 27,-259 L 25,-253 C 10,-261 -10,-261 -25,-253 Z" fill="${pal.secondary}" />`
+                        : "";
 
   const lowerGarmentSvg = outfit === "hanfu"
-    ? `<path id="hanfu_skirt" data-role="lower_garment" data-deform="wind_gentle" d="M ${-tw + 1},-134 L ${tw - 1},-134 C ${tw + 18},-88 ${tw + 24},-44 ${tw + 20},-12 L ${-tw - 20},-12 C ${-tw - 24},-44 ${-tw - 18},-88 ${-tw + 1},-134 Z" fill="url(#kbSec)" />
-       <rect id="hanfu_sash" data-role="collar_front" x="${-tw}" y="-140" width="${tw * 2}" height="12" rx="3" fill="${pal.primaryDark}" />
+    ? `<path id="hanfu_skirt" data-role="lower_garment" data-deform="wind_gentle" d="M ${-tw + 2},-134 L ${tw - 2},-134 C ${tw + 20},-88 ${tw + 28},-44 ${tw + 24},-10 L ${-tw - 24},-10 C ${-tw - 28},-44 ${-tw - 20},-88 ${-tw + 2},-134 Z" fill="url(#kbSec)" />
+       <path id="hanfu_pleat_1" data-role="lower_garment" d="M -8,-132 L 2,-132 L 8,-10 L -14,-10 Z" fill="rgba(20,14,32,0.14)" />
+       <rect id="hanfu_sash" data-role="collar_front" x="${-tw + 1}" y="-140" width="${tw * 2 - 2}" height="12" rx="4" fill="${pal.primaryDark}" />
        <circle id="jade_drop" data-role="collar_front" cx="10" cy="-118" r="5.5" fill="#5eead4" />`
     : outfit === "gown" || outfit === "robe"
-      ? `<path id="skirt" data-role="lower_garment" data-deform="wind_gentle" d="M ${-tw + 2},-130 L ${tw - 2},-130 C ${tw + 20},-88 ${tw + 26},-46 ${tw + 22},-14 L ${-tw - 22},-14 C ${-tw - 26},-46 ${-tw - 20},-88 ${-tw + 2},-130 Z" fill="url(#kbSec)" />
-         <path id="skirt_fold" data-role="lower_garment" d="M -12,-128 L -2,-128 L -10,-14 L -26,-14 Z" fill="rgba(20,14,32,0.18)" />`
+      ? `<path id="skirt" data-role="lower_garment" data-deform="wind_gentle" d="M ${-tw + 3},-132 L ${tw - 3},-132 C ${tw + 22},-92 ${tw + 32},-46 ${tw + 28},-10 C ${tw + 8},-5 ${-tw - 8},-5 ${-tw - 28},-10 C ${-tw - 32},-46 ${-tw - 22},-92 ${-tw + 3},-132 Z" fill="url(#kbSec)" />
+         <path id="skirt_fold_l" data-role="lower_garment" d="M -13,-130 L -4,-130 L -14,-8 L -30,-10 Z" fill="rgba(18,12,28,0.18)" />
+         <path id="skirt_fold_r" data-role="lower_garment" d="M 8,-130 L 16,-130 L 28,-10 L 14,-8 Z" fill="rgba(255,255,255,0.14)" />
+         <path id="skirt_hem_trim" data-role="lower_garment" d="M ${-tw - 26},-15 C ${-tw - 6},-10 ${tw + 6},-10 ${tw + 26},-15" fill="none" stroke="${pal.primary}" stroke-width="3" />`
       : outfit === "coat"
-        ? `<path id="coat_tails" data-role="lower_garment" d="M ${-tw},-132 L ${tw},-132 L ${tw + 10},-56 L 4,-56 L 0,-112 L -4,-56 L ${-tw - 10},-56 Z" fill="url(#kbPri)" />`
+        ? `<path id="coat_tails" data-role="lower_garment" d="M ${-tw + 1},-132 L ${tw - 1},-132 L ${tw + 11},-54 L 5,-54 L 1,-112 L -4,-54 L ${-tw - 11},-54 Z" fill="url(#kbPri)" />
+           <rect id="coat_belt" data-role="collar_front" x="${-tw + 1}" y="-136" width="${tw * 2 - 2}" height="9" rx="2" fill="${pal.secDark}" />
+           <rect id="coat_buckle" data-role="collar_front" x="-5" y="-137" width="12" height="11" rx="2" fill="${pal.secondary}" />`
         : outfit === "suit" || outfit === "hoodie"
-          ? `<rect id="mod_hem" data-role="lower_garment" x="${-tw}" y="-130" width="${tw * 2}" height="14" rx="3" fill="${pal.primaryDark}" />`
-          : `<path id="tunic_hem" data-role="lower_garment" d="M ${-tw - 1},-132 L ${tw + 1},-132 L ${tw + 6},-76 L ${-tw - 6},-76 Z" fill="url(#kbPri)" />
-             <rect id="belt" data-role="collar_front" x="${-tw}" y="-134" width="${tw * 2}" height="9" fill="${pal.secDark}" />`;
+          ? `<rect id="mod_hem" data-role="lower_garment" x="${-tw + 1}" y="-130" width="${tw * 2 - 2}" height="14" rx="3" fill="${pal.primaryDark}" />`
+          : `<path id="tunic_hem" data-role="lower_garment" d="M ${-tw},-132 L ${tw},-132 L ${tw + 8},-74 C 10,-69 -10,-69 ${-tw - 8},-74 Z" fill="url(#kbPri)" />
+             <path id="tunic_split" data-role="lower_garment" d="M -3,-126 L 3,-126 L 6,-72 L -6,-72 Z" fill="rgba(12,10,22,0.20)" />
+             <rect id="belt" data-role="collar_front" x="${-tw + 1}" y="-135" width="${tw * 2 - 2}" height="9" rx="2" fill="${pal.secDark}" />
+             <rect id="belt_buckle" data-role="collar_front" x="-5" y="-136" width="11" height="11" rx="2" fill="${pal.secondary}" />`;
 
   const torsoChestOverlay = outfit === "armor"
-    ? `<path id="cuirass" data-role="collar_front" d="M ${-tw + 2},-198 L ${tw - 2},-198 L ${tw - 6},-134 L 0,-124 L ${-tw + 6},-134 Z" fill="url(#kbSec)" />`
+    ? `<path id="cuirass" data-role="collar_front" d="M ${-tw + 2},-198 L ${tw - 2},-198 L ${tw - 5},-134 L 0,-122 L ${-tw + 5},-134 Z" fill="url(#kbSec)" stroke="${pal.secDark}" stroke-width="1.6" />
+       <ellipse id="pauldron_l" data-role="collar_front" cx="${-tw + 1}" cy="-193" rx="11" ry="7" fill="${pal.secondary}" />
+       <ellipse id="pauldron_r" data-role="collar_front" cx="${tw - 1}" cy="-193" rx="11" ry="7" fill="${pal.secondary}" />`
     : outfit === "suit"
       ? `<polygon id="shirt_v" data-role="collar_front" points="-11,-200 11,-200 0,-156" fill="#ffffff" />
          <polygon id="necktie" data-role="collar_front" points="-3,-196 3,-196 4,-154 0,-146 -4,-154" fill="${pal.secondary}" />`
@@ -526,15 +612,57 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
         : outfit === "hanfu"
           ? `<path id="hanfu_y_l" data-role="collar_front" d="M -16,-200 L 14,-140 L 6,-140 L -22,-196 Z" fill="${pal.secondary}" />
              <path id="hanfu_y_r" data-role="collar_front" d="M 16,-200 L -4,-162 L 2,-156 L 22,-196 Z" fill="${pal.secondary}" />`
-          : `<path id="collar" data-role="collar_front" d="M -20,-200 C -8,-184 8,-184 20,-200 L 16,-188 C 6,-176 -6,-176 -16,-188 Z" fill="${pal.secondary}" />`;
+          : outfit === "gown"
+            ? `<path id="gown_plastron" data-role="collar_front" d="M -11,-196 L 11,-196 L 7,-132 L -7,-132 Z" fill="${pal.secondary}" opacity="0.88" />
+               <path id="collar" data-role="collar_front" d="M -20,-200 C -8,-183 8,-183 20,-200 L 15,-188 C 6,-177 -6,-177 -15,-188 Z" fill="${pal.secondary}" />
+               <circle id="puff_sl_l" data-role="collar_front" cx="${-tw + 1}" cy="-191" r="8.5" fill="${pal.secondary}" />
+               <circle id="puff_sl_r" data-role="collar_front" cx="${tw - 1}" cy="-191" r="8.5" fill="${pal.secondary}" />`
+            : `<path id="collar" data-role="collar_front" d="M -20,-200 C -8,-184 8,-184 20,-200 L 16,-188 C 6,-176 -6,-176 -16,-188 Z" fill="${pal.secondary}" />
+               <line id="tunic_seam" data-role="collar_front" x1="1" y1="-182" x2="1" y2="-135" stroke="${pal.secDark}" stroke-width="2" />`;
 
-  // All 11 Theatrical Key Poses (Legs + Arms!)
+  // Helper for sculpted 2-segment curved sleeve + cuff + hand with thumb
+  const buildArmSvg = (idPfx, sx, sy, ex, ey, hx, hy, sleeveFill, cuffFill) => {
+    const dx = hx - sx;
+    const dy = hy - sy;
+    const len = Math.max(1, Math.hypot(dx, dy));
+    const nx = (-dy / len);
+    const ny = (dx / len);
+    const wShoulder = 6.8;
+    const wWrist = 4.4;
+    const p1x = (sx + nx * wShoulder).toFixed(1);
+    const p1y = (sy + ny * wShoulder).toFixed(1);
+    const p2x = (sx - nx * wShoulder).toFixed(1);
+    const p2y = (sy - ny * wShoulder).toFixed(1);
+    const c1x = (ex + nx * 5.8).toFixed(1);
+    const c1y = (ey + ny * 5.8).toFixed(1);
+    const c2x = (ex - nx * 5.2).toFixed(1);
+    const c2y = (ey - ny * 5.2).toFixed(1);
+    const w1x = (hx + nx * wWrist).toFixed(1);
+    const w1y = (hy + ny * wWrist).toFixed(1);
+    const w2x = (hx - nx * wWrist).toFixed(1);
+    const w2y = (hy - ny * wWrist).toFixed(1);
+    const handX = (hx + (dx / len) * 4.2).toFixed(1);
+    const handY = (hy + (dy / len) * 4.2).toFixed(1);
+    const thumbX = (hx + nx * 4.2 + (dx / len) * 1.5).toFixed(1);
+    const thumbY = (hy + ny * 4.2 + (dy / len) * 1.5).toFixed(1);
+    return `    <path id="ar_${idPfx}" d="M ${p1x},${p1y} C ${c1x},${c1y} ${c1x},${c1y} ${w1x},${w1y} L ${w2x},${w2y} C ${c2x},${c2y} ${c2x},${c2y} ${p2x},${p2y} Z" fill="${sleeveFill}" stroke="${pal.primaryDark}" stroke-width="1.2" />
+    <circle id="cf_${idPfx}" cx="${hx}" cy="${hy}" r="5.0" fill="${cuffFill}" stroke="${pal.secDark}" stroke-width="0.9" />
+    <ellipse id="hd_${idPfx}" cx="${handX}" cy="${handY}" rx="5.4" ry="4.4" fill="${pal.skin0}" stroke="${pal.skin1}" stroke-width="0.9" />
+    <circle id="th_${idPfx}" cx="${thumbX}" cy="${thumbY}" r="2.2" fill="${pal.skin1}" />`;
+  };
+
+  // All 11 Theatrical Key Poses (Tapered Anatomical Legs + Cuffed Storybook Boots + 2-Segment Arms!)
+  const bootColorL = "#3b261b";
+  const bootColorR = "#2b1b13";
+  const hoseColorL = "#2d2638";
+  const hoseColorR = "#211b2b";
+
   const standingLegVariants = ["idle", "gesture", "hold_light", "recoil", "weep", "lean_over", "raise_high"]
     .map((v) => `  <g data-slot="pose" data-variant="${v}" data-role="legs">
-    <rect id="lg_${v}_l" x="-16" y="-82" width="12" height="78" rx="4" fill="#2c2536" />
-    <rect id="lg_${v}_r" x="4" y="-82" width="12" height="78" rx="4" fill="#221c2b" />
-    <ellipse id="sh_${v}_l" cx="-10" cy="-3" rx="8.5" ry="4" fill="#3b2618" />
-    <ellipse id="sh_${v}_r" cx="10" cy="-3" rx="8.5" ry="4" fill="#2e1d12" />
+    <path id="lg_${v}_l" d="M -16,-84 L -4,-84 L -6,-26 L -15,-26 Z" fill="${hoseColorL}" />
+    <path id="lg_${v}_r" d="M 4,-84 L 16,-84 L 15,-26 L 6,-26 Z" fill="${hoseColorR}" />
+    <path id="bt_${v}_l" d="M -16,-28 L -5,-28 L -4,-3 L -20,-3 C -20,-8 -17,-11 -15,-14 Z" fill="${bootColorL}" />
+    <path id="bt_${v}_r" d="M 5,-28 L 16,-28 L 18,-12 C 21,-10 23,-7 23,-3 L 5,-3 Z" fill="${bootColorR}" />
   </g>`)
     .join("\n");
 
@@ -544,11 +672,11 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
       <stop offset="0%" stop-color="${pal.primary}" />
       <stop offset="100%" stop-color="${pal.primaryDark}" />
     </linearGradient>
-    <linearGradient id="kbSec" x1="0" y1="-135" x2="0" y2="-12">
+    <linearGradient id="kbSec" x1="0" y1="-135" x2="0" y2="-10">
       <stop offset="0%" stop-color="${pal.secondary}" />
       <stop offset="100%" stop-color="${pal.secDark}" />
     </linearGradient>
-    <linearGradient id="kbSkin" x1="-18" y1="-272" x2="20" y2="-210">
+    <linearGradient id="kbSkin" x1="-18" y1="-274" x2="22" y2="-208">
       <stop offset="0%" stop-color="${pal.skin0}" />
       <stop offset="100%" stop-color="${pal.skin1}" />
     </linearGradient>
@@ -560,160 +688,217 @@ export function kitbashActorPrefab(recipe, prefabsRootDir) {
 
 ${standingLegVariants}
   <g data-slot="pose" data-variant="walk_a" data-role="legs">
-    <path id="lg_wa_l" d="M -15,-82 L -3,-82 L -24,-4 L -35,-7 Z" fill="#2c2536" />
-    <path id="lg_wa_r" d="M 3,-82 L 15,-82 L 28,-4 L 17,-1 Z" fill="#221c2b" />
+    <path id="lg_wa_l" d="M -15,-84 L -3,-84 L -16,-44 L -26,-5 L -37,-8 L -27,-46 Z" fill="${hoseColorL}" />
+    <path id="bt_wa_l" d="M -31,-22 L -21,-20 L -24,-3 L -41,-7 C -40,-12 -35,-14 -31,-22 Z" fill="${bootColorL}" />
+    <path id="lg_wa_r" d="M 3,-84 L 15,-84 L 22,-44 L 30,-5 L 19,-2 L 11,-42 Z" fill="${hoseColorR}" />
+    <path id="bt_wa_r" d="M 16,-22 L 26,-24 L 36,-4 L 19,-1 Z" fill="${bootColorR}" />
   </g>
   <g data-slot="pose" data-variant="walk_b" data-role="legs">
-    <path id="lg_wb_l" d="M -14,-82 L -2,-82 L 12,-4 L 1,-4 Z" fill="#2c2536" />
-    <path id="lg_wb_r" d="M 2,-82 L 14,-82 L -10,-4 L -20,-6 Z" fill="#221c2b" />
+    <path id="lg_wb_l" d="M -14,-84 L -2,-84 L 6,-44 L 14,-4 L 3,-3 L -6,-42 Z" fill="${hoseColorL}" />
+    <path id="bt_wb_l" d="M 0,-22 L 10,-23 L 19,-3 L 2,-2 Z" fill="${bootColorL}" />
+    <path id="lg_wb_r" d="M 2,-84 L 14,-84 L 2,-44 L -10,-4 L -21,-7 L -9,-46 Z" fill="${hoseColorR}" />
+    <path id="bt_wb_r" d="M -15,-22 L -5,-20 L -9,-3 L -25,-7 Z" fill="${bootColorR}" />
   </g>
   <g data-slot="pose" data-variant="kneel" data-role="legs">
-    <path id="lg_kn_b" d="M -18,-82 L -4,-82 L -10,-16 L -42,-16 L -42,-28 L -20,-28 Z" fill="#221c2b" />
-    <path id="lg_kn_f" d="M 2,-82 L 16,-82 L 32,-44 L 32,-12 L 18,-12 L 18,-38 Z" fill="#2c2536" />
+    <path id="lg_kn_b" d="M -18,-84 L -4,-84 L -10,-16 L -42,-16 L -42,-28 L -20,-28 Z" fill="${hoseColorR}" />
+    <path id="lg_kn_f" d="M 2,-84 L 16,-84 L 32,-44 L 32,-10 L 18,-10 L 18,-38 Z" fill="${hoseColorL}" />
+    <ellipse id="bt_kn_f" cx="27" cy="-9" rx="10" ry="4.5" fill="${bootColorL}" />
   </g>
   <g data-slot="pose" data-variant="seated" data-role="legs">
-    <path id="lg_st_l" d="M -14,-86 L 20,-86 L 30,-66 L 28,-14 L 15,-14 L 15,-64 L -14,-68 Z" fill="#221c2b" />
-    <path id="lg_st_r" d="M -6,-84 L 30,-84 L 40,-64 L 38,-12 L 25,-12 L 25,-62 L -6,-66 Z" fill="#2c2536" />
-    <ellipse id="sh_st_l" cx="22" cy="-12" rx="9" ry="4" fill="#2e1d12" />
-    <ellipse id="sh_st_r" cx="33" cy="-10" rx="9.5" ry="4.2" fill="#3b2618" />
+    <path id="lg_st_l" d="M -14,-86 L 20,-86 L 30,-66 L 28,-14 L 15,-14 L 15,-64 L -14,-68 Z" fill="${hoseColorR}" />
+    <path id="lg_st_r" d="M -6,-84 L 30,-84 L 40,-64 L 38,-12 L 25,-12 L 25,-62 L -6,-66 Z" fill="${hoseColorL}" />
+    <ellipse id="sh_st_l" cx="22" cy="-12" rx="9" ry="4" fill="${bootColorR}" />
+    <ellipse id="sh_st_r" cx="33" cy="-10" rx="9.5" ry="4.2" fill="${bootColorL}" />
   </g>
 
   ${lowerGarmentSvg}
   <path id="neck" data-role="neck" d="M -7,-222 L 8,-222 L 9,-194 L -8,-194 Z" fill="url(#kbSkin)" />
-  <path id="bodice" data-role="torso_garment" d="M ${-tw},-200 L ${tw},-200 L ${tw - 4},-126 L ${-tw + 4},-126 Z" fill="url(#kbPri)" />
+  <path id="neck_shade" data-role="neck" d="M -7,-216 C -2,-208 4,-208 8,-213 L 8,-202 C 2,-200 -4,-201 -7,-204 Z" fill="rgba(120,68,58,0.22)" />
+  <path id="bodice" data-role="torso_garment" d="M ${-tw},-199 C ${-tw - 2},-178 ${-tw + 3},-152 ${-tw + 4},-128 L ${tw - 4},-128 C ${tw - 3},-152 ${tw + 2},-178 ${tw},-199 Z" fill="url(#kbPri)" />
+  <path id="bodice_shade" data-role="torso_garment" d="M ${-tw},-199 L ${-tw + 9},-199 L ${-tw + 11},-128 L ${-tw + 4},-128 C ${-tw + 3},-152 ${-tw - 2},-178 ${-tw},-199 Z" fill="rgba(12,8,22,0.18)" />
   ${torsoChestOverlay}
 
+  <ellipse id="ear_l" data-role="head_base" cx="${-hw + 0.5}" cy="-242" rx="4.5" ry="7.2" fill="${pal.skin1}" />
   <path id="head_base" data-role="head_base"
-        d="M ${-hw},-264 C ${-hw - 2},-242 ${-hw + 2},-222 -8,-214 C 0,-208 11,-208 18,-215 C ${hw + 3},-225 ${hw + 4},-244 ${hw},-263 C 14,-276 -14,-276 ${-hw},-264 Z" fill="url(#kbSkin)" />
-  <ellipse id="blush_l" data-role="face_shading" cx="-7" cy="-232" rx="5.8" ry="3.2" fill="rgba(236,118,136,0.36)" />
-  <ellipse id="blush_r" data-role="face_shading" cx="15" cy="-232" rx="5.0" ry="3.0" fill="rgba(236,118,136,0.36)" />
+        d="M ${-hw},-264 C ${-hw - 2},-242 ${-hw + 1},-222 -7,-213 C 1,-207 12,-207 19,-215 C ${hw + 4},-225 ${hw + 4},-244 ${hw},-263 C 14,-277 -14,-277 ${-hw},-264 Z" fill="url(#kbSkin)" />
+  <path id="face_jaw_shade" data-role="face_shading"
+        d="M ${-hw},-258 C ${-hw - 1},-238 ${-hw + 3},-221 -6,-213 C 0,-209 8,-209 14,-212 C 3,-212 -7,-218 -13,-231 C -17,-240 -17,-250 ${-hw},-258 Z" fill="rgba(165,98,86,0.18)" />
+  <path id="nose_bridge" data-role="face_shading" d="M 6.5,-244 L 9.8,-233 L 5.2,-231.5 Z" fill="rgba(160,92,80,0.28)" />
+  <ellipse id="blush_l" data-role="face_shading" cx="-8" cy="-232" rx="5.8" ry="3.2" fill="rgba(236,118,136,0.32)" />
+  <ellipse id="blush_r" data-role="face_shading" cx="15.5" cy="-232" rx="4.8" ry="2.9" fill="rgba(236,118,136,0.32)" />
 
   <g data-slot="eyes" data-variant="open" data-role="eyes">
-    <path id="ey_l" d="M -12,-244 C -8,-250 0,-250 4,-244 C 0,-239 -8,-239 -12,-244 Z" fill="#ffffff" />
-    <path id="ey_r" d="M 8,-244 C 12,-250 19,-250 21,-244 C 19,-239 12,-239 8,-244 Z" fill="#ffffff" />
-    <circle id="ir_l" cx="-3.5" cy="-244" r="4.0" fill="${pal.eye}" />
-    <circle id="ir_r" cx="15.0" cy="-244" r="3.8" fill="${pal.eye}" />
-    <circle id="ct_l" cx="-4.8" cy="-245.5" r="1.4" fill="#ffffff" />
-    <circle id="ct_r" cx="13.8" cy="-245.5" r="1.3" fill="#ffffff" />
-    <path id="ls_l" d="M -13,-245 C -8,-251 0,-251 5,-245" fill="none" stroke="#1b1424" stroke-width="2.2" />
-    <path id="ls_r" d="M 7,-245 C 12,-251 19,-251 22,-245" fill="none" stroke="#1b1424" stroke-width="2.2" />
+    <path id="ey_l" d="M -12.5,-244 C -8,-250.5 0.5,-250.5 4.5,-244 C 0.5,-238.5 -8,-238.5 -12.5,-244 Z" fill="#ffffff" />
+    <path id="ey_r" d="M 8,-244 C 12,-250.5 19.5,-250.5 21.5,-244 C 19.5,-238.5 12,-238.5 8,-244 Z" fill="#ffffff" />
+    <circle id="ir_l" cx="-3.5" cy="-244" r="4.1" fill="${pal.eye}" />
+    <circle id="ir_r" cx="15.0" cy="-244" r="3.9" fill="${pal.eye}" />
+    <circle id="pup_l" cx="-3.3" cy="-244" r="2.0" fill="#120d1a" />
+    <circle id="pup_r" cx="15.2" cy="-244" r="1.9" fill="#120d1a" />
+    <circle id="ct_l" cx="-5.0" cy="-245.6" r="1.45" fill="#ffffff" />
+    <circle id="ct_r" cx="13.7" cy="-245.6" r="1.35" fill="#ffffff" />
+    <path id="ls_l" d="M -13.5,-244.5 C -8.5,-251.5 0.5,-251.5 5,-244.5" fill="none" stroke="#1b1424" stroke-width="2.3" />
+    <path id="ls_r" d="M 7.5,-244.5 C 12,-251.5 19.5,-251.5 22.5,-244.5" fill="none" stroke="#1b1424" stroke-width="2.3" />
   </g>
   <g data-slot="eyes" data-variant="blink" data-role="eyes">
-    <path id="bk_l" d="M -12,-243 C -8,-239 0,-239 4,-243" fill="none" stroke="#1b1424" stroke-width="2.3" />
-    <path id="bk_r" d="M 8,-243 C 12,-239 19,-239 21,-243" fill="none" stroke="#1b1424" stroke-width="2.3" />
+    <path id="bk_l" d="M -12.5,-243 C -8,-238.5 0,-238.5 4.5,-243" fill="none" stroke="#1b1424" stroke-width="2.3" />
+    <path id="bk_r" d="M 8,-243 C 12,-238.5 19,-238.5 21.5,-243" fill="none" stroke="#1b1424" stroke-width="2.3" />
   </g>
 
   <g data-slot="expression" data-variant="neutral" data-role="brows">
-    <path id="bn_l" d="M -12,-257 C -7,-260 -1,-260 3,-257" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
-    <path id="bn_r" d="M 9,-257 C 13,-260 18,-260 21,-257" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
+    <path id="bn_l" d="M -12.5,-257 C -7,-260.5 -1,-260.5 3.5,-257" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
+    <path id="bn_r" d="M 8.5,-257 C 13,-260.5 18.5,-260.5 21.5,-257" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
   </g>
   <g data-slot="expression" data-variant="gentle" data-role="brows">
-    <path id="bg_l" d="M -12,-257 C -7,-261 -1,-261 3,-258" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
-    <path id="bg_r" d="M 9,-258 C 13,-261 18,-261 21,-257" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
+    <path id="bg_l" d="M -12.5,-257 C -7,-261.5 -1,-261.5 3.5,-258" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
+    <path id="bg_r" d="M 8.5,-258 C 13,-261.5 18.5,-261.5 21.5,-257" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
   </g>
   <g data-slot="expression" data-variant="joy" data-role="brows">
-    <path id="bj_l" d="M -12,-259 C -7,-264 -1,-263 3,-259" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
-    <path id="bj_r" d="M 9,-259 C 13,-263 18,-264 21,-259" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
+    <path id="bj_l" d="M -12.5,-259 C -7,-264.5 -1,-263.5 3.5,-259" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
+    <path id="bj_r" d="M 8.5,-259 C 13,-263.5 18.5,-264.5 21.5,-259" fill="none" stroke="${pal.hair}" stroke-width="2.0" />
   </g>
   <g data-slot="expression" data-variant="sorrow" data-role="brows">
-    <path id="bs_l" d="M -12,-254 L 3,-262" fill="none" stroke="${pal.hair}" stroke-width="2.2" />
-    <path id="bs_r" d="M 9,-262 L 21,-254" fill="none" stroke="${pal.hair}" stroke-width="2.2" />
-    <circle id="tear_l" cx="-10" cy="-237" r="2.2" fill="rgba(125,211,252,0.85)" />
+    <path id="bs_l" d="M -12.5,-254 L 3.5,-262" fill="none" stroke="${pal.hair}" stroke-width="2.2" />
+    <path id="bs_r" d="M 8.5,-262 L 21.5,-254" fill="none" stroke="${pal.hair}" stroke-width="2.2" />
   </g>
   <g data-slot="expression" data-variant="fury" data-role="brows">
-    <path id="bf_l" d="M -13,-263 L 4,-253" fill="none" stroke="${pal.hair}" stroke-width="2.6" />
-    <path id="bf_r" d="M 8,-253 L 22,-263" fill="none" stroke="${pal.hair}" stroke-width="2.6" />
+    <path id="bf_l" d="M -13.5,-263.5 L 4,-253" fill="none" stroke="${pal.hair}" stroke-width="2.6" />
+    <path id="bf_r" d="M 8,-253 L 22,-263.5" fill="none" stroke="${pal.hair}" stroke-width="2.6" />
   </g>
 
   ${facialSvg}
-  ${buildVisemeGroup(5, -224, "#c43654", 0.94)}
+  ${buildVisemeGroup(5, -223.5, "#c43654", 0.94)}
   ${frontHairSvg}
   ${headgearSvg}
 
-  <g data-slot="pose" data-variant="idle" data-role="arm_back">
-    <path id="ab_i_l" d="M ${-tw + 2},-190 C ${-tw - 2},-166 -18,-146 -10,-142 L -4,-147 C -10,-153 -14,-168 -14,-190 Z" fill="${pal.primaryDark}" />
+  <g data-slot="pose" data-variant="idle" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_i", -tw + 4, -190, -tw - 9, -166, -tw - 3, -144, pal.primaryDark, pal.secDark)}
   </g>
-  <g data-slot="pose" data-variant="walk_a" data-role="arm_back">
-    <path id="ab_wa_l" d="M ${-tw + 4},-190 L -32,-150 L -24,-146 L -12,-188 Z" fill="${pal.primaryDark}" />
+  <g data-slot="pose" data-variant="walk_a" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_wa", -tw + 4, -190, -tw - 5, -167, -tw - 2, -144, pal.primaryDark, pal.secDark)}
   </g>
-  <g data-slot="pose" data-variant="walk_b" data-role="arm_back">
-    <path id="ab_wb_l" d="M ${-tw + 4},-190 L 10,-150 L 18,-146 L -10,-188 Z" fill="${pal.primaryDark}" />
+  <g data-slot="pose" data-variant="walk_b" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_wb", -tw + 4, -190, -tw - 5, -167, -tw - 2, -144, pal.primaryDark, pal.secDark)}
   </g>
-  <g data-slot="pose" data-variant="gesture" data-role="arm_back">
-    <path id="ab_g_l" d="M ${-tw + 2},-190 C ${-tw},-168 -18,-152 -11,-146 L -5,-150 C -11,-156 -14,-170 -14,-190 Z" fill="${pal.primaryDark}" />
+  <g data-slot="pose" data-variant="gesture" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_g", -tw + 4, -190, -tw - 14, -169, -tw - 22, -156, pal.primaryDark, pal.secDark)}
   </g>
-  <g data-slot="pose" data-variant="recoil" data-role="arm_back">
-    <path id="ab_rc_l" d="M ${-tw + 2},-190 L -28,-212 L -20,-218 L -10,-192 Z" fill="${pal.primaryDark}" />
+  <g data-slot="pose" data-variant="hold_light" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_hl", -tw + 4, -190, -tw - 10, -168, -16, -152, pal.primaryDark, pal.secDark)}
   </g>
-  <g data-slot="pose" data-variant="weep" data-role="arm_back">
-    <path id="ab_wp_l" d="M ${-tw + 4},-190 L -8,-222 L 0,-218 L -10,-186 Z" fill="${pal.primaryDark}" />
+  <g data-slot="pose" data-variant="kneel" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_kn", -tw + 4, -188, -tw - 8, -166, -12, -148, pal.primaryDark, pal.secDark)}
+  </g>
+  <g data-slot="pose" data-variant="seated" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_st", -tw + 4, -188, -tw - 6, -166, -14, -145, pal.primaryDark, pal.secDark)}
+  </g>
+  <g data-slot="pose" data-variant="recoil" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_rc", -tw + 4, -190, -tw - 14, -198, -28, -216, pal.primaryDark, pal.secDark)}
+  </g>
+  <g data-slot="pose" data-variant="weep" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_wp", -tw + 4, -190, -tw - 8, -205, -10, -222, pal.primaryDark, pal.secDark)}
+  </g>
+  <g data-slot="pose" data-variant="lean_over" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_ln", -tw + 4, -188, -tw - 10, -166, -18, -148, pal.primaryDark, pal.secDark)}
+  </g>
+  <g data-slot="pose" data-variant="raise_high" data-role="arm_back" data-z="33.2">
+${buildArmSvg("ab_rh", -tw + 4, -192, -tw - 12, -222, -28, -252, pal.primaryDark, pal.secDark)}
   </g>
 
   <g data-slot="pose" data-variant="idle" data-role="arm_front">
-    <path id="ar_i_r" d="M ${tw - 3},-190 C ${tw - 2},-166 16,-146 6,-140 L 0,-146 C 8,-152 13,-168 13,-190 Z" fill="${pal.primary}" />
-    <circle id="hd_i" cx="3" cy="-143" r="5.2" fill="${pal.skin0}" />
+${buildArmSvg("af_i", tw - 4, -190, tw + 8, -166, tw + 2, -144, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="walk_a" data-role="arm_front">
-    <path id="ar_wa_r" d="M ${tw - 3},-190 L 34,-150 L 26,-146 L 12,-188 Z" fill="${pal.primary}" />
-    <circle id="hd_wa_r" cx="31" cy="-148" r="4.8" fill="${pal.skin0}" />
+${buildArmSvg("af_wa", tw - 4, -190, tw + 5, -167, tw + 3, -144, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="walk_b" data-role="arm_front">
-    <path id="ar_wb_r" d="M ${tw - 3},-190 L -10,-150 L -2,-146 L 13,-188 Z" fill="${pal.primary}" />
-    <circle id="hd_wb_r" cx="-6" cy="-148" r="4.8" fill="${pal.skin0}" />
+${buildArmSvg("af_wb", tw - 4, -190, tw + 5, -167, tw + 3, -144, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="gesture" data-role="arm_front">
-    <path id="ar_g_r" d="M ${tw - 4},-190 L 46,-168 L 40,-160 L 12,-182 Z" fill="${pal.primary}" />
-    <circle id="hd_g_r" cx="45" cy="-164" r="5.4" fill="${pal.skin0}" />
+${buildArmSvg("af_g", tw - 4, -190, tw + 12, -172, 43, -164, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="hold_light" data-role="arm_front">
-    <path id="ar_h_r" d="M ${tw - 5},-190 L 46,-160 L 40,-152 L 12,-182 Z" fill="${pal.primary}" />
-    <circle id="hd_h_r" cx="46" cy="-156" r="5.5" fill="${pal.skin0}" />
+${buildArmSvg("af_hl", tw - 4, -190, tw + 12, -168, 44, -156, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="kneel" data-role="arm_front">
-    <path id="ar_kn" d="M ${tw - 5},-188 L 36,-156 L 30,-148 L 10,-180 Z" fill="${pal.primary}" />
-    <circle id="hd_kn" cx="35" cy="-152" r="5.4" fill="${pal.skin0}" />
+${buildArmSvg("af_kn", tw - 5, -188, tw + 8, -168, 34, -152, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="seated" data-role="arm_front">
-    <path id="ar_st" d="M ${tw - 5},-188 L 32,-148 L 24,-143 L 10,-182 Z" fill="${pal.primary}" />
-    <circle id="hd_st" cx="30" cy="-145" r="5.2" fill="${pal.skin0}" />
+${buildArmSvg("af_st", tw - 5, -188, tw + 6, -166, 28, -145, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="recoil" data-role="arm_front">
-    <path id="ar_rc_r" d="M ${tw - 4},-190 L 30,-214 L 22,-220 L 10,-192 Z" fill="${pal.primary}" />
-    <circle id="hd_rc_r" cx="27" cy="-218" r="5.0" fill="${pal.skin0}" />
+${buildArmSvg("af_rc", tw - 4, -190, tw + 12, -198, 25, -218, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="weep" data-role="arm_front">
-    <path id="ar_wp_r" d="M ${tw - 4},-190 L 16,-224 L 8,-220 L 11,-186 Z" fill="${pal.primary}" />
-    <circle id="hd_wp_r" cx="12" cy="-224" r="5.2" fill="${pal.skin0}" />
+${buildArmSvg("af_wp", tw - 4, -190, tw + 6, -206, 12, -224, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="lean_over" data-role="arm_front">
-    <path id="ar_ln" d="M ${tw - 4},-188 L 50,-148 L 42,-142 L 12,-180 Z" fill="${pal.primary}" />
-    <circle id="hd_ln" cx="48" cy="-144" r="5.4" fill="${pal.skin0}" />
+${buildArmSvg("af_ln", tw - 4, -188, tw + 14, -164, 46, -144, pal.primary, pal.secondary)}
   </g>
   <g data-slot="pose" data-variant="raise_high" data-role="arm_front">
-    <path id="ar_rh" d="M ${tw - 4},-192 L 40,-254 L 31,-258 L 12,-194 Z" fill="${pal.primary}" />
-    <circle id="hd_rh" cx="36" cy="-258" r="5.6" fill="${pal.skin0}" />
+${buildArmSvg("af_rh", tw - 4, -192, tw + 12, -224, 35, -256, pal.primary, pal.secondary)}
   </g>
 </svg>`;
 
+  const supineHeadgearSvg = headgear === "ribbon"
+    ? `<path id="sup_rib_band" data-role="headgear" d="M -105,-59 C -109,-49 -109,-36 -104,-25" fill="none" stroke="#d62839" stroke-width="3.2" />
+       <path id="sup_rib_a" data-role="headgear" d="M -106,-58 C -116,-67 -109,-74 -101,-64 Z" fill="#e63946" />
+       <path id="sup_rib_b" data-role="headgear" d="M -105,-58 C -103,-70 -94,-70 -98,-59 Z" fill="#e63946" />`
+    : headgear === "crown"
+      ? `<path id="sup_crown" data-role="headgear" d="M -112,-56 L -126,-52 L -116,-45 L -128,-38 L -114,-33 L -110,-54 Z" fill="${pal.secondary}" stroke="${pal.secDark}" stroke-width="1.3" />`
+      : "";
+
   const supineId = `${id}_supine`;
   const supineSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -100 320 120">
-  <ellipse id="sup_sh" data-role="shadow" cx="0" cy="4" rx="134" ry="10" fill="rgba(8,10,22,0.40)" />
-  <path id="sup_bh" data-role="back_hair" d="M -128,-26 C -132,-54 -108,-68 -82,-62 L -68,-12 L -122,-12 Z" fill="${pal.hair}" />
-  <path id="sup_low" data-role="lower_garment" d="M -6,-42 C 44,-48 94,-40 126,-20 L 126,-2 L -10,-4 Z" fill="${pal.secondary}" />
-  <path id="sup_nk" data-role="neck" d="M -74,-38 L -56,-36 L -56,-20 L -74,-22 Z" fill="${pal.skin1}" />
-  <path id="sup_tor" data-role="torso_garment" d="M -62,-44 L -4,-44 L -6,-4 L -62,-6 Z" fill="${pal.primary}" />
-  <path id="sup_hd" data-role="head_base" d="M -114,-44 C -114,-64 -94,-70 -78,-60 C -66,-54 -64,-34 -74,-22 C -88,-14 -112,-22 -114,-44 Z" fill="${pal.skin0}" />
+  <defs>
+    <linearGradient id="supSkirt" x1="-10" y1="-48" x2="128" y2="-2">
+      <stop offset="0%" stop-color="${pal.secondary}" />
+      <stop offset="100%" stop-color="${pal.secDark}" />
+    </linearGradient>
+    <linearGradient id="supBodice" x1="-64" y1="-46" x2="-4" y2="-4">
+      <stop offset="0%" stop-color="${pal.primary}" />
+      <stop offset="100%" stop-color="${pal.primaryDark}" />
+    </linearGradient>
+  </defs>
+  <ellipse id="sup_sh" data-role="shadow" cx="0" cy="4" rx="136" ry="10" fill="rgba(8,10,22,0.42)" />
+  <path id="sup_bh" data-role="back_hair" d="M -138,-14 C -140,-48 -116,-66 -88,-58 L -64,-8 L -132,-8 Z" fill="${pal.hair}" />
+  <path id="sup_shoes" data-role="legs" d="M 124,-22 C 134,-22 138,-12 134,-3 L 120,-3 Z" fill="#2b1b13" />
+  <path id="sup_low" data-role="lower_garment" d="M -6,-44 C 46,-52 96,-42 128,-20 L 128,-2 L -10,-4 Z" fill="url(#supSkirt)" />
+  <path id="sup_fold1" data-role="lower_garment" d="M 2,-32 C 46,-36 88,-28 122,-12 L 120,-6 C 84,-20 44,-26 0,-24 Z" fill="rgba(20,14,32,0.16)" />
+  <path id="sup_nk" data-role="neck" d="M -71,-40 L -55,-37 L -55,-19 L -71,-21 Z" fill="${pal.skin1}" />
+  <path id="sup_tor" data-role="torso_garment" d="M -60,-45 C -40,-48 -20,-46 -4,-44 L -6,-4 L -60,-6 Z" fill="url(#supBodice)" />
+  <path id="sup_col" data-role="collar_front" d="M -60,-42 C -52,-32 -52,-16 -60,-8 L -53,-8 C -46,-18 -46,-32 -53,-42 Z" fill="${pal.secondary}" />
+  <path id="sup_hd" data-role="head_base" d="M -114,-35 C -115,-52 -106,-60 -94,-59 C -91,-61 -89,-66 -86,-66 C -83,-65 -82,-61 -79,-60 C -75,-60 -71,-58 -69,-55 C -66,-51 -66,-42 -70,-33 C -76,-19 -98,-15 -114,-35 Z" fill="${pal.skin0}" />
+  <path id="sup_jaw_sh" data-role="face_shading" d="M -112,-32 C -98,-17 -77,-20 -70,-33 C -75,-25 -93,-22 -108,-35 Z" fill="rgba(165,98,86,0.18)" />
+  <ellipse id="sup_blush" data-role="face_shading" cx="-85" cy="-45" rx="5.0" ry="3.6" fill="rgba(236,118,136,0.30)" />
   <g data-slot="eyes" data-variant="blink" data-role="eyes">
-    <path id="sl_1" d="M -97,-51 C -92,-46 -86,-46 -82,-50" fill="none" stroke="#18121f" stroke-width="2.3" />
-    <path id="sl_2" d="M -95,-40 C -90,-36 -85,-36 -81,-39" fill="none" stroke="#18121f" stroke-width="2.1" />
+    <path id="sl_lid" d="M -97,-46 C -95,-52 -91,-54 -88,-50" fill="none" stroke="#18121f" stroke-width="2.1" />
+    <path id="sl_lsh1" d="M -89,-51 L -86,-54" fill="none" stroke="#18121f" stroke-width="1.5" />
+    <path id="sl_lsh2" d="M -92,-53 L -90,-56" fill="none" stroke="#18121f" stroke-width="1.4" />
   </g>
   <g data-slot="eyes" data-variant="open" data-role="eyes">
-    <circle id="so_1" cx="-90" cy="-50" r="3.2" fill="${pal.eye}" />
-    <circle id="so_2" cx="-88" cy="-40" r="3.0" fill="${pal.eye}" />
+    <path id="so_wh" d="M -97,-47 C -96,-54 -90,-55 -88,-49 C -90,-45 -95,-45 -97,-47 Z" fill="#ffffff" />
+    <circle id="so_ir" cx="-92.2" cy="-50.2" r="2.9" fill="${pal.eye}" />
+    <circle id="so_pu" cx="-91.9" cy="-50.6" r="1.4" fill="#120d1a" />
+    <circle id="so_ct" cx="-93.0" cy="-51.4" r="0.95" fill="#ffffff" />
+    <path id="so_ls" d="M -97.5,-47.2 C -96,-54.5 -90,-55.5 -87.5,-49.2" fill="none" stroke="#18121f" stroke-width="2.0" />
   </g>
-  ${buildVisemeGroup(-74, -44, "#c43654", 0.68)}
-  <path id="sup_fh" data-role="front_hair" d="M -116,-44 C -116,-66 -94,-70 -84,-62 C -96,-58 -104,-50 -106,-36 Z" fill="${pal.hair}" />
-  <ellipse id="sup_hds" data-role="arm_front" cx="-28" cy="-34" rx="8" ry="5" fill="${pal.skin0}" />
+  <g data-slot="expression" data-variant="gentle" data-role="brows">
+    <path id="sb_g" d="M -102,-48 C -101,-54 -98,-56 -95,-55" fill="none" stroke="${pal.hair}" stroke-width="1.8" />
+  </g>
+  <g data-slot="expression" data-variant="neutral" data-role="brows">
+    <path id="sb_n" d="M -102,-48 C -101,-53 -98,-55 -95,-54" fill="none" stroke="${pal.hair}" stroke-width="1.8" />
+  </g>
+  <g data-slot="expression" data-variant="sorrow" data-role="brows">
+    <path id="sb_s" d="M -103,-52 C -101,-50 -98,-50 -96,-53" fill="none" stroke="${pal.hair}" stroke-width="1.9" />
+  </g>
+  <g data-slot="expression" data-variant="joy" data-role="brows">
+    <path id="sb_j" d="M -103,-48 C -102,-55 -98,-57 -95,-55" fill="none" stroke="${pal.hair}" stroke-width="1.8" />
+  </g>
+  ${buildSupineVisemeGroup(-76, -58, "#c43654")}
+  <path id="sup_fh" data-role="front_hair" d="M -118,-36 C -119,-58 -106,-65 -93,-59 C -101,-55 -105,-46 -105,-32 C -109,-26 -115,-28 -118,-36 Z" fill="${pal.hair}" />
+  ${supineHeadgearSvg}
+  <path id="sup_arm" data-role="arm_front" d="M -54,-20 C -46,-26 -38,-34 -33,-43 L -26,-39 C -33,-28 -43,-17 -54,-12 Z" fill="${pal.primary}" stroke="${pal.primaryDark}" stroke-width="1.1" />
+  <ellipse id="sup_hds" data-role="arm_front" cx="-30" cy="-42" rx="6.8" ry="4.6" fill="${pal.skin0}" stroke="${pal.skin1}" stroke-width="0.9" />
 </svg>`;
 
   const allPoses = isImmobile
@@ -738,7 +923,7 @@ ${standingLegVariants}
       chest_y: -180,
       neck_x: 0,
       neck_y: -206,
-      shoulder_x: tw - 5,
+      shoulder_x: tw - 4,
       shoulder_y: -190,
       mouth_box: [-6, -234, 18, -212],
     },
@@ -756,9 +941,9 @@ ${standingLegVariants}
     style: "storybook",
     svg: "actor.svg",
     traits: { locomotion: "none", mount_anchor: "bed" },
-    bounds: { width: 268, height: 80, head_top_y: -72, bottom_y: 8, chest_y: -36, focus_x: -44, mouth_box: [-84, -52, -64, -36] },
+    bounds: { width: 268, height: 80, head_top_y: -72, bottom_y: 8, chest_y: -36, focus_x: -44, mouth_box: [-82, -63, -70, -53] },
     posture_bounds: {
-      lying_supine: { width: 268, height: 80, head_top_y: -72, bottom_y: 8, chest_y: -36, focus_x: -44, mouth_box: [-84, -52, -64, -36] },
+      lying_supine: { width: 268, height: 80, head_top_y: -72, bottom_y: 8, chest_y: -36, focus_x: -44, mouth_box: [-82, -63, -70, -53] },
     },
     poses: ["lying_supine", "idle"],
     default_slots: { pose: "lying_supine", mouth: "X", eyes: "blink", expression: "gentle" },
@@ -768,43 +953,157 @@ ${standingLegVariants}
 }
 
 const BIOME_THEMES = Object.freeze({
-  forest_woods:       { sky0: "#0d2233", sky1: "#255259", far: "#17383f", mid: "#112b28", accent: "#2f6e62", ground: "#183629", fg: "#091714", light: "#fff5cc", weather: "gold_dust", bg: [13, 34, 51, 255] },
-  snow_village:       { sky0: "#0e1933", sky1: "#27416b", far: "#6582ab", mid: "#2b3954", accent: "#ffb85c", ground: "#bfd2eb", fg: "#0d162b", light: "#fff7d9", weather: "snow", bg: [14, 25, 51, 255] },
-  castle_hall:        { sky0: "#17132b", sky1: "#2d234d", far: "#231b3d", mid: "#3b2e5c", accent: "#7b61b8", ground: "#2a203d", fg: "#0e0b1c", light: "#7fffe9", weather: "gold_dust", bg: [23, 19, 43, 255] },
-  cozy_interior:      { sky0: "#472c1c", sky1: "#6e442b", far: "#382114", mid: "#5c3923", accent: "#ffaa4c", ground: "#3d2517", fg: "#21120a", light: "#ffcc70", weather: "gold_dust", bg: [71, 44, 28, 255] },
-  ocean_horizon:      { sky0: "#0e224d", sky1: "#1c6b8c", far: "#164e70", mid: "#0f80a6", accent: "#5cd6ff", ground: "#0c4170", fg: "#071a38", light: "#ffe680", weather: "none", bg: [14, 34, 77, 255] },
-  mountain_summit:    { sky0: "#283663", sky1: "#e89973", far: "#694e73", mid: "#473b5c", accent: "#ffd080", ground: "#3b694c", fg: "#1b3324", light: "#fff5bd", weather: "gold_dust", bg: [40, 54, 99, 255] },
-  cosmic_space:       { sky0: "#070b1e", sky1: "#1a1b4b", far: "#262366", mid: "#3b2d80", accent: "#4cc9f0", ground: "#181c42", fg: "#050714", light: "#64dfdf", weather: "gold_dust", bg: [7, 11, 30, 255] },
-  modern_city:        { sky0: "#141e30", sky1: "#243b55", far: "#1f324a", mid: "#2c425e", accent: "#38bdf8", ground: "#2a303c", fg: "#101622", light: "#e0f2fe", weather: "none", bg: [20, 30, 48, 255] },
-  modern_cafe:        { sky0: "#2b211b", sky1: "#4a372c", far: "#36271f", mid: "#5c4233", accent: "#fbbf24", ground: "#382c26", fg: "#1c1410", light: "#fde68a", weather: "none", bg: [43, 33, 27, 255] },
-  eastern_pavilion:   { sky0: "#1a2634", sky1: "#3c5a6b", far: "#29404f", mid: "#7a2828", accent: "#f59e0b", ground: "#2d383a", fg: "#111a1f", light: "#fef08a", weather: "gold_dust", bg: [26, 38, 52, 255] },
-  eastern_bamboo:     { sky0: "#162e2b", sky1: "#3b6e63", far: "#284f48", mid: "#1d4739", accent: "#6ee7b7", ground: "#1d362c", fg: "#0b1c16", light: "#ecfdf5", weather: "gold_dust", bg: [22, 46, 43, 255] },
+  forest_woods:       { sky0: "#0b1d2c", sky1: "#214b52", far: "#15353c", mid: "#112c27", accent: "#3b826e", trim: "#7cc4a8", ground: "#163326", ground2: "#0f241b", fg: "#071310", light: "#fff5cc", weather: "none", bg: [11, 29, 44, 255] },
+  snow_village:       { sky0: "#0e1933", sky1: "#294673", far: "#6582ab", mid: "#2b3954", accent: "#ffb85c", trim: "#dce9fa", ground: "#c5d8f0", ground2: "#9ab4d6", fg: "#0d162b", light: "#fff7d9", weather: "snow", bg: [14, 25, 51, 255] },
+  winter_chamber:     { sky0: "#1a1526", sky1: "#2a213b", far: "#221a30", mid: "#3a2b4c", accent: "#8c1d3b", trim: "#d4a853", ground: "#261c2e", ground2: "#1b1322", fg: "#0e0a17", light: "#dceeff", weather: "none", bg: [26, 21, 38, 255] },
+  castle_hall:        { sky0: "#151129", sky1: "#2b214a", far: "#21193b", mid: "#382b59", accent: "#8b6fd4", trim: "#d9b15f", ground: "#251c38", ground2: "#1a1329", fg: "#0c091a", light: "#c4f5ff", weather: "none", bg: [21, 17, 41, 255] },
+  sunlit_palace:      { sky0: "#261d3a", sky1: "#4d385e", far: "#38284a", mid: "#5e436e", accent: "#f6c467", trim: "#ffe5a3", ground: "#3b2a45", ground2: "#2c1e36", fg: "#171024", light: "#fff1bf", weather: "none", bg: [38, 29, 58, 255] },
+  poison_vault:       { sky0: "#0c1418", sky1: "#162629", far: "#122024", mid: "#1f3438", accent: "#2dd48f", trim: "#84f5c4", ground: "#131f22", ground2: "#0c1517", fg: "#060c0e", light: "#6ee7b7", weather: "none", bg: [12, 20, 24, 255] },
+  cozy_interior:      { sky0: "#3b2316", sky1: "#5e3924", far: "#2e1a10", mid: "#4f301d", accent: "#ffaa4c", trim: "#d99b52", ground: "#362013", ground2: "#26160c", fg: "#1a0e07", light: "#ffd27d", weather: "none", bg: [59, 35, 22, 255] },
+  ocean_horizon:      { sky0: "#0e224d", sky1: "#1c6b8c", far: "#164e70", mid: "#0f80a6", accent: "#5cd6ff", trim: "#bae6fd", ground: "#0c4170", ground2: "#082d4f", fg: "#071a38", light: "#ffe680", weather: "none", bg: [14, 34, 77, 255] },
+  mountain_summit:    { sky0: "#24315e", sky1: "#e59572", far: "#61486e", mid: "#433759", accent: "#ffd080", trim: "#ffe8ba", ground: "#335e44", ground2: "#234230", fg: "#162b1e", light: "#fff5bd", weather: "none", bg: [36, 49, 94, 255] },
+  cosmic_space:       { sky0: "#070b1e", sky1: "#1a1b4b", far: "#262366", mid: "#3b2d80", accent: "#4cc9f0", trim: "#a5f3fc", ground: "#181c42", ground2: "#10132e", fg: "#050714", light: "#64dfdf", weather: "none", bg: [7, 11, 30, 255] },
+  modern_city:        { sky0: "#141e30", sky1: "#243b55", far: "#1f324a", mid: "#2c425e", accent: "#38bdf8", trim: "#94a3b8", ground: "#2a303c", ground2: "#1e232d", fg: "#101622", light: "#e0f2fe", weather: "none", bg: [20, 30, 48, 255] },
+  modern_cafe:        { sky0: "#2b211b", sky1: "#4a372c", far: "#36271f", mid: "#5c4233", accent: "#fbbf24", trim: "#fde68a", ground: "#382c26", ground2: "#29201b", fg: "#1c1410", light: "#fde68a", weather: "none", bg: [43, 33, 27, 255] },
+  eastern_pavilion:   { sky0: "#1a2634", sky1: "#3c5a6b", far: "#29404f", mid: "#7a2828", accent: "#f59e0b", trim: "#fcd34d", ground: "#2d383a", ground2: "#1f2729", fg: "#111a1f", light: "#fef08a", weather: "none", bg: [26, 38, 52, 255] },
+  eastern_bamboo:     { sky0: "#162e2b", sky1: "#3b6e63", far: "#284f48", mid: "#1d4739", accent: "#6ee7b7", trim: "#a7f3d0", ground: "#1d362c", ground2: "#13261e", fg: "#0b1c16", light: "#ecfdf5", weather: "none", bg: [22, 46, 43, 255] },
 });
+
+function buildLayeredPineSvg(idPrefix, cx, baseY, height, halfW, cMain, cShade, z, parallax) {
+  const topY = Math.round(baseY - height);
+  const trunkW = Math.max(12, Math.round(halfW * 0.22));
+  const tiers = [0.28, 0.50, 0.74, 0.94];
+  let out = `\n  <path id="${idPrefix}_trunk" data-z="${z}" data-parallax="${parallax}" d="M ${cx - trunkW},${baseY} L ${cx - Math.round(trunkW * 0.65)},${baseY - Math.round(height * 0.45)} L ${cx + Math.round(trunkW * 0.65)},${baseY - Math.round(height * 0.45)} L ${cx + trunkW},${baseY} Z" fill="#261914" />`;
+  tiers.forEach((ratio, idx) => {
+    const ty = Math.round(topY + height * (idx * 0.17));
+    const by = Math.round(topY + height * ratio);
+    const w = Math.round(halfW * (0.46 + idx * 0.19));
+    const tz = Number((z + 0.02 * (idx + 1)).toFixed(2));
+    out += `\n  <path id="${idPrefix}_t${idx}" data-z="${tz}" data-parallax="${parallax}" d="M ${cx},${ty} C ${cx + Math.round(w * 0.36)},${Math.round((ty + by) * 0.5)} ${cx + Math.round(w * 0.78)},${by - 16} ${cx + w},${by} C ${cx + Math.round(w * 0.45)},${by + 10} ${cx - Math.round(w * 0.45)},${by + 10} ${cx - w},${by} C ${cx - Math.round(w * 0.78)},${by - 16} ${cx - Math.round(w * 0.36)},${Math.round((ty + by) * 0.5)} ${cx},${ty} Z" fill="${cMain}" />`;
+    out += `\n  <path id="${idPrefix}_s${idx}" data-z="${Number((tz + 0.01).toFixed(2))}" data-parallax="${parallax}" d="M ${cx},${ty} L ${cx + w},${by} C ${cx + Math.round(w * 0.52)},${by + 8} ${cx + 6},${by + 6} ${cx},${by + 4} Z" fill="${cShade}" />`;
+  });
+  return out;
+}
+
+function buildDeciduousTreeSvg(idPrefix, cx, baseY, trunkH, crownR, cMain, cShade, cHighlight, z, parallax) {
+  const cy = baseY - trunkH;
+  const tw = Math.max(18, Math.round(crownR * 0.24));
+  return `
+  <path id="${idPrefix}_tr" data-z="${z}" data-parallax="${parallax}" d="M ${cx - tw - 14},${baseY} C ${cx - tw},${baseY - 45} ${cx - Math.round(tw * 0.8)},${cy + 40} ${cx - Math.round(tw * 0.7)},${cy} L ${cx - Math.round(crownR * 0.48)},${cy - 34} L ${cx - Math.round(crownR * 0.36)},${cy - 42} L ${cx - 4},${cy - 8} L ${cx + 8},${cy - 10} L ${cx + Math.round(crownR * 0.42)},${cy - 46} L ${cx + Math.round(crownR * 0.52)},${cy - 36} L ${cx + Math.round(tw * 0.75)},${cy + 4} C ${cx + Math.round(tw * 0.85)},${cy + 44} ${cx + tw},${baseY - 42} ${cx + tw + 16},${baseY} Z" fill="#291b14" />
+  <path id="${idPrefix}_tr_hi" data-z="${Number((z + 0.01).toFixed(2))}" data-parallax="${parallax}" d="M ${cx - tw - 6},${baseY} C ${cx - Math.round(tw * 0.7)},${baseY - 60} ${cx - Math.round(tw * 0.55)},${cy + 30} ${cx - Math.round(tw * 0.4)},${cy} L ${cx - 2},${cy + 8} C ${cx - 6},${cy + 65} ${cx - 10},${baseY - 55} ${cx - 12},${baseY} Z" fill="rgba(255,235,195,0.10)" />
+  <circle id="${idPrefix}_cr_back" data-z="${Number((z + 0.03).toFixed(2))}" data-parallax="${parallax}" cx="${cx + Math.round(crownR * 0.34)}" cy="${cy - Math.round(crownR * 0.12)}" r="${Math.round(crownR * 0.82)}" fill="${cShade}" />
+  <circle id="${idPrefix}_cr_l" data-z="${Number((z + 0.04).toFixed(2))}" data-parallax="${parallax}" cx="${cx - Math.round(crownR * 0.42)}" cy="${cy - Math.round(crownR * 0.08)}" r="${Math.round(crownR * 0.76)}" fill="${cMain}" />
+  <circle id="${idPrefix}_cr_top" data-z="${Number((z + 0.05).toFixed(2))}" data-parallax="${parallax}" cx="${cx - 4}" cy="${cy - Math.round(crownR * 0.46)}" r="${Math.round(crownR * 0.86)}" fill="${cMain}" />
+  <path id="${idPrefix}_cr_rim" data-z="${Number((z + 0.06).toFixed(2))}" data-parallax="${parallax}" d="M ${cx - Math.round(crownR * 0.78)},${cy - Math.round(crownR * 0.54)} C ${cx - Math.round(crownR * 0.42)},${cy - Math.round(crownR * 1.28)} ${cx + Math.round(crownR * 0.36)},${cy - Math.round(crownR * 1.26)} ${cx + Math.round(crownR * 0.64)},${cy - Math.round(crownR * 0.62)} C ${cx + Math.round(crownR * 0.22)},${cy - Math.round(crownR * 0.96)} ${cx - Math.round(crownR * 0.36)},${cy - Math.round(crownR * 0.94)} ${cx - Math.round(crownR * 0.78)},${cy - Math.round(crownR * 0.54)} Z" fill="${cHighlight}" />`;
+}
+
+function buildGothicPillarSvg(idPrefix, x, w, topY, baseY, cBase, cShade, cTrim, z, parallax) {
+  const cx = Math.round(x + w * 0.5);
+  return `
+  <rect id="${idPrefix}_shaft" data-z="${z}" data-parallax="${parallax}" x="${x}" y="${topY}" width="${w}" height="${baseY - topY}" fill="${cBase}" />
+  <rect id="${idPrefix}_shade" data-z="${Number((z + 0.01).toFixed(2))}" data-parallax="${parallax}" x="${cx + 2}" y="${topY}" width="${Math.round(w * 0.46)}" height="${baseY - topY}" fill="${cShade}" />
+  <rect id="${idPrefix}_flute1" data-z="${Number((z + 0.02).toFixed(2))}" data-parallax="${parallax}" x="${x + Math.round(w * 0.18)}" y="${topY + 28}" width="4" height="${baseY - topY - 56}" fill="rgba(255,248,230,0.12)" />
+  <rect id="${idPrefix}_cap" data-z="${Number((z + 0.03).toFixed(2))}" data-parallax="${parallax}" x="${x - 10}" y="${topY + 52}" width="${w + 20}" height="14" rx="3" fill="${cTrim}" />
+  <rect id="${idPrefix}_plinth1" data-z="${Number((z + 0.03).toFixed(2))}" data-parallax="${parallax}" x="${x - 10}" y="${baseY - 28}" width="${w + 20}" height="14" rx="2" fill="${cShade}" />
+  <rect id="${idPrefix}_plinth2" data-z="${Number((z + 0.04).toFixed(2))}" data-parallax="${parallax}" x="${x - 16}" y="${baseY - 14}" width="${w + 32}" height="14" rx="2" fill="${cTrim}" />`;
+}
+
+function buildPedestalAlcoveSvg(t) {
+  // Architectural Gothic wall shrine + stepped carved pedestal anchored directly under pedestal_top [880, 365]
+  return `
+  <path id="alcove_arch_outer" data-z="2.45" data-parallax="0.88" d="M 768,572 L 768,245 C 768,145 880,98 880,98 C 880,98 992,145 992,245 L 992,572 Z" fill="${t.fg}" stroke="${t.trim || t.accent}" stroke-width="4" />
+  <path id="alcove_arch_inner" data-z="2.48" data-parallax="0.88" d="M 784,568 L 784,252 C 784,164 880,120 880,120 C 880,120 976,164 976,252 L 976,568 Z" fill="${t.sky0}" />
+  <rect id="pedestal_step_base" data-z="6.4" x="782" y="544" width="196" height="32" rx="4" fill="${t.far}" stroke="${t.trim || t.accent}" stroke-width="2" />
+  <rect id="pedestal_step_mid" data-z="6.5" x="804" y="518" width="152" height="28" rx="3" fill="${t.mid}" />
+  <path id="pedestal_column" data-z="6.6" d="M 826,518 L 834,382 L 926,382 L 934,518 Z" fill="${t.far}" />
+  <rect id="pedestal_flute_l" data-z="6.65" x="846" y="392" width="8" height="116" rx="3" fill="rgba(255,255,255,0.10)" />
+  <rect id="pedestal_flute_r" data-z="6.65" x="904" y="392" width="10" height="116" rx="3" fill="rgba(0,0,0,0.24)" />
+  <rect id="pedestal_crown" data-z="6.7" x="810" y="364" width="140" height="20" rx="4" fill="${t.trim || t.accent}" />`;
+}
 
 function buildStageMidground16x9(layoutKind, t) {
   switch (layoutKind) {
+    case "ebony_window_chamber":
+      return `
+  <rect id="ch_back_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="${t.sky0}" />
+  <rect id="ch_wainscot" data-z="1.3" data-parallax="0.60" x="-220" y="420" width="1720" height="156" fill="${t.far}" />
+  <rect id="ch_chair_rail" data-z="1.35" data-parallax="0.60" x="-220" y="414" width="1720" height="8" fill="${t.trim}" />
+  ${buildGothicPillarSvg("ch_pil_l", 76, 54, -40, 576, t.mid, t.far, t.trim, 1.7, 0.68)}
+  ${buildGothicPillarSvg("ch_pil_r", 1130, 54, -40, 576, t.mid, t.far, t.trim, 1.7, 0.68)}
+  <path id="ebony_win_sky" data-z="1.5" data-parallax="0.64" d="M 455,436 L 455,196 C 455,96 640,68 640,68 C 640,68 825,96 825,196 L 825,436 Z" fill="#132542" />
+  <circle id="win_moon" data-z="1.52" data-parallax="0.62" cx="695" cy="154" r="28" fill="#eef6ff" />
+  <circle id="win_flk_1" data-z="1.54" data-parallax="0.63" cx="515" cy="168" r="3.2" fill="#f0f7ff" />
+  <circle id="win_flk_2" data-z="1.54" data-parallax="0.63" cx="585" cy="134" r="2.6" fill="#f0f7ff" />
+  <circle id="win_flk_3" data-z="1.54" data-parallax="0.63" cx="548" cy="224" r="3.4" fill="#e2effe" />
+  <circle id="win_flk_4" data-z="1.54" data-parallax="0.63" cx="748" cy="212" r="3.0" fill="#f0f7ff" />
+  <circle id="win_flk_5" data-z="1.54" data-parallax="0.63" cx="688" cy="296" r="3.5" fill="#e2effe" />
+  <circle id="win_flk_6" data-z="1.54" data-parallax="0.63" cx="512" cy="322" r="2.8" fill="#f0f7ff" />
+  <circle id="win_flk_7" data-z="1.54" data-parallax="0.63" cx="765" cy="316" r="2.6" fill="#f0f7ff" />
+  <path id="win_snow_hill" data-z="1.55" data-parallax="0.63" d="M 455,392 C 535,355 675,368 825,342 L 825,436 L 455,436 Z" fill="#8fb0d4" />
+  <path id="ebony_win_frame" data-z="1.8" data-parallax="0.66" d="M 445,442 L 445,194 C 445,86 640,56 640,56 C 640,56 835,86 835,194 L 835,442 Z" fill="none" stroke="#110e17" stroke-width="18" />
+  <rect id="ebony_mullion_v" data-z="1.82" data-parallax="0.66" x="634" y="64" width="12" height="374" fill="#110e17" />
+  <rect id="ebony_mullion_h" data-z="1.82" data-parallax="0.66" x="450" y="252" width="380" height="10" fill="#110e17" />
+  <rect id="ebony_sill" data-z="1.9" data-parallax="0.68" x="415" y="436" width="450" height="22" rx="4" fill="#191421" stroke="${t.trim}" stroke-width="2" />
+  <path id="velvet_drape_l" data-z="2.1" data-parallax="0.72" data-deform="wind_gentle" d="M 385,38 L 468,38 C 455,195 446,340 425,568 L 368,568 C 382,360 384,195 385,38 Z" fill="${t.accent}" />
+  <path id="velvet_drape_r" data-z="2.1" data-parallax="0.72" data-deform="wind_gentle" d="M 812,38 L 895,38 C 896,195 898,360 912,568 L 855,568 C 834,340 825,195 812,38 Z" fill="${t.accent}" />
+  <polygon id="win_light_shaft" data-z="2.5" data-parallax="0.64" data-parent="ebony_win_sky" data-light-beam="true" points="468,130 785,130 620,576 235,576" fill="rgba(214,234,255,0.11)" />`;
+    case "alchemy_vault":
+      return `
+  <rect id="vault_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="${t.sky0}" />
+  <path id="vault_rib_1" data-z="1.4" data-parallax="0.62" d="M 80,576 L 80,210 C 80,65 390,20 640,20 C 890,20 1200,65 1200,210 L 1200,576 L 1145,576 L 1145,220 C 1145,105 875,64 640,64 C 405,64 135,105 135,220 L 135,576 Z" fill="${t.far}" />
+  <rect id="alchemy_rack" data-z="1.7" data-parallax="0.66" x="148" y="185" width="215" height="310" rx="6" fill="#172428" stroke="#2c444a" stroke-width="4" />
+  <rect id="rack_shelf_1" data-z="1.75" data-parallax="0.66" x="156" y="268" width="199" height="8" fill="#2c444a" />
+  <rect id="rack_shelf_2" data-z="1.75" data-parallax="0.66" x="156" y="356" width="199" height="8" fill="#2c444a" />
+  <rect id="vial_g1_nk" data-z="1.79" data-parallax="0.66" x="190" y="220" width="10" height="14" fill="#94a3b8" />
+  <circle id="vial_g1" data-z="1.8" data-parallax="0.66" cx="195" cy="248" r="16" fill="#2dd48f" stroke="#a7f3d0" stroke-width="1.5" />
+  <rect id="vial_a1_nk" data-z="1.79" data-parallax="0.66" x="242" y="214" width="10" height="14" fill="#94a3b8" />
+  <rect id="vial_a1" data-z="1.8" data-parallax="0.66" x="236" y="226" width="22" height="38" rx="7" fill="#d97706" stroke="#fde68a" stroke-width="1.5" />
+  <rect id="vial_p1_nk" data-z="1.79" data-parallax="0.66" x="297" y="222" width="10" height="14" fill="#94a3b8" />
+  <circle id="vial_p1" data-z="1.8" data-parallax="0.66" cx="302" cy="249" r="15" fill="#9333ea" stroke="#e9d5ff" stroke-width="1.5" />
+  <rect id="vial_g2_nk" data-z="1.79" data-parallax="0.66" x="192" y="306" width="10" height="14" fill="#94a3b8" />
+  <rect id="vial_g2" data-z="1.8" data-parallax="0.66" x="184" y="318" width="26" height="36" rx="8" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+  <rect id="vial_r2_nk" data-z="1.79" data-parallax="0.66" x="253" y="308" width="10" height="14" fill="#94a3b8" />
+  <circle id="vial_r2" data-z="1.8" data-parallax="0.66" cx="258" cy="336" r="17" fill="#dc2626" stroke="#fecaca" stroke-width="1.5" />
+  <ellipse id="cauldron_fire" data-z="2.15" data-parallax="0.74" cx="465" cy="554" rx="58" ry="14" fill="#f97316" />
+  <path id="cauldron_body" data-z="2.2" data-parallax="0.74" d="M 398,468 C 384,515 408,556 465,556 C 522,556 546,515 532,468 Z" fill="#182026" stroke="#334155" stroke-width="4" />
+  <ellipse id="cauldron_rim" data-z="2.25" data-parallax="0.74" cx="465" cy="468" rx="68" ry="14" fill="#0f172a" stroke="#475569" stroke-width="4" />
+  <ellipse id="cauldron_brew" data-z="2.28" data-parallax="0.74" cx="465" cy="469" rx="56" ry="9" fill="#10b981" />
+  <polygon id="cauldron_glow" data-z="2.32" data-parallax="0.74" data-parent="cauldron_brew" data-light-beam="true" points="408,468 522,468 585,220 345,220" fill="rgba(45,212,143,0.12)" />`;
     case "village_alley":
       return `
-  <polygon id="house_l_roof" data-z="1.6" data-parallax="0.58" points="-60,340 160,175 380,340" fill="${t.far}" />
-  <rect id="house_l_wall" data-z="1.7" data-parallax="0.58" x="-20" y="340" width="350" height="236" fill="${t.mid}" />
-  <rect id="win_glow_l1" data-z="1.8" data-parallax="0.58" x="95" y="385" width="54" height="68" rx="6" fill="${t.accent}" />
-  <rect id="win_glow_l2" data-z="1.8" data-parallax="0.58" x="185" y="385" width="54" height="68" rx="6" fill="${t.accent}" />
-  <polygon id="house_r_roof" data-z="1.6" data-parallax="0.62" points="890,320 1105,150 1320,320" fill="${t.far}" />
-  <rect id="house_r_wall" data-z="1.7" data-parallax="0.62" x="930" y="320" width="340" height="256" fill="${t.mid}" />
-  <rect id="win_glow_r1" data-z="1.8" data-parallax="0.62" x="1015" y="370" width="60" height="76" rx="6" fill="${t.accent}" />
-  <rect id="lamp_post" data-z="2.5" data-parallax="0.82" x="342" y="270" width="12" height="306" fill="${t.fg}" />
-  <circle id="lamp_head" data-z="2.6" data-parallax="0.82" cx="348" cy="268" r="14" fill="${t.light}" />
-  <polygon id="lamp_cone" data-z="2.55" data-parallax="0.82" data-parent="lamp_head" data-light-beam="true" points="338,278 358,278 445,576 250,576" fill="rgba(255,235,175,0.14)" />`;
+  <path id="snow_mountains" data-z="1.2" data-parallax="0.36" d="M -240,485 L 95,245 L 360,430 L 685,195 L 990,420 L 1260,235 L 1540,485 Z" fill="${t.far}" />
+  <polygon id="house_l_roof" data-z="1.6" data-parallax="0.58" points="-60,335 160,168 385,335" fill="#3a2620" stroke="${t.trim}" stroke-width="6" />
+  <rect id="house_l_wall" data-z="1.7" data-parallax="0.58" x="-20" y="335" width="355" height="241" fill="${t.mid}" />
+  <rect id="timber_l1" data-z="1.75" data-parallax="0.58" x="55" y="335" width="12" height="241" fill="#231712" />
+  <rect id="timber_l2" data-z="1.75" data-parallax="0.58" x="265" y="335" width="12" height="241" fill="#231712" />
+  <rect id="win_glow_l1" data-z="1.8" data-parallax="0.58" x="95" y="385" width="56" height="70" rx="6" fill="${t.accent}" stroke="#231712" stroke-width="5" />
+  <rect id="win_glow_l2" data-z="1.8" data-parallax="0.58" x="185" y="385" width="56" height="70" rx="6" fill="${t.accent}" stroke="#231712" stroke-width="5" />
+  <polygon id="house_r_roof" data-z="1.6" data-parallax="0.62" points="885,318 1105,148 1325,318" fill="#3a2620" stroke="${t.trim}" stroke-width="6" />
+  <rect id="house_r_wall" data-z="1.7" data-parallax="0.62" x="928" y="318" width="342" height="258" fill="${t.mid}" />
+  <rect id="win_glow_r1" data-z="1.8" data-parallax="0.62" x="1015" y="370" width="62" height="78" rx="6" fill="${t.accent}" stroke="#231712" stroke-width="5" />
+  <rect id="lamp_post" data-z="2.5" data-parallax="0.82" x="342" y="268" width="10" height="308" fill="${t.fg}" />
+  <polygon id="lamp_lantern" data-z="2.6" data-parallax="0.82" points="332,252 362,252 356,280 338,280" fill="${t.light}" stroke="${t.fg}" stroke-width="3" />
+  <polygon id="lamp_cone" data-z="2.55" data-parallax="0.82" data-parent="lamp_lantern" data-light-beam="true" points="336,278 358,278 448,576 248,576" fill="rgba(255,235,175,0.14)" />`;
     case "study_workshop":
       return `
-  <rect id="back_wall" data-z="1.2" data-parallax="0.55" x="-180" y="-40" width="1640" height="616" fill="${t.sky0}" />
-  <rect id="shelf_l" data-z="1.8" data-parallax="0.68" x="70" y="130" width="230" height="440" fill="${t.far}" />
-  <rect id="books_l1" data-z="1.9" data-parallax="0.68" x="92" y="175" width="186" height="38" fill="${t.accent}" />
-  <rect id="books_l2" data-z="1.9" data-parallax="0.68" x="92" y="255" width="165" height="38" fill="${t.mid}" />
-  <rect id="books_l3" data-z="1.9" data-parallax="0.68" x="92" y="335" width="180" height="38" fill="${t.light}" />
-  <path id="study_win" data-z="2.0" data-parallax="0.72" d="M 540,445 L 540,195 C 540,115 740,115 740,195 L 740,445 Z" fill="#1e3a5f" stroke="${t.mid}" stroke-width="10" />
-  <rect id="hearth_frame" data-z="2.1" data-parallax="0.74" x="960" y="330" width="220" height="246" rx="12" fill="${t.far}" />
-  <path id="hearth_fire" data-z="2.2" data-parallax="0.74" data-deform="flame_flicker" d="M 1030,566 C 1020,500 1055,465 1070,435 C 1090,468 1120,500 1110,566 Z" fill="${t.accent}" />`;
+  <rect id="back_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="${t.sky0}" />
+  <rect id="wood_wainscot" data-z="1.25" data-parallax="0.58" x="-220" y="432" width="1720" height="144" fill="${t.far}" />
+  <rect id="rafter_1" data-z="1.3" data-parallax="0.60" x="-220" y="24" width="1720" height="26" fill="${t.fg}" />
+  <rect id="shelf_l" data-z="1.8" data-parallax="0.68" x="68" y="132" width="236" height="444" rx="4" fill="${t.far}" stroke="#1f1109" stroke-width="6" />
+  <rect id="books_l1" data-z="1.9" data-parallax="0.68" x="90" y="172" width="46" height="44" fill="#9e2a2b" />
+  <rect id="books_l1b" data-z="1.9" data-parallax="0.68" x="140" y="166" width="58" height="50" fill="#386641" />
+  <rect id="books_l1c" data-z="1.9" data-parallax="0.68" x="204" y="176" width="68" height="40" fill="#d99b4e" />
+  <rect id="books_l2" data-z="1.9" data-parallax="0.68" x="90" y="254" width="76" height="46" fill="#2b5399" />
+  <rect id="books_l2b" data-z="1.9" data-parallax="0.68" x="172" y="260" width="92" height="40" fill="#b56576" />
+  <rect id="books_l3" data-z="1.9" data-parallax="0.68" x="90" y="338" width="184" height="42" fill="${t.mid}" />
+  <path id="study_win" data-z="2.0" data-parallax="0.70" d="M 535,418 L 535,192 C 535,112 745,112 745,192 L 745,418 Z" fill="#18304f" stroke="${t.mid}" stroke-width="12" />
+  <rect id="study_win_bar_v" data-z="2.02" data-parallax="0.70" x="636" y="132" width="8" height="286" fill="${t.mid}" />
+  <rect id="study_win_bar_h" data-z="2.02" data-parallax="0.70" x="538" y="274" width="204" height="8" fill="${t.mid}" />
+  <path id="hearth_hood" data-z="2.08" data-parallax="0.74" d="M 975,326 L 1015,120 L 1145,120 L 1185,326 Z" fill="#291810" />
+  <rect id="hearth_frame" data-z="2.1" data-parallax="0.74" x="952" y="326" width="256" height="250" rx="10" fill="#4a352a" stroke="#24160e" stroke-width="6" />
+  <path id="hearth_opening" data-z="2.15" data-parallax="0.74" d="M 998,576 L 998,425 C 998,378 1162,378 1162,425 L 1162,576 Z" fill="#140b07" />
+  <path id="hearth_fire" data-z="2.2" data-parallax="0.74" data-deform="flame_flicker" d="M 1036,568 C 1024,502 1060,466 1080,432 C 1102,468 1134,502 1122,568 Z" fill="${t.accent}" />
+  <path id="hearth_core" data-z="2.22" data-parallax="0.74" data-deform="flame_flicker" d="M 1058,568 C 1052,528 1070,504 1080,486 C 1092,504 1108,528 1102,568 Z" fill="#fff3b0" />`;
     case "ship_harbor":
       return `
   <path id="far_islands" data-z="1.3" data-parallax="0.38" d="M -200,455 C 60,390 260,440 480,455 L -200,455 Z" fill="${t.far}" />
@@ -814,25 +1113,35 @@ function buildStageMidground16x9(layoutKind, t) {
   <rect id="deck_rail" data-z="2.8" data-parallax="0.88" x="-160" y="495" width="1600" height="16" fill="#593822" />`;
     case "bridge_ravine":
       return `
-  <polygon id="peak_1" data-z="1.3" data-parallax="0.36" points="60,540 310,165 560,540" fill="${t.far}" />
-  <polygon id="peak_2" data-z="1.4" data-parallax="0.42" points="680,540 980,130 1280,540" fill="${t.far}" />
+  <polygon id="peak_1" data-z="1.3" data-parallax="0.36" points="40,540 310,150 580,540" fill="${t.far}" />
+  <polygon id="peak_1_shade" data-z="1.32" data-parallax="0.36" points="310,150 580,540 345,540" fill="rgba(8,14,26,0.28)" />
+  <polygon id="peak_2" data-z="1.4" data-parallax="0.42" points="660,540 980,120 1300,540" fill="${t.far}" />
+  <polygon id="peak_2_shade" data-z="1.42" data-parallax="0.42" points="980,120 1300,540 1010,540" fill="rgba(8,14,26,0.28)" />
   <rect id="waterfall" data-z="1.6" data-parallax="0.48" x="605" y="255" width="54" height="330" fill="${t.accent}" />
-  <path id="stone_bridge" data-z="2.6" data-parallax="0.84" d="M -180,576 L -180,515 C 240,475 1040,475 1460,515 L 1460,576 Z" fill="${t.mid}" />`;
+  ${buildLayeredPineSvg("rav_pine_l", 145, 535, 290, 88, t.mid, t.fg, 2.0, 0.68)}
+  <path id="stone_bridge" data-z="2.6" data-parallax="0.84" d="M -180,576 L -180,510 C 240,470 1040,470 1460,510 L 1460,576 Z" fill="${t.mid}" stroke="${t.trim}" stroke-width="3" />`;
     case "grand_hall":
       return `
-  <rect id="hall_col_1" data-z="1.9" data-parallax="0.70" x="150" y="-40" width="64" height="616" fill="${t.far}" />
-  <rect id="hall_col_2" data-z="1.9" data-parallax="0.70" x="390" y="-40" width="52" height="616" fill="${t.far}" />
-  <rect id="hall_col_3" data-z="1.9" data-parallax="0.70" x="838" y="-40" width="52" height="616" fill="${t.far}" />
-  <rect id="hall_col_4" data-z="1.9" data-parallax="0.70" x="1066" y="-40" width="64" height="616" fill="${t.far}" />
-  <path id="lancet_win" data-z="2.1" data-parallax="0.74" d="M 545,495 L 545,210 C 545,120 735,120 735,210 L 735,495 Z" fill="${t.accent}" stroke="${t.mid}" stroke-width="10" />
-  <polygon id="drape_l" data-z="2.4" data-parallax="0.78" data-deform="wind_gentle" points="160,0 222,0 206,360 168,330" fill="${t.mid}" />
-  <polygon id="drape_r" data-z="2.4" data-parallax="0.78" data-deform="wind_gentle" points="1058,0 1120,0 1112,330 1074,360" fill="${t.mid}" />`;
+  <rect id="hall_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="${t.sky0}" />
+  <path id="hall_lancet_l" data-z="1.5" data-parallax="0.64" d="M 255,485 L 255,215 C 255,135 320,108 320,108 C 320,108 385,135 385,215 L 385,485 Z" fill="${t.accent}" stroke="${t.mid}" stroke-width="8" />
+  <path id="hall_lancet_c" data-z="1.5" data-parallax="0.64" d="M 548,488 L 548,195 C 548,105 640,74 640,74 C 640,74 732,105 732,195 L 732,488 Z" fill="${t.accent}" stroke="${t.trim}" stroke-width="8" />
+  <path id="hall_lancet_r" data-z="1.5" data-parallax="0.64" d="M 895,485 L 895,215 C 895,135 960,108 960,108 C 960,108 1025,135 1025,215 L 1025,485 Z" fill="${t.accent}" stroke="${t.mid}" stroke-width="8" />
+  <rect id="hall_tracery_v" data-z="1.55" data-parallax="0.64" x="636" y="82" width="8" height="404" fill="${t.sky0}" />
+  <rect id="hall_tracery_h" data-z="1.55" data-parallax="0.64" x="552" y="256" width="176" height="8" fill="${t.sky0}" />
+  ${buildGothicPillarSvg("hall_col_1", 118, 64, -40, 576, t.mid, t.far, t.trim, 1.9, 0.70)}
+  ${buildGothicPillarSvg("hall_col_2", 418, 52, -40, 576, t.mid, t.far, t.trim, 1.9, 0.70)}
+  ${buildGothicPillarSvg("hall_col_3", 810, 52, -40, 576, t.mid, t.far, t.trim, 1.9, 0.70)}
+  ${buildGothicPillarSvg("hall_col_4", 1098, 64, -40, 576, t.mid, t.far, t.trim, 1.9, 0.70)}
+  <polygon id="banner_l" data-z="2.2" data-parallax="0.74" data-deform="wind_gentle" points="196,42 244,42 244,310 220,342 196,310" fill="#8c1d3b" stroke="${t.trim}" stroke-width="2" />
+  <polygon id="banner_r" data-z="2.2" data-parallax="0.74" data-deform="wind_gentle" points="1036,42 1084,42 1084,310 1060,342 1036,310" fill="#8c1d3b" stroke="${t.trim}" stroke-width="2" />
+  <polygon id="hall_beam_c" data-z="2.35" data-parallax="0.64" data-parent="hall_lancet_c" data-light-beam="true" points="560,120 720,120 830,576 450,576" fill="rgba(255,244,206,0.10)" />`;
     case "summit_observatory":
       return `
-  <path id="cloud_sea" data-z="1.3" data-parallax="0.35" d="M -280,500 C 40,440 340,510 640,455 C 940,410 1240,490 1560,445 L 1560,590 L -280,590 Z" fill="${t.far}" />
-  <rect id="monolith_l" data-z="2.1" data-parallax="0.72" x="210" y="290" width="44" height="286" rx="8" fill="${t.mid}" />
-  <rect id="monolith_r" data-z="2.1" data-parallax="0.72" x="1015" y="260" width="48" height="316" rx="8" fill="${t.mid}" />
-  <circle id="astrolabe_ring" data-z="2.2" data-parallax="0.74" cx="1039" cy="230" r="46" fill="none" stroke="${t.accent}" stroke-width="5" />`;
+  <path id="cloud_sea_far" data-z="1.2" data-parallax="0.30" d="M -280,475 C 60,415 360,485 680,430 C 980,385 1260,460 1560,418 L 1560,590 L -280,590 Z" fill="${t.far}" />
+  <path id="cloud_sea_near" data-z="1.4" data-parallax="0.40" d="M -280,520 C 80,468 390,532 690,482 C 990,445 1260,512 1560,472 L 1560,590 L -280,590 Z" fill="${t.mid}" />
+  <path id="summit_arch_l" data-z="2.1" data-parallax="0.72" d="M 185,576 L 198,265 L 242,240 L 256,576 Z" fill="${t.mid}" stroke="${t.trim}" stroke-width="2" />
+  <path id="summit_arch_r" data-z="2.1" data-parallax="0.72" d="M 1010,576 L 1022,235 L 1068,258 L 1082,576 Z" fill="${t.mid}" stroke="${t.trim}" stroke-width="2" />
+  <circle id="astrolabe_ring" data-z="2.2" data-parallax="0.74" cx="1045" cy="198" r="46" fill="none" stroke="${t.accent}" stroke-width="5" />`;
     case "modern_office":
       return `
   <rect id="skyline_1" data-z="1.3" data-parallax="0.36" x="140" y="185" width="95" height="390" fill="${t.far}" />
@@ -847,8 +1156,7 @@ function buildStageMidground16x9(layoutKind, t) {
   <rect id="cafe_facade" data-z="1.7" data-parallax="0.62" x="60" y="160" width="520" height="416" fill="${t.mid}" />
   <rect id="cafe_glass" data-z="1.8" data-parallax="0.62" x="105" y="295" width="430" height="215" rx="8" fill="${t.accent}" />
   <polygon id="cafe_awning" data-z="2.1" data-parallax="0.66" points="45,295 595,295 570,235 70,235" fill="#b83b3b" />
-  <rect id="st_tree_tr" data-z="2.3" data-parallax="0.78" x="1030" y="260" width="28" height="316" fill="#3b281d" />
-  <circle id="st_tree_cp" data-z="2.4" data-parallax="0.78" cx="1044" cy="225" r="95" fill="#2d5a43" />`;
+  ${buildDeciduousTreeSvg("st_tree", 1055, 574, 240, 108, "#2d5a43", "#1d3d2d", "#529471", 2.3, 0.78)}`;
     case "subway_cabin":
       return `
   <rect id="cabin_wall" data-z="1.2" data-parallax="0.60" x="-180" y="40" width="1640" height="536" fill="#263242" />
@@ -873,35 +1181,49 @@ function buildStageMidground16x9(layoutKind, t) {
   <rect id="bam_4" data-z="2.1" data-parallax="0.76" x="1125" y="-40" width="14" height="616" fill="${t.accent}" />`;
     case "cottage_clearing":
       return `
-  <path id="pine_ridge" data-z="1.3" data-parallax="0.38" d="M -260,510 C 60,360 410,440 760,340 C 1060,260 1320,420 1580,340 L 1580,580 L -260,580 Z" fill="${t.far}" />
-  <polygon id="cabin_roof" data-z="1.9" data-parallax="0.68" points="20,315 260,145 500,315" fill="#5c3422" />
-  <rect id="cabin_wall" data-z="2.0" data-parallax="0.68" x="65" y="315" width="390" height="261" fill="#7c4d32" />
-  <rect id="cabin_door" data-z="2.1" data-parallax="0.68" x="285" y="385" width="96" height="191" rx="8" fill="#422617" />
-  <rect id="cabin_win" data-z="2.1" data-parallax="0.68" x="125" y="375" width="95" height="86" rx="8" fill="#ffd27d" stroke="#422617" stroke-width="6" />
-  <polygon id="pine_r1" data-z="2.2" data-parallax="0.76" points="955,566 1065,180 1175,566" fill="${t.mid}" />
-  <polygon id="pine_r2" data-z="2.3" data-parallax="0.80" points="1090,566 1190,235 1290,566" fill="${t.far}" />`;
+  <path id="pine_ridge_far" data-z="1.2" data-parallax="0.32" d="M -260,495 C 40,330 380,420 740,305 C 1050,225 1320,390 1580,315 L 1580,580 L -260,580 Z" fill="${t.far}" />
+  <path id="pine_ridge_mid" data-z="1.4" data-parallax="0.44" d="M -260,532 C 120,435 460,488 820,412 C 1080,362 1320,455 1580,408 L 1580,580 L -260,580 Z" fill="${t.mid}" />
+  <rect id="cabin_chimney" data-z="1.82" data-parallax="0.68" x="372" y="138" width="46" height="145" rx="4" fill="#4f433d" />
+  <path id="cabin_roof" data-z="1.9" data-parallax="0.68" d="M 10,322 C 95,255 185,185 262,126 C 340,185 430,255 514,322 Z" fill="#542e1d" stroke="#361b10" stroke-width="6" />
+  <rect id="cabin_wall" data-z="2.0" data-parallax="0.68" x="62" y="316" width="398" height="260" fill="#8c5a3c" />
+  <rect id="cabin_beam_h" data-z="2.04" data-parallax="0.68" x="62" y="316" width="398" height="14" fill="#422617" />
+  <rect id="cabin_beam_l" data-z="2.04" data-parallax="0.68" x="62" y="316" width="16" height="260" fill="#422617" />
+  <rect id="cabin_beam_m" data-z="2.04" data-parallax="0.68" x="252" y="316" width="14" height="260" fill="#422617" />
+  <rect id="cabin_beam_r" data-z="2.04" data-parallax="0.68" x="444" y="316" width="16" height="260" fill="#422617" />
+  <path id="cabin_door" data-z="2.1" data-parallax="0.68" d="M 294,576 L 294,418 C 294,378 388,378 388,418 L 388,576 Z" fill="#422617" stroke="#29160d" stroke-width="5" />
+  <circle id="cabin_knob" data-z="2.14" data-parallax="0.68" cx="372" cy="488" r="5" fill="#f0c869" />
+  <rect id="cabin_win" data-z="2.1" data-parallax="0.68" x="118" y="378" width="102" height="88" rx="8" fill="#ffd27d" stroke="#422617" stroke-width="7" />
+  <rect id="cabin_win_cr1" data-z="2.14" data-parallax="0.68" x="166" y="382" width="6" height="80" fill="#422617" />
+  <rect id="cabin_win_cr2" data-z="2.14" data-parallax="0.68" x="122" y="419" width="94" height="6" fill="#422617" />
+  ${buildLayeredPineSvg("cot_pine_1", 1015, 572, 395, 118, t.mid, t.fg, 2.2, 0.76)}
+  ${buildLayeredPineSvg("cot_pine_2", 1165, 572, 340, 102, t.far, t.fg, 2.1, 0.72)}`;
     case "glade_sanctuary":
       return `
   <path id="glade_hills" data-z="1.3" data-parallax="0.36" d="M -260,515 C 90,375 430,455 790,365 C 1070,300 1320,435 1560,365 L 1560,580 L -260,580 Z" fill="${t.far}" />
-  <rect id="tree_pillar_l" data-z="2.0" data-parallax="0.72" x="110" y="-40" width="76" height="616" fill="#182b29" />
-  <rect id="tree_pillar_r" data-z="2.0" data-parallax="0.72" x="1094" y="-40" width="76" height="616" fill="#182b29" />
-  <ellipse id="altar_dais" data-z="2.4" data-parallax="0.84" cx="640" cy="568" rx="285" ry="26" fill="#3a4f59" />
-  <polygon id="moon_shaft" data-z="2.5" data-parallax="0.84" data-light-beam="true" points="540,-40 740,-40 860,572 420,572" fill="rgba(210,242,255,0.12)" />`;
+  ${buildLayeredPineSvg("glade_pine_l2", 265, 566, 360, 96, t.far, t.fg, 1.7, 0.58)}
+  ${buildLayeredPineSvg("glade_pine_r2", 1015, 566, 370, 98, t.far, t.fg, 1.7, 0.58)}
+  <path id="tree_arch_l" data-z="2.0" data-parallax="0.72" d="M 45,576 C 72,410 78,195 62,-40 L 165,-40 C 154,140 162,380 198,576 Z" fill="#172826" />
+  <path id="tree_arch_r" data-z="2.0" data-parallax="0.72" d="M 1082,576 C 1118,380 1126,140 1115,-40 L 1218,-40 C 1202,195 1208,410 1235,576 Z" fill="#172826" />
+  <ellipse id="altar_step_outer" data-z="2.38" data-parallax="0.84" cx="640" cy="574" rx="320" ry="26" fill="#283942" />
+  <ellipse id="altar_dais" data-z="2.42" data-parallax="0.84" cx="640" cy="566" rx="265" ry="21" fill="#3f5661" stroke="${t.trim}" stroke-width="2" />
+  <polygon id="moon_shaft" data-z="2.5" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="530,-40 750,-40 870,574 410,574" fill="rgba(218,244,255,0.12)" />`;
     case "woodland_stream":
     default:
       return `
-  <path id="far_ridge" data-z="1.4" data-parallax="0.42" d="M -280,520 C 80,350 420,460 760,340 C 1060,260 1320,440 1580,350 L 1580,580 L -280,580 Z" fill="${t.far}" />
-  <rect id="trunk_l" data-z="2.1" data-parallax="0.74" x="175" y="250" width="38" height="326" fill="#291d18" />
-  <circle id="canopy_l1" data-z="2.2" data-parallax="0.74" cx="194" cy="215" r="105" fill="${t.mid}" />
-  <circle id="canopy_l2" data-z="2.25" data-parallax="0.74" cx="265" cy="245" r="78" fill="${t.far}" />
-  <rect id="trunk_r" data-z="2.1" data-parallax="0.76" x="1045" y="220" width="42" height="356" fill="#291d18" />
-  <circle id="canopy_r1" data-z="2.2" data-parallax="0.76" cx="1065" cy="195" r="115" fill="${t.mid}" />
-  <path id="winding_creek" data-z="4.2" d="M 520,566 C 585,595 490,645 615,720 L 765,720 C 640,645 710,595 620,566 Z" fill="${t.accent}" />`;
+  <path id="far_ridge" data-z="1.25" data-parallax="0.36" d="M -280,505 C 80,335 420,445 760,325 C 1060,245 1320,425 1580,335 L 1580,580 L -280,580 Z" fill="${t.far}" />
+  <path id="mid_ridge" data-z="1.45" data-parallax="0.48" d="M -280,542 C 140,455 480,505 840,432 C 1110,382 1340,475 1580,435 L 1580,580 L -280,580 Z" fill="${t.mid}" />
+  ${buildLayeredPineSvg("wd_pine_bg1", 355, 568, 315, 86, t.far, t.fg, 1.7, 0.58)}
+  ${buildLayeredPineSvg("wd_pine_bg2", 915, 568, 335, 92, t.far, t.fg, 1.7, 0.58)}
+  ${buildDeciduousTreeSvg("wd_oak_l", 168, 574, 245, 128, t.mid, t.far, t.trim, 2.1, 0.74)}
+  ${buildDeciduousTreeSvg("wd_oak_r", 1095, 574, 265, 136, t.mid, t.far, t.trim, 2.1, 0.76)}
+  <ellipse id="moss_boulder_l" data-z="2.4" data-parallax="0.80" cx="275" cy="568" rx="56" ry="22" fill="#233d33" />
+  <path id="winding_creek" data-z="4.2" d="M 530,566 C 595,596 495,646 612,720 L 768,720 C 645,646 712,596 622,566 Z" fill="${t.accent}" />
+  <path id="creek_glint" data-z="4.25" d="M 565,576 C 612,604 548,648 652,716 L 682,716 C 584,648 640,604 585,576 Z" fill="rgba(224,248,255,0.28)" />`;
   }
 }
 
 /**
- * Kitbashes a 5-Plane Multiplane Parallax Stage (`16:9` + native `9:16`) across 7 distinct architectural layouts!
+ * Kitbashes a 5-Plane Multiplane Parallax Stage (`16:9` + native `9:16`) across 14 distinct architectural layouts!
  */
 export function kitbashStagePrefab(recipe, prefabsRootDir) {
   const id = recipe.id;
@@ -913,22 +1235,50 @@ export function kitbashStagePrefab(recipe, prefabsRootDir) {
     : recipe.biome === "modern_cafe" ? "cafe_street"
     : recipe.biome === "eastern_pavilion" ? "pavilion_courtyard"
     : recipe.biome === "eastern_bamboo" ? "bamboo_mist"
+    : recipe.biome === "winter_chamber" ? "ebony_window_chamber"
+    : recipe.biome === "poison_vault" ? "alchemy_vault"
     : recipe.biome === "cozy_interior" ? "study_workshop"
-    : recipe.biome === "castle_hall" ? "grand_hall"
+    : recipe.biome === "castle_hall" || recipe.biome === "sunlit_palace" ? "grand_hall"
     : recipe.biome === "ocean_horizon" ? "ship_harbor"
     : recipe.biome === "mountain_summit" || recipe.biome === "cosmic_space" ? "summit_observatory"
     : recipe.biome === "snow_village" ? "village_alley"
     : hashInt(id, 2) === 0 ? "woodland_stream" : "bridge_ravine"
   );
-  const isIndoor = ["study_workshop", "grand_hall", "modern_office", "subway_cabin"].includes(layoutKind);
+  const isIndoor = [
+    "ebony_window_chamber",
+    "alchemy_vault",
+    "study_workshop",
+    "grand_hall",
+    "modern_office",
+    "subway_cabin",
+  ].includes(layoutKind);
   const midSet16x9 = buildStageMidground16x9(layoutKind, t);
+  const pedestalAlcoveSvg = recipe.hasPedestal ? buildPedestalAlcoveSvg(t) : "";
+
+  const skyCelestialSvg = isIndoor
+    ? ""
+    : `
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="46" fill="${t.light}" />`;
+
+  const groundDetailSvg = isIndoor
+    ? `
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <rect id="floor_skirting" data-z="4.05" x="-320" y="564" width="1920" height="6" fill="${t.trim || t.accent}" />
+  <polygon id="floor_runner" data-z="4.1" points="470,568 810,568 960,740 320,740" fill="rgba(140,29,59,0.34)" />
+  <polygon id="floor_runner_trim" data-z="4.12" points="484,568 494,568 352,740 336,740" fill="rgba(217,177,95,0.35)" />
+  <polygon id="floor_runner_trim_r" data-z="4.12" points="786,568 796,568 944,740 928,740" fill="rgba(217,177,95,0.35)" />`
+    : `
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <path id="ground_rim" data-z="4.08" d="M -320,568 C 120,556 540,574 960,560 C 1220,554 1440,566 1600,564 L 1600,582 L -320,582 Z" fill="rgba(255,250,220,0.08)" />`;
 
   const fgLeftSvg = isIndoor
-    ? `<rect id="fg_occ_l" data-z="32" data-parallax="1.36" data-blur="2.4" x="-110" y="-80" width="142" height="820" fill="${t.fg}" />`
-    : `<path id="fg_bush_l" data-z="32" data-parallax="1.36" data-blur="2.6" d="M -120,740 L -120,470 C -20,470 55,565 65,740 Z" fill="${t.fg}" />`;
+    ? `<path id="fg_arch_l" data-z="32" data-parallax="1.34" data-blur="2.2" d="M -140,760 L -140,-90 L 110,-90 C 35,-10 8,120 4,290 L 4,760 Z" fill="${t.fg}" />`
+    : `<path id="fg_foliage_l" data-z="32" data-parallax="1.36" data-blur="2.4" d="M -140,760 L -140,435 C -65,430 -8,472 18,528 C 52,542 78,615 84,760 Z" fill="${t.fg}" />`;
   const fgRightSvg = isIndoor
-    ? `<rect id="fg_occ_r" data-z="32" data-parallax="1.36" data-blur="2.4" x="1248" y="-80" width="142" height="820" fill="${t.fg}" />`
-    : `<path id="fg_bush_r" data-z="32" data-parallax="1.36" data-blur="2.6" d="M 1400,740 L 1400,455 C 1295,465 1220,565 1210,740 Z" fill="${t.fg}" />`;
+    ? `<path id="fg_arch_r" data-z="32" data-parallax="1.34" data-blur="2.2" d="M 1420,760 L 1420,-90 L 1170,-90 C 1245,-10 1272,120 1276,290 L 1276,760 Z" fill="${t.fg}" />`
+    : `<path id="fg_foliage_r" data-z="32" data-parallax="1.36" data-blur="2.4" d="M 1420,760 L 1420,425 C 1340,422 1286,468 1258,526 C 1222,545 1198,618 1192,760 Z" fill="${t.fg}" />`;
 
   const svg16x9 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
   <defs>
@@ -936,31 +1286,36 @@ export function kitbashStagePrefab(recipe, prefabsRootDir) {
       <stop offset="0%" stop-color="${t.sky0}" />
       <stop offset="100%" stop-color="${t.sky1}" />
     </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="${t.ground}" />
+      <stop offset="100%" stop-color="${t.ground2 || t.fg}" />
+    </linearGradient>
     <radialGradient id="kbHalo" cx="920" cy="148" r="220">
-      <stop offset="0%" stop-color="${t.light}" stop-opacity="0.38" />
+      <stop offset="0%" stop-color="${t.light}" stop-opacity="0.36" />
       <stop offset="100%" stop-color="${t.light}" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
-  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
-  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.11)" />
-  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="48" fill="${t.light}" />
-  ${midSet16x9}
-  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="${t.ground}" />
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />${skyCelestialSvg}
+  ${midSet16x9}${pedestalAlcoveSvg}${groundDetailSvg}
   ${fgLeftSvg}
   ${fgRightSvg}
 </svg>`;
 
+  const sky9x16Celestial = isIndoor
+    ? ""
+    : `
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="475,235 555,235 480,990 210,990" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="515" cy="220" r="48" fill="${t.light}" />`;
+
   const svg9x16 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
-  <rect id="sky" data-z="0" data-parallax="0.15" x="-200" y="-80" width="1120" height="1040" fill="${t.sky1}" />
-  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="475,235 555,235 480,990 210,990" fill="rgba(255,248,225,0.11)" />
-  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="515" cy="220" r="50" fill="${t.light}" />
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-200" y="-80" width="1120" height="1040" fill="${t.sky1}" />${sky9x16Celestial}
   <path id="far_ridge" data-z="1.4" data-parallax="0.42" d="M -180,880 C 90,740 380,830 880,720 L 880,960 L -180,960 Z" fill="${t.far}" />
   <rect id="ground" data-z="4" x="-200" y="952" width="1120" height="360" fill="${t.ground}" />
 </svg>`;
 
-  const extra16 = recipe.hasPedestal ? { pedestal_top: { pos: [880, 365], scale: 0.96, z: 8, facing: "left" } } : {};
-  const extra9 = recipe.hasPedestal ? { pedestal_top: { pos: [500, 520], scale: 0.92, z: 8, facing: "left" } } : {};
+  const hasPed = Boolean(recipe.hasPedestal);
+  const extra16 = hasPed ? { pedestal_top: { pos: [880, 365], scale: 0.96, z: 8, facing: "left" } } : {};
+  const extra9 = hasPed ? { pedestal_top: { pos: [500, 520], scale: 0.92, z: 8, facing: "left" } } : {};
 
   const outDir = path.join(prefabsRootDir, "generated", "stages", id);
   writePrefabFiles(outDir, {
@@ -979,9 +1334,9 @@ export function kitbashStagePrefab(recipe, prefabsRootDir) {
         svg: "stage-16x9.svg",
         anchors: {
           entry_left: { pos: [175, 582], scale: 0.94, z: 10, facing: "right" },
-          slot_left: { pos: [435, 582], scale: 0.98, z: 12, facing: "right" },
-          center: { pos: [640, 582], scale: 0.98, z: 12, facing: "right" },
-          slot_right: { pos: [835, 582], scale: 0.98, z: 12, facing: "left" },
+          slot_left: { pos: [hasPed ? 390 : 435, 582], scale: 0.98, z: 12, facing: "right" },
+          center: { pos: [hasPed ? 565 : 640, 582], scale: 0.98, z: 12, facing: "right" },
+          slot_right: { pos: [hasPed ? 710 : 835, 582], scale: 0.98, z: 12, facing: "left" },
           exit_right: { pos: [1100, 582], scale: 0.94, z: 10, facing: "left" },
           focal_prop: { pos: [640, 360], size: [300, 260] },
           ...extra16,
@@ -996,7 +1351,7 @@ export function kitbashStagePrefab(recipe, prefabsRootDir) {
           entry_left: { pos: [115, 968], scale: 0.90, z: 10, facing: "right" },
           slot_left: { pos: [235, 968], scale: 0.95, z: 12, facing: "right" },
           center: { pos: [360, 968], scale: 0.96, z: 12, facing: "right" },
-          slot_right: { pos: [495, 968], scale: 0.95, z: 12, facing: "left" },
+          slot_right: { pos: [hasPed ? 430 : 495, 968], scale: 0.95, z: 12, facing: "left" },
           exit_right: { pos: [605, 968], scale: 0.90, z: 10, facing: "left" },
           focal_prop: { pos: [360, 620], size: [260, 260] },
           ...extra9,
@@ -1180,14 +1535,18 @@ export function kitbashSetpiecePrefab(recipe, prefabsRootDir) {
 </svg>`;
   } else if (/bench|chair|seat|throne|stool|window_seat|椅|凳|王座|窗座/.test(hint)) {
     mount = { offset: [0, -8], occupant_scale: 0.96, required_posture: "seated" };
-    backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -170 280 185">
-  <rect id="ch_back" data-z="0" x="-52" y="-158" width="92" height="148" rx="12" fill="#2c1d27" stroke="#6e4b3a" stroke-width="4" />
-  <rect id="ch_cushion" data-z="1" x="-56" y="-58" width="112" height="18" rx="6" fill="#7f1d1d" />
-  <rect id="ch_leg_l" data-z="0" x="-50" y="-42" width="12" height="44" fill="#1f141b" />
-  <rect id="ch_leg_r" data-z="0" x="40" y="-42" width="12" height="44" fill="#1f141b" />
+    backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -175 280 190">
+  <path id="ch_back" data-z="0" d="M -52,-10 L -52,-138 C -52,-162 -6,-172 -6,-172 C -6,-172 40,-162 40,-138 L 40,-10 Z" fill="#261923" stroke="#b5893a" stroke-width="3.2" />
+  <path id="ch_inlay" data-z="0.5" d="M -40,-44 L -40,-132 C -40,-150 -6,-158 -6,-158 C -6,-158 28,-150 28,-132 L 28,-44 Z" fill="#5e162a" />
+  <rect id="ch_cushion" data-z="1" x="-56" y="-58" width="114" height="18" rx="6" fill="#8c1d3b" stroke="#d4a853" stroke-width="1.8" />
+  <rect id="ch_leg_l" data-z="0" x="-50" y="-42" width="12" height="44" rx="2" fill="#1c1219" />
+  <rect id="ch_leg_r" data-z="0" x="42" y="-42" width="12" height="44" rx="2" fill="#1c1219" />
 </svg>`;
-    frontSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -170 280 185">
-  <path id="ch_arm" data-z="2" d="M -48,-84 L 46,-84 L 46,-42 L 34,-42 L 34,-72 L -48,-72 Z" fill="#3d2735" />
+    frontSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -175 280 190">
+  <rect id="ch_arm_l" data-z="2" x="-58" y="-88" width="14" height="46" rx="4" fill="#3a2432" stroke="#b5893a" stroke-width="1.8" />
+  <circle id="ch_knob_l" data-z="2.2" cx="-51" cy="-88" r="6" fill="#d4a853" />
+  <rect id="ch_arm_r" data-z="2" x="44" y="-88" width="14" height="46" rx="4" fill="#3a2432" stroke="#b5893a" stroke-width="1.8" />
+  <circle id="ch_knob_r" data-z="2.2" cx="51" cy="-88" r="6" fill="#d4a853" />
 </svg>`;
   } else if (/desk|table|counter|podium|桌|台|案/.test(hint)) {
     mount = { offset: [0, -4], occupant_scale: 0.95, required_posture: "seated" };
@@ -1199,14 +1558,19 @@ export function kitbashSetpiecePrefab(recipe, prefabsRootDir) {
   <rect id="desk_front" data-z="2" x="-132" y="-72" width="264" height="72" fill="#5c3820" />
 </svg>`;
   } else {
-    // Default horizontal Bier / Bed / Couch container (`lying_supine`)
+    // Default horizontal Bier / Crystal Coffin / Bed container (`lying_supine`)
     mount = { offset: [0, -42], occupant_scale: 0.94, required_posture: "lying_supine" };
-    backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -140 400 155">
-  <rect id="bed_plinth" data-z="0" x="-168" y="-44" width="336" height="46" rx="6" fill="#463c57" />
-  <rect id="bed_mattress" data-z="1" x="-156" y="-56" width="312" height="16" rx="6" fill="#e8dff0" />
+    backSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -145 420 160">
+  <rect id="bed_step" data-z="0" x="-182" y="-12" width="364" height="14" rx="4" fill="#2e273d" stroke="#b58d3d" stroke-width="2" />
+  <path id="bed_plinth" data-z="0.4" d="M -170,-46 L 170,-46 L 162,-10 L -162,-10 Z" fill="#433857" stroke="#d4a853" stroke-width="2.4" />
+  <rect id="bed_mattress" data-z="1" x="-156" y="-56" width="312" height="14" rx="6" fill="#f3ecf8" />
+  <ellipse id="bed_pillow" data-z="1.2" cx="-112" cy="-58" rx="34" ry="10" fill="#ffffff" />
 </svg>`;
-    frontSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -140 400 155">
-  <path id="canopy_glass" data-z="2" d="M -160,-46 L -142,-106 L 142,-106 L 160,-46 Z" fill="rgba(210,240,255,0.22)" stroke="rgba(235,250,255,0.55)" stroke-width="2.5" />
+    frontSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -145 420 160">
+  <path id="canopy_glass" data-z="2" d="M -164,-46 L -140,-112 L 140,-112 L 164,-46 Z" fill="rgba(206,240,255,0.20)" stroke="#e6c36e" stroke-width="2.8" />
+  <line id="glass_rib_l" data-z="2.2" x1="-76" y1="-112" x2="-86" y2="-46" stroke="rgba(230,195,110,0.65)" stroke-width="2" />
+  <line id="glass_rib_r" data-z="2.2" x1="76" y1="-112" x2="86" y2="-46" stroke="rgba(230,195,110,0.65)" stroke-width="2" />
+  <polygon id="glass_spec" data-z="2.3" points="-48,-108 -22,-108 18,-48 -8,-48" fill="rgba(255,255,255,0.14)" />
 </svg>`;
   }
 
@@ -1227,15 +1591,19 @@ export function kitbashSetpiecePrefab(recipe, prefabsRootDir) {
  */
 export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRegistry) {
   let generatedCount = 0;
+  const isStaleGen = (map, id) => {
+    const def = map.get(id);
+    return Boolean(def?.is_generated && def.kitbash_version !== KITBASH_GENERATOR_VERSION);
+  };
   for (const c of story.cast || []) {
-    if ((!existingRegistry.actors.has(c.prefab) || c._forceRematerialize) && c.kitbash) {
+    if ((!existingRegistry.actors.has(c.prefab) || isStaleGen(existingRegistry.actors, c.prefab) || c._forceRematerialize) && c.kitbash) {
       kitbashActorPrefab({ id: c.prefab, style: story.style, ...c.kitbash }, prefabsRootDir);
       delete c._forceRematerialize;
       generatedCount++;
     }
     if (Array.isArray(c._extraKitbashForms)) {
       for (const formRecipe of c._extraKitbashForms) {
-        if (!existingRegistry.actors.has(formRecipe.id) || formRecipe._forceRematerialize !== false) {
+        if (!existingRegistry.actors.has(formRecipe.id) || isStaleGen(existingRegistry.actors, formRecipe.id) || formRecipe._forceRematerialize !== false) {
           kitbashActorPrefab({ style: story.style, ...formRecipe }, prefabsRootDir);
           generatedCount++;
         }
@@ -1244,7 +1612,7 @@ export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRe
     }
   }
   for (const loc of story.locations || []) {
-    if ((!existingRegistry.stages.has(loc.prefab) || loc._forceRematerialize) && loc.kitbash) {
+    if ((!existingRegistry.stages.has(loc.prefab) || isStaleGen(existingRegistry.stages, loc.prefab) || loc._forceRematerialize) && loc.kitbash) {
       kitbashStagePrefab({ id: loc.prefab, style: story.style, ...loc.kitbash }, prefabsRootDir);
       delete loc._forceRematerialize;
       generatedCount++;
@@ -1253,7 +1621,10 @@ export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRe
 
   // Ensure a carved chair/bench setpiece exists whenever any beat in the story has a seated character!
   const hasNonBoatSeat = [...existingRegistry.setpieces.values()].some(
-    (def) => def.mount?.required_posture === "seated" && !/boat|ship|canoe/i.test(def.id)
+    (def) =>
+      def.mount?.required_posture === "seated" &&
+      !/boat|ship|canoe/i.test(def.id) &&
+      (!def.is_generated || def.kitbash_version === KITBASH_GENERATOR_VERSION)
   );
   const storyUsesSeated = (story.scenes || []).some((sc) =>
     (sc.beats || []).some(
@@ -1274,7 +1645,7 @@ export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRe
     for (const sp of sc.setpieces || []) {
       const spId = typeof sp === "string" ? sp : sp.prefab;
       const forceSp = typeof sp === "object" && sp._forceRematerialize;
-      if (spId && (!existingRegistry.setpieces.has(spId) || forceSp) && !seenSetpieces.has(spId) && sp._autoKitbash !== false) {
+      if (spId && (!existingRegistry.setpieces.has(spId) || isStaleGen(existingRegistry.setpieces, spId) || forceSp) && !seenSetpieces.has(spId) && sp._autoKitbash !== false) {
         kitbashSetpiecePrefab({ id: spId, style: story.style }, prefabsRootDir);
         if (typeof sp === "object") delete sp._forceRematerialize;
         seenSetpieces.add(spId);
@@ -1282,7 +1653,7 @@ export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRe
       }
     }
     for (const b of sc.beats || []) {
-      if (b.prop && (!existingRegistry.props.has(b.prop) || b._forceRematerializeProp) && !seenProps.has(b.prop) && b._autoKitbashProp !== false) {
+      if (b.prop && (!existingRegistry.props.has(b.prop) || isStaleGen(existingRegistry.props, b.prop) || b._forceRematerializeProp) && !seenProps.has(b.prop) && b._autoKitbashProp !== false) {
         kitbashPropPrefab({ id: b.prop, style: story.style }, prefabsRootDir);
         delete b._forceRematerializeProp;
         seenProps.add(b.prop);
@@ -1290,7 +1661,7 @@ export function materializeMissingStoryKitbash(story, prefabsRootDir, existingRe
       }
       for (const sp of b.setpieces || []) {
         const spId = typeof sp === "string" ? sp : sp.prefab;
-        if (spId && !existingRegistry.setpieces.has(spId) && !seenSetpieces.has(spId)) {
+        if (spId && (!existingRegistry.setpieces.has(spId) || isStaleGen(existingRegistry.setpieces, spId)) && !seenSetpieces.has(spId)) {
           kitbashSetpiecePrefab({ id: spId, style: story.style }, prefabsRootDir);
           seenSetpieces.add(spId);
           generatedCount++;

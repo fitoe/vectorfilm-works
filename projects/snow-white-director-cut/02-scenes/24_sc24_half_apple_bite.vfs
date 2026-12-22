@@ -1,0 +1,19 @@
+# sc24_half_apple_bite [loc17_cottage_window_sill] (ominous, sorrow, fade)
+> cast: snow@slot_left(idle, cold), evil_q@slot_right(lean_over, ominous, form=disguise, held_item=poison_apple)
+
+evil_q (lean_over, warm, 0.65, form=disguise, held_item=poison_apple): 莫怕孩子，你看我先咬这白面，脆甜可口，红面才最香甜！
+  * 1.50s TWO_SHOT @evil_q (ominous, rig=LOCKED): 乔装老妇俯身窗前啃咬苹果白面，窗内雪儿神色犹疑退半步
+  * 1.30s ECU_MOUTH @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 干瘪嘴唇咬下雪白果肉，浑浊眼角泛起阴森得逞的笑意
+
+[insert: v8_half_red_apple] 旁白 (ominous, 0.75): 半白甘甜尽数入腹，老妇指尖却将剧毒红面悄然推向雪儿掌心。
+  * 1.50s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 枯瘦手指翻转半白半红毒果，将艳红毒面递到木窗台前
+  * 1.30s MCU @snow (gentle, rig=LOCKED): 雪儿放下防备露出温和神色，抬手接过半边红亮苹果
+
+snow (gesture, warm, 0.65, held_item=poison_apple): 谢谢好心的婆婆，那我就只尝这一口甜红的吧。
+  * 1.40s MCU @snow (warm, rig=LOCKED): 雪儿捧着红果轻轻举至唇边，满怀信赖地正欲品尝
+  * 1.30s ECU_MOUTH @snow (poison, rig=DRAMATIC_PUSH_CU): 樱唇咬开艳红果皮一瞬，幽紫毒气自果肉缺口骤然漫出
+
+silent (1.10s, poison): 雪儿咽下果肉即刻剧毒攻心，毒果脱手滚落，整个人仰面重重倒地
+  * 1.35s CU @snow (poison, rig=STUMBLE_JOLT): 雪儿双眸骤然失焦，双手捂住咽喉痛苦痉挛后仰
+  * 1.65s MS @snow (poison, rig=IMPACT_SHAKE): 毒苹果滚落木窗台下，雪儿身躯无力倾颓仰面重重倒地
+  * 1.90s WS @snow (sorrow, rig=ISOLATION_PULL_OUT): 窗口老妇隐没阴影，木屋内雪儿仰面昏迷孤卧冰冷地面

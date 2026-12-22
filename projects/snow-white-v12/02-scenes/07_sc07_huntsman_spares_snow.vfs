@@ -1,0 +1,14 @@
+# sc07_huntsman_spares_snow [loc06_deep_forest_clearing] (tense, fade)
+> cast: hunter@slot_left(standing, tense), snow@slot_right(cowering, frightened)
+旁白 (tense): 猎人把白雪公主带进森林，刚拔出猎刀，白雪公主就哭着哀求起来。
+* 1.50s WS @hunter (tense, rig=CRANE_DOWN): 秋意斑驳的松林深处，镜头从摇曳枝影下摇至石桥空地，猎人与白雪公主停步相对。
+* 1.50s ECU_HANDS @hunter (tense, rig=DRAMATIC_PUSH_CU): 猎人手掌微颤着按上腰间刀柄，冷冽金属出鞘时泛起一道寒光。
+snow (weeping, frightened): 好猎人，饶了我吧！我逃进大森林深处，再也不回家！
+* 1.50s MCU @snow (frightened, rig=STUMBLE_JOLT): 白雪公主仓皇退步泪眼盈盈，双手合十苦苦哀求，画面随她的颤抖轻轻一晃。
+* 1.50s OTS @snow (frightened, rig=LOCKED): 越过猎人肩头与横握的猎刀望向她无助的面容，林间落叶在两人之间无声飘过。
+旁白 (compassionate): 见她如此美丽可怜，猎人心软了，放走了她。
+* 1.50s ECU_EYES @hunter (compassionate, rig=LOCKED): 猎人紧锁的眉头渐渐松动，眼底的凌厉杀意被深沉的怜悯缓缓取代。
+* 1.50s ECU_HANDS @hunter (compassionate, rig=LATERAL_TRACK): 握紧猎刀的手腕悄然垂落至身侧，刀尖斜指枯黄草地，杀机瞬间消散。
+hunter (lowering_weapon, compassionate, held_item=dagger): 快跑吧，可怜的孩子，往森林深处逃去，再也不要回来。
+* 1.50s TWO_SHOT @hunter (compassionate, rig=LOCKED): 猎人侧身让开林间小径，低声挥手催促白雪公主向幽深密林逃离。
+* 1.50s ELS @snow (frightened, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，少女娇小的身影仓促没入层叠松林，空地只余猎人静立石桥边。

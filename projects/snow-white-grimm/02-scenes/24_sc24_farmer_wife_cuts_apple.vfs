@@ -1,0 +1,20 @@
+# sc24_farmer_wife_cuts_apple [loc18_cottage_casement_window] (ominous, fade)
+> cast: evil_q@slot_right(coax, sly, form=disguise, held_item=poison_apple), snow@slot_left(lean, wary)
+
+snow (refuse, wary, held_item=none): 我不敢接你的苹果，小矮人禁止我收陌生人的东西。
+* 1.50s OTS @snow (wary, rig=LOCKED): 越过窗外右侧evil_q兜帽肩部望向cottage_window，snow退后半步神色戒备地摇头婉拒。
+* 1.50s MCU @snow (hesitant, rig=LOCKED): 秋日微光映照窗内snow的脸庞，她紧握窗棂目光却不由自主瞟向窗外的红苹果。
+
+evil_q (slice, sly, form=disguise, held_item=poison_apple): 瞧，我把苹果切成两半，红的一半归你，白的一半我自己吃！
+* 1.50s ECU_HANDS @evil_q (sly, rig=DRAMATIC_PUSH_CU): 枯瘦双手利落切开红白分明的毒苹果，鲜红有毒的半边稳稳举至窗前诱惑镜头。
+* 1.50s TWO_SHOT @evil_q (sly, rig=LATERAL_TRACK): 双人侧景展现窗内外对峙，evil_q笑容和蔼地将红半边递向snow，自己握着白半边。
+
+silent (1.10s, tense): 农妇当面咬下白的一半，白雪公主再也忍不住接过红的一半咬了一口。
+* 1.50s CU @evil_q (sly, rig=LOCKED): 伪装农妇的evil_q坦然咬下白半边苹果，眼角余光冷冷锁住窗内snow放松的戒心。
+* 1.50s CU @snow (tempted, rig=DRAMATIC_PUSH_CU): snow终于探出窗外接过红半边轻咬一口，镜头随牙齿落下骤然逼近。
+
+> move: snow@center(lying_supine)
+silent (1.10s, tragic): 毒苹果刚入口，她便倒在地上断了气，王后得意冷笑匆匆离去。
+* 1.50s MS @snow (tragic, rig=IMPACT_SHAKE): 剧毒瞬间发作，snow双目圆睁直直扑倒在center处失去气息，画面伴随坠地猛烈一震。
+* 1.50s WS @evil_q (triumphant, rig=CRANE_DOWN): 镜头自高处缓降，窗外evil_q勾起狰狞冷笑转身向右侧疾步逃离，秋叶凋落于寂静窗前。
+> exit: evil_q

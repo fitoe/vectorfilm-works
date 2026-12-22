@@ -1,0 +1,12 @@
+# sc20_brewing_venom_comb [loc18_alchemy_cauldron_cellar] (ominous, fade)
+> cast: evil_q@slot_right(reach, ominous, held_item=potion)
+silent (1.10s, ominous): 幽绿药气翻涌升腾，皇后紧盯沸腾的铸铁大釜，缓缓举起毒瓶倾倒。
+* 1.55s WS @evil_q (ominous, rig=CRANE_DOWN): 镜头自地窖石顶缓降，幽绿釜火映亮皇后瘦削侧影与满架药瓶。
+* 1.40s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 皇后指节收紧，将翡翠药瓶倾斜，浓绿毒液滴入沸腾铁釜。
+evil_q (ominous, 0.85): 一滴毒液便足以封喉，白雪啊，这次看你那帮矮人还怎么救你。
+* 1.60s MCU @evil_q (ominous, rig=LOCKED): 蒸汽自大釜上升掠过皇后苍白下颌，她冷眼凝视翻滚的绿波。
+* 1.35s ECU_EYES @evil_q (cold, rig=DRAMATIC_PUSH_CU): 幽绿火光在她瞳孔里跳动，唇角缓缓扯出一抹阴鸷笑意。
+[insert: v8_ribbon_venom_comb] 旁白 (ominous, 0.75): 镶珠发梳浸入幽绿毒汤，细密齿尖顿时挂满致命寒光。
+evil_q (fury, 0.90): 收好这把绝命发梳，只要它触碰你的发梢，一切便彻底终结。
+* 1.50s CU @evil_q (fury, rig=IMPACT_SHAKE): 皇后猛地提起滴液发梳，釜中绿火骤然窜起照亮冷硬面庞。
+* 1.75s MS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 镜头缓缓后拉，皇后将毒梳攥于掌心，独坐石窖暗影深处。

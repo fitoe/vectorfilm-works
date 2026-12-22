@@ -1,0 +1,177 @@
+{
+  "schema": "vf-story-spine/v1",
+  "id": "snow-white-v11",
+  "title": "白雪公主（导演组精编版）",
+  "total_scenes": 9,
+  "electrocardiogram": [
+    {
+      "scene_id": "sc1_snow_wish",
+      "index": 1,
+      "location": "window_room",
+      "beat_count": 4,
+      "peak_tension": 0.62,
+      "mean_tension": 0.52,
+      "pacing_profile": "lyrical_pillow",
+      "target_asl_sec": [
+        1.45,
+        2.95
+      ],
+      "target_min_shots": 9,
+      "require_sub_second": false,
+      "require_pillow_shot": true,
+      "visual_motifs": [
+        "prop:v8_needle_blood_snow",
+        "held:rose"
+      ]
+    },
+    {
+      "scene_id": "sc2_mirror_prophecy",
+      "index": 2,
+      "location": "mirror_hall",
+      "beat_count": 4,
+      "peak_tension": 0.92,
+      "mean_tension": 0.73,
+      "pacing_profile": "micro_montage_climax",
+      "target_asl_sec": [
+        0.48,
+        1.35
+      ],
+      "target_min_shots": 14,
+      "require_sub_second": true,
+      "require_pillow_shot": false,
+      "visual_motifs": []
+    },
+    {
+      "scene_id": "sc3_deep_ravine",
+      "index": 3,
+      "location": "thorn_woods",
+      "beat_count": 4,
+      "peak_tension": 0.84,
+      "mean_tension": 0.64,
+      "pacing_profile": "micro_montage_climax",
+      "target_asl_sec": [
+        0.48,
+        1.35
+      ],
+      "target_min_shots": 14,
+      "require_sub_second": true,
+      "require_pillow_shot": false,
+      "visual_motifs": [
+        "held:dagger"
+      ]
+    },
+    {
+      "scene_id": "sc4_seven_cottage",
+      "index": 4,
+      "location": "dwarf_hearth",
+      "beat_count": 4,
+      "peak_tension": 0.6,
+      "mean_tension": 0.55,
+      "pacing_profile": "conversational_subtext",
+      "target_asl_sec": [
+        1.05,
+        2.15
+      ],
+      "target_min_shots": 9,
+      "require_sub_second": false,
+      "require_pillow_shot": false,
+      "visual_motifs": []
+    },
+    {
+      "scene_id": "sc5_dark_alchemy",
+      "index": 5,
+      "location": "poison_cellar",
+      "beat_count": 3,
+      "peak_tension": 0.88,
+      "mean_tension": 0.74,
+      "pacing_profile": "micro_montage_climax",
+      "target_asl_sec": [
+        0.48,
+        1.35
+      ],
+      "target_min_shots": 10,
+      "require_sub_second": true,
+      "require_pillow_shot": false,
+      "visual_motifs": [
+        "held:potion",
+        "prop:v8_ribbon_venom_comb",
+        "held:poison_apple"
+      ]
+    },
+    {
+      "scene_id": "sc6_apple_deception",
+      "index": 6,
+      "location": "cabin_yard",
+      "beat_count": 6,
+      "peak_tension": 0.92,
+      "mean_tension": 0.76,
+      "pacing_profile": "micro_montage_climax",
+      "target_asl_sec": [
+        0.48,
+        1.35
+      ],
+      "target_min_shots": 20,
+      "require_sub_second": true,
+      "require_pillow_shot": false,
+      "visual_motifs": [
+        "held:poison_apple",
+        "prop:fallen_apple_macro"
+      ]
+    },
+    {
+      "scene_id": "sc7_glass_vigil",
+      "index": 7,
+      "location": "coffin_glade",
+      "beat_count": 4,
+      "peak_tension": 0.7,
+      "mean_tension": 0.56,
+      "pacing_profile": "dramatic_escalation",
+      "target_asl_sec": [
+        0.85,
+        1.85
+      ],
+      "target_min_shots": 10,
+      "require_sub_second": true,
+      "require_pillow_shot": false,
+      "visual_motifs": []
+    },
+    {
+      "scene_id": "sc8_awakening_glade",
+      "index": 8,
+      "location": "coffin_glade",
+      "beat_count": 3,
+      "peak_tension": 0.88,
+      "mean_tension": 0.83,
+      "pacing_profile": "micro_montage_climax",
+      "target_asl_sec": [
+        0.48,
+        1.35
+      ],
+      "target_min_shots": 10,
+      "require_sub_second": true,
+      "require_pillow_shot": false,
+      "visual_motifs": []
+    },
+    {
+      "scene_id": "sc9_dawn_finale",
+      "index": 9,
+      "location": "dawn_ridge",
+      "beat_count": 2,
+      "peak_tension": 0.78,
+      "mean_tension": 0.75,
+      "pacing_profile": "dramatic_escalation",
+      "target_asl_sec": [
+        0.85,
+        1.85
+      ],
+      "target_min_shots": 5,
+      "require_sub_second": true,
+      "require_pillow_shot": false,
+      "visual_motifs": [
+        "prop:v8_red_iron_shoes",
+        "held:goblet",
+        "held:rose"
+      ]
+    }
+  ]
+}

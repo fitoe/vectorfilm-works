@@ -1,0 +1,14 @@
+# sc06_first_mirror_oracle [loc05_mirror_sanctum] (ominous, fade)
+> cast: mirror@pedestal_top(immobile, ominous), evil_q@slot_left(stand, cold)
+evil_q (cold): 魔镜啊魔镜，快告诉我，这世上究竟谁才是最美丽的女人？
+* 1.50s WS @evil_q (ominous, rig=CRANE_DOWN): 幽暗列柱间烛影摇曳，恶皇后立于左侧石阶逼视高台魔镜
+* 1.40s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 恶皇后微抬下颌，冷峻目光直刺镜面
+silent (1.10s, ominous): 镜面幽光翻涌如墨水旋涡，低沉回响在哥特石柱间震荡。
+* 1.45s CU @mirror (ominous, rig=LOCKED): 台座上的魔镜浮现苍白雾气，古老面容缓缓凝聚
+* 1.30s ECU_EYES @evil_q (cold, rig=LOCKED): 恶皇后瞳孔微微收缩，紧盯镜中将吐未吐的神谕
+mirror (ominous): 皇后啊，你虽美艳动人，但白雪公主比你还要美丽一千倍。
+* 1.60s MS @mirror (ominous, rig=LOCKED): 魔镜光芒陡然冷冽，字句如寒刃般回荡于密室
+* 1.35s OTS @evil_q (ominous, rig=IMPACT_SHAKE): 从镜面方向反打，恶皇后身形猛然一震脸色煞白
+evil_q (fury): 可恶！那个丫头竟敢夺走我的荣光，绝不能留她在这世上！
+* 1.50s CU @evil_q (fury, rig=IMPACT_SHAKE): 恶皇后五指骤然攥紧披风，怒火在眼中轰然燃起
+* 1.55s ELS @evil_q (fury, rig=ISOLATION_PULL_OUT): 密室全景拉远，她的剪影与高台魔镜在暗夜中对峙

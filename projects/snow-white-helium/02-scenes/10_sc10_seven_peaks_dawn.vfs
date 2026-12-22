@@ -1,0 +1,14 @@
+# sc10_seven_peaks_dawn [loc10_seven_snow_peaks] (dawn, fade)
+> cast: snow@entry_left->slot_right(walk, dawn)
+snow (cold, 0.72): 呼，翻过这七座雪峰，我的双脚快冻僵了，前面还有路吗？
+* 1.75s ELS @snow (dawn, rig=LATERAL_TRACK): 白雪公主自左侧山隘缓缓踏雪而上，身后七座雪峰层叠延展。
+* 1.45s MCU @snow (cold, rig=STUMBLE_JOLT): 她迎着晨风缩紧肩头，呼出的白雾在冷冽空气中迅速消散。
+silent (1.10s, dawn): 白雪公主攀上高耸山脊，扶着覆霜岩石喘息，微光正染红远方雪线。
+* 1.60s WS @snow (dawn, rig=CRANE_DOWN): 镜头从破晓云海俯压向高耸山脊，雪线映出淡金色晨光。
+* 1.40s ECU_HANDS @snow (cold, rig=LOCKED): 她冻红的双手死死撑住覆霜岩石，指节因用力而微微发白。
+snow (wonder, 0.78): 看啊！山谷尽头的冷杉林间，竟升起了一缕细细的温暖炊烟！
+* 1.50s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 疲惫的双眸骤然亮起，瞳孔里映出远方山谷的微弱晨光。
+* 1.85s ENV_PILLOW @snow (dawn, rig=ISOLATION_PULL_OUT): 视线顺着山坡落向冷杉林深处，一缕细小炊烟正笔直升起。
+snow (warm, 0.74): 那里一定有人家，哪怕只剩最后一丝力气，我也要走下去！
+* 1.55s MS @snow (warm, rig=LOCKED): 白雪公主扶着树干缓缓站直，长舒一口气望向山谷方向。
+* 1.90s WS @snow (wonder, rig=CRANE_UP_FINALE): 她转身踏上右侧下行雪坡，破晓光芒洒满整片绵延山脊。

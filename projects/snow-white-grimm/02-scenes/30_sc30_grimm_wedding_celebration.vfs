@@ -1,0 +1,14 @@
+# sc30_grimm_wedding_celebration [loc22_royal_castle_terrace] (joy, fade)
+> cast: snow@center(idle, joy), prince@flank_r1(idle, joy), king@flank_l1(idle, joy), dwarf_1@flank_l2(idle, joy), dwarf_2@flank_r2(idle, joy), dwarf_3@flank_l3(idle, joy), dwarf_4@flank_r3(idle, joy), dwarf_5@flank_l4(idle, joy), dwarf_6@flank_r4(idle, joy), dwarf_7@slot_far_right(idle, joy)
+silent (1.10s, joy): 晨光洒满城堡露台，钟声悠扬，盛大的皇家婚礼洋溢着欢笑。
+* 1.50s ELS @snow (joy, rig=LOCKED): 黎明金光铺满城堡露台，白雪公主与王子立于中央，国王与小矮人们分列两侧共同庆贺。
+* 1.50s WS @prince (joy, rig=LATERAL_TRACK): 镜头沿露台石栏平稳横移，扫过欢呼的矮人与微笑的新人，尽显童话婚礼的明朗气象。
+prince (stand, joy): 愿这灿烂的晨光，见证我们一生一世的幸福与平安。
+* 1.50s TWO_SHOT @prince (joy, rig=LOCKED): 王子温柔面向中央的白雪公主，晨曦勾勒出两人并肩而立的剪影。
+* 1.50s MCU @prince (joy, rig=DRAMATIC_PUSH_CU): 镜头轻推至王子真挚的面庞，他眼中映着黎明的天光许下誓言。
+snow (stand, joy, held_item=bouquet): 谢谢父王，也谢谢七位善良的小矮人，一直守护着我。
+* 1.50s MCU @snow (joy, rig=LOCKED): 白雪公主手捧鲜花微微欠身，笑容纯净而温柔。
+* 1.50s WS @dwarf_1 (joy, rig=LATERAL_TRACK): 镜头在国王与左右两侧的矮人之间温暖掠过，众人满含喜悦地向她点头致意。
+king (stand, joy): 祝你们白头偕老，这片王国从此永远安宁喜乐。
+* 1.50s MS @king (joy, rig=LOCKED): 国王立于左侧锚点庄重举手祝福，眼神慈爱而欣慰。
+* 1.50s ELS @snow (joy, rig=CRANE_UP_FINALE): 镜头自露台众人欢庆的身影缓缓升空拉远，晨光沐浴下的王国城堡在画面中定格收束。

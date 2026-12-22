@@ -1,0 +1,45 @@
+{
+  "shotCount": 4,
+  "totalDurationSec": 10,
+  "narrationCoverage": 1,
+  "activeTtsProvider": "edge-tts",
+  "roomAcousticProfiles": [
+    {
+      "shotId": "S01",
+      "profile": {
+        "id": "cathedral",
+        "label": "Stone Cathedral / Grand Palace Hall",
+        "rt60Sec": 1.85,
+        "ffmpegFilter": "aecho=0.84:0.86:48|112|195:0.26|0.18|0.11,lowpass=f=6800"
+      }
+    },
+    {
+      "shotId": "S02",
+      "profile": {
+        "id": "forest",
+        "label": "Open Woodland / Forest Clearing",
+        "rt60Sec": 0.55,
+        "ffmpegFilter": "aecho=0.90:0.78:35|88:0.10|0.05,highpass=f=85"
+      }
+    },
+    {
+      "shotId": "S03",
+      "profile": {
+        "id": "forest",
+        "label": "Open Woodland / Forest Clearing",
+        "rt60Sec": 0.55,
+        "ffmpegFilter": "aecho=0.90:0.78:35|88:0.10|0.05,highpass=f=85"
+      }
+    },
+    {
+      "shotId": "S04",
+      "profile": {
+        "id": "forest",
+        "label": "Open Woodland / Forest Clearing",
+        "rt60Sec": 0.55,
+        "ffmpegFilter": "aecho=0.90:0.78:35|88:0.10|0.05,highpass=f=85"
+      }
+    }
+  ],
+  "flywheelMatches": []
+}

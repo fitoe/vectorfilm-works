@@ -1,0 +1,15 @@
+# sc12_seven_little_bowls [loc12_cottage_dining_hearth] (warm, fade)
+> cast: snow@center(standing, wonder, held_item=bowl)
+snow (wonder): 哇，长桌上排着整整七只小木碗，每只都盛着热汤和面包。
+* 1.65s WS @snow (warm, rig=LATERAL_TRACK): 烛火映照石砌壁炉与木桌，白雪手捧小碗惊叹地打量七副餐具。
+* 1.40s CU @snow (joy, rig=LOCKED): 她眼睛弯成月牙，被这整齐精致的小屋生活逗得露出笑意。
+snow (gentle): 我太饿了，只借每只碗里尝一小口，这样大家就不会少了。
+* 1.45s MCU @snow (warm, rig=LOCKED): 白雪端着小木碗轻吹热气，温顺地抿了一口香甜的菜汤。
+* 1.35s ECU_HANDS @snow (gentle, rig=LOCKED): 纤细手指轻掰一小块温热面包，又小心地将小碗摆回原位。
+> move: snow@slot_left(sweeping, warm, held_item=broom)
+silent (1.10s, warm): 壁炉火光跳跃轻响，她挽起袖口取来木扫帚，将地上的浮灰一一扫净。
+* 1.55s MS @snow (warm, rig=LATERAL_TRACK): 白雪移至壁炉旁，握紧长柄扫帚轻快细致地清扫木地板。
+* 1.40s CU @snow (gentle, rig=LOCKED): 暖金炉火映红她的脸庞，嘴角带着安心又踏实的浅浅笑意。
+snow (warm): 屋子收拾得亮亮堂堂的，好困啊，我去楼上借张床睡会儿吧。
+* 1.50s MCU @snow (gentle, rig=DRAMATIC_PUSH_CU): 她轻轻倚着扫帚打了个小哈欠，眼皮在温暖烛光下微微发沉。
+* 1.70s WS @snow (warm, rig=CRANE_UP_FINALE): 壁炉与整洁餐桌泛着柔光，白雪轻手轻脚走向木屋深处歇息。

@@ -1,0 +1,14 @@
+# sc18_mirror_second_truth [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@slot_left(poised, ominous), mirror@pedestal_top(idle, cold)
+evil_q (ominous): 魔镜啊魔镜，如今这世间，谁才是最美的女人？
+* 1.60s WS @evil_q (ominous, rig=CRANE_DOWN): 烛火摇曳的哥特石柱间，王后立于阶前冷冷仰视魔镜。
+* 1.45s OTS @evil_q (ominous, rig=LOCKED): 越过王后披风肩线，镜面泛起森寒幽光。
+mirror (cold): 王后虽美，七峰之外小矮人屋里的白雪公主更美千倍。
+* 1.55s CU @mirror (cold, rig=DRAMATIC_PUSH_CU): 镜中浮现白霜般的冷面，低声吐露残酷真相。
+* 1.50s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 王后瞳孔骤缩，眼底寒光瞬间炸裂成怒焰。
+silent (1.10s, fury): 王后指节泛白骤然攥紧黑袍，咬牙在烛影中来回踱步。
+* 1.35s ECU_HANDS @evil_q (fury, rig=STUMBLE_JOLT): 王后苍白指节青筋暴起，死死攥裂黑袍边缘。
+* 1.65s MS @evil_q (fury, rig=LATERAL_TRACK): 她甩袖在壁灯摇晃的暗影中狠狠转过身。
+evil_q (fury): 猎人竟敢欺我！我要亲手伪装成老妪，去结果了她！
+* 1.60s MCU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 王后唇角扯出阴冷笑意，指尖轻抚黑袍领口。
+* 1.85s TWO_SHOT @mirror (ominous, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，幽暗殿堂只余王后背影与冷光魔镜。

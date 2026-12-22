@@ -1,0 +1,78 @@
+{
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame_00.png",
+      "yaw": -180.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 1,
+      "file": "frame_01.png",
+      "yaw": -150.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 2,
+      "file": "frame_02.png",
+      "yaw": -120.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 3,
+      "file": "frame_03.png",
+      "yaw": -90.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 4,
+      "file": "frame_04.png",
+      "yaw": -60.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 5,
+      "file": "frame_05.png",
+      "yaw": -30.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 6,
+      "file": "frame_06.png",
+      "yaw": 0.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 7,
+      "file": "frame_07.png",
+      "yaw": 30.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 8,
+      "file": "frame_08.png",
+      "yaw": 60.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 9,
+      "file": "frame_09.png",
+      "yaw": 90.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 10,
+      "file": "frame_10.png",
+      "yaw": 120.0,
+      "pose": "gesture"
+    },
+    {
+      "index": 11,
+      "file": "frame_11.png",
+      "yaw": 150.0,
+      "pose": "gesture"
+    }
+  ],
+  "width": 960,
+  "height": 540
+}

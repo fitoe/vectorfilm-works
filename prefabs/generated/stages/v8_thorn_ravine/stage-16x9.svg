@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0b1d2c" />
+      <stop offset="100%" stop-color="#214b52" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#163326" />
+      <stop offset="100%" stop-color="#0f241b" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#fff5cc" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="46" fill="#fff5cc" />
+  
+  <polygon id="peak_1" data-z="1.3" data-parallax="0.36" points="40,540 310,150 580,540" fill="#15353c" />
+  <polygon id="peak_1_shade" data-z="1.32" data-parallax="0.36" points="310,150 580,540 345,540" fill="rgba(8,14,26,0.28)" />
+  <polygon id="peak_2" data-z="1.4" data-parallax="0.42" points="660,540 980,120 1300,540" fill="#15353c" />
+  <polygon id="peak_2_shade" data-z="1.42" data-parallax="0.42" points="980,120 1300,540 1010,540" fill="rgba(8,14,26,0.28)" />
+  <rect id="waterfall" data-z="1.6" data-parallax="0.48" x="605" y="255" width="54" height="330" fill="#3b826e" />
+  
+  <path id="rav_pine_l_trunk" data-z="2" data-parallax="0.68" d="M 126,535 L 133,404 L 157,404 L 164,535 Z" fill="#261914" />
+  <path id="rav_pine_l_t0" data-z="2.02" data-parallax="0.68" d="M 145,245 C 159,286 176,310 185,326 C 163,336 127,336 105,326 C 114,310 131,286 145,245 Z" fill="#112c27" />
+  <path id="rav_pine_l_s0" data-z="2.03" data-parallax="0.68" d="M 145,245 L 185,326 C 166,334 151,332 145,330 Z" fill="#071310" />
+  <path id="rav_pine_l_t1" data-z="2.04" data-parallax="0.68" d="M 145,294 C 166,342 189,374 202,390 C 171,400 119,400 88,390 C 101,374 124,342 145,294 Z" fill="#112c27" />
+  <path id="rav_pine_l_s1" data-z="2.05" data-parallax="0.68" d="M 145,294 L 202,390 C 175,398 151,396 145,394 Z" fill="#071310" />
+  <path id="rav_pine_l_t2" data-z="2.06" data-parallax="0.68" d="M 145,344 C 172,402 203,444 219,460 C 178,470 112,470 71,460 C 87,444 118,402 145,344 Z" fill="#112c27" />
+  <path id="rav_pine_l_s2" data-z="2.07" data-parallax="0.68" d="M 145,344 L 219,460 C 183,468 151,466 145,464 Z" fill="#071310" />
+  <path id="rav_pine_l_t3" data-z="2.08" data-parallax="0.68" d="M 145,393 C 178,456 216,502 236,518 C 186,528 104,528 54,518 C 74,502 112,456 145,393 Z" fill="#112c27" />
+  <path id="rav_pine_l_s3" data-z="2.09" data-parallax="0.68" d="M 145,393 L 236,518 C 192,526 151,524 145,522 Z" fill="#071310" />
+  <path id="stone_bridge" data-z="2.6" data-parallax="0.84" d="M -180,576 L -180,510 C 240,470 1040,470 1460,510 L 1460,576 Z" fill="#112c27" stroke="#7cc4a8" stroke-width="3" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <path id="ground_rim" data-z="4.08" d="M -320,568 C 120,556 540,574 960,560 C 1220,554 1440,566 1600,564 L 1600,582 L -320,582 Z" fill="rgba(255,250,220,0.08)" />
+  <path id="fg_foliage_l" data-z="32" data-parallax="1.36" data-blur="2.4" d="M -140,760 L -140,435 C -65,430 -8,472 18,528 C 52,542 78,615 84,760 Z" fill="#071310" />
+  <path id="fg_foliage_r" data-z="32" data-parallax="1.36" data-blur="2.4" d="M 1420,760 L 1420,425 C 1340,422 1286,468 1258,526 C 1222,545 1198,618 1192,760 Z" fill="#071310" />
+</svg>

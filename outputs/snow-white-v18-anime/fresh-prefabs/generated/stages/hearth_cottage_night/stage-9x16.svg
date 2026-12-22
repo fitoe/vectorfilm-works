@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-200" y="-80" width="1120" height="1040" fill="#5e3924" />
+  <path id="far_ridge" data-z="1.4" data-parallax="0.42" d="M -180,880 C 90,740 380,830 880,720 L 880,960 L -180,960 Z" fill="#2e1a10" />
+  <rect id="ground" data-z="4" x="-200" y="952" width="1120" height="360" fill="#362013" />
+</svg>

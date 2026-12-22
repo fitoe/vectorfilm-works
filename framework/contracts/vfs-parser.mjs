@@ -14,21 +14,64 @@
  *  4. Forgiving Beat Modifiers: `hero (gesture, joy, 0.8, @entry_left->slot_left): Dialogue text`
  */
 import crypto from "node:crypto";
+import YAML from "yaml";
+import { parseActorPlacementPeg } from "./vfs-grammar.mjs";
 
 const KNOWN_TRANSITIONS = new Set(["fade", "wipe", "flash", "iris", "cut"]);
 const KNOWN_PACING = new Set(["contemplative", "measured", "brisk", "urgent"]);
 const KNOWN_KINDS = new Set(["narration", "dialogue", "enter", "insert", "chart", "finale", "action"]);
-const KNOWN_POSES = new Set([
+const POSE_SYNONYM_MAP = Object.freeze({
+  plead: "weep", weeping: "weep", crying: "weep", cry: "weep", cowering: "weep",
+  kneeling: "kneel", crouching: "kneel", bowed: "kneel", bow: "kneel",
+  sitting: "seated", sit: "seated", sit_up: "seated", sitting_up: "seated",
+  // Conscious resting poses (awake & able to speak) map to `seated`, never to unconscious `lying_supine`!
+  reclining: "seated", resting: "seated", bedridden: "seated", propped_up: "seated",
+  sleeping: "lying_supine", sleep: "lying_supine", unconscious: "lying_supine", asleep: "lying_supine", fainted: "lying_supine",
+  stagger: "recoil", flinch: "recoil", turning: "recoil",
+  lean: "lean_over", inspecting: "lean_over", brew: "lean_over", stir: "lean_over",
+  raising_cup: "raise_high", cheer: "raise_high", wave: "raise_high",
+  cradling: "hold_light", hold: "hold_light", sewing: "hold_light", working: "hold_light", slice: "hold_light", peddle: "hold_light", lowering_weapon: "hold_light", sip: "hold_light",
+  pointing: "gesture", point: "gesture", coax: "gesture", warn: "gesture", refuse: "gesture", talk: "gesture", speak: "gesture", whispering: "gesture",
+  standing: "idle", stand: "idle", standing_gentle: "idle", standing_proud: "idle", standing_radiant: "idle", still: "idle", immobile: "idle", gazing_window: "idle", poised: "idle", guard: "idle",
+  walk: "walk_a", walking: "walk_a", run: "walk_a", hurry: "walk_a", pant: "idle",
+});
+
+const MOOD_SYNONYM_MAP = Object.freeze({
+  angry: "fury", enraged: "fury", furious: "fury", wrath: "fury", rage: "fury", sinister: "fury", cruel: "fury", menacing: "fury", fierce: "fury", clenched: "fury",
+  dark: "ominous", tense: "ominous", eerie: "ominous", sly: "ominous", lurking: "ominous", gloating: "ominous", smirk: "ominous", arrogant: "ominous", commanding: "ominous", stern: "ominous", proud: "ominous", suspicious: "ominous",
+  sad: "sorrow", tragic: "sorrow", mourning: "sorrow", sorrowful: "sorrow", exhausted: "sorrow", tired: "sorrow", frightened: "sorrow", fear: "sorrow", alarmed: "sorrow", shocked: "sorrow", startled: "sorrow", pleading: "sorrow", worried: "sorrow", bewildered: "sorrow",
+  wary: "vigil", watchful: "vigil", alert: "vigil", determined: "vigil", resolute: "vigil", earnest: "vigil", focused: "vigil", solemn: "vigil", urgent: "vigil", dramatic: "vigil",
+  calm: "gentle", tender: "gentle", serene: "gentle", peaceful: "gentle", compassionate: "gentle", wistful: "gentle", naive: "gentle", devoted: "gentle", reverent: "gentle", curious: "gentle", atmospheric: "gentle",
+  cozy: "warm", relieved: "warm", grateful: "warm", hopeful: "warm",
+  happy: "joy", joyful: "joy", cheerful: "joy", overjoyed: "joy", triumphant: "joy", amazed: "wonder", surprised: "wonder",
+});
+
+const BASE_KNOWN_POSES = new Set([
   "idle", "gesture", "hold_light", "walk_a", "walk_b", "lying_supine",
   "kneel", "seated", "recoil", "weep", "lean_over", "raise_high", "plead",
   "talk", "speak", "stand", "hold", "sleep", "sit", "cry", "cheer", "bow",
   "unconscious", "asleep",
 ]);
-const KNOWN_MOODS = new Set([
+const BASE_KNOWN_MOODS = new Set([
   "neutral", "gentle", "warm", "joy", "sorrow", "fury", "ominous", "poison",
   "cold", "vigil", "radiant", "dawn", "wonder",
   "angry", "sad", "happy", "dark", "calm", "cozy",
 ]);
+
+export function normalizePoseToken(tok) {
+  const t = String(tok || "").trim().toLowerCase();
+  if (POSE_SYNONYM_MAP[t]) return POSE_SYNONYM_MAP[t];
+  return BASE_KNOWN_POSES.has(t) ? t : null;
+}
+
+export function normalizeMoodToken(tok) {
+  const t = String(tok || "").trim().toLowerCase();
+  if (MOOD_SYNONYM_MAP[t]) return MOOD_SYNONYM_MAP[t];
+  return BASE_KNOWN_MOODS.has(t) ? t : null;
+}
+
+const KNOWN_POSES = new Set([...BASE_KNOWN_POSES, ...Object.keys(POSE_SYNONYM_MAP)]);
+const KNOWN_MOODS = new Set([...BASE_KNOWN_MOODS, ...Object.keys(MOOD_SYNONYM_MAP)]);
 
 function slugify(raw, fallbackPrefix = "story") {
   const ascii = String(raw || "")
@@ -106,7 +149,35 @@ function extractInlineParens(segment) {
  * Parses a cast shorthand line:
  *   `hero: 旅人 | traveler_hero (disguise=hooded_elder, scale=0.96) | solar_warm (disguise=male_deep)`
  */
+function parseInlineYamlBraceMap(str) {
+  const s = String(str || "").trim();
+  if (!s.startsWith("{") || !s.endsWith("}")) return null;
+  const out = {};
+  for (const part of s.slice(1, -1).split(",")) {
+    const idx = part.indexOf(":");
+    if (idx > 0) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
 function parseCastEntry(castId, rhs) {
+  const yamlMap = parseInlineYamlBraceMap(rhs);
+  if (yamlMap) {
+    const optPairs = Object.entries(yamlMap)
+      .filter(([k]) => !["name", "prefab", "voice"].includes(k))
+      .map(([k, v]) => `${k}=${v}`)
+      .join(", ");
+    rhs = [
+      yamlMap.name || castId,
+      yamlMap.prefab || castId,
+      ...(yamlMap.voice ? [yamlMap.voice] : []),
+      ...(optPairs ? [optPairs] : []),
+    ].join(" | ");
+  }
   const parts = rhs.split("|").map((p) => p.trim()).filter(Boolean);
   const nameSeg = extractInlineParens(parts[0] || castId);
   const seg1 = parts[1] ? extractInlineParens(parts[1]) : null;
@@ -139,6 +210,10 @@ function parseCastEntry(castId, rhs) {
     entry.scale = Number(mergedOpts.scale);
   }
 
+  const defaultVar = mergedOpts.variant || mergedOpts.costume;
+  if (defaultVar && typeof defaultVar === "string") {
+    entry.default_variant = defaultVar;
+  }
   const disguisePrefab = seg1?.opts?.disguise || mergedOpts.disguise_prefab;
   if (disguisePrefab && typeof disguisePrefab === "string") {
     entry.forms = { default: entry.prefab, disguise: disguisePrefab };
@@ -147,18 +222,31 @@ function parseCastEntry(castId, rhs) {
   if (disguiseVoice && typeof disguiseVoice === "string") {
     entry.disguise_voice = disguiseVoice;
   }
-  if (mergedOpts.palette || mergedOpts.archetype || mergedOpts.headgear || mergedOpts.outfit || mergedOpts.locomotion) {
+  if (mergedOpts.palette || mergedOpts.archetype || mergedOpts.headgear || mergedOpts.outfit || mergedOpts.locomotion || mergedOpts.physique || mergedOpts.hair || mergedOpts.facial || mergedOpts.cloak !== undefined || mergedOpts.creature) {
     entry.kitbash = {};
     if (mergedOpts.palette) entry.kitbash.palette = mergedOpts.palette;
     if (mergedOpts.archetype) entry.kitbash.archetype = mergedOpts.archetype;
     if (mergedOpts.headgear) entry.kitbash.headgear = mergedOpts.headgear;
     if (mergedOpts.outfit) entry.kitbash.outfit = mergedOpts.outfit;
     if (mergedOpts.locomotion) entry.kitbash.locomotion = mergedOpts.locomotion;
+    if (mergedOpts.physique) entry.kitbash.physique = mergedOpts.physique;
+    if (mergedOpts.hair) entry.kitbash.hair = mergedOpts.hair;
+    if (mergedOpts.facial) entry.kitbash.facial = mergedOpts.facial;
+    if (mergedOpts.cloak !== undefined) entry.kitbash.cloak = mergedOpts.cloak !== "false" && mergedOpts.cloak !== false;
+    if (mergedOpts.creature) entry.kitbash.creature = mergedOpts.creature;
   }
   return entry;
 }
 
 function parseLocationEntry(locId, rhs) {
+  const yamlMap = parseInlineYamlBraceMap(rhs);
+  if (yamlMap) {
+    const optPairs = Object.entries(yamlMap)
+      .filter(([k]) => !["name", "prefab"].includes(k))
+      .map(([k, v]) => `${k}=${v}`)
+      .join(", ");
+    rhs = `${yamlMap.prefab || locId}${optPairs ? ` (${optPairs})` : ""}`;
+  }
   const parts = rhs.split("|").map((p) => p.trim()).filter(Boolean);
   const seg0 = extractInlineParens(parts[0] || locId);
   const extraOpts = parts[1] ? parseKeyValTokens(parts[1]) : {};
@@ -167,9 +255,10 @@ function parseLocationEntry(locId, rhs) {
     id: locId.trim(),
     prefab: seg0.base.replace(/^["']|["']$/g, ""),
   };
-  if (opts.biome || opts.weather || opts.hasPedestal) {
+  if (opts.biome || opts.weather || opts.hasPedestal || opts.layout) {
     entry.kitbash = {};
     if (opts.biome) entry.kitbash.biome = opts.biome;
+    if (opts.layout) entry.kitbash.layout = opts.layout;
     if (opts.weather) entry.kitbash.weather = opts.weather;
     if (opts.hasPedestal) entry.kitbash.hasPedestal = opts.hasPedestal === "true" || opts.hasPedestal === true;
   }
@@ -181,44 +270,67 @@ function parseFrontmatter(fmText) {
     cast: [],
     locations: [],
   };
-  let section = null;
-  const lines = fmText.split(/\r?\n/);
-  for (const rawLine of lines) {
-    const trimmed = rawLine.trim();
-    if (!trimmed || trimmed.startsWith("#")) continue;
-    const isIndented = /^\s+/.test(rawLine) || trimmed.startsWith("-");
-    const cleanLine = trimmed.replace(/^-\s*/, "");
-    const colonIdx = cleanLine.indexOf(":");
-    if (colonIdx < 0) continue;
-
-    const key = cleanLine.slice(0, colonIdx).trim();
-    const val = cleanLine.slice(colonIdx + 1).trim();
-
-    if (!isIndented && (key === "cast" || key === "characters" || key === "actors")) {
-      section = "cast";
-      continue;
-    }
-    if (!isIndented && (key === "locations" || key === "stages")) {
-      section = "locations";
-      continue;
-    }
-    if (!isIndented) {
-      section = null;
-      const unquoted = val.replace(/^["']|["']$/g, "");
-      if (key === "id" || key === "slug") meta.id = unquoted;
-      else if (key === "title" || key === "name") meta.title = unquoted;
-      else if (key === "subtitle") meta.subtitle = unquoted;
-      else if (key === "style") meta.style = unquoted;
-      else if (key === "narrator_voice" || key === "voice") meta.narrator_voice = unquoted;
-      continue;
-    }
-
-    if (section === "cast") {
-      meta.cast.push(parseCastEntry(key, val));
-    } else if (section === "locations") {
-      meta.locations.push(parseLocationEntry(key, val));
+  let parsed = null;
+  try {
+    parsed = YAML.parse(String(fmText || ""));
+  } catch {
+    // Fallback: quote values that contain bare colons inside pipe shorthand so YAML 1.2 parses cleanly
+    const safeText = String(fmText || "")
+      .split(/\r?\n/)
+      .map((line) => {
+        const m = line.match(/^(\s*(?:-\s*)?[^:#\s][^:]*:\s*)(.+)$/);
+        if (m && m[2].includes(":") && !/^["']/.test(m[2].trim())) {
+          return `${m[1]}"${m[2].trim().replace(/"/g, '\\"')}"`;
+        }
+        return line;
+      })
+      .join("\n");
+    try {
+      parsed = YAML.parse(safeText);
+    } catch {
+      parsed = {};
     }
   }
+  if (!parsed || typeof parsed !== "object") return meta;
+
+  const strVal = (v) => (v === undefined || v === null ? undefined : String(v).trim());
+  if (parsed.id ?? parsed.slug) meta.id = strVal(parsed.id ?? parsed.slug);
+  if (parsed.title ?? parsed.name) meta.title = strVal(parsed.title ?? parsed.name);
+  if (parsed.subtitle !== undefined) meta.subtitle = strVal(parsed.subtitle);
+  if (parsed.style !== undefined) meta.style = strVal(parsed.style);
+  if (parsed.narrator_voice ?? parsed.voice) meta.narrator_voice = strVal(parsed.narrator_voice ?? parsed.voice);
+  if (parsed.series ?? parsed.bible) meta.series = strVal(parsed.series ?? parsed.bible);
+  if (parsed.episode !== undefined) meta.episode = strVal(parsed.episode);
+  if (parsed.sequence ?? parsed.seq) meta.sequence = strVal(parsed.sequence ?? parsed.seq);
+  if (parsed.season !== undefined) meta.season = strVal(parsed.season);
+  if (parsed.prev_ledger ?? parsed.entry_ledger) meta.prev_ledger = strVal(parsed.prev_ledger ?? parsed.entry_ledger);
+
+  const ingestSection = (rawSection, parserFn, targetArr) => {
+    if (!rawSection) return;
+    if (Array.isArray(rawSection)) {
+      for (const item of rawSection) {
+        if (typeof item === "string") {
+          const ci = item.indexOf(":");
+          if (ci > 0) targetArr.push(parserFn(item.slice(0, ci).trim(), item.slice(ci + 1).trim()));
+        } else if (item && typeof item === "object") {
+          if (item.id) {
+            targetArr.push(item);
+          } else {
+            for (const [k, v] of Object.entries(item)) {
+              targetArr.push(typeof v === "object" && v !== null ? { id: k, ...v } : parserFn(k, String(v ?? "")));
+            }
+          }
+        }
+      }
+    } else if (typeof rawSection === "object") {
+      for (const [k, v] of Object.entries(rawSection)) {
+        targetArr.push(typeof v === "object" && v !== null ? { id: k, ...v } : parserFn(k, String(v ?? "")));
+      }
+    }
+  };
+
+  ingestSection(parsed.cast || parsed.characters || parsed.actors, parseCastEntry, meta.cast);
+  ingestSection(parsed.locations || parsed.stages, parseLocationEntry, meta.locations);
   return meta;
 }
 
@@ -229,34 +341,27 @@ function parseFrontmatter(fmText) {
  *   `mentor(form=disguise, mood=ominous)`
  */
 function parseActorPlacementToken(token) {
-  let core = token.trim();
-  let parenStr = "";
-  const pm = core.match(/^([^(]+)\((.*)\)$/);
-  if (pm) {
-    core = pm[1].trim();
-    parenStr = pm[2].trim();
-  }
-
-  let id = core;
+  let id = token.trim();
   let anchor = null;
   let from = null;
   let move_to = null;
-
-  const atIdx = core.indexOf("@");
-  if (atIdx > 0) {
-    id = core.slice(0, atIdx).trim();
-    const locSpec = core.slice(atIdx + 1).trim();
-    if (locSpec.includes("->")) {
-      const [f, t] = locSpec.split("->").map((s) => s.trim());
-      if (f) from = f;
-      if (t) move_to = t;
-    } else if (locSpec) {
-      anchor = locSpec;
+  let parenStr = "";
+  try {
+    const ast = parseActorPlacementPeg(token);
+    id = ast.id;
+    anchor = ast.anchor;
+    from = ast.from;
+    move_to = ast.move_to;
+    parenStr = ast.parenStr;
+  } catch {
+    // Graceful fallback for non-standard LLM tokens
+    let core = token.trim();
+    const pm = core.match(/^([^(]+)\((.*)\)$/);
+    if (pm) {
+      core = pm[1].trim();
+      parenStr = pm[2].trim();
     }
-  } else if (core.includes("->")) {
-    const [lhs, t] = core.split("->").map((s) => s.trim());
-    id = lhs;
-    move_to = t;
+    id = core;
   }
 
   const spec = { id };
@@ -271,13 +376,15 @@ function parseActorPlacementToken(token) {
         const [k, v] = item.split("=").map((s) => s.trim());
         if (k === "pose") spec.pose = v;
         else if (k === "mood") spec.mood = v;
-        else if (k === "form") spec.form = v;
+        else if (k === "form" || k === "variant" || k === "costume") spec.form = v;
+        else if (k === "revive") spec.revive = v === "true" || v === "1";
         else if (k === "anchor") spec.anchor = v;
         else if (k === "from") spec.from = v;
         else if (k === "move_to" || k === "to") spec.move_to = v;
         else if (k === "mounted_on" || k === "in") spec.mounted_on = v;
         else if (k === "vitality") spec.vitality = v;
         else if (k === "posture") spec.posture = v;
+        else if (k === "held_item" || k === "hold" || k === "item") spec.held_item = v;
       } else if (item.startsWith("@")) {
         const loc = item.slice(1);
         if (loc.includes("->")) {
@@ -287,23 +394,201 @@ function parseActorPlacementToken(token) {
         } else {
           spec.anchor = loc;
         }
-      } else if (item === "lying_supine" || item === "sleep" || item === "unconscious" || item === "asleep") {
-        spec.posture = "lying_supine";
-        spec.vitality = (item === "sleep" || item === "asleep") ? "asleep" : "unconscious";
-        spec.pose = "lying_supine";
-      } else if (KNOWN_POSES.has(item)) {
-        spec.pose = item === "plead" ? "weep" : item;
-        if (item === "seated" || item === "sit") spec.posture = "seated";
-        if (item === "kneel") spec.posture = "kneeling";
-      } else if (KNOWN_MOODS.has(item)) {
-        spec.mood = item;
+      } else if (normalizePoseToken(item)) {
+        const normP = normalizePoseToken(item);
+        spec.pose = normP;
+        if (normP === "lying_supine") {
+          spec.posture = "lying_supine";
+          spec.vitality = (item === "sleep" || item === "sleeping" || item === "asleep") ? "asleep" : "unconscious";
+        } else if (normP === "seated") {
+          spec.posture = "seated";
+        } else if (normP === "kneel") {
+          spec.posture = "kneeling";
+        }
+      } else if (normalizeMoodToken(item)) {
+        spec.mood = normalizeMoodToken(item);
       } else if (item === "disguise" || item === "default") {
         spec.form = item;
       }
     }
   }
 
+  if (!spec.move_to && spec.anchor === "entry_left") {
+    spec.from = "entry_left";
+    spec.move_to = "slot_left";
+    delete spec.anchor;
+  } else if (!spec.move_to && spec.anchor === "entry_right") {
+    spec.from = "entry_right";
+    spec.move_to = "slot_right";
+    delete spec.anchor;
+  }
+
   return spec;
+}
+
+/**
+ * Parses an explicit Ekonte micro-shot line inside a `.vfs` beat:
+ *   `* 0.45s ECU_HANDS @queen (hand=clutch, low_angle): 枯瘦手指转动鲜红毒果`
+ *   `* [0.40s] ECU_EYES @snow (wonder, reaction): 少女瞳孔微缩`
+ *   `@shot 0.95s ENV_PILLOW (empty): 摇曳的烛火与空荡走廊`
+ */
+function parseMicroShotLine(rawLine, ensureCast) {
+  let s = rawLine.trim();
+  if (s.startsWith("*")) s = s.slice(1).trim();
+  else if (/^@shot\b/i.test(s)) s = s.replace(/^@shot\b\s*:?\s*/i, "").trim();
+  else if (s.startsWith("-")) s = s.slice(1).trim();
+
+  let note = "";
+  {
+    let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === "(" || ch === "[") depth++;
+      else if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
+      else if ((ch === ":" || ch === "：") && depth === 0) {
+        note = s.slice(i + 1).trim();
+        s = s.slice(0, i).trim();
+        break;
+      }
+    }
+  }
+
+  let parenStr = "";
+  const pm = s.match(/^(.*?)\(([^)]*)\)\s*$/);
+  if (pm) {
+    s = pm[1].trim();
+    parenStr = pm[2].trim();
+  }
+
+  let duration = null;
+  let shot_size = null;
+  let subject = null;
+  let secondary_subject = null;
+  let camera_angle = null;
+  let camera_roll = null;
+  let camera_rig = null;
+
+  const headTokens = s.replace(/[\[\]]/g, " ").split(/\s+/).filter(Boolean);
+  const isReservedStageAnchor = (name) =>
+    /^(center|slot_left|slot_right|slot_far_left|slot_mid_left|slot_inner_left|slot_center_left|slot_center_right|slot_inner_right|slot_mid_right|slot_far_right|entry_left|entry_right|exit_left|exit_right|pedestal_top|flank_l[1-4]|flank_r[1-4]|depth_far_left|depth_far_center|depth_far_right|foreground_left|foreground_right|empty|none|stage|room|bier|coffin)$/i.test(
+      String(name || "").trim()
+    );
+  const safeEnsureSubject = (name) => (isReservedStageAnchor(name) ? null : ensureCast(name));
+
+  for (let ti = 0; ti < headTokens.length; ti++) {
+    const tok = headTokens[ti];
+    const durMatch = tok.match(/^(\d+(?:\.\d+)?)s$/i);
+    if (durMatch) {
+      duration = Math.max(0.30, Number(durMatch[1]));
+      continue;
+    }
+    if (tok === "->" && headTokens[ti + 1]?.startsWith("@")) {
+      secondary_subject = safeEnsureSubject(headTokens[++ti].slice(1));
+      continue;
+    }
+    if (tok.startsWith("@")) {
+      const cleanAct = tok.slice(1);
+      if (cleanAct.includes("->")) {
+        const [a0, a1] = cleanAct.split("->").map((x) => x.replace(/^@/, "").trim());
+        if (a0) subject = safeEnsureSubject(a0);
+        if (a1) secondary_subject = safeEnsureSubject(a1);
+      } else if (!subject) {
+        subject = safeEnsureSubject(cleanAct);
+      } else if (!secondary_subject) {
+        secondary_subject = safeEnsureSubject(cleanAct);
+      }
+      continue;
+    }
+    const up = tok.toUpperCase().replace(/-/g, "_");
+    if (up === "LOW_ANGLE" || up === "HIGH_ANGLE") {
+      camera_angle = up.toLowerCase();
+      continue;
+    }
+    if (!shot_size && /^[A-Z0-9_]{2,22}$/.test(up)) {
+      const RIG_AS_SIZE_FALLBACK = {
+        ISOLATION_PULL_OUT: "WS",
+        CRANE_DOWN: "WS",
+        CRANE_UP_FINALE: "ELS",
+        DRAMATIC_PUSH_CU: "CU",
+        LATERAL_TRACK: "MS",
+        PANORAMA_SCAN: "ELS",
+        ARC_PARALLAX: "MS",
+        HANDHELD_SUBTLE: "CU",
+        OTS_RACK_PAN: "OTS",
+        STILL_CONTEMPLATION: "WS",
+        IMPACT_SHAKE: "CU",
+        STUMBLE_JOLT: "MS",
+        DUTCH_MENACE: "MCU",
+        LOCKED: "MCU",
+      };
+      if (RIG_AS_SIZE_FALLBACK[up]) {
+        shot_size = RIG_AS_SIZE_FALLBACK[up];
+        camera_rig = up;
+      } else {
+        shot_size = up;
+      }
+    }
+  }
+
+  const out = {
+    shot_size: shot_size || "MCU",
+    ...(duration !== null ? { duration } : {}),
+    ...(subject ? { subject } : {}),
+    ...(secondary_subject ? { secondary_subject } : {}),
+    ...(camera_angle ? { camera_angle } : {}),
+    ...(camera_roll !== null ? { camera_roll } : {}),
+    ...(camera_rig ? { camera_rig } : {}),
+    ...(note ? { note } : {}),
+  };
+
+  if (parenStr) {
+    for (const mod of splitTopLevelCommas(parenStr)) {
+      const mLow = mod.toLowerCase();
+      if (mod.includes("=")) {
+        const eq = mod.indexOf("=");
+        const k = mod.slice(0, eq).trim().toLowerCase();
+        const v = mod.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+        if (k === "dur" || k === "duration") out.duration = Math.max(0.30, Number(v));
+        else if (k === "angle" || k === "camera_angle") out.camera_angle = v.toLowerCase();
+        else if (k === "roll" || k === "dutch" || k === "camera_roll") out.camera_roll = Number(v);
+        else if (k === "rig" || k === "camera_rig") out.camera_rig = v.toUpperCase();
+        else if (k === "hand" || k === "hand_pose") out.hand_pose = v;
+        else if (k === "pose") out.pose = v;
+        else if (k === "mood") out.mood = v;
+        else if (k === "held_item" || k === "hold" || k === "item") out.held_item = v;
+        else if (k === "prop" || k === "prop_id") out.prop_id = v;
+        else if (k === "vfx") out.vfx = v;
+        else if (k === "sub" || k === "subtitle") out.subtitle = v;
+        else if (k === "subject" || k === "actor") out.subject = safeEnsureSubject(v.replace(/^@/, "")) || undefined;
+        else if (k === "partner" || k === "secondary") out.secondary_subject = safeEnsureSubject(v.replace(/^@/, "")) || undefined;
+        else if (k === "empty" || k === "pillow_empty") out.pillow_empty = v === "true" || v === "1";
+        else if (k === "transition") out.transition = v;
+      } else if (mLow === "low_angle" || mLow === "low") {
+        out.camera_angle = "low_angle";
+      } else if (mLow === "high_angle" || mLow === "high") {
+        out.camera_angle = "high_angle";
+      } else if (mLow === "dutch" || mLow === "dutch_tilt") {
+        out.camera_roll = -3.2;
+      } else if (mLow === "empty" || mLow === "pillow_empty") {
+        out.pillow_empty = true;
+      } else if (mLow === "reaction") {
+        out.reaction = true;
+      } else if (/^\d+(?:\.\d+)?s$/i.test(mod)) {
+        out.duration = Math.max(0.30, parseFloat(mod));
+      } else if (/^0?\.\d+$|^1(?:\.0+)?$/.test(mod)) {
+        out.intensity = Number(mod);
+      } else if (normalizePoseToken(mLow)) {
+        out.pose = normalizePoseToken(mLow);
+      } else if (normalizeMoodToken(mLow)) {
+        out.mood = normalizeMoodToken(mLow);
+      } else if (mod.startsWith("@")) {
+        const s = safeEnsureSubject(mod.slice(1));
+        if (s) out.subject = s;
+      }
+    }
+  }
+
+  return out;
 }
 
 function splitTopLevelCommas(str) {
@@ -374,6 +659,11 @@ function parseSceneHeader(line, sceneIndex) {
       if (k === "transition") scene.transition = v;
       else if (k === "pacing") defaultPacing = v;
       else if (k === "mood") defaultMood = v;
+      else if (k === "time" || k === "time_of_day") scene.time_of_day = v;
+      else if (k === "variant") scene.location_variant = v;
+      else if (k === "flashback") scene.flashback = v === "true" || v === "1";
+    } else if (tag === "flashback") {
+      scene.flashback = true;
     } else if (KNOWN_TRANSITIONS.has(tag)) {
       scene.transition = tag;
     } else if (KNOWN_PACING.has(tag)) {
@@ -560,9 +850,45 @@ export function parseVfsScreenplay(rawText, options = {}) {
         curSceneCtx.pendingChart = dirVal.trim();
       } else if (dirKey === "vfx") {
         curSceneCtx.pendingVfx = dirVal.trim();
+      } else if (dirKey === "variant" || dirKey === "costume") {
+        for (const tok of splitTopLevelCommas(dirVal)) {
+          const [lhs, rhs] = tok.split("=").map((s) => s.trim());
+          if (lhs && rhs) {
+            const cid = ensureCast(lhs);
+            const cur = curSceneCtx.stageActors.get(cid) || { id: cid };
+            cur.form = rhs;
+            curSceneCtx.stageActors.set(cid, cur);
+          }
+        }
       } else if (dirKey.startsWith("override ")) {
         const targetShotId = dirKey.slice("override ".length).trim().toUpperCase();
         shotOverrides[targetShotId] = parseKeyValTokens(dirVal);
+      }
+      continue;
+    }
+
+    // 2B. Explicit Micro-Shot Sub-Line (`* 0.45s ECU_HANDS @hero ...` or `@shot ...`)
+    const isMicroShotLine =
+      line.startsWith("* ") ||
+      /^@shot\b/i.test(line) ||
+      /^-\s*(?:\[?\d+(?:\.\d+)?s\]?|(?:ECU|CU|MCU|MS|WS|ELS|OTS|POV|ENV_PILLOW)\b)/i.test(line);
+    if (isMicroShotLine) {
+      startDefaultSceneIfNeeded();
+      const parsedMs = parseMicroShotLine(line, ensureCast);
+      if (curSceneCtx.scene.beats.length === 0) {
+        beatCounter++;
+        curSceneCtx.scene.beats.push({
+          id: `b${String(beatCounter).padStart(2, "0")}`,
+          kind: "narration",
+          speaker: "narrator",
+          silent: true,
+          text: parsedMs.note || "（默片视觉分镜）",
+          shots: [parsedMs],
+        });
+      } else {
+        const prevBeat = curSceneCtx.scene.beats[curSceneCtx.scene.beats.length - 1];
+        if (!Array.isArray(prevBeat.shots)) prevBeat.shots = [];
+        prevBeat.shots.push(parsedMs);
       }
       continue;
     }
@@ -576,11 +902,14 @@ export function parseVfsScreenplay(rawText, options = {}) {
     let bracketProp = null;
     let bracketChart = null;
 
+    let bracketSilent = false;
     const bm = workLine.match(/^\[([^\]]+)\]\s*(.*)$/);
     if (bm) {
       const bContent = bm[1].trim();
       workLine = bm[2].trim();
-      if (/^chart\s*:/i.test(bContent) || /^infographic\s*:/i.test(bContent)) {
+      if (/^silent$/i.test(bContent) || /^默片$|^无声$/.test(bContent)) {
+        bracketSilent = true;
+      } else if (/^chart\s*:/i.test(bContent) || /^infographic\s*:/i.test(bContent)) {
         bracketKind = "chart";
         bracketChart = bContent.slice(bContent.indexOf(":") + 1).trim();
       } else if (/^insert\s*:/i.test(bContent) || /^prop\s*:/i.test(bContent)) {
@@ -594,7 +923,7 @@ export function parseVfsScreenplay(rawText, options = {}) {
     let colonSplit = null;
     {
       let depth = 0;
-      for (let i = 0; i < workLine.length && i < 240; i++) {
+      for (let i = 0; i < workLine.length && i < 2000; i++) {
         const ch = workLine[i];
         if (ch === "(" || ch === "[") depth++;
         else if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
@@ -611,13 +940,20 @@ export function parseVfsScreenplay(rawText, options = {}) {
     beatCounter++;
     let speakerRaw = lhsRaw;
     let modList = [];
-    const lhsParen = lhsRaw.match(/^([^(]+?)\s*\((.*)\)\s*$/);
-    if (lhsParen) {
-      speakerRaw = lhsParen[1].trim();
-      modList = splitTopLevelCommas(lhsParen[2]);
+    if (lhsRaw.startsWith("(") && lhsRaw.endsWith(")")) {
+      speakerRaw = "narrator";
+      modList = splitTopLevelCommas(lhsRaw.slice(1, -1));
+    } else {
+      const lhsParen = lhsRaw.match(/^([^(]+?)\s*\((.*)\)\s*$/);
+      if (lhsParen) {
+        speakerRaw = lhsParen[1].trim();
+        modList = splitTopLevelCommas(lhsParen[2]);
+      }
     }
 
-    const isNarrator = /^(narrator|旁白|叙述|画外音|vo)$/i.test(speakerRaw);
+    let beatSilent = bracketSilent || /^(silent|默片|无声|action)$/i.test(speakerRaw);
+    let beatDuration = null;
+    const isNarrator = beatSilent || /^(narrator|旁白|叙述|画外音|vo)$/i.test(speakerRaw);
     const speakerId = isNarrator ? "narrator" : ensureCast(speakerRaw);
 
     let beatKind = bracketKind || (isNarrator ? "narration" : "dialogue");
@@ -642,18 +978,24 @@ export function parseVfsScreenplay(rawText, options = {}) {
       return perBeatOverrides.get(aid);
     };
 
-    // Consume any pending `> cast` / `> enter` moves on this first beat after the directive
-    for (const [aid, moveSpec] of curSceneCtx.pendingActorMoves.entries()) {
-      const ov = ensureOverride(aid);
-      Object.assign(ov, moveSpec);
+    // Consume any pending `> cast` / `> enter` moves on the first non-insert/non-chart stage beat
+    if (beatKind !== "insert" && beatKind !== "chart") {
+      for (const [aid, moveSpec] of curSceneCtx.pendingActorMoves.entries()) {
+        const ov = ensureOverride(aid);
+        Object.assign(ov, moveSpec);
+      }
+      curSceneCtx.pendingActorMoves.clear();
     }
-    curSceneCtx.pendingActorMoves.clear();
 
     // Parse inline beat modifiers `(gesture, fury, 0.86, @entry_left->slot_left, +other@slot_right(sorrow), solo)`
     for (const mod of modList) {
       const mLower = mod.toLowerCase();
       if (/^0?\.\d+$|^1(?:\.0+)?$/.test(mod)) {
         beatIntensity = Number(mod);
+      } else if (/^\d+(?:\.\d+)?s$/i.test(mod)) {
+        beatDuration = Math.max(0.30, parseFloat(mod));
+      } else if (mLower === "silent" || mLower === "默片" || mLower === "无声") {
+        beatSilent = true;
       } else if (mLower === "only" || mLower === "solo") {
         soloBeat = true;
       } else if (KNOWN_KINDS.has(mLower)) {
@@ -681,6 +1023,8 @@ export function parseVfsScreenplay(rawText, options = {}) {
         const k = mod.slice(0, eqIdx).trim().toLowerCase();
         const v = mod.slice(eqIdx + 1).trim();
         if (k === "intensity" || k === "tension") beatIntensity = Number(v);
+        else if (k === "dur" || k === "duration") beatDuration = Math.max(0.30, parseFloat(v));
+        else if (k === "silent") beatSilent = v === "true" || v === "1";
         else if (k === "prop" || k === "insert") {
           beatProp = v;
           beatKind = "insert";
@@ -701,25 +1045,29 @@ export function parseVfsScreenplay(rawText, options = {}) {
           moverSpec.id = mId;
           Object.assign(ensureOverride(mId), moverSpec);
           beatKind = "enter";
-        } else if (!isNarrator && ["pose", "form", "anchor", "from", "move_to", "mounted_on"].includes(k)) {
-          ensureOverride(speakerId)[k] = v;
+        } else if (!isNarrator && ["pose", "form", "variant", "costume", "anchor", "from", "move_to", "mounted_on", "revive", "held_item", "hold", "item"].includes(k)) {
+          if (k === "variant" || k === "costume") ensureOverride(speakerId).form = v;
+          else if (k === "held_item" || k === "hold" || k === "item") ensureOverride(speakerId).held_item = v;
+          else if (k === "revive") ensureOverride(speakerId).revive = v === "true" || v === "1";
+          else ensureOverride(speakerId)[k] = v;
         }
-      } else if (KNOWN_POSES.has(mLower)) {
+      } else if (normalizePoseToken(mLower)) {
         if (!isNarrator) {
-          const mappedPose = mLower === "plead" ? "weep" : mLower;
+          const mappedPose = normalizePoseToken(mLower);
           ensureOverride(speakerId).pose = mappedPose;
-          if (mLower === "lying_supine" || mLower === "sleep" || mLower === "unconscious" || mLower === "asleep") {
+          if (mappedPose === "lying_supine") {
             ensureOverride(speakerId).posture = "lying_supine";
-            ensureOverride(speakerId).vitality = (mLower === "sleep" || mLower === "asleep") ? "asleep" : "unconscious";
-          } else if (mLower === "seated" || mLower === "sit") {
+            ensureOverride(speakerId).vitality = (mLower === "sleep" || mLower === "sleeping" || mLower === "asleep") ? "asleep" : "unconscious";
+          } else if (mappedPose === "seated") {
             ensureOverride(speakerId).posture = "seated";
-          } else if (mLower === "kneel") {
+          } else if (mappedPose === "kneel") {
             ensureOverride(speakerId).posture = "kneeling";
           }
         }
-      } else if (KNOWN_MOODS.has(mLower)) {
-        beatMood = mLower;
-        if (!isNarrator) ensureOverride(speakerId).mood = mLower;
+      } else if (normalizeMoodToken(mLower)) {
+        const mappedM = normalizeMoodToken(mLower);
+        beatMood = mappedM;
+        if (!isNarrator) ensureOverride(speakerId).mood = mappedM;
       } else if ((mLower === "disguise" || mLower === "default") && !isNarrator) {
         ensureOverride(speakerId).form = mLower;
       }
@@ -759,16 +1107,35 @@ export function parseVfsScreenplay(rawText, options = {}) {
         }
         if (staticAnchor && !moveToAnchor) actorEntry.anchor = staticAnchor;
 
-        // Speaker automatically gestures while speaking unless explicitly overridden or moving
-        const defaultPose = !isNarrator && aid === speakerId && !moveToAnchor ? "gesture" : "idle";
+        // Speaker automatically gestures while speaking unless explicitly overridden or moving; supine actors stay lying_supine!
+        const uprightAction =
+          (!isNarrator && aid === speakerId) ||
+          Boolean(moveToAnchor) ||
+          (ov.pose && ov.pose !== "lying_supine" && ov.pose !== "idle");
+        const clearsSupine = base.posture === "lying_supine" && uprightAction && ov.posture !== "lying_supine" && !ov.vitality;
+        const effectiveSupine = !clearsSupine && (ov.posture === "lying_supine" || base.posture === "lying_supine");
+        const defaultPose = effectiveSupine
+          ? "lying_supine"
+          : !isNarrator && aid === speakerId && !moveToAnchor
+            ? "gesture"
+            : "idle";
         actorEntry.pose = ov.pose || defaultPose;
-        if (ov.mood || base.mood || beatMood) {
-          actorEntry.mood = ov.mood || base.mood || beatMood;
+        if (ov.pose || ov.posture) actorEntry._explicit_pose = true;
+        // Keep per-actor emotional isolation: non-speaking bystanders retain their own `base.mood` instead of copying a narrator/villain `fury` mood!
+        const actorSpecificMood =
+          ov.mood ||
+          (!isNarrator && aid === speakerId && beatMood ? beatMood : null) ||
+          base.mood ||
+          beatMood;
+        if (actorSpecificMood) {
+          actorEntry.mood = actorSpecificMood;
         }
         if (ov.form || base.form) actorEntry.form = ov.form || base.form;
-        if (ov.mounted_on || base.mounted_on) actorEntry.mounted_on = ov.mounted_on || base.mounted_on;
-        if (ov.posture || base.posture) actorEntry.posture = ov.posture || base.posture;
-        if (ov.vitality || base.vitality) actorEntry.vitality = ov.vitality || base.vitality;
+        if (ov.revive) actorEntry.revive = true;
+        if (ov.held_item !== undefined) actorEntry.held_item = ov.held_item;
+        if (!clearsSupine && (ov.mounted_on || base.mounted_on)) actorEntry.mounted_on = ov.mounted_on || base.mounted_on;
+        if (ov.posture || (!clearsSupine && base.posture)) actorEntry.posture = ov.posture || base.posture;
+        if (ov.vitality || (!clearsSupine && base.vitality)) actorEntry.vitality = ov.vitality || base.vitality;
 
         beatActors.push(actorEntry);
 
@@ -777,7 +1144,13 @@ export function parseVfsScreenplay(rawText, options = {}) {
         if (moveToAnchor) nextStageState.anchor = moveToAnchor;
         else if (ov.anchor) nextStageState.anchor = ov.anchor;
         if (ov.mood) nextStageState.mood = ov.mood;
+        else if (!isNarrator && aid === speakerId && beatMood) nextStageState.mood = beatMood;
         if (ov.form) nextStageState.form = ov.form;
+        if (clearsSupine) {
+          delete nextStageState.posture;
+          delete nextStageState.vitality;
+          delete nextStageState.mounted_on;
+        }
         if (ov.mounted_on) nextStageState.mounted_on = ov.mounted_on;
         if (ov.posture) nextStageState.posture = ov.posture;
         if (ov.vitality) nextStageState.vitality = ov.vitality;
@@ -802,10 +1175,80 @@ export function parseVfsScreenplay(rawText, options = {}) {
     if (beatPacing) beatObj.pacing = beatPacing;
     if (beatMood) beatObj.mood = beatMood;
     if (beatIntensity !== null) beatObj.intensity = beatIntensity;
+    if (beatSilent) beatObj.silent = true;
+    if (beatDuration !== null) beatObj.duration = beatDuration;
     if (beatPipVision) beatObj.pip_vision = beatPipVision;
     if (beatActors.length > 0) beatObj.actors = beatActors;
 
     curSceneCtx.scene.beats.push(beatObj);
+  }
+
+  // Deferred Newcomer Entrance Post-Pass:
+  // If a `> cast:` actor enters from `entry_*` (`from: "entry_left|entry_right"`), is NOT mentioned or speaking
+  // in Beat 0 of that scene, and IS first introduced (as speaker or by cast name/role) in a later Beat `k >= 1`,
+  // automatically defer their on-screen entrance until Beat `k`!
+  const mentionsCastActor = (beat, castDef) => {
+    if (!beat || !castDef) return false;
+    if (beat.speaker === castDef.id) return true;
+    const txt = String(beat.text || "");
+    const nm = String(castDef.name || "").trim();
+    if (nm.length >= 2 && txt.includes(nm)) return true;
+    if (/[\u4e00-\u9fff]{3,}/.test(nm) && txt.includes(nm.slice(-2))) return true;
+    // Collective group noun match (e.g. "七位采矿归来的小矮人" includes `dwarf_1 / 矮人长老` so group cardinality never drops a member!)
+    const roleHint = `${castDef.id || ""} ${nm} ${castDef.prefab || ""}`.toLowerCase();
+    if ((/dwarf|矮人|矿工/.test(roleHint)) && /小矮人|矮人|七兄弟|矿工/.test(txt)) return true;
+    if ((/hunter|guard|knight|猎人|卫兵|侍卫|骑士/.test(roleHint)) && /猎人|卫兵|侍卫|骑士|随从/.test(txt)) return true;
+    return false;
+  };
+  for (let scIdx = 0; scIdx < scenes.length; scIdx++) {
+    const sc = scenes[scIdx];
+    const prevSc = scIdx > 0 ? scenes[scIdx - 1] : null;
+    const prevLastBeat = prevSc?.beats?.[prevSc.beats.length - 1] || null;
+    const prevCarryActorIds = new Set((prevLastBeat?.actors || []).map((a) => (typeof a === "string" ? a : a.id)));
+    const scBeats = sc.beats || [];
+    if (scBeats.length < 2) continue;
+    const b0 = scBeats[0];
+    if (!Array.isArray(b0.actors) || b0.actors.length < 2) continue;
+    const b0Text = String(b0.text || "");
+    const hasFemalePronoun = b0Text.includes("她");
+    const deferred = [];
+    for (const act0 of b0.actors) {
+      if (!/^entry_/i.test(act0.from || "")) continue;
+      // Never defer a continuing protagonist who was just active at the end of the previous scene
+      // or referred to by anaphoric pronoun ("她") in Beat 0!
+      if (prevCarryActorIds.has(act0.id)) continue;
+      const castDef = castById.get(act0.id);
+      if (hasFemalePronoun && /female|公主|王后|少女|姑娘/i.test(`${castDef?.voice || ""} ${castDef?.name || ""}`)) continue;
+      if (!castDef || mentionsCastActor(b0, castDef)) continue;
+      const firstIdx = scBeats.findIndex((b, idx) => idx >= 1 && mentionsCastActor(b, castDef));
+      if (firstIdx >= 1) {
+        deferred.push({ act0, firstIdx });
+      }
+    }
+    for (const { act0, firstIdx } of deferred) {
+      for (let i = 0; i < firstIdx; i++) {
+        if (Array.isArray(scBeats[i].actors)) {
+          scBeats[i].actors = scBeats[i].actors.filter((a) => a.id !== act0.id);
+        }
+        if (scBeats[i].mover === act0.id) {
+          delete scBeats[i].mover;
+          if (scBeats[i].kind === "enter") scBeats[i].kind = "narration";
+        }
+      }
+      const targetBeat = scBeats[firstIdx];
+      if (Array.isArray(targetBeat.actors)) {
+        const targetAct = targetBeat.actors.find((a) => a.id === act0.id);
+        if (targetAct && !targetAct.from && !targetAct.move_to) {
+          targetAct.from = act0.from;
+          if (act0.move_to) targetAct.move_to = act0.move_to;
+          delete targetAct.anchor;
+          if (targetBeat.kind === "narration" && !targetBeat.mover) {
+            targetBeat.kind = "enter";
+            targetBeat.mover = act0.id;
+          }
+        }
+      }
+    }
   }
 
   const derivedTitle = options.title || meta.title || "未命名短片";
@@ -818,12 +1261,19 @@ export function parseVfsScreenplay(rawText, options = {}) {
     ...(meta.subtitle ? { subtitle: meta.subtitle } : {}),
     style: options.style || meta.style || "storybook",
     ...(meta.narrator_voice ? { narrator_voice: meta.narrator_voice } : {}),
+    ...(meta.series ? { series: meta.series } : {}),
+    ...(meta.episode ? { episode: meta.episode } : {}),
+    ...(meta.sequence ? { sequence: meta.sequence } : {}),
+    ...(meta.season ? { season: meta.season } : {}),
+    ...(meta.prev_ledger ? { prev_ledger: meta.prev_ledger } : {}),
     cast: [...castById.values()],
     locations: [...locationsById.values()],
     ...(Object.keys(shotOverrides).length > 0 ? { shot_overrides: shotOverrides } : {}),
     scenes,
   };
 }
+
+export const parseVfsToStoryGraph = parseVfsScreenplay;
 
 /**
  * Serializes any `vf-story-graph/v1` Story Graph into compact `.vfs` screenplay DSL
@@ -901,8 +1351,9 @@ export function storyGraphToVfs(story) {
     }
 
     for (const b of sc.beats || []) {
-      const speakerLabel = (!b.speaker || b.speaker === "narrator") ? "旁白" : b.speaker;
+      const speakerLabel = b.silent ? "silent" : ((!b.speaker || b.speaker === "narrator") ? "旁白" : b.speaker);
       const mods = [];
+      if (typeof b.duration === "number") mods.push(`${b.duration}s`);
       let prefix = "";
       if (b.kind === "chart" && b.chart) {
         prefix = `[chart: ${typeof b.chart === "string" ? b.chart : "flow"}] `;
@@ -970,6 +1421,28 @@ export function storyGraphToVfs(story) {
 
       const modStr = mods.length > 0 ? ` (${mods.join(", ")})` : "";
       lines.push(`${prefix}${speakerLabel}${modStr}: ${b.text}`);
+      if (Array.isArray(b.shots) && b.shots.length > 0) {
+        for (const ms of b.shots) {
+          const msMods = [];
+          if (ms.camera_angle) msMods.push(ms.camera_angle);
+          if (typeof ms.camera_roll === "number") msMods.push(`roll=${ms.camera_roll}`);
+          if (ms.camera_rig) msMods.push(`rig=${ms.camera_rig}`);
+          if (ms.hand_pose) msMods.push(`hand=${ms.hand_pose}`);
+          if (ms.pose) msMods.push(ms.pose);
+          if (ms.mood) msMods.push(ms.mood);
+          if (ms.held_item) msMods.push(`held_item=${ms.held_item}`);
+          if (ms.prop_id) msMods.push(`prop=${ms.prop_id}`);
+          if (ms.vfx) msMods.push(`vfx=${ms.vfx}`);
+          if (ms.pillow_empty) msMods.push("empty");
+          if (ms.reaction) msMods.push("reaction");
+          if (ms.subtitle !== undefined) msMods.push(`sub="${ms.subtitle}"`);
+          const durTok = typeof ms.duration === "number" ? `${ms.duration}s ` : "";
+          const subjTok = ms.subject ? ` @${ms.subject}${ms.secondary_subject ? ` -> @${ms.secondary_subject}` : ""}` : "";
+          const msModStr = msMods.length > 0 ? ` (${msMods.join(", ")})` : "";
+          const noteStr = ms.note ? `: ${ms.note}` : "";
+          lines.push(`  * ${durTok}${ms.shot_size || "MCU"}${subjTok}${msModStr}${noteStr}`);
+        }
+      }
     }
     lines.push("");
   }

@@ -1,0 +1,15 @@
+# sc18_mirror_second_truth [loc05_mirror_sanctum] (fury, ominous, wipe)
+> cast: evil_q@slot_left(gesture, fury), mirror@pedestal_top(idle, ominous)
+evil_q (gesture, fury, 0.80): 魔镜啊魔镜，如今这世上，究竟谁才是最美的女人？
+  * 1.60s WS @evil_q (fury, rig=LOCKED): 幽暗秘殿中恶毒王后昂首立于左席，抬手指向高台魔镜
+  * 1.50s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 镜头缓推至王后冷峻侧颜，眼底闪过胜券在握的寒光
+mirror (idle, ominous, 0.75): 王后最美，但七山之外小矮人木屋里的白雪，比您更美千倍！
+  * 1.80s OTS @mirror (ominous, rig=LOCKED): 过王后肩头仰拍高台魔镜，幽冷烟雾在镜面翻涌显形
+  * 1.80s CU @mirror (radiant, rig=DRAMATIC_PUSH_CU): 镜面浮现白雪身处七山外木屋的虚影，圣洁微光刺目
+旁白 (fury): 王后闻言剧震后退，面容因暴怒彻底扭曲，双拳死死攥紧。
+  * 1.40s MCU @evil_q (fury, rig=IMPACT_SHAKE): 镜面真言震得王后骇然倒退，画面随冲击剧烈震颤
+  * 1.30s ECU_EYES @evil_q (fury, rig=LOCKED): 极特写王后骤然收缩的双眸，嫉妒与暴怒撕裂神色
+  * 1.30s ECU_HANDS @evil_q (fury, rig=STUMBLE_JOLT): 王后戴戒的双手猛地攥紧成拳，指节发白剧烈颤抖
+evil_q (raise_high, ominous, 0.85): 猎人竟敢欺瞒我！我要亲自乔装卖货老妇，去彻底除掉她！
+  * 1.70s CU @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 王后阴鸷抬臂立誓，寒声决定亲自乔装卖货老妇前往
+  * 2.10s TWO_SHOT @evil_q (fury, rig=ISOLATION_PULL_OUT): 镜头拉远展现王后与魔镜对峙，随后王后拂袖转身欲行

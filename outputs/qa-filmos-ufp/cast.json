@@ -1,0 +1,26 @@
+[
+  {
+    "id": "queen",
+    "name": "皇后",
+    "archetype": "antagonist",
+    "body_profile": "tall_adult",
+    "default_wardrobe": "obsidian_gown",
+    "voice_preset": "narrator_warm"
+  },
+  {
+    "id": "snow_white",
+    "name": "白雪公主",
+    "archetype": "protagonist",
+    "body_profile": "teen",
+    "default_wardrobe": "royal_cloak",
+    "voice_preset": "narrator_warm"
+  },
+  {
+    "id": "huntsman",
+    "name": "猎人",
+    "archetype": "supporting",
+    "body_profile": "standard_adult",
+    "default_wardrobe": "forest_leather",
+    "voice_preset": "narrator_warm"
+  }
+]

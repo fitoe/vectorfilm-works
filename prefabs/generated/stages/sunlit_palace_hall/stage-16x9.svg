@@ -1,27 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
   <defs>
     <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
-      <stop offset="0%" stop-color="#17132b" />
-      <stop offset="100%" stop-color="#2d234d" />
+      <stop offset="0%" stop-color="#261d3a" />
+      <stop offset="100%" stop-color="#4d385e" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#3b2a45" />
+      <stop offset="100%" stop-color="#2c1e36" />
     </linearGradient>
     <radialGradient id="kbHalo" cx="920" cy="148" r="220">
-      <stop offset="0%" stop-color="#7fffe9" stop-opacity="0.38" />
-      <stop offset="100%" stop-color="#7fffe9" stop-opacity="0" />
+      <stop offset="0%" stop-color="#fff1bf" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#fff1bf" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
-  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
-  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.11)" />
-  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="48" fill="#7fffe9" />
   
-  <rect id="hall_col_1" data-z="1.9" data-parallax="0.70" x="150" y="-40" width="64" height="616" fill="#231b3d" />
-  <rect id="hall_col_2" data-z="1.9" data-parallax="0.70" x="390" y="-40" width="52" height="616" fill="#231b3d" />
-  <rect id="hall_col_3" data-z="1.9" data-parallax="0.70" x="838" y="-40" width="52" height="616" fill="#231b3d" />
-  <rect id="hall_col_4" data-z="1.9" data-parallax="0.70" x="1066" y="-40" width="64" height="616" fill="#231b3d" />
-  <path id="lancet_win" data-z="2.1" data-parallax="0.74" d="M 545,495 L 545,210 C 545,120 735,120 735,210 L 735,495 Z" fill="#7b61b8" stroke="#3b2e5c" stroke-width="10" />
-  <polygon id="drape_l" data-z="2.4" data-parallax="0.78" data-deform="wind_gentle" points="160,0 222,0 206,360 168,330" fill="#3b2e5c" />
-  <polygon id="drape_r" data-z="2.4" data-parallax="0.78" data-deform="wind_gentle" points="1058,0 1120,0 1112,330 1074,360" fill="#3b2e5c" />
-  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="#2a203d" />
-  <rect id="fg_occ_l" data-z="32" data-parallax="1.36" data-blur="2.4" x="-110" y="-80" width="142" height="820" fill="#0e0b1c" />
-  <rect id="fg_occ_r" data-z="32" data-parallax="1.36" data-blur="2.4" x="1248" y="-80" width="142" height="820" fill="#0e0b1c" />
+  <rect id="hall_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="#261d3a" />
+  <path id="hall_lancet_l" data-z="1.5" data-parallax="0.64" d="M 255,485 L 255,215 C 255,135 320,108 320,108 C 320,108 385,135 385,215 L 385,485 Z" fill="#f6c467" stroke="#5e436e" stroke-width="8" />
+  <path id="hall_lancet_c" data-z="1.5" data-parallax="0.64" d="M 548,488 L 548,195 C 548,105 640,74 640,74 C 640,74 732,105 732,195 L 732,488 Z" fill="#f6c467" stroke="#ffe5a3" stroke-width="8" />
+  <path id="hall_lancet_r" data-z="1.5" data-parallax="0.64" d="M 895,485 L 895,215 C 895,135 960,108 960,108 C 960,108 1025,135 1025,215 L 1025,485 Z" fill="#f6c467" stroke="#5e436e" stroke-width="8" />
+  <rect id="hall_tracery_v" data-z="1.55" data-parallax="0.64" x="636" y="82" width="8" height="404" fill="#261d3a" />
+  <rect id="hall_tracery_h" data-z="1.55" data-parallax="0.64" x="552" y="256" width="176" height="8" fill="#261d3a" />
+  
+  <rect id="hall_col_1_shaft" data-z="1.9" data-parallax="0.7" x="118" y="-40" width="64" height="616" fill="#5e436e" />
+  <rect id="hall_col_1_shade" data-z="1.91" data-parallax="0.7" x="152" y="-40" width="29" height="616" fill="#38284a" />
+  <rect id="hall_col_1_flute1" data-z="1.92" data-parallax="0.7" x="130" y="-12" width="4" height="560" fill="rgba(255,248,230,0.12)" />
+  <rect id="hall_col_1_cap" data-z="1.93" data-parallax="0.7" x="108" y="12" width="84" height="14" rx="3" fill="#ffe5a3" />
+  <rect id="hall_col_1_plinth1" data-z="1.93" data-parallax="0.7" x="108" y="548" width="84" height="14" rx="2" fill="#38284a" />
+  <rect id="hall_col_1_plinth2" data-z="1.94" data-parallax="0.7" x="102" y="562" width="96" height="14" rx="2" fill="#ffe5a3" />
+  
+  <rect id="hall_col_2_shaft" data-z="1.9" data-parallax="0.7" x="418" y="-40" width="52" height="616" fill="#5e436e" />
+  <rect id="hall_col_2_shade" data-z="1.91" data-parallax="0.7" x="446" y="-40" width="24" height="616" fill="#38284a" />
+  <rect id="hall_col_2_flute1" data-z="1.92" data-parallax="0.7" x="427" y="-12" width="4" height="560" fill="rgba(255,248,230,0.12)" />
+  <rect id="hall_col_2_cap" data-z="1.93" data-parallax="0.7" x="408" y="12" width="72" height="14" rx="3" fill="#ffe5a3" />
+  <rect id="hall_col_2_plinth1" data-z="1.93" data-parallax="0.7" x="408" y="548" width="72" height="14" rx="2" fill="#38284a" />
+  <rect id="hall_col_2_plinth2" data-z="1.94" data-parallax="0.7" x="402" y="562" width="84" height="14" rx="2" fill="#ffe5a3" />
+  
+  <rect id="hall_col_3_shaft" data-z="1.9" data-parallax="0.7" x="810" y="-40" width="52" height="616" fill="#5e436e" />
+  <rect id="hall_col_3_shade" data-z="1.91" data-parallax="0.7" x="838" y="-40" width="24" height="616" fill="#38284a" />
+  <rect id="hall_col_3_flute1" data-z="1.92" data-parallax="0.7" x="819" y="-12" width="4" height="560" fill="rgba(255,248,230,0.12)" />
+  <rect id="hall_col_3_cap" data-z="1.93" data-parallax="0.7" x="800" y="12" width="72" height="14" rx="3" fill="#ffe5a3" />
+  <rect id="hall_col_3_plinth1" data-z="1.93" data-parallax="0.7" x="800" y="548" width="72" height="14" rx="2" fill="#38284a" />
+  <rect id="hall_col_3_plinth2" data-z="1.94" data-parallax="0.7" x="794" y="562" width="84" height="14" rx="2" fill="#ffe5a3" />
+  
+  <rect id="hall_col_4_shaft" data-z="1.9" data-parallax="0.7" x="1098" y="-40" width="64" height="616" fill="#5e436e" />
+  <rect id="hall_col_4_shade" data-z="1.91" data-parallax="0.7" x="1132" y="-40" width="29" height="616" fill="#38284a" />
+  <rect id="hall_col_4_flute1" data-z="1.92" data-parallax="0.7" x="1110" y="-12" width="4" height="560" fill="rgba(255,248,230,0.12)" />
+  <rect id="hall_col_4_cap" data-z="1.93" data-parallax="0.7" x="1088" y="12" width="84" height="14" rx="3" fill="#ffe5a3" />
+  <rect id="hall_col_4_plinth1" data-z="1.93" data-parallax="0.7" x="1088" y="548" width="84" height="14" rx="2" fill="#38284a" />
+  <rect id="hall_col_4_plinth2" data-z="1.94" data-parallax="0.7" x="1082" y="562" width="96" height="14" rx="2" fill="#ffe5a3" />
+  <polygon id="banner_l" data-z="2.2" data-parallax="0.74" data-deform="wind_gentle" points="196,42 244,42 244,310 220,342 196,310" fill="#8c1d3b" stroke="#ffe5a3" stroke-width="2" />
+  <polygon id="banner_r" data-z="2.2" data-parallax="0.74" data-deform="wind_gentle" points="1036,42 1084,42 1084,310 1060,342 1036,310" fill="#8c1d3b" stroke="#ffe5a3" stroke-width="2" />
+  <polygon id="hall_beam_c" data-z="2.35" data-parallax="0.64" data-parent="hall_lancet_c" data-light-beam="true" points="560,120 720,120 830,576 450,576" fill="rgba(255,244,206,0.10)" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <rect id="floor_skirting" data-z="4.05" x="-320" y="564" width="1920" height="6" fill="#ffe5a3" />
+  <polygon id="floor_runner" data-z="4.1" points="470,568 810,568 960,740 320,740" fill="rgba(140,29,59,0.34)" />
+  <polygon id="floor_runner_trim" data-z="4.12" points="484,568 494,568 352,740 336,740" fill="rgba(217,177,95,0.35)" />
+  <polygon id="floor_runner_trim_r" data-z="4.12" points="786,568 796,568 944,740 928,740" fill="rgba(217,177,95,0.35)" />
+  <path id="fg_arch_l" data-z="32" data-parallax="1.34" data-blur="2.2" d="M -140,760 L -140,-90 L 110,-90 C 35,-10 8,120 4,290 L 4,760 Z" fill="#171024" />
+  <path id="fg_arch_r" data-z="32" data-parallax="1.34" data-blur="2.2" d="M 1420,760 L 1420,-90 L 1170,-90 C 1245,-10 1272,120 1276,290 L 1276,760 Z" fill="#171024" />
 </svg>

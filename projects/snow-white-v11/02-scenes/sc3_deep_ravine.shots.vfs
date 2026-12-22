@@ -1,0 +1,28 @@
+# sc3_deep_ravine [thorn_woods] (cold, sorrow, fade)
+> cast: hunter@slot_left(lean_over, ominous, held_item=dagger), snow@slot_right(recoil, sorrow)
+
+silent (0.86s, +hunter(lean_over, ominous, held_item=dagger), +snow(recoil, sorrow), ominous, 0.84): 寒风掠过险峻石桥，猎人指节骤然攥紧刀柄
+  * 0.46s ECU_HANDS @hunter (hand=grip, held_item=dagger): 粗糙手指紧握寒光凛冽的短匕刀柄，指节绷紧
+  * 0.40s ECU_EYES @snow (sorrow, reaction): 白雪公主瞳孔微缩，莹亮泪光在眼眶无助颤动
+
+旁白 (sorrow, 0.60, +hunter(lean_over, ominous, held_item=dagger), +snow(recoil, sorrow)): 寒风呼啸着穿过险峻的石桥与松林，猎人缓缓拔出腰间利刃。白雪公主惊恐地连连后退，泪水盈满眼眶。
+  * 1.45s ELS @hunter (ominous, held_item=dagger): 险峻石桥横跨幽深寒谷，猎人在呼啸松风中拔出利刃逼近
+  * 1.30s OTS @hunter -> @snow (low_angle, ominous, held_item=dagger): 越过猎人持刀压迫的肩影，瘦弱公主被逼至石桥边缘
+  * 0.42s ECU_FEET @snow (sorrow): 绣鞋在覆霜的湿滑桥石上惊恐地连连后退
+  * 1.20s MCU @snow (high_angle, sorrow, reaction): 俯拍少女惊惶仰望的苍白面容，泪水盈满眼眶
+
+snow (kneel, sorrow, 0.84, vfx=teardrops, +hunter(hold_light, ominous, held_item=dagger)): 好心的猎人，求你放过我吧！我发誓远远逃进深山，永不再踏回王宫半步。
+  * 1.35s WS @snow (high_angle, sorrow): 俯拍白雪公主跌跪在荒冷石桥上，瘦小身影在寒风中泣不成声
+  * 0.44s ECU_EYES @snow (sorrow): 滚烫泪珠顺着颤抖长睫滑落，眼神满是纯真哀恳
+  * 1.25s OTS @snow -> @hunter (high_angle, sorrow): 跪地少女向高大猎人苦苦哀求，誓言回荡在幽暗松林
+  * 1.20s CU @hunter (gentle, reaction, held_item=dagger): 猎人紧锁的眉头微微颤动，冷峻目光渐渐化作不忍与怜悯
+
+hunter (gesture, gentle, 0.64, held_item=dagger): 可怜的孩子，快往山的另一边逃吧……我实在下不了手。
+  * 0.48s ECU_HANDS @hunter (hand=relaxed, held_item=dagger): 紧绷手指松开力道，手中短匕缓缓垂落收回
+  * 1.40s OTS @hunter -> @snow (gentle, held_item=dagger): 平视越过猎人宽厚肩头，他轻叹着抬手指向远山放她生路
+  * 1.20s CU @snow (sorrow, reaction): 劫后余生的白雪公主含泪仰望，眼中闪过感激与惊惶微光
+
+旁白 (sorrow, 0.48, +hunter(hold_light, sorrow, held_item=dagger)): 猎人不忍加害无辜，只猎回一头野猪复命；而白雪公主翻越七座雪峰，一路向暮色深处奔去。
+  * 1.25s MS @hunter (sorrow, held_item=dagger): 猎人收刀伫立于苍茫松影间，神色沉重地目送少女远去
+  * 1.35s WS @snow (sorrow): 白雪公主转身奔过险峻石桥，瘦弱身影没入幽深山林
+  * 1.65s ELS @snow (rig=ISOLATION_PULL_OUT, sorrow): 镜头缓缓高拉远离，层叠七座雪峰与沉沉暮色将奔逃的少女吞没

@@ -1,0 +1,20 @@
+# sc04_new_queen_coronation [loc04_coronation_corridor] (ominous, fade)
+> cast: king@slot_left(idle, warm), evil_q@center(idle, cold), snow@slot_right(kneel, gentle, held_item=bouquet)
+
+旁白 (ominous, 0.75): 国王迎娶冷艳新后，长廊华灯却掩不住寒意。
+  * 1.80s WS @evil_q (ominous, rig=CRANE_DOWN): 华丽加冕长廊，国王牵着盛装新王后立于正中。
+  * 1.40s MCU @king (warm, rig=LOCKED): 国王神色温和，向身侧的少女白雪微笑颔首。
+  * 1.30s MS @evil_q (cold, rig=LOCKED): 新王后昂首立于高阶，唇角微扬却眼神冷傲。
+
+snow (kneel, gentle, 0.65, held_item=bouquet): 愿这束白山茶带来祝福，欢迎您来到王宫。
+  * 1.60s MS @snow (gentle, rig=LATERAL_TRACK): 少女白雪单膝行礼，双手捧上洁白花束。
+  * 1.20s ECU_HANDS @snow (gentle, rig=LOCKED): 纤细掌心托起花束，丝带随微风轻颤。
+
+evil_q (idle, cold, 0.70): 多乖巧的孩子……可这宫殿只需一位最耀眼的王后。
+  * 1.50s OTS @evil_q (cold, rig=LOCKED): 越过新王后肩头俯视跪地的白雪，裙摆投下阴影。
+  * 1.80s ECU_EYES @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 眼眸骤然微眯，瞳孔深处掠过一抹幽冷妒意。
+  * 1.20s TWO_SHOT @evil_q (cold, rig=LOCKED): 新王后指尖未接花束，国王在一旁略显迟疑。
+
+silent (0.90s, ominous): 少女垂眸收手，长廊烛火在冰冷对峙中微微晃动。
+  * 1.40s MCU @snow (sorrow, rig=ISOLATION_PULL_OUT): 白雪微微垂首敛目，抱着花束安静退回一侧。
+  * 1.40s CU @evil_q (ominous, rig=LOCKED): 新王后冷漠转身面向殿门，王冠折射出寒光。

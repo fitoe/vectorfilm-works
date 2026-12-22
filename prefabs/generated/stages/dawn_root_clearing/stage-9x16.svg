@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-200" y="-80" width="1120" height="1040" fill="#e59572" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="475,235 555,235 480,990 210,990" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="515" cy="220" r="48" fill="#fff5bd" />
+  <path id="far_ridge" data-z="1.4" data-parallax="0.42" d="M -180,880 C 90,740 380,830 880,720 L 880,960 L -180,960 Z" fill="#61486e" />
+  <rect id="ground" data-z="4" x="-200" y="952" width="1120" height="360" fill="#335e44" />
+</svg>

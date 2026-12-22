@@ -1,0 +1,16 @@
+# sc09_thorn_night_flight [loc09_night_thorn_thicket] (ominous, fade)
+> cast: snow@entry_left(running, ominous)
+snow (ominous): 别回头，黑松林里到处都是利刺和风声，我必须快点跑。
+* 1.60s WS @snow (ominous, rig=LATERAL_TRACK): 白雪从左侧林口冲入，斗篷在枯枝与荆棘间剧烈甩动。
+* 1.40s MCU @snow (cold, rig=STUMBLE_JOLT): 她急促喘息，额角汗水与寒雾在暗夜微光中闪动。
+> move: snow@center(kneeling, sorrow)
+silent (1.10s, ominous): 暗影在松针间晃动，她的靴底绊上老树根，重重跌跪在荆棘丛旁。
+* 1.50s MS @snow (sorrow, rig=STUMBLE_JOLT): 白雪失衡扑向中央林地，双手撑在冰冷泥土与碎叶上。
+* 1.35s ECU_HANDS @snow (cold, rig=LOCKED): 她颤抖的指尖擦过枯刺，缓缓攥紧带泥的裙摆。
+snow (sorrow): 好黑……可就算林子再深，我也不能停在这里等死。
+* 1.65s CU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 她抬头望向深幽林梢，眼中泪光未干却渐渐凝起倔强。
+* 1.45s ECU_EYES @snow (vigil, rig=LOCKED): 瞳孔映出远方一缕微弱星光，恐惧慢慢化作决意。
+> move: snow@slot_right(standing, vigil)
+snow (vigil): 只要撑过这一夜，前面一定会有能落脚的地方。
+* 1.55s MS @snow (vigil, rig=CRANE_UP_FINALE): 白雪扶住松干咬牙起身，拍落裙上枯叶迈向右前方。
+* 1.75s ELS @snow (cold, rig=ISOLATION_PULL_OUT): 瘦小的身影穿过层层黑枝，坚定地向密林深处奔去。

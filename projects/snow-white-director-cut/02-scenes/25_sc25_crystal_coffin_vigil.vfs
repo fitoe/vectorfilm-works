@@ -1,0 +1,20 @@
+# sc25_crystal_coffin_vigil [loc19_autumn_coffin_glade] (vigil, cold, fade)
+> setpiece: bier=crystal_coffin@center
+> cast: snow@center(lying_supine, sorrow), dwarf_1@flank_l1(weep, sorrow), dwarf_2@flank_l2(weep, sorrow), dwarf_3@flank_l3(weep, sorrow), dwarf_4@flank_l4(weep, sorrow), dwarf_5@flank_r2(weep, sorrow), dwarf_6@flank_r3(weep, sorrow), dwarf_7@flank_r4(weep, sorrow)
+
+旁白 (vigil): 秋月冷照林间空地，水晶棺莹润生辉，七矮人垂首环绕守夜。
+  * 1.80s ENV_PILLOW @center (cold, rig=CRANE_DOWN): 秋叶纷落林间空地，清冷月光洒向中央水晶棺
+  * 2.20s WS @center (vigil, rig=LOCKED): 七个小矮人分列水晶棺两侧，低头哀恸肃立守望
+
+旁白 (sorrow, 0.75): 秋风吹落枯叶，矮人们不忍埋葬她，便筑起水晶棺日夜守候。
+  * 2.10s MS @snow (sorrow, rig=DRAMATIC_PUSH_CU): 透过澄澈水晶棺壁，白雪公主安然静卧如沉睡
+  * 1.70s CU @snow (cold, rig=LOCKED): 苍白面容在月色下凝定，微卷黑发垂落枕畔
+
+dwarf_1 (weep, sorrow, 0.70): 她像睡着了一般洁白，我们怎能将她掩埋进冰冷泥土。
+  * 2.00s MCU @dwarf_1 (sorrow, rig=LOCKED): 大矮人垂首拭泪，望着棺中白雪公主悲声低语
+  * 1.60s ECU_HANDS @dwarf_1 (sorrow, rig=LOCKED): 粗糙双手轻抚冰凉水晶棺沿，指节微颤
+  * 1.80s TWO_SHOT @dwarf_2 (vigil, rig=LOCKED): 左侧矮人们相互搀扶掩面低泣，肩头微耸
+
+旁白 (cold): 夜露凝上棺盖，七矮人环绕垂首静守，月影在林间拉长。
+  * 1.80s MS @dwarf_5 (vigil, rig=LATERAL_TRACK): 右侧矮人们并肩垂首静守，悲恸却寸步不离
+  * 2.00s ELS @center (cold, rig=ISOLATION_PULL_OUT): 清冷秋月高悬林梢，水晶棺与守夜剪影静静相依

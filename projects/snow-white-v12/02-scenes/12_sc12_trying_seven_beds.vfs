@@ -1,0 +1,13 @@
+# sc12_trying_seven_beds [loc13_seven_beds_chamber] (warm, fade)
+> cast: snow@entry_left(walk, tired)
+旁白 (tired): 随后她挨个试躺七张小床，不是太长就是太短。
+* 1.50s WS @snow (tired, rig=LATERAL_TRACK): 烛光阁楼内七张雪白小床一字排开，横移镜头跟随白雪公主自左侧逐一试躺，摇头起身走向下一张。
+* 1.50s MS @snow (tired, rig=LOCKED): 中景捕捉她坐在偏短小床上双脚微微垂出的无奈模样，随即揉着眼睛起身望向最右侧那张床。
+> move: snow@slot_right(sit)
+snow (sit, relieved): 前面几张都不合身，只有这第七张小床睡起来刚刚合适！
+* 1.50s MCU @snow (relieved, rig=DRAMATIC_PUSH_CU): 暖黄烛光下缓推至她坐在第七张小床边沿舒展眉眼的笑颜，神情松弛而安心。
+* 1.50s ECU_HANDS @snow (relieved, rig=LOCKED): 近景特写她轻抚松软雪白被褥的双手，细微褶皱在柔和阴影里泛起温润光泽。
+> move: snow@slot_right(lying_supine)
+旁白 (peaceful): 直到第七张小床刚刚合适，她便躺下睡着了。
+* 1.50s CU @snow (peaceful, rig=CRANE_DOWN): 镜头自上方缓缓俯落，她将雪白被褥拉至肩头，轻闭双眼在温柔烛影中均匀呼吸。
+* 1.50s WS @snow (peaceful, rig=ISOLATION_PULL_OUT): 广角镜头徐徐拉远，静谧阁楼中七张小床排列整齐，唯有最右侧的她已安然沉睡。

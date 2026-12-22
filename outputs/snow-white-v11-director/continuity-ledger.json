@@ -1,0 +1,183 @@
+{
+  "schema": "vf-continuity-ledger/v1",
+  "story_id": "snow-white-v11",
+  "series_id": null,
+  "episode_id": "snow-white-v11",
+  "sequence_id": null,
+  "exported_at": "2026-12-20T11:17:30.675Z",
+  "world": {
+    "time_of_day": "dawn",
+    "last_scene_location": "dawn_ridge"
+  },
+  "actors": {
+    "mother_q": {
+      "id": "mother_q",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "sorrow",
+      "last_location": "window_room"
+    },
+    "evil_q": {
+      "id": "evil_q",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "fury",
+      "last_location": "dawn_ridge"
+    },
+    "mirror": {
+      "id": "mirror",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "ominous",
+      "last_location": "mirror_hall"
+    },
+    "snow": {
+      "id": "snow",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": "rose",
+      "mood": "joy",
+      "last_location": "dawn_ridge"
+    },
+    "hunter": {
+      "id": "hunter",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "sorrow",
+      "last_location": "thorn_woods"
+    },
+    "dwarf_1": {
+      "id": "dwarf_1",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "sorrow",
+      "last_location": "coffin_glade"
+    },
+    "dwarf_2": {
+      "id": "dwarf_2",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "wonder",
+      "last_location": "coffin_glade"
+    },
+    "dwarf_3": {
+      "id": "dwarf_3",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "wonder",
+      "last_location": "coffin_glade"
+    },
+    "dwarf_4": {
+      "id": "dwarf_4",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "wonder",
+      "last_location": "coffin_glade"
+    },
+    "dwarf_5": {
+      "id": "dwarf_5",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "wonder",
+      "last_location": "coffin_glade"
+    },
+    "dwarf_6": {
+      "id": "dwarf_6",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "wonder",
+      "last_location": "coffin_glade"
+    },
+    "dwarf_7": {
+      "id": "dwarf_7",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "wonder",
+      "last_location": "coffin_glade"
+    },
+    "prince": {
+      "id": "prince",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": "goblet",
+      "mood": "joy",
+      "last_location": "dawn_ridge"
+    }
+  },
+  "props": {
+    "v8_needle_blood_snow": {
+      "id": "v8_needle_blood_snow",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "window_room"
+    },
+    "v8_ribbon_venom_comb": {
+      "id": "v8_ribbon_venom_comb",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "poison_cellar"
+    },
+    "fallen_apple_macro": {
+      "id": "fallen_apple_macro",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "cabin_yard"
+    },
+    "v8_red_iron_shoes": {
+      "id": "v8_red_iron_shoes",
+      "status": "intact",
+      "holder_id": null,
+      "last_location": "dawn_ridge"
+    },
+    "rose": {
+      "id": "rose",
+      "status": "intact",
+      "holder_id": "snow",
+      "last_location": "dawn_ridge"
+    },
+    "goblet": {
+      "id": "goblet",
+      "status": "intact",
+      "holder_id": "prince",
+      "last_location": "dawn_ridge"
+    }
+  },
+  "continuity_warnings": []
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "vf-prefab.prop/v1",
+  "id": "star_lantern",
+  "style": "storybook",
+  "svg": "prop.svg",
+  "kitbash_version": 5
+}

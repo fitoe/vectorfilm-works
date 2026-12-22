@@ -1,0 +1,79 @@
+{
+  "scene_id": "sc02_testA_1987_street",
+  "act": "Act 02 · 第二幕（附录 C 测试镜 A）",
+  "title": "1987年，第一次找客户",
+  "script_shots": ["10"],
+  "era": "1987",
+  "time_place": "1987年 · 清晨 · 某省会城市老街与老式理发店门口",
+  "target_duration_sec": 12,
+  "palette_cue": {
+    "style": "comic_ink_monochrome_era_light",
+    "ink_primary": "#0E1A33",
+    "ink_shadow": "#12151C",
+    "era_light": "#C8B078",
+    "accent_highlight": "#EDE6D6"
+  },
+  "atmosphere": "灰黄清晨自然光，空气中漂浮淡淡尘埃；省会老街灰砖楼、老式理发店红蓝转灯（复古手绘招牌）、川流不息的二八大杠自行车。",
+  "dramatic_objective": {
+    "scene_goal": "验证1987年代视觉定调与生活喜剧节奏：阿焜以为带着40年后的认知能轻松获客，结果一开口就被时代认知鸿沟迎头浇冷水。",
+    "conflict": "阿焜用2026年医美营销话术向1987年路人推销，与朴素警惕的市井日常剧烈错位。",
+    "turn": "先被提菜篮大姐一句“我家有镜子”怼回，再被年轻姑娘当怪人避开，阿焜僵在原地从自信转为尴尬。"
+  },
+  "soundscape": {
+    "ambience": "morning_street_1987_bicycles + distant_radio_speaker",
+    "foley": ["bicycle_bell_ding_ding", "footsteps_brisk_retreat", "paper_plan_rustle"]
+  },
+  "beats": [
+    {
+      "beat_id": "sc02_b1",
+      "script_shot": "10",
+      "shot_type": "MS",
+      "duration_sec": 3.2,
+      "visual_focus": "中景建立：前景二八自行车掠过形成多平面视差，灰砖楼与老理发店前，穿灰色旧夹克的阿焜手持手写《医疗美容经营计划》，满怀希望拦住提菜篮的中年大姐。",
+      "micro_acting": { "character": "akun", "action": "offer", "detail": "微微前倾、递出计划书，眉眼带着笃定自信的微笑。" },
+      "dialogue": [
+        { "speaker": "akun", "voice_preset": "akun_male_40", "text": "大姐，想不想让自己年轻十岁？", "subtext": "按现代医美话术抛钩子，以为百发百中。" }
+      ],
+      "audio_cue": "清脆的老式自行车铃声开场，清晨广播声隐约在远景。",
+      "emotion": "满怀自信"
+    },
+    {
+      "beat_id": "sc02_b2",
+      "script_shot": "10",
+      "shot_type": "MCU",
+      "duration_sec": 2.6,
+      "visual_focus": "反打大姐：提菜篮大姐上下打量阿焜，眼神警惕、嘴角微撇，摆手绕步离开。",
+      "micro_acting": { "character": "auntie_1987", "action": "wave", "detail": "护紧菜篮，利落摆手快步绕开。" },
+      "dialogue": [
+        { "speaker": "auntie_1987", "voice_preset": "auntie_1987_wary", "text": "我家有镜子。", "subtext": "既防骗子，也完全不买账“年轻十岁”这种浮夸话术。" }
+      ],
+      "audio_cue": "干脆利落的市井语气，紧接脚步远离。",
+      "emotion": "警惕反讽"
+    },
+    {
+      "beat_id": "sc02_b3",
+      "script_shot": "10",
+      "shot_type": "MS",
+      "duration_sec": 3.4,
+      "visual_focus": "阿焜不死心转身叫住路过的两个年轻姑娘，急切比划着眼睛和鼻梁；姑娘满脸疑惑拉着同伴快步走开。",
+      "micro_acting": { "character": "akun", "action": "talk", "detail": "急切追半步比划面部；姑娘皱眉后撤拉伴离开。" },
+      "dialogue": [
+        { "speaker": "akun", "voice_preset": "akun_male_40", "text": "了解一下医疗美容？双眼皮、隆鼻、面部年轻化，将来可火了！", "subtext": "越急越搬出未来词汇，反而离当下越远。" },
+        { "speaker": "young_woman_1987", "voice_preset": "young_woman_1987", "text": "医疗什么？", "subtext": "1987年普通人对“医疗美容”四字完全陌生。" }
+      ],
+      "audio_cue": "J-Cut：姑娘话音未落已响起快步离开的鞋跟声。",
+      "emotion": "急切 → 碰壁"
+    },
+    {
+      "beat_id": "sc02_b4",
+      "script_shot": "10",
+      "shot_type": "CU",
+      "duration_sec": 2.8,
+      "visual_focus": "镜头从双人中景缓慢推向阿焜面部近景（<=1.8x安全缓推）：手里计划书慢慢垂下，背后自行车铃声叮当掠过，阿焜脸上笑容一点点僵成尴尬。",
+      "micro_acting": { "character": "akun", "action": "freeze", "detail": "嘴角弧度收平，眼神尴尬地瞥向手里计划书。" },
+      "dialogue": null,
+      "audio_cue": "无对白静默拍：仅留一声略带讽刺的自行车铃“叮铃——”划过。",
+      "emotion": "自信崩塌 → 尴尬冷幽默"
+    }
+  ]
+}

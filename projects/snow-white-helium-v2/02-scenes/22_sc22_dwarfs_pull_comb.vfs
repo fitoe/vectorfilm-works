@@ -1,0 +1,17 @@
+# sc22_dwarfs_pull_comb [loc16_cottage_morning_yard] (vigil, fade)
+> cast: snow@center(lying_supine, cold)
+> enter: dwarf_1@entry_right->slot_right(vigil)
+> enter: dwarf_3@entry_left->slot_left(vigil)
+dwarf_1 (fury): 天哪，白雪又倒在门廊前了，快看看她发间是不是藏着毒物！
+* 1.45s WS @dwarf_1 (vigil, rig=STUMBLE_JOLT): 两名小矮人分别从庭院两侧急奔向昏迷的白雪
+* 1.50s MCU @dwarf_3 (vigil, rig=DRAMATIC_PUSH_CU): 矮人俯身急切拨开长发，一眼瞥见嵌在其中的毒梳
+silent (1.10s, vigil): 两人屏息合力拔出毒梳掷向一旁，白雪缓缓睁眼轻咳坐起。
+* 1.40s ECU_HANDS @dwarf_1 (vigil, rig=IMPACT_SHAKE): 粗糙小手紧握梳背，猛然将毒梳从乌发间抽出
+* 1.65s ECU_EYES @snow (warm, rig=CRANE_DOWN): 苍白双睫轻颤着缓缓睁开，眸中重新聚起清澈光亮
+> move: snow@center(seated)
+snow (gentle): 谢谢你们又一次救了我，我只是听信了那老妇的花言巧语。
+* 1.55s MS @snow (sorrow, rig=LOCKED): 白雪跌坐着拭去眼角泪水，声音微颤满怀感激
+* 1.45s TWO_SHOT @snow (warm, rig=LATERAL_TRACK): 两位小矮人一左一右轻拍她的肩头安抚情绪
+dwarf_3 (vigil): 下回无论谁在门外叫唤，你都绝不可再替陌生人开窗了。
+* 1.50s MCU @dwarf_3 (vigil, rig=DRAMATIC_PUSH_CU): 矮人郑重挥拳立誓，神情警惕地环顾林间小径
+* 1.60s WS @dwarf_1 (vigil, rig=ISOLATION_PULL_OUT): 庭院晨光微斜，三人紧依在木屋门廊前互相守望

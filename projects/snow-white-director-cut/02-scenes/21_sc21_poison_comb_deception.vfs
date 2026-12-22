@@ -1,0 +1,23 @@
+# sc21_poison_comb_deception [loc16_cottage_morning_yard] (ominous, poison, fade)
+> cast: evil_q@entry_right(idle, ominous, form=disguise, held_item=comb), snow@slot_left(idle, gentle)
+
+silent (1.20s, ominous): 乔装老妇从右侧走近篱笆，高举晶莹发梳。
+  * 1.40s WS @evil_q (ominous, form=disguise, held_item=comb, rig=LATERAL_TRACK): 乔装老妇缓步走向木屋篱院右侧，目光阴沉盯紧白雪。
+  * 1.40s MCU @evil_q (ominous, form=disguise, held_item=comb): 枯瘦手指高举毒发梳，珠光下暗泛诡异幽芒。
+
+evil_q (raise_high, ominous, 0.70, form=disguise, held_item=comb): 瞧这晶莹发梳多精巧，姑娘隔着篱笆试梳吧？
+  * 1.50s TWO_SHOT @evil_q (ominous, form=disguise, held_item=comb, rig=LOCKED): 老妇在篱外堆起假笑递梳，白雪在篱内神色迟疑。
+  * 1.30s ECU_HANDS @evil_q (poison, held_item=comb, rig=DRAMATIC_PUSH_CU): 象牙梳齿贴近篱笆，齿尖隐约渗出幽绿毒雾。
+
+snow (gesture, gentle, 0.65): 矮人说过不能开门，可只在篱边试梳应无妨。
+  * 1.50s MCU @snow (gentle, rig=LOCKED): 白雪起初轻轻摆手婉拒，终被发梳光泽说动点头。
+  * 1.40s OTS @snow (warm, rig=LOCKED): 白雪隔着木篱微微倾身，乌黑长发垂落肩头。
+
+snow (recoil, poison, 0.85): 啊！头好晕……梳齿怎么像针一样刺痛……
+  * 1.30s ECU_HANDS @evil_q (poison, form=disguise, held_item=comb, rig=IMPACT_SHAKE): 毒梳齿刚触及乌发，绿芒骤然渗入发丝。
+  * 1.50s CU @snow (poison, rig=STUMBLE_JOLT): 白雪双眸骤失神采，捂额痛呼失衡后仰。
+  * 1.40s WS @snow (poison, rig=CRANE_DOWN): 白雪仰面重重倒在篱院草地，毒发梳仍卡在发间。
+
+evil_q (idle, cold, 0.75, form=disguise): 哼，这回看那群笨矮人还怎么救活你！
+  * 1.40s MCU @evil_q (cold, form=disguise, rig=DRAMATIC_PUSH_CU): 老妇阴鸷冷笑，嘴角勾起残忍得意的弧度。
+  * 1.60s ELS @evil_q (cold, form=disguise, rig=ISOLATION_PULL_OUT): 老妇转身退向右侧林影离去，院中只余仰卧倒地的白雪。

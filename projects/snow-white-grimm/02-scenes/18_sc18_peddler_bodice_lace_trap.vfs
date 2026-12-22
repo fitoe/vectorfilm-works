@@ -1,0 +1,17 @@
+# sc18_peddler_bodice_lace_trap [loc16_cottage_lace_doorstep] (tense, fade)
+> cast: snow@slot_left(curious, calm), evil_q@slot_right(hunched, sly, form=disguise, held_item=ribbon)
+evil_q (hunched, sly, form=disguise, held_item=ribbon): 好货色！便宜卖啦！快来瞧瞧五彩丝制的胸衣系带呀！
+* 1.50s WS @evil_q (sly, rig=LATERAL_TRACK): 午后林间小屋门廊外，伪装成老妇的王后佝偻着身子摇晃五彩丝带沿门前小径缓步横移。
+* 1.50s MCU @evil_q (sly, rig=LOCKED): 老妇人眯眼抬手抖开鲜亮丝带，遮住眼底掠过的阴冷寒光。
+snow (curious, naive): 这位老妇人看起来不像坏人，我开开门买一根系带应该没事。
+* 1.50s OTS @snow (naive, rig=LOCKED): 越过白雪公主轻扶木门的肩头望向门廊外的杂货老妇，光影明暗交错。
+* 1.50s TWO_SHOT @snow (trusting, rig=DRAMATIC_PUSH_CU): 白雪公主推门迈出半步，与递上丝带的老妇人在门前中景相对而立，镜头缓推收紧。
+> move: snow@center(standing)
+silent (1.10s, alarmed): 老妇人假意替她系紧胸衣系带，猛地死死勒住，白雪公主顿时倒地窒息。
+* 1.50s ECU_HANDS @evil_q (malicious, rig=IMPACT_SHAKE): 枯瘦双手猛然交叉死死收紧五彩丝带，布料绷直发出急促勒紧感。
+* 1.50s MS @snow (shocked, rig=STUMBLE_JOLT): 白雪公主窒息睁大双眼，双膝一软剧烈失衡栽倒在门廊前。
+> move: snow@center(lying_supine)
+evil_q (gloating, cruel, form=disguise, held_item=ribbon): 你曾经是最美的人，现在可完啦！
+* 1.50s CU @evil_q (cruel, rig=DRAMATIC_PUSH_CU): 镜头自下仰推老妇人扭曲冷笑的面庞，日光被屋檐阴影斜斜切断。
+* 1.50s WS @snow (tragic, rig=ISOLATION_PULL_OUT): 白雪公主仰卧门前不动，老妇人收拢披肩转身欲逃，镜头拉远凸显孤寂门廊。
+> exit: evil_q

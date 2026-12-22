@@ -1,0 +1,23 @@
+# sc19_silk_ribbon_trap [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(gesture, ominous, form=disguise, held_item=ribbon), snow@center(idle, warm)
+
+evil_q (ominous): 姑娘瞧这彩绸丝带多精致，来，老婆子替你系紧些吧。
+* 1.50s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 伪装成老妇的邪恶王后凑近木窗，抖开色彩艳丽的丝带哄骗白雪。
+* 1.40s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 枯瘦的手指绕到白雪胸前，猛地收紧丝带露出狰狞阴冷的力道。
+
+silent (1.10s, cold): 丝带骤然勒紧，白雪倒抽一口冷气，双腿一软栽倒在窗前。
+* 1.35s ECU_EYES @snow (cold, rig=IMPACT_SHAKE): 白雪的双眼瞬间睁大充满惊恐，呼吸戛然而止失去神采。
+* 1.55s WS @snow (sorrow, rig=STUMBLE_JOLT): 白雪软软滑落昏倒在木屋窗下，老妇冷笑一声转身仓皇逃离。
+
+> move: snow@center(lying_supine)
+> exit: evil_q
+> enter: dwarf_1@entry_right->slot_right(vigil), dwarf_2@entry_right->slot_left(vigil)
+
+dwarf_1 (vigil): 快割断这根彩带！她脸色发青，喘不上气了！
+* 1.45s MS @dwarf_1 (vigil, rig=STUMBLE_JOLT): 小一和小二急冲到窗前蹲下身，挥起小刀利落割断勒紧的丝带。
+* 1.30s CU @dwarf_2 (sorrow, rig=LOCKED): 小二焦急地托起白雪肩头，紧盯着她苍白紧闭的面容不敢眨眼。
+
+> move: snow@center(seated)
+snow (sorrow): 咳……那位卖丝带的老妇人，竟差点把我活活勒死。
+* 1.50s MCU @snow (gentle, rig=CRANE_DOWN): 白雪剧烈咳嗽后缓缓睁眼，扶着小二的手臂勉强坐起身子喘息。
+* 1.60s OTS @dwarf_1 (vigil, rig=ISOLATION_PULL_OUT): 小一攥着被割断的丝带眉头紧锁，眼神充满警惕地望向林间小径。

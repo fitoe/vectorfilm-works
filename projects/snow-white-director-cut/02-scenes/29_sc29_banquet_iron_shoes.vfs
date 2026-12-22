@@ -1,0 +1,19 @@
+# sc29_banquet_iron_shoes [loc21_royal_wedding_banquet] (fury, dawn, fade)
+> cast: prince@slot_left(raise_high, joy, held_item=goblet), snow@center(hold_light, radiant, held_item=bouquet), evil_q@entry_right(idle, fury)
+
+旁白 (radiant): 王子举杯迎宾，盛装的白雪捧花束立于礼堂中央
+  * 1.60s WS @snow (radiant, rig=CRANE_DOWN): 婚宴礼堂华灯璀璨，白雪手捧花束笑迎宾客
+  * 1.50s TWO_SHOT @prince (joy, rig=LOCKED): 王子立于左侧举起金杯，与白雪并肩向群臣致意
+
+evil_q (recoil, fury, 0.85): 怎么会……台上那位新王后竟是白雪？！
+  * 1.50s MS @evil_q (fury, rig=LATERAL_TRACK): 恶毒王后自右侧入口步入右席，猛然抬头望向主台
+  * 1.25s ECU_EYES @evil_q (fury, rig=DRAMATIC_PUSH_CU): 瞳孔骤缩惊骇失色，认出新王后正是白雪
+  * 1.30s MCU @snow (radiant, rig=LOCKED): 暖光中的白雪回眸，眼神清澈毫无惧意
+
+[insert: v8_red_iron_shoes] 旁白 (fury, 0.75, vfx=fire_sparks): 烧红铁鞋在嫉妒者的脚下炙烤起舞，恶毒终将自食其果。
+  * 1.40s ECU_FEET @evil_q (fury, vfx=fire_sparks, rig=IMPACT_SHAKE): 烧红铁鞋特写火星四溅，烈焰灼烧着狂乱脚步
+  * 1.35s MCU @evil_q (fury, vfx=fire_sparks, rig=STUMBLE_JOLT): 恶毒王后在灼痛中踉跄失衡，面容扭曲倒下
+
+silent (0.85s, dawn): 喧嚣与怒火散尽，晨曦微光柔和落满婚宴礼堂
+  * 1.50s TWO_SHOT @prince (warm, rig=LOCKED): 王子轻握白雪之手，目光坚定望向光明未来
+  * 1.70s ELS @snow (dawn, rig=ISOLATION_PULL_OUT): 礼堂长镜缓缓拉远，晨光铺满新生王国的开端

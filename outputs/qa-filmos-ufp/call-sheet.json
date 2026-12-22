@@ -1,0 +1,45 @@
+{
+  "projectId": "snow_white_ufp_demo",
+  "totalShots": 4,
+  "totalLocations": 3,
+  "highRiskBlocks": 0,
+  "scheduleBlocks": [
+    {
+      "location": "mirror_hall",
+      "shotIds": [
+        "S01"
+      ],
+      "shotCount": 1,
+      "maxActors": 1,
+      "riskLevel": "medium",
+      "renderPriority": 75,
+      "assignedWriterTier": "medium",
+      "flywheelHits": []
+    },
+    {
+      "location": "deep_forest",
+      "shotIds": [
+        "S02",
+        "S03"
+      ],
+      "shotCount": 2,
+      "maxActors": 2,
+      "riskLevel": "medium",
+      "renderPriority": 75,
+      "assignedWriterTier": "medium",
+      "flywheelHits": []
+    },
+    {
+      "location": "dwarf_glade",
+      "shotIds": [
+        "S04"
+      ],
+      "shotCount": 1,
+      "maxActors": 1,
+      "riskLevel": "low",
+      "renderPriority": 50,
+      "assignedWriterTier": "medium",
+      "flywheelHits": []
+    }
+  ]
+}

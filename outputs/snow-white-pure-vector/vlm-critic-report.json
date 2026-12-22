@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "aspect": "16:9",
+  "contactSheetPath": "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\outputs\\snow-white-pure-vector\\contact-sheet-16x9.png",
+  "tileCount": 16,
+  "perceptual": {
+    "greenSpillRatio": 0,
+    "magentaSpillRatio": 0,
+    "issues": []
+  },
+  "vlmUsed": false,
+  "vlmScore": null,
+  "vlmSummary": null,
+  "appliedRepairs": [],
+  "blockingIssues": []
+}

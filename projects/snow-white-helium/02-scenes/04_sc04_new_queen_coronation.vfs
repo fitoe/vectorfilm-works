@@ -1,0 +1,14 @@
+# sc04_new_queen_coronation [loc04_coronation_corridor] (cold, fade)
+> cast: evil_q@entry_left(stand, cold), king@slot_right(idle, vigil)
+silent (1.10s, cold): 皇冠落定冷光骤亮，新王后踏上御阶，国王侧立阴影之中。
+* 1.60s WS @evil_q (cold, rig=CRANE_DOWN): 暮色长廊壁烛摇曳，新王后披风拂地缓缓走向中央王座。
+* 1.40s TWO_SHOT @king (vigil, rig=LATERAL_TRACK): 国王立于右侧微倾上身，眼神不安地追随新王后步履。
+evil_q (cold): 既然戴上这顶王冠，整座王宫便只认我一人的光芒。
+* 1.50s MS @evil_q (cold, rig=LOCKED): 新王后驻足王座阶前，下颌微扬，冷眼扫视两侧盾牌与佩剑。
+* 1.45s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 暮光切过王冠锋利轮廓，她唇角浮起一丝傲慢冷笑。
+king (vigil): 宫中烛火尚暖，王后又何必执意逼退所有旧日星辰。
+* 1.55s OTS @king (vigil, rig=LOCKED): 越过新王后披风肩线，国王眉宇紧锁低声试探劝慰。
+* 1.35s CU @king (vigil, rig=ISOLATION_PULL_OUT): 摇曳烛影映在国王眼底，显出几分难以掩饰的隐忧。
+evil_q (ominous): 世间容不下第二张绝色面孔，敢争辉者，终将化为尘埃。
+* 1.50s ECU_EYES @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 新王后目光骤寒，瞳孔里倒映出跃动的壁烛冷焰。
+* 1.65s WS @evil_q (ominous, rig=CRANE_UP_FINALE): 新王后转身端坐王座，阴影拉长笼罩整个暮色长廊。

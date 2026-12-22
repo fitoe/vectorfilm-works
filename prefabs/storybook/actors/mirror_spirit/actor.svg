@@ -44,6 +44,10 @@
     <path id="msb_s_l" d="M -25,-96 L -7,-102" fill="none" stroke="#134e5e" stroke-width="2.2" />
     <path id="msb_s_r" d="M 7,-102 L 25,-96" fill="none" stroke="#134e5e" stroke-width="2.2" />
   </g>
+  <g data-slot="expression" data-variant="fury" data-role="brows">
+    <path id="msb_f_l" d="M -25,-103 L -7,-95" fill="none" stroke="#134e5e" stroke-width="2.6" />
+    <path id="msb_f_r" d="M 7,-95 L 25,-103" fill="none" stroke="#134e5e" stroke-width="2.6" />
+  </g>
   <g data-slot="expression" data-variant="joy" data-role="brows">
     <path id="msb_j_l" d="M -25,-100 C -18,-106 -12,-106 -7,-100" fill="none" stroke="#134e5e" stroke-width="2.2" />
     <path id="msb_j_r" d="M 7,-100 C 12,-106 18,-106 25,-100" fill="none" stroke="#134e5e" stroke-width="2.2" />

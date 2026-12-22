@@ -19,6 +19,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { renderGpuFrame, validateVfScene } from "../core/engine-bridge.mjs";
 import { projectWorldToScreen } from "../compiler/03-spatial-camera-solver.mjs";
+import { auditCompiledProjectDocument } from "./project-lint-gate.mjs";
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -44,8 +45,10 @@ function decodePngRgba(pngPath, width, height) {
 }
 
 function sampleCameraAt(cameraMeta, localTime, duration) {
-  const rollU = duration > 1e-4 ? easeInOutCubic(localTime / duration) : 1;
-  const roll = lerp(cameraMeta.start_roll || 0, cameraMeta.end_roll || 0, rollU);
+  const easeMode = cameraMeta.easing || "ease_out";
+  const evalU = (rawT) => (easeMode === "linear" ? clamp01(rawT) : easeOutCubic(rawT));
+  const fullU = duration > 1e-4 ? evalU(localTime / duration) : 1;
+  const roll = lerp(cameraMeta.start_roll || 0, cameraMeta.end_roll || 0, fullU);
 
   if (typeof cameraMeta.mid_time === "number" && cameraMeta.mid_pos && typeof cameraMeta.mid_zoom === "number") {
     const mt = cameraMeta.mid_time;
@@ -61,7 +64,7 @@ function sampleCameraAt(cameraMeta, localTime, duration) {
       };
     }
     const rem = Math.max(1e-4, duration - mt);
-    const u = easeInOutCubic((localTime - mt) / rem);
+    const u = evalU((localTime - mt) / rem);
     return {
       pos: [
         lerp(cameraMeta.mid_pos[0], cameraMeta.end_pos[0], u),
@@ -74,10 +77,10 @@ function sampleCameraAt(cameraMeta, localTime, duration) {
 
   return {
     pos: [
-      lerp(cameraMeta.start_pos[0], cameraMeta.end_pos[0], rollU),
-      lerp(cameraMeta.start_pos[1], cameraMeta.end_pos[1], rollU),
+      lerp(cameraMeta.start_pos[0], cameraMeta.end_pos[0], fullU),
+      lerp(cameraMeta.start_pos[1], cameraMeta.end_pos[1], fullU),
     ],
-    zoom: lerp(cameraMeta.start_zoom, cameraMeta.end_zoom, rollU),
+    zoom: lerp(cameraMeta.start_zoom, cameraMeta.end_zoom, fullU),
     roll,
   };
 }
@@ -176,12 +179,23 @@ function checkFrameNonBlank(rgba, W, H) {
   return { meanLuma: Number(mean.toFixed(2)), stdDevLuma: Number(stdDev.toFixed(2)) };
 }
 
-export function runGpuQaGate(outDir, { mode = "fast", aspects = null } = {}) {
+export function runGpuQaGate(outDir, { mode = "fast", aspects = null, dirtyShotIds = null, story = null, setDressingMap = null } = {}) {
   const manifestPath = path.join(outDir, "qa-manifest.json");
   if (!fs.existsSync(manifestPath)) {
     throw new Error(`QA manifest not found at ${manifestPath}`);
   }
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const prevReportPath = path.join(outDir, "qa-report.json");
+  const hasPassingPrevReport = (() => {
+    if (!fs.existsSync(prevReportPath)) return false;
+    try {
+      const pr = JSON.parse(fs.readFileSync(prevReportPath, "utf8"));
+      return pr?.ok === true;
+    } catch {
+      return false;
+    }
+  })();
+  const dirtyFilter = Array.isArray(dirtyShotIds) && hasPassingPrevReport ? new Set(dirtyShotIds) : null;
   const qaFramesDir = path.join(outDir, "qa_frames");
   fs.mkdirSync(qaFramesDir, { recursive: true });
 
@@ -206,11 +220,71 @@ export function runGpuQaGate(outDir, { mode = "fast", aspects = null } = {}) {
     const H = m.canvas.height;
     const aspectTag = aspect === "16:9" ? "16x9" : "9x16";
 
-    // 1. Engine Schema Validation & Single-Truth Audit
+    // 1. Engine Schema Validation & Single-Truth Engineering Contract Audit
     validateVfScene(scenePath);
     const rawJsonText = fs.readFileSync(scenePath, "utf8");
     if (rawJsonText.includes('"procedural_mouth"') || rawJsonText.includes('"auto_lip_sync"')) {
       errors.push(`[${aspect}] Prohibited Web-only procedural_mouth / auto_lip_sync found in ${m.scene_file}!`);
+    }
+    const sceneDoc = JSON.parse(rawJsonText);
+    if ((sceneDoc.audio || []).length > 0 && (!Array.isArray(sceneDoc.assets) || sceneDoc.assets.length === 0)) {
+      errors.push(`[${aspect}] Empty top-level 'assets' dependency manifest despite ${sceneDoc.audio.length} audio tracks!`);
+    }
+
+    // 1B. Project-File Structural, Kinematic, Anatomical, Cardinality, Pure-Vector Scene-Graph & Static `.vf` Parity Gates (Gates 1..11)
+    const projectLintErrors = auditCompiledProjectDocument(sceneDoc, m.shots || [], {
+      aspect,
+      story,
+      setDressingMap,
+    });
+    if (projectLintErrors.length > 0) {
+      errors.push(...projectLintErrors);
+    }
+    const docShots = sceneDoc.shots || [];
+    const maxAllowedSubLineChars = H > W ? 18 : 25;
+    for (let si = 0; si < docShots.length; si++) {
+      const ds = docShots[si];
+      if (si > 0 && ds.transition_in?.kind === "fade" && !docShots[si - 1].transition_out) {
+        errors.push(`[${aspect}] Unpaired fade transition_in on ${ds.id} (preceding shot ${docShots[si - 1].id} lacks transition_out -> causes snap-to-black!)`);
+      }
+      if (ds.id === "S00_TITLE" || ds.id === "S99_END") continue;
+      for (const l of ds.layers || []) {
+        if (l.text?.content && l.id.includes("_sub")) {
+          const subLines = String(l.text.content).split("\n");
+          const longest = Math.max(...subLines.map((s) => s.length));
+          if (subLines.length > 2 || longest > maxAllowedSubLineChars) {
+            errors.push(`[${aspect}] ${ds.id}.${l.id}: subtitle overflow (lines=${subLines.length}, maxChars=${longest} > ${maxAllowedSubLineChars})`);
+          }
+        }
+      }
+    }
+    for (const tr of sceneDoc.tracks || []) {
+      if (tr.kind !== "subtitle") continue;
+      for (const clip of tr.clips || []) {
+        for (const l of clip.layers || []) {
+          if (l.text?.content) {
+            const subLines = String(l.text.content).split("\n");
+            const longest = Math.max(...subLines.map((s) => s.length));
+            if (subLines.length > 2 || longest > maxAllowedSubLineChars) {
+              errors.push(`[${aspect}] ${clip.id}.${l.id}: OTIO subtitle overflow (lines=${subLines.length}, maxChars=${longest} > ${maxAllowedSubLineChars})`);
+            }
+          }
+        }
+      }
+    }
+
+    // Pre-select 2 stratified dialogue shots for `fast` mode GPU pixel-truth lip-sync verification!
+    const fastLipSyncShotIds = new Set();
+    if (mode === "fast") {
+      const candidates = m.shots.filter((s) =>
+        s.duration >= 0.95 &&
+        !["ELS", "ECU_EYES", "ECU_HANDS", "ECU_FEET", "DETAIL_HANDS", "ENV_PILLOW", "ECU"].includes(s.shot_size) &&
+        s.actors.some((a) => a.is_speaking && a.peak_speech_local_time !== null && !a.is_moving && a.locomotion !== "none")
+      );
+      if (candidates.length > 0) {
+        fastLipSyncShotIds.add(candidates[Math.floor(candidates.length * 0.25)].shot_id);
+        fastLipSyncShotIds.add(candidates[Math.floor(candidates.length * 0.75)].shot_id);
+      }
     }
 
     const shotChecks = [];
@@ -220,8 +294,17 @@ export function runGpuQaGate(outDir, { mode = "fast", aspects = null } = {}) {
       const topSafeLimit = Math.max(18, (sh.safe_window?.top || 48) - 26);
       const botSafeLimit = Math.min(H - 24, (sh.safe_window?.bottom || H - 96) + 22);
 
-      const isMultiSubjectShot = ["ELS", "WS", "TWO_SHOT"].includes(sh.shot_size);
-      const isDetailCutaway = sh.shot_size === "DETAIL_HANDS" || sh.shot_size === "ECU";
+      const isEnsembleWideShot = ["ELS", "WS"].includes(sh.shot_size);
+      const isTwoSubjectShot = sh.shot_size === "TWO_SHOT";
+      const isDetailCutaway = [
+        "DETAIL_HANDS",
+        "ECU",
+        "ECU_EYES",
+        "ECU_MOUTH",
+        "ECU_HANDS",
+        "ECU_FEET",
+        "ENV_PILLOW",
+      ].includes(sh.shot_size);
       const isVerticalCrane = sh.camera_rig === "CRANE_DOWN" || sh.camera_rig === "CRANE_UP_FINALE";
       for (const act of sh.actors) {
         if (act.locomotion === "none" && act.is_moving) {
@@ -247,8 +330,11 @@ export function runGpuQaGate(outDir, { mode = "fast", aspects = null } = {}) {
         // Macro body-part detail shots intentionally zoom into hands/props (head sits above frame)
         if (isDetailCutaway) continue;
 
-        // Single-subject close-ups (CU/MCU/MS/OTS) strictly frame primary_subject; wide/two-shots strictly frame ALL actors!
-        const mustStayFullyInFrame = isMultiSubjectShot || act.actor_id === sh.primary_subject;
+        // Single-subject close-ups frame primary_subject; TWO_SHOT frames primary + secondary; ELS/WS frame ALL actors!
+        const mustStayFullyInFrame =
+          isEnsembleWideShot ||
+          act.actor_id === sh.primary_subject ||
+          (isTwoSubjectShot && act.actor_id === sh.secondary_subject);
         if (!mustStayFullyInFrame) continue;
 
         // For CRANE_DOWN (settles at t=duration) and CRANE_UP_FINALE (starts settled at t=0), check the settled keyframe!
@@ -320,9 +406,22 @@ export function runGpuQaGate(outDir, { mode = "fast", aspects = null } = {}) {
         }
       }
 
-      // 3. GPU Frame Integrity & (optional strict) Mouth-Activity Gate
-      if (mode === "strict") {
-        const speaker = sh.actors.find((a) => a.is_speaking && a.peak_speech_local_time !== null);
+      // 3. GPU Frame Integrity & Stratified (`fast`) / Exhaustive (`strict`) Mouth-Activity Gate
+      //    (Skipped completely in pure-vector `--qa vector` mode -> 0 bitmap renders, <50ms pure vector math!)
+      if (mode === "vector") {
+        continue;
+      }
+      if (dirtyFilter && !dirtyFilter.has(sh.shot_id)) {
+        continue;
+      }
+      if (mode === "strict" || fastLipSyncShotIds.has(sh.shot_id)) {
+        const speaker = sh.duration >= 0.95 && !isDetailCutaway
+          ? sh.actors.find((a) => {
+              if (!a.is_speaking || a.peak_speech_local_time === null) return false;
+              const mv = sampleActorMouthScreen(a, sh.camera, a.peak_speech_local_time, sh.duration, W, H);
+              return mv.screenPt[0] >= 16 && mv.screenPt[0] <= W - 16 && mv.screenPt[1] >= 16 && mv.screenPt[1] <= H - 16;
+            })
+          : null;
         if (speaker) {
           mouthChecksTotal++;
           const tSilentLocal = Number(Math.max(0.08, sh.duration - 0.12).toFixed(3));

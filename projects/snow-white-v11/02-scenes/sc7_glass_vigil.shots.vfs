@@ -1,0 +1,22 @@
+# sc7_glass_vigil [coffin_glade] (vigil, cold, fade)
+> setpiece: bier=v8_glass_bier@center
+> cast: snow@center(lying_supine, sorrow), dwarf_1@flank_l1(weep, sorrow), dwarf_2@flank_l2(weep, sorrow), dwarf_3@flank_l3(weep, sorrow), dwarf_4@flank_l4(weep, sorrow), dwarf_5@flank_r2(weep, sorrow), dwarf_6@flank_r3(weep, sorrow), dwarf_7@flank_r4(weep, sorrow)
+silent (0.95s, cold): 银月穿过古老林木照亮空地
+  * 0.95s ENV_PILLOW (empty): 月光洒落林间石柱与静谧空地
+旁白 (cold, 0.44, +snow(lying_supine, sorrow), +dwarf_1(weep, sorrow), +dwarf_2(weep, sorrow), +dwarf_3(weep, sorrow), +dwarf_4(weep, sorrow), +dwarf_5(weep, sorrow), +dwarf_6(weep, sorrow), +dwarf_7(weep, sorrow)): 七个小矮人不忍将她葬入冰冷泥土，便打造了一口透明水晶棺，围在银月照耀的林间空地日夜守望。
+  * 1.85s ELS @snow (rig=CRANE_DOWN): 七位小矮人环绕透明水晶棺哀恸守夜
+  * 0.52s ECU_HANDS @dwarf_1 (hand=cup): 矮人长老颤抖的双手轻抚水晶棺沿
+  * 1.45s WS @dwarf_1 (high_angle): 银月清辉笼罩守望棺木的七兄弟
+旁白 (wonder, 0.54, +prince@entry_right->flank_r1(gentle)): 四季流转，公主的容颜依旧洁白红润，宛如静静安睡。直到一位王子路过山林，被她的纯美深深打动。
+  * 1.55s WS @prince (rig=LATERAL_TRACK): 王子穿行山林步入银月空地
+  * 0.45s ECU_FEET @prince: 脚步在水晶棺畔轻轻驻足
+  * 0.44s ECU_EYES @prince (wonder): 王子凝望棺中睡颜，眸光微颤
+  * 1.40s CU @snow: 水晶棺中白雪公主容颜洁白红润宛如安睡
+prince (kneel, gentle, 0.70): 没有她我无法活下去，请将水晶棺托付给我，我愿用一生珍爱并守护她！
+  * 1.45s MCU @prince (pose=kneel, gentle): 王子在棺畔单膝跪地诚挚恳求
+  * 1.40s OTS @prince -> @dwarf_1: 越过王子肩头望向动容的矮人长老
+  * 0.48s ECU_EYES @dwarf_1 (sorrow, reaction): 矮人长老泪光闪烁的无声触动
+dwarf_1 (gesture, sorrow, 0.58): 见您如此赤诚，我们七兄弟就把公主托付给您吧。
+  * 1.40s MCU @dwarf_1 (sorrow): 矮人长老含泪抬手郑重托付
+  * 1.25s CU @prince (gentle, reaction): 王子满怀感激地俯首致意
+  * 1.80s ELS @snow: 月华如水静静映照水晶棺与立誓众人

@@ -1,0 +1,15 @@
+# sc10_seven_peaks_dusk [loc10_seven_snow_peaks] (cold, wonder, fade)
+> cast: snow@entry_left(recoil, cold)
+旁白 (cold, 0.75): 暮色吞没七座雪峰，白雪顶着刺骨寒风艰难跋涉。
+  * 1.80s ELS @snow (cold, rig=CRANE_DOWN): 暮色七座雪峰连绵，山脊渺小身影顶风前行。
+  * 1.40s ECU_FEET @snow (cold, rig=STUMBLE_JOLT): 单薄鞋履深陷积雪，踏碎冰壳踉跄迈步。
+  * 1.60s WS @snow (cold, rig=LATERAL_TRACK): 白雪抱紧双臂抗衡狂风，自左向右艰难翻岭。
+silent (1.20s, cold): 白雪顶风行至右侧雪岭，扶膝喘息凝望谷底暮色。
+  * 1.60s MS @snow (cold, rig=LOCKED): 她行至右侧山脊高处，被寒风吹得衣裙猎猎。
+  * 1.40s MCU @snow (cold, rig=DRAMATIC_PUSH_CU): 白雪抬袖拂去眉梢雪沫，双颊冻红微微颤抖。
+silent (1.10s, wonder): 幽暗山谷暮色尽头，忽然亮起一点暖黄微光。
+  * 1.70s ENV_PILLOW @snow (wonder, rig=LOCKED): 远眺深谷重重暮霭，林隙间一点暖灯悄然闪烁。
+  * 1.50s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 黯淡双眸骤然映亮暖芒，眼中燃起微光。
+snow (gesture, wonder, 0.70): 山谷尽头有灯光！一定有人住在那里！
+  * 1.80s CU @snow (wonder, rig=DRAMATIC_PUSH_CU): 白雪唇角扬起希冀笑意，抬手遥指谷底灯火。
+  * 1.60s WS @snow (wonder, rig=ISOLATION_PULL_OUT): 暮色雪岭之上，少女振作精神朝谷底暖光迈步。

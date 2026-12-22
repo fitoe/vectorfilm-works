@@ -3,7 +3,7 @@
   "id": "queen_alchemy_dungeon",
   "style": "storybook",
   "environment": "indoor",
-  "weather": "poison_mist",
+  "weather": "none",
   "post_process": {
     "warmth": -0.38,
     "vignette": 0.48,

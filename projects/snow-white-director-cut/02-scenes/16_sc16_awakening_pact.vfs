@@ -1,0 +1,19 @@
+# sc16_awakening_pact [loc13_cottage_seven_beds] (warm, joy, fade)
+> cast: snow@center(lying_supine, gentle), dwarf_1@slot_left(hold_light, wonder, held_item=lantern), dwarf_2@flank_l1(lean_over, wonder), dwarf_3@slot_right(hold_light, wonder, held_item=lantern), dwarf_4@flank_l2(idle, wonder), dwarf_5@flank_r1(lean_over, wonder), dwarf_6@flank_r2(idle, wonder), dwarf_7@flank_l3(hold_light, wonder, held_item=lantern)
+旁白 (wonder): 七个小矮人提灯轻步围拢床前，屏息惊叹熟睡少女的纯美面容
+  * 1.40s WS @snow (wonder, rig=CRANE_DOWN): 暖黄灯影围拢木床，七个小矮人探身凝望熟睡的白雪公主
+  * 1.20s CU @snow (gentle, rig=LOCKED): 柔和灯火映亮白雪公主恬静纯美的睡颜与长睫
+  * 1.20s TWO_SHOT @dwarf_1 (wonder, rig=LATERAL_TRACK): dwarf_1与dwarf_3高举红灯笼相视惊叹
+dwarf_3 (hold_light, wonder, 0.70, held_item=lantern): 嘘，快瞧这姑娘多纯美，可千万别惊醒了她！
+  * 1.20s MCU @dwarf_3 (wonder, rig=LOCKED): dwarf_3压低嗓音竖指唇边，眼中满是欢喜与怜惜
+  * 1.10s MS @dwarf_5 (wonder, rig=LATERAL_TRACK): dwarf_2、dwarf_4至dwarf_7齐齐踮脚凑近轻声赞叹
+snow (kneel, gentle, 0.68): 各位好心人请收留我，我愿替大家生火做饭、洒扫持家。
+  * 1.20s ECU_EYES @snow (gentle, rig=LOCKED): 白雪公主睫毛轻颤缓缓睁眼，映出周围温暖灯火
+  * 1.50s MS @snow (gentle, rig=DRAMATIC_PUSH_CU): 白雪公主惊觉起身下床，整衣向众人端庄屈膝行礼恳请收留
+  * 1.10s OTS @snow (warm, rig=LOCKED): 越过小矮人肩头望去，少女诚挚仰望等待回应
+dwarf_1 (gesture, joy, 0.72, held_item=lantern): 欢迎你留下来！以后这座小屋就是你最安稳的家！
+  * 1.30s MCU @dwarf_1 (joy, rig=LOCKED): dwarf_1眉开眼笑连连点头，热情张臂迎少女入伙
+  * 1.20s WS @dwarf_4 (joy, rig=LATERAL_TRACK): dwarf_2至dwarf_7欢呼鼓掌，阁楼瞬间洋溢暖意
+dwarf_3 (raise_high, warm, 0.68, held_item=lantern): 只是我们白天得去采矿，你千万绝不可给陌生人开门！
+  * 1.30s MCU @dwarf_3 (warm, rig=DRAMATIC_PUSH_CU): dwarf_3神情转肃，举灯郑重竖指叮嘱门户禁忌
+  * 1.20s TWO_SHOT @snow (warm, rig=LOCKED): 白雪公主郑重颔首铭记叮嘱，众矮人安心围灯微笑

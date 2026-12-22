@@ -1,0 +1,22 @@
+# sc17_morning_farewell [loc16_cottage_morning_yard] (warm, joy, fade)
+> cast: snow@slot_left(idle, warm, held_item=broom), dwarf_1@slot_far_left(idle, warm, held_item=pick), dwarf_2@slot_mid_left(idle, joy, held_item=pick), dwarf_3@slot_inner_left(idle, warm, held_item=pick), dwarf_4@slot_center_left(idle, warm, held_item=pick), dwarf_5@slot_center_right(idle, warm, held_item=pick), dwarf_6@slot_inner_right(idle, warm, held_item=pick), dwarf_7@slot_mid_right(idle, joy, held_item=pick)
+
+旁白 (dawn): 清晨阳光洒满木屋篱院，白雪持扫帚立于门前，四个小矮人扛起矿镐准备动身去矿山。
+  * 1.50s ELS @snow (dawn, rig=CRANE_DOWN): 晨曦笼罩木屋篱院，篱笆花草带着露珠
+  * 1.40s WS @dwarf_1 (warm, rig=LOCKED): 四个小矮人肩扛矿镐列队院中，白雪手握扫帚站在门廊
+
+dwarf_1 (gesture, warm, 0.70, held_item=pick): 我们进山挖矿去啦，千万小心恶毒王后的诡计，别给外人开门！
+  * 1.60s MCU @dwarf_1 (warm, rig=DRAMATIC_PUSH_CU): 矮人老大回头挥手叮嘱，眼神满是关切
+  * 1.30s OTS @snow (warm, rig=LOCKED): 越过白雪肩头望向矿工队伍，小矮人们齐声点头
+
+snow (gesture, joy, 0.65, held_item=broom): 放心吧，我会守好木屋绝不开门，祝你们一路平安早归！
+  * 1.50s MCU @snow (joy, rig=LOCKED): 白雪轻握扫帚微笑颔首，眼眸清澈坚定
+  * 1.30s TWO_SHOT @snow (warm, rig=LOCKED): 白雪与小矮人隔院相望，晨风轻拂木屋窗帘
+
+dwarf_7 (raise_high, joy, 0.75, held_item=pick): 嘿咻！傍晚准时回来吃晚饭，白雪公主再见！
+  * 1.30s MS @dwarf_7 (joy, rig=LATERAL_TRACK): 小矮人们高举矿镐欢呼，排着队伍向篱笆外走去
+  * 1.50s WS @snow (warm, rig=ISOLATION_PULL_OUT): 众人迈步走向右侧小径，白雪站在门前挥手送别
+
+silent (0.85s, warm): 四个小矮人扛镐沿林间小路远去，白雪挥别后转身准备打扫院落。
+  * 1.35s MS @dwarf_2 (joy, rig=LATERAL_TRACK): 矮人队伍迈向右侧林径，矿镐在晨光中微闪
+  * 1.55s ELS @snow (warm, rig=LOCKED): 院落恢复宁静，白雪目送众人背影消失在林间

@@ -3,7 +3,7 @@
   "id": "dawn_kingdom_hill",
   "style": "storybook",
   "environment": "outdoor",
-  "weather": "gold_dust",
+  "weather": "none",
   "post_process": {
     "warmth": 0.52,
     "vignette": 0.22,

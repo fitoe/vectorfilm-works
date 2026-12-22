@@ -1,0 +1,13 @@
+# sc29_banquet_iron_shoes [loc21_royal_wedding_banquet] (fury, fade)
+> cast: prince@slot_left(stand, vigil), snow@center(stand, warm), evil_q@entry_right->slot_right(walk, ominous)
+evil_q (ominous, 0.85): 不可能！白雪公主怎么可能还活着，站在婚礼宴席中央？
+* 1.50s WS @evil_q (ominous, rig=LATERAL_TRACK): 烛火摇曳的宴席间，王后步入厅堂骤然僵立。
+* 1.45s ECU_EYES @evil_q (fury, rig=DRAMATIC_PUSH_CU): 她死死盯着白雪公主，瞳孔因惊骇剧烈收缩。
+snow (cold, 0.80): 恶毒的嫉妒终会反噬自己，王后，今日便是你的审判。
+* 1.60s TWO_SHOT @snow (vigil, rig=LOCKED): 王子护在白雪公主身侧，两人神色坚定望向右侧。
+* 1.50s MCU @snow (cold, rig=DRAMATIC_PUSH_CU): 白雪公主目光清冷而威严，声音回荡在宴厅中。
+[insert: v8_red_iron_shoes] 旁白 (fury, 0.85): 烧红的铁鞋映出贪婪终局，恶毒王后仓皇败退。
+silent (1.10s, fury): 恶毒王后面如死灰，踉跄退后半步，仓皇转身逃出大殿。
+* 1.40s CU @evil_q (fury, rig=STUMBLE_JOLT): 王后惊恐低头退缩，脚步凌乱撞开烛台余光。
+* 1.85s WS @evil_q (sorrow, rig=ISOLATION_PULL_OUT): 她掩面仓皇逃向右门，身影湮没在长厅暗影中。
+> exit: evil_q

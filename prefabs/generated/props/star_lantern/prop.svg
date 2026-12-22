@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -170 440 340">
+  <defs>
+    <radialGradient id="propGlow" cx="0" cy="0" r="175">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle id="halo" data-z="1" cx="0" cy="0" r="170" fill="url(#propGlow)" />
+  
+  <rect id="lan_cap" data-z="3" x="-42" y="-98" width="84" height="18" rx="6" fill="#362c3b" />
+  <rect id="lan_glass" data-z="2" x="-36" y="-80" width="72" height="132" rx="10" fill="rgba(255,235,175,0.28)" stroke="#4a3c4f" stroke-width="6" />
+  <path id="lan_flame" data-z="4" data-deform="flame_flicker" d="M 0,-42 C 22,-12 20,26 0,34 C -20,26 -22,-12 0,-42 Z" fill="#ffbe3b" />
+  <rect id="lan_base" data-z="3" x="-48" y="52" width="96" height="20" rx="6" fill="#362c3b" />
+</svg>

@@ -2,7 +2,7 @@
   "schema": "vf-prefab.stage/v1",
   "id": "moonlit_glass_glade",
   "style": "storybook",
-  "weather": "snow",
+  "weather": "none",
   "background": [
     11,
     19,

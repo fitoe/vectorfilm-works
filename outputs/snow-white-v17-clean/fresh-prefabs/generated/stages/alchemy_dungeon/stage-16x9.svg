@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0c1418" />
+      <stop offset="100%" stop-color="#162629" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#131f22" />
+      <stop offset="100%" stop-color="#0c1517" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  
+  <rect id="vault_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="#0c1418" />
+  <path id="vault_rib_1" data-z="1.4" data-parallax="0.62" d="M 80,576 L 80,210 C 80,65 390,20 640,20 C 890,20 1200,65 1200,210 L 1200,576 L 1145,576 L 1145,220 C 1145,105 875,64 640,64 C 405,64 135,105 135,220 L 135,576 Z" fill="#122024" />
+  <rect id="alchemy_rack" data-z="1.7" data-parallax="0.66" x="148" y="185" width="215" height="310" rx="6" fill="#172428" stroke="#2c444a" stroke-width="4" />
+  <rect id="rack_shelf_1" data-z="1.75" data-parallax="0.66" x="156" y="268" width="199" height="8" fill="#2c444a" />
+  <rect id="rack_shelf_2" data-z="1.75" data-parallax="0.66" x="156" y="356" width="199" height="8" fill="#2c444a" />
+  <rect id="vial_g1_nk" data-z="1.79" data-parallax="0.66" x="190" y="220" width="10" height="14" fill="#94a3b8" />
+  <circle id="vial_g1" data-z="1.8" data-parallax="0.66" cx="195" cy="248" r="16" fill="#2dd48f" stroke="#a7f3d0" stroke-width="1.5" />
+  <rect id="vial_a1_nk" data-z="1.79" data-parallax="0.66" x="242" y="214" width="10" height="14" fill="#94a3b8" />
+  <rect id="vial_a1" data-z="1.8" data-parallax="0.66" x="236" y="226" width="22" height="38" rx="7" fill="#d97706" stroke="#fde68a" stroke-width="1.5" />
+  <rect id="vial_p1_nk" data-z="1.79" data-parallax="0.66" x="297" y="222" width="10" height="14" fill="#94a3b8" />
+  <circle id="vial_p1" data-z="1.8" data-parallax="0.66" cx="302" cy="249" r="15" fill="#9333ea" stroke="#e9d5ff" stroke-width="1.5" />
+  <rect id="vial_g2_nk" data-z="1.79" data-parallax="0.66" x="192" y="306" width="10" height="14" fill="#94a3b8" />
+  <rect id="vial_g2" data-z="1.8" data-parallax="0.66" x="184" y="318" width="26" height="36" rx="8" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+  <rect id="vial_r2_nk" data-z="1.79" data-parallax="0.66" x="253" y="308" width="10" height="14" fill="#94a3b8" />
+  <circle id="vial_r2" data-z="1.8" data-parallax="0.66" cx="258" cy="336" r="17" fill="#dc2626" stroke="#fecaca" stroke-width="1.5" />
+  <ellipse id="cauldron_fire" data-z="2.15" data-parallax="0.74" cx="465" cy="554" rx="58" ry="14" fill="#f97316" />
+  <path id="cauldron_body" data-z="2.2" data-parallax="0.74" d="M 398,468 C 384,515 408,556 465,556 C 522,556 546,515 532,468 Z" fill="#182026" stroke="#334155" stroke-width="4" />
+  <ellipse id="cauldron_rim" data-z="2.25" data-parallax="0.74" cx="465" cy="468" rx="68" ry="14" fill="#0f172a" stroke="#475569" stroke-width="4" />
+  <ellipse id="cauldron_brew" data-z="2.28" data-parallax="0.74" cx="465" cy="469" rx="56" ry="9" fill="#10b981" />
+  <polygon id="cauldron_glow" data-z="2.32" data-parallax="0.74" data-parent="cauldron_brew" data-light-beam="true" points="408,468 522,468 585,220 345,220" fill="rgba(45,212,143,0.12)" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <rect id="floor_skirting" data-z="4.05" x="-320" y="564" width="1920" height="6" fill="#84f5c4" />
+  <polygon id="floor_runner" data-z="4.1" points="470,568 810,568 960,740 320,740" fill="rgba(140,29,59,0.34)" />
+  <polygon id="floor_runner_trim" data-z="4.12" points="484,568 494,568 352,740 336,740" fill="rgba(217,177,95,0.35)" />
+  <polygon id="floor_runner_trim_r" data-z="4.12" points="786,568 796,568 944,740 928,740" fill="rgba(217,177,95,0.35)" />
+  <path id="fg_arch_l" data-z="32" data-parallax="1.34" data-blur="2.2" d="M -140,760 L -140,-90 L 110,-90 C 35,-10 8,120 4,290 L 4,760 Z" fill="#060c0e" />
+  <path id="fg_arch_r" data-z="32" data-parallax="1.34" data-blur="2.2" d="M 1420,760 L 1420,-90 L 1170,-90 C 1245,-10 1272,120 1276,290 L 1276,760 Z" fill="#060c0e" />
+</svg>

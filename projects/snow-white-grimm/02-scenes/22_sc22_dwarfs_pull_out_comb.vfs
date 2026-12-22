@@ -1,0 +1,19 @@
+# sc22_dwarfs_pull_out_comb [loc15_cottage_morning_porch] (tense, fade)
+> cast: snow@center(lying_supine, unconscious), dwarf_1@slot_right(hurry, alarmed), dwarf_3@slot_left(hurry, alarmed)
+
+silent (1.10s, tense): 傍晚小矮人们及时赶回，发现白雪公主晕倒在门廊上。
+* 1.50s ELS @snow (urgent, rig=LATERAL_TRACK): 暮色斜照木屋门廊，镜头横向急速扫过，snow仰卧在center处毫无生气，两名小矮人仓皇奔近。
+* 1.50s WS @dwarf_1 (alarmed, rig=STUMBLE_JOLT): dwarf_1与dwarf_3猛地刹住脚步扑向snow身侧，画面随急停产生轻微晃动。
+
+dwarf_3 (point, alarmed, held_item=none): 快看她发间！这里插着一把邪恶的毒梳子，快拔出来！
+* 1.50s MCU @dwarf_3 (alarmed, rig=DRAMATIC_PUSH_CU): 镜头猛推至dwarf_3惊恐的面庞，他俯身指着snow鬓角，急声呼喊。
+* 1.50s ECU_HANDS @snow (tense, rig=DRAMATIC_PUSH_CU): 极近景锁定snow发间泛着幽冷光泽的毒梳，dwarf_3的手颤抖着探向梳背。
+
+silent (1.10s, relieved): 毒梳被立刻拔出，白雪公主长长叹了口气，缓缓睁开眼睛。
+* 1.50s ECU_HANDS @dwarf_3 (urgent, rig=IMPACT_SHAKE): 双手果断将毒梳自snow发间抽出并甩开，动作利落带出瞬间冲击震颤。
+* 1.50s ECU_EYES @snow (relieved, rig=LOCKED): 静止特写下snow长舒一口气，微颤的睫毛缓缓抬起，眼中重新聚拢微光。
+
+> move: snow@center(sit_up)
+dwarf_1 (warn, stern, held_item=none): 太危险了！以后无论谁敲门，你都绝不可再开门！
+* 1.50s TWO_SHOT @dwarf_1 (stern, rig=LOCKED): 门廊中景将刚坐起的snow与神情严厉的dwarf_1同框，dwarf_1挥手叮嘱切忌开门。
+* 1.50s MS @snow (solemn, rig=ISOLATION_PULL_OUT): 镜头自snow泛白却清醒的面容缓缓拉远，木门在暮色中显得格外幽深孤寂。

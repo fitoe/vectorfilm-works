@@ -1,0 +1,299 @@
+{
+  "id": "snow-white-helium-v2",
+  "frontmatter": "---\nid: snow-white-helium-v2\ntitle: 白雪公主\nsubtitle: HELIUM STUDIO EDITION · 1:1 PURE-VECTOR ARCHITECTURE\nstyle: storybook\nnarrator_voice: solar_warm\ncast:\n  mother_q: 善良王后 | v8_winter_queen | female_gentle\n  king: 国王 | noble_prince | male_deep\n  evil_q: 恶毒王后 | royal_queen (disguise=peddler_hag) | female_regal (disguise=female_crone)\n  mirror: 魔镜 | v8_oracle_glass (locomotion=none) | male_deep\n  snow: 白雪公主 | snow_white | female_gentle\n  hunter: 猎人 | royal_huntsman | male_deep\n  dwarf_1: 矮人长老 | forest_dwarf | male_deep\n  dwarf_2: 铁匠矮人 | v8_dwarf_smith | male_bright\n  dwarf_3: 乐天矮人 | v8_dwarf_merry | solar_warm\n  dwarf_4: 腼腆矮人 | v8_dwarf_bashful | male_bright\n  dwarf_5: 瞌睡矮人 | v8_dwarf_drowsy | male_deep\n  dwarf_6: 倔强矮人 | v8_dwarf_grump | male_deep\n  dwarf_7: 小七矮人 | v8_dwarf_young | child_gentle\n  prince: 王子 | noble_prince | male_bright\nlocations:\n  loc01_ebony_alcove: winter_castle_window\n  loc02_royal_nursery: winter_castle_window\n  loc03_winter_memorial: cottage_doorstep_clearing\n  loc04_coronation_corridor: royal_mirror_hall\n  loc05_mirror_sanctum: royal_mirror_hall\n  loc06_castle_courtyard: cottage_doorstep_clearing\n  loc07_throne_order_hall: royal_mirror_hall\n  loc08_ravine_bridge: dark_thorn_woods\n  loc09_night_thorn_thicket: dark_thorn_woods\n  loc10_seven_snow_peaks: dawn_kingdom_hill\n  loc11_lit_cottage_night: cottage_doorstep_clearing\n  loc12_cottage_dining_hearth: dwarf_cottage_interior\n  loc13_cottage_attic_beds: dwarf_cottage_interior\n  loc14_dwarf_crystal_mine: queen_alchemy_dungeon\n  loc15_forest_lantern_trail: dark_thorn_woods\n  loc16_cottage_morning_yard: cottage_doorstep_clearing\n  loc17_cottage_window_ext: cottage_doorstep_clearing\n  loc18_alchemy_cauldron_cellar: queen_alchemy_dungeon\n  loc19_moonlit_coffin_glade: moonlit_glass_glade\n  loc20_spring_awakening_glade: moonlit_glass_glade\n  loc21_royal_wedding_banquet: dawn_kingdom_hill\n  loc22_dawn_kingdom_terrace: dawn_kingdom_hill\n---\n",
+  "cast_ref": "mother_q, king, evil_q, mirror (immobile @pedestal_top ONLY), snow, hunter, dwarf_1, dwarf_2, dwarf_3, dwarf_4, dwarf_5, dwarf_6, dwarf_7, prince",
+  "locations": [
+    {
+      "id": "loc01_ebony_alcove",
+      "prefab": "winter_castle_window",
+      "brief": "Royal Winter Ebony Window Alcove: indoor palace_chamber, winter_day, focal_elements=['ebony_window'], curtains foreground, rose on sill & wall_sconce candles."
+    },
+    {
+      "id": "loc02_royal_nursery",
+      "prefab": "winter_castle_window",
+      "brief": "Warm Royal Nursery Chamber: indoor palace_chamber, candlelit, focal_elements=['royal_cradle'], curtains foreground, wall_sconce candles & potted-plant/bouquet."
+    },
+    {
+      "id": "loc03_winter_memorial",
+      "prefab": "cottage_doorstep_clearing",
+      "brief": "Snowy Palace Memorial Garden: outdoor courtyard_garden, winter_day, focal_elements=['memorial_arch'], pines foreground, rose & evergreen-tree grounded."
+    },
+    {
+      "id": "loc04_coronation_corridor",
+      "prefab": "royal_mirror_hall",
+      "brief": "Grand Coronation Corridor: indoor royal_corridor, dusk, focal_elements=['throne_dais'], pillars foreground, wall_sconce candles & shield."
+    },
+    {
+      "id": "loc05_mirror_sanctum",
+      "prefab": "royal_mirror_hall",
+      "brief": "Gothic Magic Mirror Sanctum: indoor gothic_colonnade, night, focal_elements=['pedestal_dais'], pillars foreground, wall_sconce candles."
+    },
+    {
+      "id": "loc06_castle_courtyard",
+      "prefab": "cottage_doorstep_clearing",
+      "brief": "Sunlit Castle Well Courtyard: outdoor courtyard_garden, spring, focal_elements=[], none foreground, rose, tulip & basket on ground."
+    },
+    {
+      "id": "loc07_throne_order_hall",
+      "prefab": "royal_mirror_hall",
+      "brief": "Dark Crimson Throne Hall: indoor palace_chamber, dusk, focal_elements=['throne_dais'], curtains foreground, shield & crossed-swords grounded, wall_sconce candle."
+    },
+    {
+      "id": "loc08_ravine_bridge",
+      "prefab": "dark_thorn_woods",
+      "brief": "Misty Forest Ravine Stone Bridge: outdoor pine_forest, autumn, focal_elements=['stone_bridge'], pines foreground, rock, herb & mushroom on ground."
+    },
+    {
+      "id": "loc09_night_thorn_thicket",
+      "prefab": "dark_thorn_woods",
+      "brief": "Moonless Deep Thorn Thicket: outdoor pine_forest, night, focal_elements=[], thorn_boughs foreground, rock, wood & fallen-leaf on ground."
+    },
+    {
+      "id": "loc10_seven_snow_peaks",
+      "prefab": "dawn_kingdom_hill",
+      "brief": "Seven Alpine Peaks Ridge at Dawn: outdoor mountain_ridge, dawn, focal_elements=[], pines foreground, evergreen-tree & rock on ground."
+    },
+    {
+      "id": "loc11_lit_cottage_night",
+      "prefab": "cottage_doorstep_clearing",
+      "brief": "Cozy Lit Dwarf Cottage Exterior at Dusk: outdoor cottage_exterior, dusk, focal_elements=['cottage_porch'], pines foreground, wood, mushroom & red-paper-lantern on ground."
+    },
+    {
+      "id": "loc12_cottage_dining_hearth",
+      "prefab": "dwarf_cottage_interior",
+      "brief": "Dwarf Timber Dining Hall & Hearth: indoor timber_cottage, candlelit, focal_elements=['stone_hearth','seven_bowls_table'], none foreground, bread on table, broom on ground."
+    },
+    {
+      "id": "loc13_cottage_attic_beds",
+      "prefab": "dwarf_cottage_interior",
+      "brief": "Upstairs Seven Little Beds Attic: indoor attic_bedroom, candlelit, focal_elements=['seven_beds_row'], none foreground, wall_sconce candle & chair on ground."
+    },
+    {
+      "id": "loc14_dwarf_crystal_mine",
+      "prefab": "queen_alchemy_dungeon",
+      "brief": "Glittering Subterranean Gem Mine: indoor crystal_cave, night, focal_elements=['gem_veins'], stalactites foreground, pick, hammer & gem-stone on ground."
+    },
+    {
+      "id": "loc15_forest_lantern_trail",
+      "prefab": "dark_thorn_woods",
+      "brief": "Moonlit Pine Lantern Trail: outdoor pine_forest, moonlit, focal_elements=[], pines foreground, rock, mushroom & evergreen-tree on ground."
+    },
+    {
+      "id": "loc16_cottage_morning_yard",
+      "prefab": "cottage_doorstep_clearing",
+      "brief": "Spring Morning Cottage Yard: outdoor cottage_exterior, spring, focal_elements=['cottage_porch'], none foreground, tulip, basket & broom on ground."
+    },
+    {
+      "id": "loc17_cottage_window_ext",
+      "prefab": "cottage_doorstep_clearing",
+      "brief": "Cottage Casement Window Exterior: outdoor cottage_exterior, day, focal_elements=['cottage_window_ext'], pines foreground, rose, basket & wood on ground."
+    },
+    {
+      "id": "loc18_alchemy_cauldron_cellar",
+      "prefab": "queen_alchemy_dungeon",
+      "brief": "Emerald Alchemy Dungeon Cellar: indoor stone_dungeon, emerald_alchemy, focal_elements=['cauldron_hearth'], pillars foreground, alembic & closed-book on shelf, wall_sconce candle."
+    },
+    {
+      "id": "loc19_moonlit_coffin_glade",
+      "prefab": "moonlit_glass_glade",
+      "brief": "Moonlit Forest Crystal Coffin Glade: outdoor pine_forest, moonlit, focal_elements=['crystal_glade'], pines foreground, rose, bouquet & rock on ground."
+    },
+    {
+      "id": "loc20_spring_awakening_glade",
+      "prefab": "moonlit_glass_glade",
+      "brief": "Golden Dawn Awakening Glade: outdoor pine_forest, dawn, focal_elements=['crystal_glade'], pines foreground, tulip, rose & bouquet on ground."
+    },
+    {
+      "id": "loc21_royal_wedding_banquet",
+      "prefab": "dawn_kingdom_hill",
+      "brief": "Cathedral Wedding Banquet Hall: indoor cathedral_banquet, candlelit, focal_elements=['banquet_table'], curtains foreground, clinking-glasses & trophy on table, wall_sconce candle."
+    },
+    {
+      "id": "loc22_dawn_kingdom_terrace",
+      "prefab": "dawn_kingdom_hill",
+      "brief": "Golden Sunrise Castle Terrace Overlook: outdoor castle_terrace, dawn, focal_elements=[], none foreground, bouquet & rose on ground."
+    }
+  ],
+  "scenes": [
+    {
+      "file_stem": "01_sc01_winter_wish",
+      "scene_id": "sc01_winter_wish",
+      "location_id": "loc01_ebony_alcove",
+      "brief": "Winter queen mother_q sits by ebony window sewing, pricks finger ([insert: v8_needle_blood_snow] with short narrator line, NO * shot sub-lines under [insert]!), holds rose (held_item=rose) wishing for daughter white as snow, red as blood, black-haired as ebony."
+    },
+    {
+      "file_stem": "02_sc02_royal_nursery",
+      "scene_id": "sc02_royal_nursery",
+      "location_id": "loc02_royal_nursery",
+      "brief": "King & mother_q stand tenderly beside the royal cradle welcoming infant Snow White; king promises to guard her forever as mother_q grows frail."
+    },
+    {
+      "file_stem": "03_sc03_snow_memorial",
+      "scene_id": "sc03_snow_memorial",
+      "location_id": "loc03_winter_memorial",
+      "brief": "Winter memorial stele: king & young snow (held_item=rose) lay a rose in silent grief for the late mother queen."
+    },
+    {
+      "file_stem": "04_sc04_new_queen_coronation",
+      "scene_id": "sc04_new_queen_coronation",
+      "location_id": "loc04_coronation_corridor",
+      "brief": "Proud new queen evil_q enters the grand corridor in cold arrogance while king watches uneasily; evil_q vows no rival in beauty shall exist."
+    },
+    {
+      "file_stem": "05_sc05_courtyard_song",
+      "scene_id": "sc05_courtyard_song",
+      "location_id": "loc06_castle_courtyard",
+      "brief": "Spring courtyard: snow (held_item=bouquet) hums joyfully tending flowers; passing prince greets her warmly from entry_right->slot_right, sharing a gentle first meeting."
+    },
+    {
+      "file_stem": "06_sc06_first_mirror_oracle",
+      "scene_id": "sc06_first_mirror_oracle",
+      "location_id": "loc05_mirror_sanctum",
+      "brief": "Mirror sanctum: mirror@pedestal_top, evil_q@slot_left asks who is fairest; mirror proclaims Snow White is a thousand times fairer, igniting evil_q's fury."
+    },
+    {
+      "file_stem": "07_sc07_throne_kill_order",
+      "scene_id": "sc07_throne_kill_order",
+      "location_id": "loc07_throne_order_hall",
+      "brief": "Throne hall: evil_q summons hunter@entry_right->slot_right, commands him to take Snow White into the deep woods and never let her return."
+    },
+    {
+      "file_stem": "08_sc08_ravine_mercy",
+      "scene_id": "sc08_ravine_mercy",
+      "location_id": "loc08_ravine_bridge",
+      "brief": "Forest ravine bridge: hunter (held_item=dagger) confronts trembling snow, drops his dagger in remorse (kneel on non-moving beat only!), reveals evil_q's plot and urges snow to flee deep into the mountains."
+    },
+    {
+      "file_stem": "09_sc09_thorn_night_flight",
+      "scene_id": "sc09_thorn_night_flight",
+      "location_id": "loc09_night_thorn_thicket",
+      "brief": "Night thorn thicket: snow runs breathless through dark boughs (@entry_left->center), stumbles in fear, gathers courage and presses onward."
+    },
+    {
+      "file_stem": "10_sc10_seven_peaks_dawn",
+      "scene_id": "sc10_seven_peaks_dawn",
+      "location_id": "loc10_seven_snow_peaks",
+      "brief": "Seven alpine peaks at dawn: exhausted snow climbs across the high ridge (@entry_left->slot_right), spotting a tiny valley chimney smoke below."
+    },
+    {
+      "file_stem": "11_sc11_lit_cottage_door",
+      "scene_id": "sc11_lit_cottage_door",
+      "location_id": "loc11_lit_cottage_night",
+      "brief": "Dwarf cottage porch: snow approaches the cozy lit timber door, knocks softly and peeks inside in wonder."
+    },
+    {
+      "file_stem": "12_sc12_seven_little_bowls",
+      "scene_id": "sc12_seven_little_bowls",
+      "location_id": "loc12_cottage_dining_hearth",
+      "brief": "Cottage dining hearth: snow (held_item=bowl) admires the seven tiny bowls, tastes a sip of soup & bread, and sweeps tidily (held_item=broom)."
+    },
+    {
+      "file_stem": "13_sc13_asleep_across_beds",
+      "scene_id": "sc13_asleep_across_beds",
+      "location_id": "loc13_cottage_attic_beds",
+      "brief": "Upstairs attic bedroom: drowsy snow yawns beside the seven little beds and falls peacefully asleep (snow with pose lying_supine on final beats)."
+    },
+    {
+      "file_stem": "14_sc14_dwarf_gem_mine",
+      "scene_id": "sc14_dwarf_gem_mine",
+      "location_id": "loc14_dwarf_crystal_mine",
+      "brief": "Crystal gem mine: dwarf_1 (held_item=pick), dwarf_2 (held_item=hammer), dwarf_3 & dwarf_7 (held_item=lantern) finish mining sparkling gems and call time to head home."
+    },
+    {
+      "file_stem": "15_sc15_lantern_march_home",
+      "scene_id": "sc15_lantern_march_home",
+      "location_id": "loc15_forest_lantern_trail",
+      "brief": "Moonlit pine trail: dwarf_1 (held_item=lantern), dwarf_2, dwarf_4 & dwarf_7 march home cheerfully along the forest path, noticing smoke rising from their cottage chimney."
+    },
+    {
+      "file_stem": "16_sc16_awakening_pact",
+      "scene_id": "sc16_awakening_pact",
+      "location_id": "loc12_cottage_dining_hearth",
+      "brief": "Cottage dining hearth: dwarf_1, dwarf_3, dwarf_6 & dwarf_7 welcome snow warmly; snow tells of the Queen's plot and they invite her to stay safely as family."
+    },
+    {
+      "file_stem": "17_sc17_morning_farewell",
+      "scene_id": "sc17_morning_farewell",
+      "location_id": "loc16_cottage_morning_yard",
+      "brief": "Spring morning cottage yard: dwarf_1 (held_item=pick), dwarf_2 & dwarf_7 bid snow (held_item=broom) farewell for the mine, warning her strictly not to open the door to strangers."
+    },
+    {
+      "file_stem": "18_sc18_mirror_second_truth",
+      "scene_id": "sc18_mirror_second_truth",
+      "location_id": "loc05_mirror_sanctum",
+      "brief": "Mirror sanctum: evil_q@slot_left consults mirror@pedestal_top; mirror reveals Snow White lives happily beyond the seven peaks with the seven dwarfs, driving evil_q to devise a disguise."
+    },
+    {
+      "file_stem": "19_sc19_silk_ribbon_trap",
+      "scene_id": "sc19_silk_ribbon_trap",
+      "location_id": "loc17_cottage_window_ext",
+      "brief": "FIRST TEMPTATION (SILK RIBBON): Initial cast ONLY evil_q@slot_left(gesture, ominous, form=disguise, held_item=ribbon) and snow@center(idle, warm). Disguised evil_q laces ribbon tight; snow gasps and collapses (lying_supine). THEN MUST write '> exit: evil_q' followed by '> enter: dwarf_1@entry_right->slot_right(vigil), dwarf_2@entry_right->slot_left(vigil)'! dwarf_1 cuts ribbon and snow revives (seated)."
+    },
+    {
+      "file_stem": "20_sc20_brewing_venom_comb",
+      "scene_id": "sc20_brewing_venom_comb",
+      "location_id": "loc18_alchemy_cauldron_cellar",
+      "brief": "Alchemy cellar: evil_q (held_item=potion) brews green venom over the cauldron, dipping a poisoned hair comb ([insert: v8_ribbon_venom_comb] narrator beat, NO * shot sub-lines under [insert]!)."
+    },
+    {
+      "file_stem": "21_sc21_poison_comb_deception",
+      "scene_id": "sc21_poison_comb_deception",
+      "location_id": "loc17_cottage_window_ext",
+      "brief": "SECOND TEMPTATION (POISON COMB): ONLY evil_q@slot_left(form=disguise, held_item=comb) and snow@center. Disguised crone coaxes snow at the window, thrusts the poisoned comb into her hair; snow collapses unconscious (lying_supine) and evil_q cackles fleeing ('> exit: evil_q' before final beat)."
+    },
+    {
+      "file_stem": "22_sc22_dwarfs_pull_comb",
+      "scene_id": "sc22_dwarfs_pull_comb",
+      "location_id": "loc16_cottage_morning_yard",
+      "brief": "Cottage yard rescue: snow@center(lying_supine), dwarf_1@entry_right->slot_right(vigil) & dwarf_3@entry_left->slot_left(vigil) rush home, pull out the venomous comb; snow awakens (seated) weeping in gratitude as dwarfs vow vigilance."
+    },
+    {
+      "file_stem": "23_sc23_crafting_poison_apple",
+      "scene_id": "sc23_crafting_poison_apple",
+      "location_id": "loc18_alchemy_cauldron_cellar",
+      "brief": "Alchemy dungeon: evil_q crafts the ultimate half-red half-white poisoned apple ([insert: v8_half_red_apple] narrator beat, NO * shot sub-lines under [insert]!), holding poison_apple in chilling triumph."
+    },
+    {
+      "file_stem": "24_sc24_half_apple_bite",
+      "scene_id": "sc24_half_apple_bite",
+      "location_id": "loc17_cottage_window_ext",
+      "brief": "THIRD TEMPTATION (POISON APPLE): evil_q@slot_left(form=disguise, held_item=poison_apple) offers snow@center the red half; snow (held_item=apple) takes one bite and falls lifeless (lying_supine); evil_q exults darkly."
+    },
+    {
+      "file_stem": "25_sc25_crystal_coffin_vigil",
+      "scene_id": "sc25_crystal_coffin_vigil",
+      "location_id": "loc19_moonlit_coffin_glade",
+      "brief": "Moonlit glade vigil: MUST declare '> setpiece: crystal_coffin@center' and '> cast: snow@center(lying_supine, mounted_on=crystal_coffin), dwarf_1@slot_left(sorrow, held_item=lantern), dwarf_7@slot_right(weep)'. Snow stays lying_supine throughout while dwarfs mourn softly."
+    },
+    {
+      "file_stem": "26_sc26_prince_vow_at_bier",
+      "scene_id": "sc26_prince_vow_at_bier",
+      "location_id": "loc19_moonlit_coffin_glade",
+      "brief": "Prince arrives at coffin: MUST declare '> setpiece: crystal_coffin@center' and '> cast: snow@center(lying_supine, mounted_on=crystal_coffin), dwarf_1@slot_left(sorrow), prince@entry_right->slot_right(sorrow)'. Snow stays lying_supine throughout! Prince recognizes her and begs dwarf_1 to let him carry the coffin home."
+    },
+    {
+      "file_stem": "27_sc27_root_stumble_awakening",
+      "scene_id": "sc27_root_stumble_awakening",
+      "location_id": "loc20_spring_awakening_glade",
+      "brief": "Spring awakening: Start with '> setpiece: crystal_coffin@center' and '> cast: snow@center(lying_supine, mounted_on=crystal_coffin), prince@slot_right(vigil), dwarf_2@slot_left(vigil)'. Beat 1 jolt shakes the poison apple bite loose while snow is lying_supine; Beat 2 snow awakens (`snow (idle, wonder, 0.80): 我这是在哪里……`) and prince rejoices!"
+    },
+    {
+      "file_stem": "28_sc28_mirror_wedding_shock",
+      "scene_id": "sc28_mirror_wedding_shock",
+      "location_id": "loc05_mirror_sanctum",
+      "brief": "Mirror sanctum: evil_q@slot_left boasts before mirror@pedestal_top; mirror declares the young royal bride is a thousand times fairer, shattering evil_q's composure."
+    },
+    {
+      "file_stem": "29_sc29_banquet_iron_shoes",
+      "scene_id": "sc29_banquet_iron_shoes",
+      "location_id": "loc21_royal_wedding_banquet",
+      "brief": "Royal wedding banquet judgment: prince@slot_left, snow@center, evil_q@entry_right->slot_right enters shocked to see Snow White alive; include '[insert: v8_red_iron_shoes] 旁白 (fury, 0.85): 烧红的铁鞋映出贪婪终局，恶毒王后仓皇败退。' (NO * sub-lines under [insert]!), then evil_q flees in ruin."
+    },
+    {
+      "file_stem": "30_sc30_dawn_kingdom_finale",
+      "scene_id": "sc30_dawn_kingdom_finale",
+      "location_id": "loc22_dawn_kingdom_terrace",
+      "brief": "Sunrise kingdom finale: snow@center(joy, held_item=bouquet), prince@slot_left(joy), king@slot_right(warm), dwarf_1@depth_far_left(joy), dwarf_7@depth_far_right(joy) celebrate peace and kindness over the golden kingdom (end final shot with rig=CRANE_UP_FINALE)."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# sc08_ravine_mercy [loc08_ravine_bridge] (ominous, fade)
+> cast: snow@slot_left(fear, sorrow), hunter@slot_right(stand, cold)
+hunter (cold): 别抖了，王后命我在此取你的性命。
+* 1.55s TWO_SHOT @hunter (ominous, rig=LOCKED): 秋林石桥上落叶纷飞，猎人握紧匕首逼近发抖的白雪。
+* 1.40s MCU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪退至石桥护栏旁，双手护胸，眼中蓄满惊惧。
+silent (1.10s, sorrow): 匕首哐当坠落石桥，猎人双膝跪地低头颤声忏悔。
+* 1.35s ECU_HANDS @hunter (sorrow, rig=STUMBLE_JOLT): 猎人指尖剧烈颤抖，匕首脱手砸落于青石桥面。
+* 1.50s MS @hunter (sorrow, rig=CRANE_DOWN): 猎人跪倒在落叶与石桥间，低垂双肩满脸愧疚。
+hunter (sorrow): 她嫉妒你的美貌，派我来夺走你的心。
+* 1.45s OTS @hunter (ominous, rig=LOCKED): 越过白雪颤抖的肩头，猎人神情痛苦地吐露王后密谋。
+* 1.35s ECU_EYES @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪瞳孔骤缩，泪水滑落脸颊，难以置信地望向猎人。
+hunter (vigil): 快往深山里逃吧，千万别再回头看！
+* 1.60s WS @snow (vigil, rig=LATERAL_TRACK): 猎人指向林间深处，白雪提起裙摆越过石桥向山林奔去。
+* 1.75s ELS @hunter (cold, rig=ISOLATION_PULL_OUT): 秋色松林与孤寂石桥笼罩暮雾，猎人独自跪望白雪背影远去。

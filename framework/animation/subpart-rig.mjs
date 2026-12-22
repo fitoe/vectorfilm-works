@@ -78,10 +78,143 @@ export function injectArticulatedSubRig(svgLayers, meta) {
   const neckY = bounds.neck_y ?? (isKg ? chestY - 12 : chestY - 22);
   const shoulderX = bounds.shoulder_x ?? (focusX + (isKg ? 0 : 14));
   const shoulderY = bounds.shoulder_y ?? (chestY - 8);
+  const hipY = bounds.hip_y ?? (chestY + 56);
 
+  const torsoBoneId = `${idPrefix}___bone_torso`;
   const headBoneId = `${idPrefix}___bone_head`;
   const pupilBoneId = `${idPrefix}___bone_pupils`;
   const armBoneId = `${idPrefix}___bone_arm_front`;
+  const armBackBoneId = `${idPrefix}___bone_arm_back`;
+  const legLeftBoneId = `${idPrefix}___bone_leg_left`;
+  const legRightBoneId = `${idPrefix}___bone_leg_right`;
+
+  const torsoBoneLayer = {
+    id: torsoBoneId,
+    transform: buildJointPivotTransform(focusX, hipY, [
+      [0.0, 0.0],
+      [1.8, 0.6, "ease_in_out"],
+      [3.4, -0.4, "ease_in_out"],
+      [4.0, 0.0, "ease_in_out"],
+
+      // Conversational forward lean & breathing emphasis
+      [5.0, 0.0],
+      [5.35, 1.8, "ease_out"],
+      [6.6, -0.6, "ease_in_out"],
+      [7.6, 1.4, "ease_in_out"],
+      [9.0, 0.0, "ease_in_out"],
+
+      // Rhythmic walk-stride torso lean
+      [10.0, 1.6],
+      [10.23, -1.2, "ease_in_out"],
+      [10.46, 1.6, "ease_in_out"],
+      [10.69, -1.2, "ease_in_out"],
+      [10.92, 1.6, "ease_in_out"],
+      [11.15, -1.2, "ease_in_out"],
+      [11.38, 1.6, "ease_in_out"],
+      [11.61, -1.2, "ease_in_out"],
+      [11.84, 1.6, "ease_in_out"],
+      [12.07, -1.2, "ease_in_out"],
+      [12.30, 1.6, "ease_in_out"],
+      [12.53, -1.2, "ease_in_out"],
+      [12.76, 1.6, "ease_in_out"],
+      [12.99, -1.2, "ease_in_out"],
+      [13.22, 1.6, "ease_in_out"],
+      [13.45, -1.0, "ease_in_out"],
+      [13.85, 0.0, "ease_out"],
+      [14.0, 0.0],
+
+      // Bowed sorrow / weeping torso bend
+      [15.0, 0.0],
+      [15.45, 3.6, "ease_out"],
+      [16.6, 3.0, "ease_in_out"],
+
+      // Startled recoil lean-back
+      [17.0, 0.0],
+      [17.30, -3.2, "ease_out"],
+      [18.6, -2.0, "ease_in_out"],
+
+      [19.5, 0.0],
+      [20.0, 0.0],
+    ]),
+  };
+
+  const legLeftBoneLayer = {
+    id: legLeftBoneId,
+    transform: buildJointPivotTransform(focusX - 8, hipY, [
+      [0.0, 0.0],
+      [4.0, 0.0],
+      [5.0, 0.0],
+      [9.0, 0.0],
+
+      // Contralateral 0.23s walk stride (left leg swings opposite right arm!)
+      [10.0, -14.0],
+      [10.23, 15.0, "ease_in_out"],
+      [10.46, -14.0, "ease_in_out"],
+      [10.69, 15.0, "ease_in_out"],
+      [10.92, -14.0, "ease_in_out"],
+      [11.15, 15.0, "ease_in_out"],
+      [11.38, -14.0, "ease_in_out"],
+      [11.61, 15.0, "ease_in_out"],
+      [11.84, -14.0, "ease_in_out"],
+      [12.07, 15.0, "ease_in_out"],
+      [12.30, -14.0, "ease_in_out"],
+      [12.53, 15.0, "ease_in_out"],
+      [12.76, -14.0, "ease_in_out"],
+      [12.99, 15.0, "ease_in_out"],
+      [13.22, -14.0, "ease_in_out"],
+      [13.45, 12.0, "ease_in_out"],
+      [13.68, -8.0, "ease_in_out"],
+      [13.92, 0.0, "ease_out"],
+      [14.0, 0.0],
+
+      [15.0, 0.0],
+      [16.6, 0.0],
+      [17.0, 0.0],
+      [17.30, 4.5, "ease_out"],
+      [18.6, 2.0, "ease_in_out"],
+      [19.5, 0.0],
+      [20.0, 0.0],
+    ]),
+  };
+
+  const legRightBoneLayer = {
+    id: legRightBoneId,
+    transform: buildJointPivotTransform(focusX + 8, hipY, [
+      [0.0, 0.0],
+      [4.0, 0.0],
+      [5.0, 0.0],
+      [9.0, 0.0],
+
+      // Contralateral 0.23s walk stride (right leg opposite left leg!)
+      [10.0, 15.0],
+      [10.23, -14.0, "ease_in_out"],
+      [10.46, 15.0, "ease_in_out"],
+      [10.69, -14.0, "ease_in_out"],
+      [10.92, 15.0, "ease_in_out"],
+      [11.15, -14.0, "ease_in_out"],
+      [11.38, 15.0, "ease_in_out"],
+      [11.61, -14.0, "ease_in_out"],
+      [11.84, 15.0, "ease_in_out"],
+      [12.07, -14.0, "ease_in_out"],
+      [12.30, 15.0, "ease_in_out"],
+      [12.53, -14.0, "ease_in_out"],
+      [12.76, 15.0, "ease_in_out"],
+      [12.99, -14.0, "ease_in_out"],
+      [13.22, 15.0, "ease_in_out"],
+      [13.45, -12.0, "ease_in_out"],
+      [13.68, 8.0, "ease_in_out"],
+      [13.92, 0.0, "ease_out"],
+      [14.0, 0.0],
+
+      [15.0, 0.0],
+      [16.6, 0.0],
+      [17.0, 0.0],
+      [17.30, -4.5, "ease_out"],
+      [18.6, -2.0, "ease_in_out"],
+      [19.5, 0.0],
+      [20.0, 0.0],
+    ]),
+  };
 
   // 20-second segmented internal bone timeline:
   //   [0.0..4.0]   Calm listening micro-tilt & human saccade-and-fixate eye gaze
@@ -92,6 +225,7 @@ export function injectArticulatedSubRig(svgLayers, meta) {
   //   [19.5..20.0] Rock-solid neutral rest (0°, [0,0])
   const headBoneLayer = {
     id: headBoneId,
+    parent: torsoBoneId,
     transform: buildJointPivotTransform(neckX, neckY, [
       [0.0, 0.0],
       [1.35, -1.3, "ease_in_out"],
@@ -107,13 +241,22 @@ export function injectArticulatedSubRig(svgLayers, meta) {
       [9.0, 0.0, "ease_in_out"],
 
       [10.0, 0.0],
-      [10.46, 1.5, "ease_in_out"],
-      [10.92, -1.2, "ease_in_out"],
-      [11.38, 1.5, "ease_in_out"],
-      [11.84, -1.2, "ease_in_out"],
-      [12.30, 1.5, "ease_in_out"],
-      [12.76, -1.2, "ease_in_out"],
-      [13.40, 0.6, "ease_in_out"],
+      [10.23, 1.3, "ease_in_out"],
+      [10.46, -1.1, "ease_in_out"],
+      [10.69, 1.3, "ease_in_out"],
+      [10.92, -1.1, "ease_in_out"],
+      [11.15, 1.3, "ease_in_out"],
+      [11.38, -1.1, "ease_in_out"],
+      [11.61, 1.3, "ease_in_out"],
+      [11.84, -1.1, "ease_in_out"],
+      [12.07, 1.3, "ease_in_out"],
+      [12.30, -1.1, "ease_in_out"],
+      [12.53, 1.3, "ease_in_out"],
+      [12.76, -1.1, "ease_in_out"],
+      [12.99, 1.3, "ease_in_out"],
+      [13.22, -1.1, "ease_in_out"],
+      [13.45, 1.0, "ease_in_out"],
+      [13.68, -0.6, "ease_in_out"],
       [14.0, 0.0],
 
       [15.0, 0.0],
@@ -145,27 +288,27 @@ export function injectArticulatedSubRig(svgLayers, meta) {
           [3.68, [0, 0], "ease_out"],
           [4.0, [0, 0]],
 
-          // Direct engaged speaker gaze + brief upward thought glance
-          [5.0, [1.4, -0.2]],
-          [5.35, [2.1, -0.4], "ease_out"],
-          [6.85, [2.1, -0.4]],
-          [6.96, [1.1, -1.1], "ease_out"],
+      // Direct engaged speaker gaze (Eyes-First 120ms lead at t=5.04s BEFORE head nods at t=5.20s!)
+          [5.0, [0.4, 0.0]],
+          [5.08, [2.2, -0.4], "ease_out"],
+          [6.85, [2.2, -0.4]],
+          [6.94, [1.1, -1.1], "ease_out"],
           [7.48, [1.1, -1.1]],
-          [7.58, [2.0, -0.3], "ease_out"],
+          [7.56, [2.1, -0.3], "ease_out"],
           [9.0, [1.8, -0.2]],
 
           // Forward walk look-ahead
           [10.0, [2.1, -0.3]],
           [14.0, [2.1, -0.3]],
 
-          // Downcast sorrow / kneel gaze
-          [15.0, [0.4, 0.4]],
-          [15.38, [0.9, 1.6], "ease_out"],
+          // Downcast sorrow / kneel gaze (Eyes dart downward at 15.08s BEFORE head bows at 15.38s!)
+          [15.0, [0.4, 0.1]],
+          [15.10, [0.9, 1.6], "ease_out"],
           [16.6, [0.9, 1.6]],
 
-          // Startled / heroic upward gaze
-          [17.0, [0.8, -0.4]],
-          [17.28, [1.7, -1.5], "ease_out"],
+          // Startled / heroic upward gaze (Eyes snap wide at 17.07s BEFORE body recoils at 17.28s!)
+          [17.0, [0.2, 0.0]],
+          [17.08, [1.9, -1.6], "ease_out"],
           [18.6, [1.7, -1.4]],
 
           // Neutral lock
@@ -182,6 +325,7 @@ export function injectArticulatedSubRig(svgLayers, meta) {
 
   const armBoneLayer = {
     id: armBoneId,
+    parent: torsoBoneId,
     transform: buildJointPivotTransform(shoulderX, shoulderY, [
       [0.0, 0.0],
       [1.75, 1.6, "ease_in_out"],
@@ -197,16 +341,25 @@ export function injectArticulatedSubRig(svgLayers, meta) {
       [8.35, -5.2, "ease_in_out"],
       [9.0, 0.0, "ease_in_out"],
 
-      // Continuous pendulum arm swing during walk cycles
-      [10.0, 11.0],
-      [10.46, -11.0, "ease_in_out"],
-      [10.92, 11.0, "ease_in_out"],
-      [11.38, -11.0, "ease_in_out"],
-      [11.84, 11.0, "ease_in_out"],
-      [12.30, -11.0, "ease_in_out"],
-      [12.76, 11.0, "ease_in_out"],
-      [13.22, -9.0, "ease_in_out"],
-      [13.75, 0.0, "ease_out"],
+      // Continuous 60fps pendulum arm swing locked 1:1 to 0.23s half-stride (`walk_a` right-leg-fwd -> arm back +16°; `walk_b` left-leg-fwd -> arm fwd -18°)
+      [10.0, 16.0],
+      [10.23, -18.0, "ease_in_out"],
+      [10.46, 16.0, "ease_in_out"],
+      [10.69, -18.0, "ease_in_out"],
+      [10.92, 16.0, "ease_in_out"],
+      [11.15, -18.0, "ease_in_out"],
+      [11.38, 16.0, "ease_in_out"],
+      [11.61, -18.0, "ease_in_out"],
+      [11.84, 16.0, "ease_in_out"],
+      [12.07, -18.0, "ease_in_out"],
+      [12.30, 16.0, "ease_in_out"],
+      [12.53, -18.0, "ease_in_out"],
+      [12.76, 16.0, "ease_in_out"],
+      [12.99, -18.0, "ease_in_out"],
+      [13.22, 16.0, "ease_in_out"],
+      [13.45, -16.0, "ease_in_out"],
+      [13.68, 12.0, "ease_in_out"],
+      [13.92, 0.0, "ease_out"],
       [14.0, 0.0],
 
       // Weep / sorrow gentle shoulder tremor
@@ -226,7 +379,84 @@ export function injectArticulatedSubRig(svgLayers, meta) {
     ]),
   };
 
-  const outLayers = [headBoneLayer, pupilBoneLayer, armBoneLayer];
+  const armBackBoneLayer = {
+    id: armBackBoneId,
+    parent: torsoBoneId,
+    transform: buildJointPivotTransform(-shoulderX, shoulderY, [
+      [0.0, 0.0],
+      [1.75, -2.6, "ease_in_out"],
+      [3.15, 1.5, "ease_in_out"],
+      [4.0, 0.0, "ease_in_out"],
+
+      // Coordinated expressive left-shoulder counter-gesture during speech (both arms alive!)
+      [5.0, -9.5],
+      [5.36, 8.5, "ease_out"],
+      [5.75, 2.2, "ease_in_out"],
+      [6.65, 6.8, "ease_in_out"],
+      [7.55, 1.4, "ease_in_out"],
+      [8.35, 5.2, "ease_in_out"],
+      [9.0, 0.0, "ease_in_out"],
+
+      // Exact contralateral 0.23s half-stride pendulum swing around TRUE LEFT SHOULDER (-shoulderX, shoulderY)
+      [10.0, -16.0],
+      [10.23, 16.0, "ease_in_out"],
+      [10.46, -16.0, "ease_in_out"],
+      [10.69, 16.0, "ease_in_out"],
+      [10.92, -16.0, "ease_in_out"],
+      [11.15, 16.0, "ease_in_out"],
+      [11.38, -16.0, "ease_in_out"],
+      [11.61, 16.0, "ease_in_out"],
+      [11.84, -16.0, "ease_in_out"],
+      [12.07, 16.0, "ease_in_out"],
+      [12.30, -16.0, "ease_in_out"],
+      [12.53, 16.0, "ease_in_out"],
+      [12.76, -16.0, "ease_in_out"],
+      [12.99, 16.0, "ease_in_out"],
+      [13.22, -16.0, "ease_in_out"],
+      [13.45, 14.0, "ease_in_out"],
+      [13.68, -10.0, "ease_in_out"],
+      [13.92, 0.0, "ease_out"],
+      [14.0, 0.0],
+
+      [15.0, 0.0],
+      [15.45, -3.4, "ease_out"],
+      [15.95, -1.2, "ease_in_out"],
+      [16.45, -3.0, "ease_in_out"],
+      [16.6, -2.0],
+
+      [17.0, -8.5],
+      [17.30, 12.0, "ease_out"],
+      [18.6, 4.8, "ease_in_out"],
+
+      [19.5, 0.0],
+      [20.0, 0.0],
+    ]),
+  };
+
+  const outLayers = [torsoBoneLayer, headBoneLayer, pupilBoneLayer, armBoneLayer, armBackBoneLayer, legLeftBoneLayer, legRightBoneLayer];
+
+  const isLeftSideArmLayer = (layer) => {
+    // Check explicit front/right anatomical ownership FIRST so backward-swinging front cuffs/hands NEVER cross-bind!
+    if (layer.anatomy_role === "arm_front" || layer.anatomy_role === "prop_hand") return false;
+    if (/(?:^|_)(?:af|ar_af|cf_af|hd_af|th_af|arm_.*_r|hand_.*_r|puff_.*_r|hd_.*_r|orb_r|owa_r|owb_r|og_r)(?:_|$)/i.test(layer.id)) {
+      return false;
+    }
+    if (layer.anatomy_role === "arm_back") return true;
+    if (/(?:^|_)(?:ab|ar_ab|cf_ab|hd_ab|th_ab|arm_.*_l|hand_.*_l|puff_.*_l|hd_.*_l|orb_l|owa_l|owb_l|og_l)(?:_|$)/i.test(layer.id)) {
+      return true;
+    }
+    const nums = String(layer.vector_shape?.d || "").match(/-?\d+(?:\.\d+)?/g);
+    if (nums && nums.length >= 4) {
+      let sumX = 0;
+      let count = 0;
+      for (let i = 0; i + 1 < nums.length; i += 2) {
+        sumX += Number(nums[i]);
+        count++;
+      }
+      if (count > 0 && sumX / count < -5) return true;
+    }
+    return false;
+  };
 
   for (const layer of svgLayers) {
     const copy = { ...layer };
@@ -243,11 +473,18 @@ export function injectArticulatedSubRig(svgLayers, meta) {
         copy.parent = headBoneId;
       } else if (
         role === "arm_front" ||
+        role === "arm_back" ||
         role === "prop_hand" ||
-        (copy.slot === "pose" && role !== "legs" && role !== "arm_back" && !/_lg_|_leg|_ab_/i.test(copy.id))
+        (copy.slot === "pose" && role !== "legs" && !/_lg_|_leg|_bt_|_sh_st/i.test(copy.id))
       ) {
-        // Bind only leading arm & held-prop layers (never legs or back arm!) to shoulder arm bone
-        copy.parent = armBoneId;
+        // Bind left-side / rear arms to LEFT shoulder bone, and right-side / leading arms to RIGHT shoulder bone!
+        copy.parent = isLeftSideArmLayer(copy) ? armBackBoneId : armBoneId;
+      } else if (role === "legs" && /_lg_l_|_bt_l_|_ft_l_/i.test(copy.id)) {
+        copy.parent = legLeftBoneId;
+      } else if (role === "legs" && /_lg_r_|_bt_r_|_ft_r_/i.test(copy.id)) {
+        copy.parent = legRightBoneId;
+      } else if (role === "torso" || role === "cape" || role === "neck" || role === "collar" || role === "waist") {
+        copy.parent = torsoBoneId;
       }
     }
     outLayers.push(copy);
@@ -260,12 +497,30 @@ export function injectArticulatedSubRig(svgLayers, meta) {
  * Builds the `SymbolInstance` playback controller (`play_mode: "single_frame"` + `frame_time` keyframes)
  * that scrubs the actor's internal 20s articulated sub-rig in sync with the shot's physical action!
  */
-export function buildArticulatedInstancePlayback(pa, shotDuration, { isActiveSpeaker = false, seedIdx = 0 } = {}) {
+export function buildArticulatedInstancePlayback(
+  pa,
+  shotDuration,
+  { isActiveSpeaker = false, speakerAccentTime = null, speakerIntensity = 0.5, seedIdx = 0 } = {}
+) {
   const dur = r2(shotDuration);
 
-  // Unconscious / Supine / Immobile Pedestal Spirits -> Lock at neutral t = 19.8s!
-  if (pa.vitality !== "awake" || pa.posture === "lying_supine" || pa.locomotion === "none") {
+  // Unconscious / Supine -> Lock at neutral t = 19.8s!
+  if (pa.vitality !== "awake" || pa.posture === "lying_supine") {
     return { play_mode: "single_frame", time_offset: 19.8 };
+  }
+  // Immobile pedestal spirits (e.g. talking mirror oracle) get gentle speaking/eye micro-motion (no walk stride!)
+  if (pa.locomotion === "none") {
+    if (isActiveSpeaker) {
+      return {
+        play_mode: "single_frame",
+        frame_time: { keyframes: [[0, 5.0], [dur, r2(Math.min(8.9, 5.0 + dur))]] },
+      };
+    }
+    const base = r2((seedIdx * 0.7) % 2.0);
+    return {
+      play_mode: "single_frame",
+      frame_time: { keyframes: [[0, base], [dur, r2(Math.min(3.9, base + dur * 0.5))]] },
+    };
   }
 
   const pose = pa.pose_requested || "idle";
@@ -290,7 +545,7 @@ export function buildArticulatedInstancePlayback(pa, shotDuration, { isActiveSpe
     return { play_mode: "single_frame", frame_time: { keyframes: kfs } };
   }
 
-  // 2. Sorrowful Weep / Kneel Bow -> Scrub [15.0 .. 16.6]
+  // 2. Sorrowful Weep / Kneel Bow -> Scrub [15.0 .. 16.6] (Eyes-First 120ms lead baked inside [15.0..15.38])
   if (pose === "weep" || (pose === "kneel" && /sorrow|cold|vigil/.test(pa.mood || ""))) {
     const delay = pa.act_delay > 0.05 ? r2(pa.act_delay) : 0;
     if (delay > 0) kfs.push([0, 0.0], [delay, r2(Math.min(0.8, delay))]);
@@ -298,7 +553,7 @@ export function buildArticulatedInstancePlayback(pa, shotDuration, { isActiveSpe
     return { play_mode: "single_frame", frame_time: { keyframes: kfs } };
   }
 
-  // 3. Startled Recoil / Heroic Raise-High -> Scrub [17.0 .. 18.6]
+  // 3. Startled Recoil / Heroic Raise-High -> Scrub [17.0 .. 18.6] (Eyes-First 120ms lead baked inside [17.0..17.28])
   if (pose === "recoil" || pose === "raise_high") {
     const delay = pa.act_delay > 0.05 ? r2(pa.act_delay) : 0;
     if (delay > 0) kfs.push([0, 0.0], [delay, r2(Math.min(0.8, delay))]);
@@ -306,14 +561,15 @@ export function buildArticulatedInstancePlayback(pa, shotDuration, { isActiveSpe
     return { play_mode: "single_frame", frame_time: { keyframes: kfs } };
   }
 
-  // 4. Active Speaker / Expressive Gesture -> Pre-roll calm gaze, then [5.0 .. 9.0] continuous shoulder swing + head nods!
+  // 4. Active Speaker / Expressive Gesture -> Eyes-First 120ms pre-onset gaze dart, then [5.0 .. 9.0] continuous shoulder swing + head nods!
   if (isActiveSpeaker || pose === "gesture") {
-    const onset = r2(Math.max(0.04, (pa.act_delay || 0) + Math.min(0.18, dur * 0.12)));
-    kfs.push([0, 0.2]);
-    if (onset > 0.06) {
-      kfs.push([r2(onset - 0.02), 0.5]);
+    const rawOnset = Math.max(0.04, (pa.act_delay || 0) + Math.min(0.18, dur * 0.12));
+    const eyesFirstOnset = r2(Math.max(0.02, rawOnset - 0.12));
+    kfs.push([0, 0.15]);
+    if (eyesFirstOnset > 0.04) {
+      kfs.push([r2(eyesFirstOnset - 0.01), 0.35]);
     }
-    let cur = onset;
+    let cur = eyesFirstOnset;
     let firstCycle = true;
     while (cur + 0.15 < dur) {
       const segStart = firstCycle ? 5.0 : 5.65;
@@ -327,7 +583,21 @@ export function buildArticulatedInstancePlayback(pa, shotDuration, { isActiveSpe
     return { play_mode: "single_frame", frame_time: { keyframes: kfs } };
   }
 
-  // 5. Calm Listener -> Staggered [0.0 .. 4.0] eye saccades & subtle head micro-tilts (desynchronized across ensemble!)
+  // 5. Action-Reaction Coupled Listener -> Reacts 140ms AFTER co-star's vocal accent peak!
+  if (typeof speakerAccentTime === "number" && speakerAccentTime > 0.05 && speakerAccentTime + 0.45 < dur) {
+    const reactT = r2(speakerAccentTime + 0.14);
+    const m = String(pa.mood || "").toLowerCase();
+    const isStartledListener = speakerIntensity >= 0.72 || /ominous|fury|poison|cold/.test(m);
+    const isSorrowListener = !isStartledListener && /sorrow|vigil|plea/.test(m);
+    if (isStartledListener || isSorrowListener) {
+      const segBase = isStartledListener ? 17.0 : 15.0;
+      kfs.push([0, 0.2], [r2(reactT - 0.02), r2(Math.min(1.4, reactT))]);
+      kfs.push([reactT, segBase], [dur, r2(segBase + Math.min(1.45, dur - reactT))]);
+      return { play_mode: "single_frame", frame_time: { keyframes: kfs } };
+    }
+  }
+
+  // 6. Calm Listener -> Staggered [0.0 .. 4.0] eye saccades & subtle head micro-tilts (desynchronized across ensemble!)
   const phase = r2(((seedIdx * 1.17) % 2.4));
   let cur = 0;
   let startVal = phase;

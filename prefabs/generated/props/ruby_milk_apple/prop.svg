@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-220 -170 440 340">
+  <defs>
+    <radialGradient id="propGlow" cx="0" cy="0" r="175">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle id="halo" data-z="1" cx="0" cy="0" r="170" fill="url(#propGlow)" />
+  
+  <path id="apple_left_green" data-z="3" d="M 0,-56 C -52,-76 -92,-28 -82,32 C -74,78 -32,96 0,84 Z" fill="#84cc16" />
+  <path id="apple_right_red" data-z="4" d="M 0,-56 C 52,-76 92,-28 82,32 C 74,78 32,96 0,84 Z" fill="#dc2626" />
+  <rect id="apple_stem" data-z="5" x="-5" y="-92" width="10" height="38" rx="4" fill="#5c3a21" />
+  <path id="apple_leaf" data-z="5" d="M 4,-80 C 32,-98 58,-82 46,-58 C 28,-54 12,-64 4,-80 Z" fill="#4d7c0f" />
+  <ellipse id="apple_gloss" data-z="6" cx="36" cy="-16" rx="12" ry="26" fill="rgba(255,255,255,0.42)" />
+</svg>

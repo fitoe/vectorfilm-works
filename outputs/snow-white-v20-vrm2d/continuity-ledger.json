@@ -1,0 +1,156 @@
+{
+  "schema": "vf-continuity-ledger/v1",
+  "story_id": "snow-white-v20-vrm2d",
+  "series_id": null,
+  "episode_id": "snow-white-v20-vrm2d",
+  "sequence_id": null,
+  "exported_at": "2026-12-21T03:17:44.842Z",
+  "world": {
+    "time_of_day": "dusk",
+    "last_scene_location": "royal_banquet_hall"
+  },
+  "actors": {
+    "good_queen": {
+      "id": "good_queen",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "gentle",
+      "last_location": "winter_palace_window"
+    },
+    "evil_queen": {
+      "id": "evil_queen",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "fury",
+      "last_location": "alchemy_dungeon"
+    },
+    "magic_mirror": {
+      "id": "magic_mirror",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "vigil",
+      "last_location": "palace_mirror_hall"
+    },
+    "huntsman": {
+      "id": "huntsman",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "gentle",
+      "last_location": "deep_dark_forest"
+    },
+    "snow_white": {
+      "id": "snow_white",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "dwarf_1": {
+      "id": "dwarf_1",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "dwarf_2": {
+      "id": "dwarf_2",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "dwarf_3": {
+      "id": "dwarf_3",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "dwarf_4": {
+      "id": "dwarf_4",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "dwarf_5": {
+      "id": "dwarf_5",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "dwarf_6": {
+      "id": "dwarf_6",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "dwarf_7": {
+      "id": "dwarf_7",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    },
+    "peddler_hag": {
+      "id": "peddler_hag",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "fury",
+      "last_location": "cottage_porch"
+    },
+    "prince": {
+      "id": "prince",
+      "form": "default",
+      "vitality": "awake",
+      "posture": "standing",
+      "mounted_on": null,
+      "held_item": null,
+      "mood": "radiant",
+      "last_location": "royal_banquet_hall"
+    }
+  },
+  "props": {},
+  "continuity_warnings": []
+}

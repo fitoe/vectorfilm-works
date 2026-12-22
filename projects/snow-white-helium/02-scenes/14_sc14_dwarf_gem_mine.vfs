@@ -1,0 +1,18 @@
+# sc14_dwarf_gem_mine [loc14_dwarf_crystal_mine] (warm, fade)
+> cast: dwarf_1@slot_left(idle, joy), dwarf_2@center(idle, warm), dwarf_3@slot_right(idle, gentle), dwarf_7@exit_right(idle, warm)
+
+silent (1.10s, wonder): 洞壁晶脉微光闪烁，矮人们停下手中的镐锤轻声喘息。
+* 1.45s WS @dwarf_1 (wonder, rig=CRANE_DOWN): 镜头自发光晶脉缓落，照亮矿洞内收工的矮人们。
+* 1.35s ECU_HANDS @dwarf_2 (warm, rig=LOCKED): 满是石屑的手放下铁锤，轻轻擦去宝石上的浮尘。
+
+dwarf_1 (joy): 这一篓宝石颗颗透亮，足够家里添置过冬的暖衣！
+* 1.50s MS @dwarf_1 (joy, rig=DRAMATIC_PUSH_CU): 矮人一肩扛矿镐，捧起闪亮晶石咧嘴欢笑。
+* 1.30s MCU @dwarf_2 (joy, rig=LOCKED): 矮人二探头望向宝石，眼底映出细碎星光。
+
+dwarf_2 (warm): 我的锤子都敲钝啦，天黑透了山路可不好走。
+* 1.45s TWO_SHOT @dwarf_2 (warm, rig=LATERAL_TRACK): 矮人二与矮人一并肩收拾地上的矿石与工具。
+* 1.35s MS @dwarf_3 (gentle, rig=LOCKED): 矮人三高举矿灯，暖黄光晕扫过洞壁烛台。
+
+dwarf_3 (gentle): 大家提好矿灯排成队，咱们高高兴兴回家喽！
+* 1.55s MS @dwarf_7 (warm, rig=LATERAL_TRACK): 矮人七提着矿灯转身招呼同伴，迈向右侧出口。
+* 1.80s WS @dwarf_3 (joy, rig=CRANE_UP_FINALE): 四名矮人随矿灯暖光排成一列，欢快走出水晶矿洞。

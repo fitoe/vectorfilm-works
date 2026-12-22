@@ -1,0 +1,12 @@
+# sc23_crafting_poison_apple [loc18_alchemy_cauldron_cellar] (ominous, fade)
+> cast: evil_q@slot_right(stir, ominous)
+evil_q (ominous): 滚沸吧，翡翠毒汤，让最美的苹果藏下最致命的咒怨。
+* 1.60s WS @evil_q (ominous, rig=CRANE_DOWN): 幽绿釜烟升腾，王后立于石窖沸釜旁俯身搅动药汤。
+* 1.45s MCU @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 烛火映出她冷笑的侧脸，目光死死锁住釜心波纹。
+[insert: v8_half_red_apple] 旁白 (ominous, 0.75): 半边雪白无害，半边鲜红致命，剧毒已悄然浸入果肉。
+silent (1.10s, ominous): 王后指尖夹起淬毒的红白苹果，对着幽绿火光缓缓转动审视。
+* 1.50s ECU_HANDS @evil_q (ominous, rig=LOCKED): 苍白指节稳稳托起poison_apple，毒汁沿果蒂缓缓滑落。
+* 1.35s ECU_EYES @evil_q (cold, rig=DRAMATIC_PUSH_CU): 瞳孔倒映猩红果皮，唇角一点点勾起冰冷而狂喜的弧度。
+evil_q (fury): 只需一口，她便会沉睡不醒，世间再无人胜我一分！
+* 1.55s MS @evil_q (ominous, rig=IMPACT_SHAKE): 她高举poison_apple面向石窖暗影，披风在骤起的绿焰中翻卷。
+* 1.75s CU @evil_q (cold, rig=ISOLATION_PULL_OUT): 毒果紧贴心口闪烁冷光，王后在死寂地牢中露出森然笑意。

@@ -1,0 +1,20 @@
+# sc14_dwarf_gem_mine [loc14_dwarf_crystal_mine] (warm, joy, wipe)
+> cast: dwarf_1@center(raise_high, joy, held_item=pick), dwarf_2@slot_right(gesture, warm, held_item=pick), dwarf_3@slot_left(idle, joy), dwarf_4@flank_l1(kneel, warm), dwarf_5@flank_l2(lean_over, joy), dwarf_6@flank_r1(hold_light, warm), dwarf_7@flank_r2(idle, wonder)
+
+旁白 (joy): 晶石矿洞内七个矮人齐声劳作，矿镐起落敲出璀璨火星与晶簇微光。
+  * 1.80s WS @dwarf_1 (joy, rig=LATERAL_TRACK): 横移全景扫过晶壁矿洞，七个矮人各自掘石，宝石光晕映亮石壁
+  * 1.40s ECU_HANDS @dwarf_1 (warm, rig=IMPACT_SHAKE): 铁镐猛然敲落岩缝，迸出耀眼火花与剔透红蓝晶石
+  * 1.20s MS @dwarf_4 (wonder): 矮人蹲身捧起新掘的晶簇细看，面露欣喜笑意
+
+dwarf_1 (raise_high, joy, 0.75, held_item=pick): 嘿咻，好大一块红宝石！大伙儿瞧见这成色没，够亮堂吧！
+  * 1.80s MCU @dwarf_1 (joy, rig=DRAMATIC_PUSH_CU): 推进中近景，高举矿镐指向晶脉，胡须抖动着放声夸赞
+  * 1.40s TWO_SHOT @dwarf_3 (joy): 双人中景里左右矮人停镐齐声喝彩，矿灯在岩壁晃出暖光
+
+dwarf_2 (gesture, warm, 0.75, held_item=pick): 洞口余晖沉下去啦！兄弟们收起矿镐，日落收工回家喽！
+  * 1.80s OTS @dwarf_2 (warm): 越肩镜头望向远处微光洞口，矮人搭肩指着暮色示意时间已晚
+  * 1.40s MCU @dwarf_2 (joy): 矮人收稳手中矿镐并轻拍岩尘，笑容憨厚爽朗
+  * 1.20s MS @dwarf_6 (warm): 矮人举起矿灯照亮队列，众人纷纷拍去肩头石粉准备动身
+
+旁白 (warm): 七个矮人肩扛矿镐排成队列，互相拍肩打气转身迈向洞外暮色。
+  * 1.80s ELS @dwarf_1 (warm, rig=CRANE_UP_FINALE): 远景缓升俯瞰晶洞深处，七道矮小身影聚拢成列步向洞口微光
+  * 1.20s WS @dwarf_7 (gentle, rig=LOCKED): 队尾矮人回头望一眼闪耀矿壁，欢快小跑跟上兄弟们的脚步

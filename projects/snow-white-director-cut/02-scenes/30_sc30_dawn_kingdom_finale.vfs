@@ -1,0 +1,18 @@
+# sc30_dawn_kingdom_finale [loc23_dawn_kingdom_terrace] (dawn, joy, fade)
+> cast: prince@slot_left(idle, warm, held_item=goblet), snow@slot_right(idle, radiant, held_item=rose)
+
+旁白 (dawn): 晨曦洒满王国露台，王子与白雪并肩远眺初醒的山河。
+  * 1.50s WS @snow (dawn, rig=CRANE_DOWN): 破晓金光漫过白石露台，两人执礼并立
+  * 1.80s TWO_SHOT @prince (warm): 晨风轻拂衣袂，王子侧首望向身畔的白雪
+
+prince (gesture, warm, 0.70, held_item=goblet): 旧夜的阴霾已经散尽，这片新生的大地由你我一同守护。
+  * 2.20s MCU @prince (warm, rig=LOCKED): 王子举杯向晨光致意，眉目沉稳温柔
+  * 1.60s OTS @snow (radiant): 越过王子肩头望去，白雪迎着朝阳微笑
+
+snow (gesture, joy, 0.70, held_item=rose): 愿每一缕自由的晨风，都吹暖百姓的屋檐与心田。
+  * 2.20s MCU @snow (joy, rig=DRAMATIC_PUSH_CU): 白雪轻嗅手中玫瑰，眸中映着初升曦光
+  * 1.80s TWO_SHOT @snow (radiant): 两人相视而笑，并肩望向苏醒的黎明王国
+
+[finale] 旁白 (dawn, 0.75): 凛冬与妒火终成往事，自由的黎明从此长照这片年轻的王国。
+  * 2.00s WS @snow (dawn, rig=CRANE_UP_FINALE): 镜头缓缓升起，双影在金辉中融入辽阔城邦
+  * 2.80s ELS @prince (dawn, rig=CRANE_UP_FINALE): 宏大远景俯瞰晨曦王国，群鸟掠过天际终幕

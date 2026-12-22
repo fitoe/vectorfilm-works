@@ -1,0 +1,16 @@
+# sc20_brewing_venom_comb [loc18_alchemy_cauldron_cellar] (ominous, fade)
+> cast: evil_q@slot_right(idle, ominous, held_item=potion)
+
+evil_q (fury): 丝带竟没要了她的命！这次看她如何躲过这浸满剧毒的发梳。
+* 1.55s WS @evil_q (ominous, rig=CRANE_DOWN): 阴暗石窖被幽绿炉火映亮，邪恶王后站在沸腾坩埚旁冷笑低语。
+* 1.40s CU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 绿光自下而上打在她的面庞，眼底翻涌着比毒烟更浓烈的杀意。
+
+silent (1.10s, ominous): 翠绿毒液在铁锅中翻滚嘶鸣，王后举起药瓶将最后一滴毒液倾入。
+* 1.45s ECU_HANDS @evil_q (ominous, rig=LOCKED): 她手腕轻斜倒下药瓶，翡翠色液体坠入沸腾的铁锅溅起幽暗气泡。
+* 1.50s MS @evil_q (cold, rig=ISOLATION_PULL_OUT): 毒雾如蛇般缠绕着坩埚升腾，石架上的瓶罐在冷光中静默反光。
+
+[insert: v8_ribbon_venom_comb] 旁白 (ominous, 0.75): 寒光闪闪的发梳浸入幽绿毒浆，梳齿瞬间凝满致命冷芒。
+
+evil_q (ominous): 只要梳齿轻轻划过发梢，白雪公主便再也醒不过来了。
+* 1.45s ECU_EYES @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 王后凝视着泛着毒光的梳齿，瞳孔深处映出阴冷得意的火苗。
+* 1.60s MCU @evil_q (ominous, rig=LOCKED): 她将毒梳收入暗袍夹层，转身朝地窖出口大步迈去。

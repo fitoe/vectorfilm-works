@@ -1,0 +1,22 @@
+# sc09_thorn_night_flight [loc09_night_thorn_thicket] (ominous, sorrow, cut)
+> cast: snow@entry_left(recoil, ominous)
+
+旁白 (ominous, 0.75): 夜色吞没深林，枯枝如鬼爪伸向惊逃的少女。
+  * 1.65s ELS @snow (ominous, rig=LATERAL_TRACK): 暗夜荆棘鬼林，白雪公主从左侧冲入怪石与枯枝间惊恐奔逃
+  * 0.90s ECU_EYES @snow (ominous, rig=LOCKED): 瞳孔骤缩，倒映出枝头猫头鹰振翅掠过的夜影
+  * 0.85s ECU_FEET @snow (ominous, rig=LATERAL_TRACK): 急促脚步踏碎枯叶，裙角被带刺荆条狠狠勾扯
+
+silent (0.95s, ominous): 怪石与猫头鹰夜影逼近，她在荆棘间急奔闪躲。
+  * 1.45s MS @snow (ominous, rig=LATERAL_TRACK): 少女俯身穿梭在扭曲怪石与密布枯枝之间，朝林心疾奔
+  * 0.85s ECU_EYES @snow (sorrow, rig=DRAMATIC_PUSH_CU): 惊惧泪光在眼眶晃动，目光仍死死锁住前方幽暗缝隙
+  * 0.90s ECU_FEET @snow (ominous, rig=STUMBLE_JOLT): 鞋尖猛然踢中盘错树根，在湿滑碎石上骤然失衡打滑
+
+silent (1.00s, sorrow): 少女被盘根绊倒在乱刺中，捂膝剧烈喘息。
+  * 1.35s WS @snow (sorrow, rig=IMPACT_SHAKE): 她重重前扑跌跪在林心荆棘与怪石阴影下
+  * 0.90s ECU_HANDS @snow (sorrow, rig=LOCKED): 颤抖的指尖撑进带刺枯藤与冰冷泥土
+  * 0.90s ECU_FEET @snow (sorrow, rig=STUMBLE_JOLT): 磨破的鞋尖微微抽搐后重新蹬紧地面
+
+snow (kneel, vigil, 0.80): 呼……不能倒在这里……我一定要逃出去！
+  * 1.05s ECU_EYES @snow (vigil, rig=DRAMATIC_PUSH_CU): 剧烈喘息间眼底重燃决意，咬紧下唇压住恐惧
+  * 1.30s MCU @snow (vigil, rig=LOCKED): 少女扶住怪石坚强撑起身体，抬袖拭去颊边尘泥
+  * 1.45s MS @snow (ominous, rig=LATERAL_TRACK): 她在林心稳住身形，拨开荆棘迎向暗夜深处再度奔去

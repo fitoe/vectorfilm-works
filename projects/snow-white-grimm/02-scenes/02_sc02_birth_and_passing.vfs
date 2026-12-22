@@ -1,0 +1,11 @@
+# sc02_birth_and_passing [loc02_royal_cradle_room] (sorrowful, fade)
+> cast: mother_q@slot_left(reclining, tender), king@center(cradling, sorrowful)
+silent (1.10s, tender): 不久王后生下小女儿，肤白似雪，颊红似血，发黑如乌木。
+* 1.50s ELS @king (tender, rig=CRANE_DOWN): 烛光摇曳的寝宫内，镜头缓缓下摇至中央摇篮旁的国王与虚弱的王后。
+* 1.50s CU @mother_q (tender, rig=LOCKED): 近景王后苍白却欣慰的脸庞，目光温柔望向摇篮中的新生小女儿。
+mother_q (reclining, wistful, held_item=none): 孩子就叫白雪公主吧……请你代我好好疼爱她。
+* 1.50s MCU @mother_q (sorrowful, rig=DRAMATIC_PUSH_CU): 镜头轻推虚弱的王后，烛光映着她含笑却渐失神采的双眸。
+* 1.50s OTS @king (sorrowful, rig=LOCKED): 越过王后肩头拍摄国王，他强忍悲痛，眼神凝重而温柔地点头倾听。
+king (cradling, sorrowful, held_item=swaddled_baby): 放心安息吧，我会用一生守护我们的白雪公主。
+* 1.50s TWO_SHOT @king (sorrowful, rig=LOCKED): 双人构图，国王俯身低声许诺，王后安详合眼，烛火轻轻晃动。
+* 1.50s WS @king (melancholic, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，静谧烛光下国王怀抱婴儿守在摇篮与王后身旁，尽显哀思。

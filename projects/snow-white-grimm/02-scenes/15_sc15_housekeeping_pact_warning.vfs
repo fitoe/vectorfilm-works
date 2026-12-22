@@ -1,0 +1,14 @@
+# sc15_housekeeping_pact_warning [loc12_seven_plates_hearth] (warm, fade)
+> cast: snow@center(seated, earnest), dwarf_1@slot_left(standing, solemn), dwarf_3@slot_right(standing, warm)
+snow (seated, earnest, held_item=none): 继母要杀我，好心猎人放我逃过七座山，我才来到你们的木屋。
+* 1.50s WS @snow (earnest, rig=LOCKED): 木屋餐桌全景沉稳构图，白雪公主端坐于长桌中央，石炉暖光洒在围坐聆听的小矮人们身上。
+* 1.50s MCU @snow (earnest, rig=DRAMATIC_PUSH_CU): 镜头缓缓推向白雪公主清澈而带着余悸的眉眼，她双手交叠在桌沿，低声诉说逃亡经过。
+dwarf_3 (standing, warm, held_item=none): 若你愿意料理家务，做饭、铺床、洗衣、缝补，就留在这里吧。
+* 1.50s TWO_SHOT @dwarf_3 (warm, rig=LATERAL_TRACK): 双人镜头随老三向前半步轻移，他比划着屋内的餐桌与灶台，神情朴实而友善。
+* 1.50s OTS @dwarf_3 (warm, rig=LOCKED): 越过老三肩头看向对面的少女，她静静听着，眼中渐渐浮起感激的光芒。
+snow (seated, grateful, held_item=none): 我愿意！我一定把木屋收拾得干干净净，报答你们的收留。
+* 1.50s CU @snow (grateful, rig=LOCKED): 特写白雪公主重新扬起的明朗笑容，暖色烛火映亮她坚定的神色。
+* 1.50s ECU_HANDS @snow (grateful, rig=LOCKED): 轻切白雪公主郑重按在胸口的双手，传递出她对收留之恩的真诚承诺。
+dwarf_1 (pointing, solemn, held_item=lantern): 当心你的继母，她很快会找到这里，千万不要让任何人进屋！
+* 1.50s MCU @dwarf_1 (solemn, rig=DRAMATIC_PUSH_CU): 镜头猛地推近老大严肃紧绷的脸庞，他提着灯笼沉声叮嘱，气氛瞬间收紧。
+* 1.50s ECU_EYES @dwarf_1 (solemn, rig=IMPACT_SHAKE): 瞬间切入老大锐利警觉的双眼，画面轻微一震，将这份危险的警告刻入寂静木屋。

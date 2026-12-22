@@ -1,0 +1,12 @@
+# sc01_ebony_blood_wish [loc01_ebony_window] (tender, fade)
+> cast: mother_q@slot_right(sewing, tender)
+silent (1.10s, serene): 严冬鹅毛大雪纷飞，王后坐在乌木窗框旁静静缝补针线。
+* 1.50s ELS @mother_q (serene, rig=CRANE_DOWN): 镜头自漫天大雪的宫廷窗外缓缓下摇，呈现乌木窗框与独坐缝补的王后。
+* 1.50s MS @mother_q (tender, rig=LOCKED): 中景定格王后坐在乌木窗框旁静静低头缝纫，雪光映照侧脸。
+[insert: v8_needle_blood_snow] 旁白 (dramatic, 0.75): 她抬头望雪，针尖刺破手指，三滴鲜血落在雪白窗台上，映着乌木窗框。
+mother_q (gazing_window, tender, held_item=embroidery): 但愿我能生个孩子，白得像雪，红得像血，头发黑得像乌木窗框！
+* 1.50s MCU @mother_q (tender, rig=DRAMATIC_PUSH_CU): 镜头缓缓推向王后望向窗外的双眸，唇角带着温柔而虔诚的期盼。
+* 1.50s ECU_HANDS @mother_q (dramatic, rig=LOCKED): 特写王后轻捏针线与窗台上鲜红血滴的对比，映衬漆黑乌木窗框。
+silent (1.10s, tender): 王后轻抚染血的指尖，望着漫天雪景，心中悄悄藏下温柔的期盼。
+* 1.50s CU @mother_q (tender, rig=LOCKED): 近景王后轻抚染血指尖，凝望窗外飘落的鹅毛大雪。
+* 1.50s WS @mother_q (serene, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，将静坐乌木窗前的王后与无尽冬雪收拢于柔和的宫室画面中。

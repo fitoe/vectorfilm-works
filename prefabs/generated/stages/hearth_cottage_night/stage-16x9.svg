@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#3b2316" />
+      <stop offset="100%" stop-color="#5e3924" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#362013" />
+      <stop offset="100%" stop-color="#26160c" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#ffd27d" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#ffd27d" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  
+  <rect id="back_wall" data-z="1.1" data-parallax="0.56" x="-220" y="-60" width="1720" height="636" fill="#3b2316" />
+  <rect id="wood_wainscot" data-z="1.25" data-parallax="0.58" x="-220" y="432" width="1720" height="144" fill="#2e1a10" />
+  <rect id="rafter_1" data-z="1.3" data-parallax="0.60" x="-220" y="24" width="1720" height="26" fill="#1a0e07" />
+  <rect id="shelf_l" data-z="1.8" data-parallax="0.68" x="68" y="132" width="236" height="444" rx="4" fill="#2e1a10" stroke="#1f1109" stroke-width="6" />
+  <rect id="books_l1" data-z="1.9" data-parallax="0.68" x="90" y="172" width="46" height="44" fill="#9e2a2b" />
+  <rect id="books_l1b" data-z="1.9" data-parallax="0.68" x="140" y="166" width="58" height="50" fill="#386641" />
+  <rect id="books_l1c" data-z="1.9" data-parallax="0.68" x="204" y="176" width="68" height="40" fill="#d99b4e" />
+  <rect id="books_l2" data-z="1.9" data-parallax="0.68" x="90" y="254" width="76" height="46" fill="#2b5399" />
+  <rect id="books_l2b" data-z="1.9" data-parallax="0.68" x="172" y="260" width="92" height="40" fill="#b56576" />
+  <rect id="books_l3" data-z="1.9" data-parallax="0.68" x="90" y="338" width="184" height="42" fill="#4f301d" />
+  <path id="study_win" data-z="2.0" data-parallax="0.70" d="M 535,418 L 535,192 C 535,112 745,112 745,192 L 745,418 Z" fill="#18304f" stroke="#4f301d" stroke-width="12" />
+  <rect id="study_win_bar_v" data-z="2.02" data-parallax="0.70" x="636" y="132" width="8" height="286" fill="#4f301d" />
+  <rect id="study_win_bar_h" data-z="2.02" data-parallax="0.70" x="538" y="274" width="204" height="8" fill="#4f301d" />
+  <path id="hearth_hood" data-z="2.08" data-parallax="0.74" d="M 975,326 L 1015,120 L 1145,120 L 1185,326 Z" fill="#291810" />
+  <rect id="hearth_frame" data-z="2.1" data-parallax="0.74" x="952" y="326" width="256" height="250" rx="10" fill="#4a352a" stroke="#24160e" stroke-width="6" />
+  <path id="hearth_opening" data-z="2.15" data-parallax="0.74" d="M 998,576 L 998,425 C 998,378 1162,378 1162,425 L 1162,576 Z" fill="#140b07" />
+  <path id="hearth_fire" data-z="2.2" data-parallax="0.74" data-deform="flame_flicker" d="M 1036,568 C 1024,502 1060,466 1080,432 C 1102,468 1134,502 1122,568 Z" fill="#ffaa4c" />
+  <path id="hearth_core" data-z="2.22" data-parallax="0.74" data-deform="flame_flicker" d="M 1058,568 C 1052,528 1070,504 1080,486 C 1092,504 1108,528 1102,568 Z" fill="#fff3b0" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <rect id="floor_skirting" data-z="4.05" x="-320" y="564" width="1920" height="6" fill="#d99b52" />
+  <polygon id="floor_runner" data-z="4.1" points="470,568 810,568 960,740 320,740" fill="rgba(140,29,59,0.34)" />
+  <polygon id="floor_runner_trim" data-z="4.12" points="484,568 494,568 352,740 336,740" fill="rgba(217,177,95,0.35)" />
+  <polygon id="floor_runner_trim_r" data-z="4.12" points="786,568 796,568 944,740 928,740" fill="rgba(217,177,95,0.35)" />
+  <path id="fg_arch_l" data-z="32" data-parallax="1.34" data-blur="2.2" d="M -140,760 L -140,-90 L 110,-90 C 35,-10 8,120 4,290 L 4,760 Z" fill="#1a0e07" />
+  <path id="fg_arch_r" data-z="32" data-parallax="1.34" data-blur="2.2" d="M 1420,760 L 1420,-90 L 1170,-90 C 1245,-10 1272,120 1276,290 L 1276,760 Z" fill="#1a0e07" />
+</svg>

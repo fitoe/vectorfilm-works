@@ -1,0 +1,21 @@
+# sc21_poison_comb_collapse [loc15_cottage_morning_porch] (ominous, fade)
+> cast: evil_q@slot_right(peddle, ominous, form=disguise, held_item=comb), snow@slot_left(idle, wary)
+
+旁白 (ominous): 她换了另一副老妇人的装扮，再次翻过七座山来敲门。
+evil_q (peddle, sly, form=disguise, held_item=comb): 好货色！便宜卖啦！快来看这把精巧漂亮的梳子！
+* 1.50s WS @evil_q (ominous, rig=LATERAL_TRACK): 晨光斜洒木屋门廊，伪装成老妪的evil_q沿右侧小径缓缓逼近门前，高举毒梳叫卖。
+* 1.50s ECU_HANDS @evil_q (sly, rig=DRAMATIC_PUSH_CU): 干枯双手托起泛着幽光的精巧毒梳，指尖轻挑梳齿制造诱惑焦距。
+
+snow (guard, wary): 走开吧，小矮人叮嘱过，我不能让任何人进来！
+* 1.50s OTS @snow (wary, rig=LOCKED): 越过门廊右侧evil_q肩部，前景微虚，门扉半掩后的snow神色戒备地向外驱赶。
+* 1.50s MCU @snow (firm, rig=LOCKED): 正面中近景框住snow倚在cottage_door边缘，眉头微蹙，双手扶住门框拒不开门。
+
+evil_q (coax, sly, form=disguise, held_item=comb): 孩子，隔着门看一看总可以吧，又不要你买下。
+* 1.50s TWO_SHOT @evil_q (sly, rig=LATERAL_TRACK): 双人侧景展现门廊对峙，evil_q俯身凑近门缝，将毒梳缓缓递向左侧snow视线前方。
+* 1.50s ECU_EYES @evil_q (sinister, rig=DRAMATIC_PUSH_CU): 老妪兜帽阴影下双眼微眯，冷冽目光死死锁住snow松动的表情。
+
+> move: snow@center(lying_supine)
+旁白 (ominous): 白雪公主禁不住诱惑开了门，老妇人刚把毒梳子插进她头发里，毒性立刻发作，白雪公主倒地不省人事。
+* 1.50s CU @snow (shocked, rig=IMPACT_SHAKE): 毒梳刚触及snow乌黑发间，她瞳孔骤缩、动作猛地一滞，画面随毒性发作瞬间震颤。
+* 1.50s CRANE_DOWN @snow (tragic, rig=CRANE_DOWN): 镜头自门廊高位急俯而下，snow无力滑落倒卧于center处昏迷不醒，毒梳嵌在鬓边。
+> exit: evil_q

@@ -1,0 +1,15 @@
+# sc11_lit_cottage_door [loc11_lit_cottage_night] (warm, fade)
+> cast: snow@center(walking, wonder)
+snow (wonder): 真的有一座小木屋，窗口还透出这么暖的橘黄色灯光。
+* 1.60s WS @snow (warm, rig=LATERAL_TRACK): 暮色林地间，白雪从中央石径轻步走近亮灯的矮檐木屋。
+* 1.40s CU @snow (gentle, rig=LOCKED): 暖光映上她疲惫的脸颊，寒意与紧张一点点融化。
+> move: snow@slot_left(knocking, gentle)
+snow (gentle): 请问有人在家吗？我在山里迷了路，能进来避避寒风吗？
+* 1.45s MS @snow (gentle, rig=LOCKED): 白雪停在左侧木门前，小心翼翼抬起手轻叩雕花门板。
+* 1.35s ECU_HANDS @snow (warm, rig=LOCKED): 微凉的指节在暖灯照亮的木门上轻轻敲出两声脆响。
+silent (1.10s, wonder): 屋内安静无声，虚掩的木门随着轻叩缓缓吱呀推开一道缝隙。
+* 1.50s OTS @snow (wonder, rig=DRAMATIC_PUSH_CU): 越过白雪肩头望向门缝，屋内整齐小巧的暖灯与桌椅隐约可见。
+* 1.40s ECU_EYES @snow (wonder, rig=LOCKED): 她轻轻探头向门内张望，眼中闪烁着惊喜与小心翼翼的温柔。
+snow (warm): 没人应声……门没有锁，我轻手轻脚进去暖和一下吧。
+* 1.55s MCU @snow (warm, rig=LOCKED): 白雪轻抚胸口松了口气，微笑着慢慢推开那扇小木门。
+* 1.65s MS @snow (gentle, rig=CRANE_DOWN): 温暖灯光洒满门廊石阶，白雪蹑手蹑脚地迈进小屋。

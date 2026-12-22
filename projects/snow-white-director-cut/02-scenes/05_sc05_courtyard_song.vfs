@@ -1,0 +1,18 @@
+# sc05_courtyard_song [loc06_castle_courtyard] (warm, joy, fade)
+> cast: snow@slot_left(idle, joy, held_item=rose), hunter@slot_right(idle, warm)
+
+silent (1.20s, joy): 阳光洒满林苑花丛，白鸽掠过枝头，长大后的白雪低首轻嗅手中玫瑰。
+  * 1.80s ELS @snow (warm, rig=CRANE_DOWN): 晨光穿透王宫林苑拱廊，花木繁盛白鸽翩跹
+  * 1.60s ECU_HANDS @snow (gentle): 白雪素手轻捻带露红玫瑰，花瓣微颤
+
+snow (gesture, radiant, 0.70, held_item=rose): 愿每朵早春的花，都把暖意带给城里每个人。
+  * 2.00s MCU @snow (radiant, rig=LATERAL_TRACK): 白雪仰面微笑轻声哼唱，白鸽停驻肩畔
+  * 1.40s ECU_EYES @snow (joy): 澄澈双眸映着日光与花影，纯真明丽
+
+hunter (gesture, warm, 0.65): 公主早安，您一开口哼唱，连林苑的风都变柔了。
+  * 1.70s OTS @hunter (warm, rig=LOCKED): 猎人自右侧回身驻足，目光敬爱望向花丛中的白雪
+  * 1.50s MCU @hunter (gentle): 猎人微欠身致敬，神情诚挚温和
+
+snow (gesture, gentle, 0.65, held_item=rose): 早安！这枝新开的花送给你，祝今日满载而归。
+  * 1.80s TWO_SHOT @snow (joy, rig=LOCKED): 白雪转身微笑向猎人递花示意，日光温柔笼罩二人
+  * 1.60s WS @snow (warm, rig=ISOLATION_PULL_OUT): 庭院花影摇曳白鸽飞起，林苑一片和煦生机

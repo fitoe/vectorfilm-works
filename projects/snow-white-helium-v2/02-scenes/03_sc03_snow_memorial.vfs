@@ -1,0 +1,18 @@
+# sc03_snow_memorial [loc03_winter_memorial] (cold, fade)
+> cast: king@slot_left(idle, sorrow), snow@slot_right(idle, sorrow, held_item=rose)
+
+snow (sorrow, 0.68): 父王，母后最喜欢冬天的红玫瑰，她能闻到花香吗？
+* 1.60s ELS @snow (cold, rig=CRANE_DOWN): 覆雪的庭院拱门下，国王与年幼的白雪静立于石碑两侧。
+* 1.45s MCU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪捧着一枝殷红玫瑰，仰起小脸望向沉默的父王。
+
+silent (1.10s, sorrow): 白雪俯身将红玫瑰轻放在石碑前的积雪上，父王沉默低头。
+* 1.40s ECU_HANDS @snow (sorrow, rig=LOCKED): 细小的手将红玫瑰轻搁在碑前白雪上，花瓣映着冷光。
+* 1.55s MS @king (sorrow, rig=LOCKED): 国王垂首凝视石碑刻痕，寒风掠过他深沉的披风边缘。
+
+king (sorrow, 0.72): 她一定看得见，也会保佑你平安长大，不再畏惧严寒。
+* 1.50s TWO_SHOT @king (sorrow, rig=LATERAL_TRACK): 国王单膝微俯，宽厚的手掌轻轻按在白雪单薄的肩头。
+* 1.45s ECU_EYES @king (sorrow, rig=LOCKED): 他眼底强忍悲色，将那抹哀思藏在温和的目光之后。
+
+snow (gentle, 0.65): 我会记得母后的心愿，像这朵玫瑰一样温暖地活下去。
+* 1.55s CU @snow (gentle, rig=DRAMATIC_PUSH_CU): 白雪轻拭眼角雪意，望向碑前红玫瑰露出坚定的神情。
+* 1.75s WS @snow (cold, rig=ISOLATION_PULL_OUT): 落雪缓缓覆盖石碑与玫瑰，父女身影静立于冬日拱门下。

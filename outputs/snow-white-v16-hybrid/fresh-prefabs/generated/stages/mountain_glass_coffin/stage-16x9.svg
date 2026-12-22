@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0b1d2c" />
+      <stop offset="100%" stop-color="#214b52" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#163326" />
+      <stop offset="100%" stop-color="#0f241b" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#fff5cc" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="46" fill="#fff5cc" />
+  
+  <path id="glade_hills" data-z="1.3" data-parallax="0.36" d="M -260,515 C 90,375 430,455 790,365 C 1070,300 1320,435 1560,365 L 1560,580 L -260,580 Z" fill="#15353c" />
+  
+  <path id="glade_pine_l2_trunk" data-z="1.7" data-parallax="0.58" d="M 244,566 L 251,404 L 279,404 L 286,566 Z" fill="#261914" />
+  <path id="glade_pine_l2_t0" data-z="1.72" data-parallax="0.58" d="M 265,206 C 281,257 299,291 309,307 C 285,317 245,317 221,307 C 231,291 249,257 265,206 Z" fill="#15353c" />
+  <path id="glade_pine_l2_s0" data-z="1.73" data-parallax="0.58" d="M 265,206 L 309,307 C 288,315 271,313 265,311 Z" fill="#071310" />
+  <path id="glade_pine_l2_t1" data-z="1.74" data-parallax="0.58" d="M 265,267 C 287,327 313,370 327,386 C 293,396 237,396 203,386 C 217,370 243,327 265,267 Z" fill="#15353c" />
+  <path id="glade_pine_l2_s1" data-z="1.75" data-parallax="0.58" d="M 265,267 L 327,386 C 297,394 271,392 265,390 Z" fill="#071310" />
+  <path id="glade_pine_l2_t2" data-z="1.76" data-parallax="0.58" d="M 265,328 C 294,400 328,456 346,472 C 301,482 229,482 184,472 C 202,456 236,400 265,328 Z" fill="#15353c" />
+  <path id="glade_pine_l2_s2" data-z="1.77" data-parallax="0.58" d="M 265,328 L 346,472 C 307,480 271,478 265,476 Z" fill="#071310" />
+  <path id="glade_pine_l2_t3" data-z="1.78" data-parallax="0.58" d="M 265,390 C 301,467 342,528 364,544 C 310,554 220,554 166,544 C 188,528 229,467 265,390 Z" fill="#15353c" />
+  <path id="glade_pine_l2_s3" data-z="1.79" data-parallax="0.58" d="M 265,390 L 364,544 C 316,552 271,550 265,548 Z" fill="#071310" />
+  
+  <path id="glade_pine_r2_trunk" data-z="1.7" data-parallax="0.58" d="M 993,566 L 1001,399 L 1029,399 L 1037,566 Z" fill="#261914" />
+  <path id="glade_pine_r2_t0" data-z="1.72" data-parallax="0.58" d="M 1015,196 C 1031,248 1050,284 1060,300 C 1035,310 995,310 970,300 C 980,284 999,248 1015,196 Z" fill="#15353c" />
+  <path id="glade_pine_r2_s0" data-z="1.73" data-parallax="0.58" d="M 1015,196 L 1060,300 C 1038,308 1021,306 1015,304 Z" fill="#071310" />
+  <path id="glade_pine_r2_t1" data-z="1.74" data-parallax="0.58" d="M 1015,259 C 1038,320 1065,365 1079,381 C 1044,391 986,391 951,381 C 965,365 992,320 1015,259 Z" fill="#15353c" />
+  <path id="glade_pine_r2_s1" data-z="1.75" data-parallax="0.58" d="M 1015,259 L 1079,381 C 1048,389 1021,387 1015,385 Z" fill="#071310" />
+  <path id="glade_pine_r2_t2" data-z="1.76" data-parallax="0.58" d="M 1015,322 C 1045,396 1079,454 1097,470 C 1052,480 978,480 933,470 C 951,454 985,396 1015,322 Z" fill="#15353c" />
+  <path id="glade_pine_r2_s2" data-z="1.77" data-parallax="0.58" d="M 1015,322 L 1097,470 C 1058,478 1021,476 1015,474 Z" fill="#071310" />
+  <path id="glade_pine_r2_t3" data-z="1.78" data-parallax="0.58" d="M 1015,385 C 1051,465 1094,528 1116,544 C 1060,554 970,554 914,544 C 936,528 979,465 1015,385 Z" fill="#15353c" />
+  <path id="glade_pine_r2_s3" data-z="1.79" data-parallax="0.58" d="M 1015,385 L 1116,544 C 1068,552 1021,550 1015,548 Z" fill="#071310" />
+  <path id="tree_arch_l" data-z="2.0" data-parallax="0.72" d="M 45,576 C 72,410 78,195 62,-40 L 165,-40 C 154,140 162,380 198,576 Z" fill="#172826" />
+  <path id="tree_arch_r" data-z="2.0" data-parallax="0.72" d="M 1082,576 C 1118,380 1126,140 1115,-40 L 1218,-40 C 1202,195 1208,410 1235,576 Z" fill="#172826" />
+  <ellipse id="altar_step_outer" data-z="2.38" data-parallax="0.84" cx="640" cy="574" rx="320" ry="26" fill="#283942" />
+  <ellipse id="altar_dais" data-z="2.42" data-parallax="0.84" cx="640" cy="566" rx="265" ry="21" fill="#3f5661" stroke="#7cc4a8" stroke-width="2" />
+  <polygon id="moon_shaft" data-z="2.5" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="530,-40 750,-40 870,574 410,574" fill="rgba(218,244,255,0.12)" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <path id="ground_rim" data-z="4.08" d="M -320,568 C 120,556 540,574 960,560 C 1220,554 1440,566 1600,564 L 1600,582 L -320,582 Z" fill="rgba(255,250,220,0.08)" />
+  <path id="fg_foliage_l" data-z="32" data-parallax="1.36" data-blur="2.4" d="M -140,760 L -140,435 C -65,430 -8,472 18,528 C 52,542 78,615 84,760 Z" fill="#071310" />
+  <path id="fg_foliage_r" data-z="32" data-parallax="1.36" data-blur="2.4" d="M 1420,760 L 1420,425 C 1340,422 1286,468 1258,526 C 1222,545 1198,618 1192,760 Z" fill="#071310" />
+</svg>

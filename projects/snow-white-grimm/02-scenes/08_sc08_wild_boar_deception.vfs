@@ -1,0 +1,11 @@
+# sc08_wild_boar_deception [loc07_wild_boar_thicket] (tense, fade)
+> cast: hunter@center(standing, tense)
+silent (1.10s, tense): 灌木丛中忽地蹿出一头小野猪，猎人眼神一凝，反手挥刀将它刺倒。
+* 1.50s WS @hunter (tense, rig=IMPACT_SHAKE): 暮色沉沉的灌木丛剧烈晃动，猎人骤然回身，画面随突袭的声响猛烈一震。
+* 1.50s ECU_HANDS @hunter (determined, rig=STUMBLE_JOLT): 寒光闪动间猎刀利落反手刺落，枯枝与落叶在刀锋带起的疾风中飞散。
+hunter (crouching, solemn, held_item=dagger): 就用这头小野猪的肺和肝去欺骗王后，但愿那孩子能平安活下去。
+* 1.50s MCU @hunter (solemn, rig=DRAMATIC_PUSH_CU): 猎人半蹲在暮色草丛间收起猎刀，低声呢喃时眉眼间流露出沉重与期盼。
+* 1.50s ECU_EYES @hunter (compassionate, rig=LOCKED): 他抬眸望向昏暗林海，眼底掠过一丝无奈与真诚的祈愿，静谧无声。
+silent (1.10s, solemn): 猎人默默包好野猪的肺和肝，回头望了眼密林深处，转身踏上归途。
+* 1.50s MS @hunter (solemn, rig=LATERAL_TRACK): 猎人将裹好的布包收稳，起身最后一次回望白雪公主逃离的幽深密林。
+* 1.50s ELS @hunter (solemn, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，暮色彻底吞没松林，猎人孤身沿着山径默默踏上归途。

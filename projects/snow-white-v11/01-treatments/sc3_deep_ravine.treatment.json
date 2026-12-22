@@ -1,0 +1,164 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc3_deep_ravine",
+  "index": 3,
+  "location": "thorn_woods",
+  "beat_count": 4,
+  "peak_tension": 0.84,
+  "mean_tension": 0.64,
+  "pacing_profile": "micro_montage_climax",
+  "target_asl_sec": [
+    0.48,
+    1.35
+  ],
+  "target_min_shots": 14,
+  "require_sub_second": true,
+  "require_pillow_shot": false,
+  "visual_motifs": [
+    "held:dagger"
+  ],
+  "location_spec": {
+    "id": "thorn_woods",
+    "prefab": "dark_thorn_woods",
+    "stage_traits": {
+      "biome": "forest_woods",
+      "layout": "bridge_ravine",
+      "orig_prefab": "v8_thorn_ravine"
+    }
+  },
+  "setpieces": [],
+  "transition_in": "fade",
+  "prev_scene_hook": "sc2_mirror_prophecy ended on evil_q: \"绝不能容她继续活在世上！猎人，立刻押她深入黑林，取回她的肺和肝向我复\" (mood=fury)",
+  "next_scene_lead": "sc4_seven_cottage @ dwarf_hearth: 夜幕降临前，她在林间找到一座点着暖灯的小木屋。炉火轻轻跃动，七位采矿归来",
+  "active_cast": [
+    {
+      "id": "hunter",
+      "name": "猎人",
+      "prefab": "royal_huntsman",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b09",
+      "kind": "narration",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.6,
+      "text": "寒风呼啸着穿过险峻的石桥与松林，猎人缓缓拔出腰间利刃。白雪公主惊恐地连连后退，泪水盈满眼眶。",
+      "actors": [
+        {
+          "id": "hunter",
+          "anchor": "slot_left",
+          "pose": "lean_over",
+          "mood": "ominous",
+          "held_item": "dagger"
+        },
+        {
+          "id": "snow",
+          "anchor": "slot_right",
+          "pose": "recoil",
+          "mood": "sorrow"
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "kind": "dialogue",
+      "speaker": "snow",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.84,
+      "text": "好心的猎人，求你放过我吧！我发誓远远逃进深山，永不再踏回王宫半步。",
+      "vfx": "teardrops",
+      "actors": [
+        {
+          "id": "hunter",
+          "anchor": "slot_left",
+          "pose": "hold_light",
+          "mood": "ominous",
+          "held_item": "dagger"
+        },
+        {
+          "id": "snow",
+          "anchor": "slot_right",
+          "pose": "kneel",
+          "mood": "sorrow",
+          "posture": "kneeling"
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "kind": "dialogue",
+      "speaker": "hunter",
+      "silent": false,
+      "mood": "gentle",
+      "intensity": 0.64,
+      "text": "可怜的孩子，快往山的另一边逃吧……我实在下不了手。",
+      "actors": [
+        {
+          "id": "hunter",
+          "anchor": "slot_left",
+          "pose": "gesture",
+          "mood": "gentle",
+          "held_item": "dagger"
+        },
+        {
+          "id": "snow",
+          "anchor": "slot_right",
+          "pose": "kneel",
+          "mood": "sorrow",
+          "posture": "kneeling"
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "kind": "narration",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.48,
+      "text": "猎人不忍加害无辜，只猎回一头野猪复命；而白雪公主翻越七座雪峰，一路向暮色深处奔去。",
+      "actors": [
+        {
+          "id": "hunter",
+          "anchor": "slot_left",
+          "pose": "hold_light",
+          "mood": "sorrow",
+          "held_item": "dagger"
+        },
+        {
+          "id": "snow",
+          "anchor": "slot_right",
+          "pose": "kneel",
+          "mood": "sorrow",
+          "posture": "kneeling"
+        }
+      ]
+    }
+  ]
+}

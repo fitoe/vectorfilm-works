@@ -1,0 +1,380 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc4_seven_cottage",
+  "index": 4,
+  "location": "dwarf_hearth",
+  "beat_count": 4,
+  "peak_tension": 0.6,
+  "mean_tension": 0.55,
+  "pacing_profile": "conversational_subtext",
+  "target_asl_sec": [
+    1.05,
+    2.15
+  ],
+  "target_min_shots": 9,
+  "require_sub_second": false,
+  "require_pillow_shot": false,
+  "visual_motifs": [],
+  "location_spec": {
+    "id": "dwarf_hearth",
+    "prefab": "dwarf_cottage_interior",
+    "stage_traits": {
+      "biome": "cozy_interior",
+      "layout": "study_workshop",
+      "orig_prefab": "v8_hearth_cottage"
+    }
+  },
+  "setpieces": [],
+  "transition_in": "wipe",
+  "prev_scene_hook": "sc3_deep_ravine ended on narrator: \"猎人不忍加害无辜，只猎回一头野猪复命；而白雪公主翻越七座雪峰，一路向\" (mood=sorrow)",
+  "next_scene_lead": "sc5_dark_alchemy @ poison_cellar: 可魔镜再次道出了真相。暴怒的王后潜入地下暗室，在幽绿翻涌的药锅前调配致命",
+  "active_cast": [
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "kneeling",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_1",
+      "name": "矮人长老",
+      "prefab": "forest_dwarf",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_2",
+      "name": "铁匠矮人",
+      "prefab": "v8_dwarf_smith",
+      "voice": "male_bright",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_3",
+      "name": "乐天矮人",
+      "prefab": "v8_dwarf_merry",
+      "voice": "solar_warm",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_4",
+      "name": "腼腆矮人",
+      "prefab": "v8_dwarf_bashful",
+      "voice": "male_bright",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_5",
+      "name": "瞌睡矮人",
+      "prefab": "v8_dwarf_drowsy",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_6",
+      "name": "倔强矮人",
+      "prefab": "v8_dwarf_grump",
+      "voice": "male_deep",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "dwarf_7",
+      "name": "小七矮人",
+      "prefab": "v8_dwarf_young",
+      "voice": "child_gentle",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b13",
+      "kind": "enter",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "gentle",
+      "intensity": 0.44,
+      "text": "夜幕降临前，她在林间找到一座点着暖灯的小木屋。炉火轻轻跃动，七位采矿归来的小矮人排成一列推门而入。",
+      "actors": [
+        {
+          "id": "snow",
+          "from": "entry_left",
+          "move_to": "slot_far_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_1",
+          "from": "entry_right",
+          "move_to": "slot_inner_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_2",
+          "from": "entry_right",
+          "move_to": "slot_center_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_3",
+          "from": "entry_right",
+          "move_to": "slot_center_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_4",
+          "from": "entry_right",
+          "move_to": "slot_inner_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_5",
+          "from": "entry_right",
+          "move_to": "slot_mid_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_6",
+          "from": "entry_right",
+          "move_to": "slot_far_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_7",
+          "from": "entry_right",
+          "move_to": "slot_mid_left",
+          "pose": "idle",
+          "mood": "gentle"
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "kind": "dialogue",
+      "speaker": "dwarf_1",
+      "silent": false,
+      "mood": "wonder",
+      "intensity": 0.6,
+      "text": "咦？是谁来到我们的木屋里？这孩子生得真像一朵纯净的雪花！",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_far_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_1",
+          "anchor": "slot_inner_left",
+          "pose": "gesture",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_2",
+          "anchor": "slot_center_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_3",
+          "anchor": "slot_center_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_4",
+          "anchor": "slot_inner_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_5",
+          "anchor": "slot_mid_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_6",
+          "anchor": "slot_far_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_7",
+          "anchor": "slot_mid_left",
+          "pose": "idle",
+          "mood": "gentle"
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "kind": "dialogue",
+      "speaker": "snow",
+      "silent": false,
+      "mood": "gentle",
+      "intensity": 0.56,
+      "text": "七位善良的主人，请收留我吧，我愿意替你们洗衣、生火、照料这座小屋。",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_far_left",
+          "pose": "kneel",
+          "mood": "gentle",
+          "posture": "kneeling"
+        },
+        {
+          "id": "dwarf_1",
+          "anchor": "slot_inner_left",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_2",
+          "anchor": "slot_center_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_3",
+          "anchor": "slot_center_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_4",
+          "anchor": "slot_inner_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_5",
+          "anchor": "slot_mid_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_6",
+          "anchor": "slot_far_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_7",
+          "anchor": "slot_mid_left",
+          "pose": "idle",
+          "mood": "gentle"
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "kind": "dialogue",
+      "speaker": "dwarf_3",
+      "silent": false,
+      "mood": "warm",
+      "intensity": 0.58,
+      "text": "只要你留在这里替我们持家，我们七兄弟就日夜守护你——但千万别给陌生人开门！",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_far_left",
+          "pose": "kneel",
+          "mood": "gentle",
+          "posture": "kneeling"
+        },
+        {
+          "id": "dwarf_1",
+          "anchor": "slot_inner_left",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "dwarf_2",
+          "anchor": "slot_center_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_3",
+          "anchor": "slot_center_right",
+          "pose": "gesture",
+          "mood": "warm"
+        },
+        {
+          "id": "dwarf_4",
+          "anchor": "slot_inner_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_5",
+          "anchor": "slot_mid_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_6",
+          "anchor": "slot_far_right",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "dwarf_7",
+          "anchor": "slot_mid_left",
+          "pose": "idle",
+          "mood": "gentle"
+        }
+      ]
+    }
+  ]
+}

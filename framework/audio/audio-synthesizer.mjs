@@ -17,12 +17,100 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { execFile, execFileSync } from "node:child_process";
+import { pinyin } from "pinyin-pro";
 import { WORKS_ROOT } from "../core/engine-bridge.mjs";
+import { renderSimpleBgmMp3 } from "./sf2-orchestra-renderer.mjs";
 
 const r2 = (n) => Number(Number(n).toFixed(2));
 const r3 = (n) => Number(Number(n).toFixed(3));
 
 export const DEFAULT_VF_CACHE_DIR = path.join(WORKS_ROOT, ".vf-cache");
+// Bump whenever the waveform->viseme alignment changes so cached clips are re-aligned (audio itself is reused).
+export const VISEME_ALGO_VERSION = "neural-wordboundary-pinyin-v4";
+
+const EDGE_TTS_WORDBOUNDARY_PY = `
+import asyncio, json, sys, edge_tts
+async def main():
+    cfg = json.loads(sys.argv[1])
+    comm = edge_tts.Communicate(
+        text=cfg["text"],
+        voice=cfg["voice"],
+        rate=cfg["rate"],
+        pitch=cfg["pitch"],
+        volume=cfg["volume"],
+        boundary="WordBoundary",
+    )
+    wbs = []
+    with open(cfg["outMp3"], "wb") as fp:
+        async for chunk in comm.stream():
+            t = chunk.get("type")
+            if t == "audio":
+                fp.write(chunk["data"])
+            elif t == "WordBoundary":
+                wbs.append({
+                    "startSec": round(chunk["offset"] / 10000000.0, 4),
+                    "durSec": round(chunk["duration"] / 10000000.0, 4),
+                    "text": chunk.get("text", ""),
+                })
+    with open(cfg["outWb"], "w", encoding="utf-8") as wfp:
+        json.dump(wbs, wfp, ensure_ascii=False)
+asyncio.run(main())
+`.trim();
+
+/**
+ * Aligns `pinyin-pro` phoneme visemes onto exact Microsoft Neural TTS `WordBoundary` 100ns timestamps!
+ * Zero RMS threshold guessing — every word's consonants and vowels land on its exact neural millisecond window.
+ */
+export function alignVisemesFromWordBoundaries(wordBoundaries, totalDuration, leadTrimSec = 0) {
+  const dur = r3(Math.max(0.25, Number(totalDuration) || 0.5));
+  if (!Array.isArray(wordBoundaries) || wordBoundaries.length === 0) {
+    return { duration: dur, visemes: [[0, "X"]] };
+  }
+  const rawVis = [[0, "X"]];
+  const pushVis = (t, code) => {
+    const tc = r3(Math.max(0, Math.min(dur - 0.02, t)));
+    if (rawVis[rawVis.length - 1][1] !== code) {
+      rawVis.push([tc, code]);
+    }
+  };
+
+  for (let i = 0; i < wordBoundaries.length; i++) {
+    const wb = wordBoundaries[i];
+    const t0 = Math.max(0, Number(wb.startSec || 0) - leadTrimSec);
+    const t1 = Math.min(dur - 0.02, t0 + Math.max(0.05, Number(wb.durSec || 0.12)));
+    const span = Math.max(0.04, t1 - t0);
+    const units = extractPhonemeVisemeSequence(wb.text || "").filter((u) => u.kind !== "pause");
+    if (units.length === 0) continue;
+
+    const wSum = Math.max(0.1, units.reduce((s, u) => s + u.durWeight, 0));
+    let curT = t0;
+    for (const u of units) {
+      const uDur = (u.durWeight / wSum) * span;
+      if (u.visemes.length === 2 && uDur >= 0.095) {
+        const onset = Math.min(0.05, uDur * 0.34);
+        pushVis(curT, u.visemes[0]);
+        pushVis(curT + onset, u.visemes[1]);
+      } else {
+        pushVis(curT, u.visemes[u.visemes.length - 1]);
+      }
+      curT += uDur;
+    }
+
+    if (i + 1 < wordBoundaries.length) {
+      const nextT0 = Math.max(0, Number(wordBoundaries[i + 1].startSec || 0) - leadTrimSec);
+      if (nextT0 - t1 >= 0.075) {
+        pushVis(t1, "X");
+      }
+    } else {
+      pushVis(t1, "X");
+    }
+  }
+
+  if (rawVis[rawVis.length - 1][1] !== "X") {
+    rawVis.push([r3(Math.max(0, dur - 0.03)), "X"]);
+  }
+  return { duration: dur, visemes: rawVis };
+}
 
 export const VOICE_ARCHETYPES = Object.freeze({
   narrator_warm:    { voice: "zh-CN-XiaoxiaoNeural", rate: "+4%", pitch: "+0Hz" },
@@ -65,7 +153,82 @@ function execFileBufferAsync(cmd, args, opts = {}) {
   });
 }
 
-function computeVisemesFromPcmBuffer(pcm) {
+/**
+ * Maps a single Mandarin syllable (`pinyin-pro` `type: "all"` token) or English character
+ * onto Preston Blair / Rhubarb 8-Viseme mouth codes (`S/X, B, C, D, E, F, G, H`):
+ *   - Bilabial closure (`b, p, m`) -> `"S"` (closed lip press)
+ *   - Labiodental (`f`)            -> `"G"` (teeth on lower lip)
+ *   - Sibilant/Alveolar (`z,c,s,zh,ch,sh,j,q,x`) -> `"B"` / `"F"`
+ *   - Wide open vowel (`a, ai, an, ang, ao, ia, ua`) -> `"D"`
+ *   - Mid open vowel (`e, ei, en, eng, ie, er`)      -> `"C"`
+ *   - Rounded vowel (`o, ou, ong, u, uo, ui, un, ü`) -> `"E"` / `"F"`
+ */
+export function extractPhonemeVisemeSequence(text) {
+  const tokens = pinyin(String(text || ""), { type: "all", nonZh: "consecutive" });
+  const seq = [];
+
+  for (const tok of tokens) {
+    if (!tok.isZh) {
+      const raw = String(tok.origin || "");
+      for (const ch of raw) {
+        if (/[，、；,;]/.test(ch)) {
+          seq.push({ kind: "pause", durWeight: 1.1, visemes: ["X"] });
+        } else if (/[。！？…!?—]/.test(ch)) {
+          seq.push({ kind: "pause", durWeight: 1.45, visemes: ["X"] });
+        } else if (/[a-zA-Z]/.test(ch)) {
+          const low = ch.toLowerCase();
+          const code = /[bmp]/.test(low)
+            ? "S"
+            : /[fv]/.test(low)
+              ? "G"
+              : /[ouqw]/.test(low)
+                ? "E"
+                : /[a]/.test(low)
+                  ? "D"
+                  : /[ei]/.test(low)
+                    ? "C"
+                    : "B";
+          seq.push({ kind: "en", durWeight: 0.36, visemes: [code] });
+        }
+      }
+      continue;
+    }
+
+    const ini = String(tok.initial || "").toLowerCase();
+    const fin = String(tok.final || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+    const onset =
+      ini === "b" || ini === "p" || ini === "m"
+        ? "S"
+        : ini === "f"
+          ? "G"
+          : /^(z|c|s|zh|ch|sh|j|q|x)$/.test(ini)
+            ? "B"
+            : /^(d|t|n|l)$/.test(ini)
+              ? "H"
+              : null;
+
+    let nucleus = "C";
+    if (fin.includes("a")) {
+      nucleus = "D"; // Open jaw 'Ah'
+    } else if (fin.includes("o") || fin.includes("u") || fin.includes("v") || fin.includes("ü")) {
+      nucleus = fin === "u" || fin === "v" || fin === "ü" ? "F" : "E"; // Pursed / rounded 'Oo' / 'Oh'
+    } else if (fin.startsWith("i") && fin.length === 1) {
+      nucleus = "B"; // Spread smile/teeth 'Ee'
+    } else {
+      nucleus = "C"; // Mid vowel 'Eh / Uh'
+    }
+
+    const vis = onset && onset !== nucleus ? [onset, nucleus] : [nucleus];
+    seq.push({ kind: "zh", durWeight: 1.0, visemes: vis, tone: tok.num || 0 });
+  }
+  return seq;
+}
+
+function computeVisemesFromPcmBuffer(pcm, text = "") {
   const sampleCount = Math.floor(pcm.length / 2);
   const duration = r3(sampleCount / 16000);
   if (sampleCount < 320) {
@@ -73,7 +236,7 @@ function computeVisemesFromPcmBuffer(pcm) {
   }
 
   const samples = new Int16Array(pcm.buffer, pcm.byteOffset, sampleCount);
-  const winSamples = 880; // 55ms syllabic window (natural 2D animation mouth cadence ~18fps)
+  const winSamples = 800; // 50ms syllabic window (20Hz animation lip-sync precision)
   const frames = [];
   let peakRms = 0.001;
 
@@ -97,6 +260,132 @@ function computeVisemesFromPcmBuffer(pcm) {
     });
   }
 
+  // Phoneme-Guided Forced Alignment (`pinyin-pro` initials + finals aligned onto active speech voiced islands!)
+  const phonemeSeq = text ? extractPhonemeVisemeSequence(text) : [];
+  const spokenUnits = phonemeSeq.filter((u) => u.kind !== "pause");
+
+  if (spokenUnits.length > 0 && frames.length >= 4) {
+    const voicedIndices = [];
+    // Hysteresis voicing: strong frames (>= 11% peak) seed islands, then quiet tail/onset syllables (>= 4.5% peak)
+    // adjacent to a voiced frame are absorbed so falling sentence-final syllables keep moving the lips.
+    const strong = frames.map((f) => f.rms / peakRms >= 0.11);
+    const voicedMask = [...strong];
+    for (let pass = 0; pass < 2; pass++) {
+      for (let fi = 0; fi < frames.length; fi++) {
+        if (voicedMask[fi]) continue;
+        const weakOk = frames[fi].rms / peakRms >= 0.045;
+        if (weakOk && (voicedMask[fi - 1] || voicedMask[fi + 1])) voicedMask[fi] = true;
+      }
+    }
+    for (let fi = 0; fi < frames.length; fi++) {
+      if (voicedMask[fi]) voicedIndices.push(fi);
+    }
+
+    if (voicedIndices.length >= 2) {
+      const rawVis = [[0, "X"]];
+      const pushVis = (t, code) => {
+        const tc = r3(Math.max(0, Math.min(duration - 0.03, t)));
+        if (rawVis[rawVis.length - 1][1] !== code) {
+          rawVis.push([tc, code]);
+        }
+      };
+
+      // Partition voiced frames into contiguous voiced phrase islands separated by >= 100ms silence gaps
+      const islands = [];
+      let curIsland = [voicedIndices[0]];
+      for (let k = 1; k < voicedIndices.length; k++) {
+        if (voicedIndices[k] - voicedIndices[k - 1] <= 2) {
+          curIsland.push(voicedIndices[k]);
+        } else {
+          islands.push(curIsland);
+          curIsland = [voicedIndices[k]];
+        }
+      }
+      islands.push(curIsland);
+
+      // Sentence-final syllables often fall below the voicing threshold while still clearly audible:
+      // extend the LAST phrase island to the last audible frame (>= 1.2% peak, ~-38 dB) so lips close exactly when sound ends.
+      let lastAudibleIdx = -1;
+      for (let fi = frames.length - 1; fi >= 0; fi--) {
+        if (frames[fi].rms / peakRms >= 0.012) {
+          lastAudibleIdx = fi;
+          break;
+        }
+      }
+      const lastIsl = islands[islands.length - 1];
+      const lastIslEnd = lastIsl[lastIsl.length - 1];
+      if (lastAudibleIdx > lastIslEnd && lastAudibleIdx - lastIslEnd <= 12) {
+        for (let fi = lastIslEnd + 1; fi <= lastAudibleIdx; fi++) lastIsl.push(fi);
+      }
+
+      // Split spoken phoneme units by punctuation pauses if present, else distribute proportionally by island duration
+      const clauseGroups = [];
+      let curClause = [];
+      for (const item of phonemeSeq) {
+        if (item.kind === "pause") {
+          if (curClause.length > 0) {
+            clauseGroups.push(curClause);
+            curClause = [];
+          }
+        } else {
+          curClause.push(item);
+        }
+      }
+      if (curClause.length > 0) clauseGroups.push(curClause);
+
+      const totalVoicedFrames = islands.reduce((s, isl) => s + isl.length, 0);
+      let unitCursor = 0;
+
+      for (let iIdx = 0; iIdx < islands.length; iIdx++) {
+        const isl = islands[iIdx];
+        const tStart = frames[isl[0]].t;
+        const tEnd = Math.min(duration - 0.03, frames[isl[isl.length - 1]].t + 0.05);
+        const spanDur = Math.max(0.06, tEnd - tStart);
+
+        let unitsForIsland;
+        if (clauseGroups.length === islands.length) {
+          unitsForIsland = clauseGroups[iIdx];
+        } else if (iIdx === islands.length - 1) {
+          unitsForIsland = spokenUnits.slice(unitCursor);
+        } else {
+          const share = Math.max(1, Math.round((isl.length / Math.max(1, totalVoicedFrames)) * spokenUnits.length));
+          unitsForIsland = spokenUnits.slice(unitCursor, unitCursor + share);
+          unitCursor += unitsForIsland.length;
+        }
+
+        if (unitsForIsland.length === 0) continue;
+        const weightSum = Math.max(0.1, unitsForIsland.reduce((s, u) => s + u.durWeight, 0));
+        let localT = tStart;
+        for (const u of unitsForIsland) {
+          const uDur = (u.durWeight / weightSum) * spanDur;
+          if (u.visemes.length === 2 && uDur >= 0.11) {
+            const onsetDur = Math.min(0.055, uDur * 0.34);
+            pushVis(localT, u.visemes[0]);
+            pushVis(localT + onsetDur, u.visemes[1]);
+          } else {
+            pushVis(localT, u.visemes[u.visemes.length - 1]);
+          }
+          localT += uDur;
+        }
+        // Close lips cleanly during inter-phrase silence breath AND right after the final phrase ends!
+        if (iIdx + 1 < islands.length) {
+          const nextStart = frames[islands[iIdx + 1][0]].t;
+          if (nextStart - tEnd >= 0.09) {
+            pushVis(tEnd, "X");
+          }
+        } else {
+          pushVis(tEnd, "X");
+        }
+      }
+
+      if (rawVis[rawVis.length - 1][1] !== "X") {
+        rawVis.push([r3(Math.max(0, duration - 0.04)), "X"]);
+      }
+      return { duration, visemes: rawVis };
+    }
+  }
+
+  // Acoustic fallback when no text is supplied
   const rawVis = [[0, "X"]];
   for (const f of frames) {
     const norm = f.rms / peakRms;
@@ -104,13 +393,13 @@ function computeVisemesFromPcmBuffer(pcm) {
     if (norm < 0.13) {
       code = "X";
     } else if (f.zcrNorm > 0.24 && norm < 0.52) {
-      code = "F"; // Sibilant / fricative
+      code = "F";
     } else if (norm < 0.30) {
-      code = "B"; // Light consonant / half-open
+      code = "B";
     } else if (norm < 0.54) {
-      code = f.zcrNorm < 0.11 ? "E" : "C"; // Rounded 'O/U' vs medium 'Eh/Ah'
+      code = f.zcrNorm < 0.11 ? "E" : "C";
     } else {
-      code = "D"; // Wide open vowel peak!
+      code = "D";
     }
     if (rawVis[rawVis.length - 1][1] !== code) {
       rawVis.push([f.t, code]);
@@ -125,55 +414,54 @@ function computeVisemesFromPcmBuffer(pcm) {
 /**
  * Synchronous PCM viseme extractor (kept for backward compatibility & direct tool checks).
  */
-export function extractWaveformVisemes(audioPath) {
+export function extractWaveformVisemes(audioPath, text = "") {
   const pcm = execFileSync(
     "ffmpeg",
     ["-v", "error", "-i", audioPath, "-f", "s16le", "-ac", "1", "-ar", "16000", "pipe:1"],
     { maxBuffer: 32 * 1024 * 1024 }
   );
-  return computeVisemesFromPcmBuffer(pcm);
+  return computeVisemesFromPcmBuffer(pcm, text);
 }
 
 /**
  * Async non-blocking PCM viseme extractor for parallel worker pools.
  */
-export async function extractWaveformVisemesAsync(audioPath) {
+export async function extractWaveformVisemesAsync(audioPath, text = "") {
   const pcm = await execFileBufferAsync("ffmpeg", [
     "-v", "error", "-i", audioPath, "-f", "s16le", "-ac", "1", "-ar", "16000", "pipe:1",
   ]);
-  return computeVisemesFromPcmBuffer(pcm);
+  return computeVisemesFromPcmBuffer(pcm, text);
 }
 
 /**
- * Offline <0.05ms prosody & syllabic 6-viseme estimator for `--mode draft` storyboard previews!
+ * Offline <0.05ms prosody & `pinyin-pro` phoneme-accurate 8-viseme estimator for `--mode draft` storyboard previews!
  */
 export function estimateDraftSpeechVisemes(text, rateStr = "+0%") {
   const ratePct = Number(String(rateStr || "+0%").replace(/[%+]/g, "")) || 0;
   const speedMul = Math.max(0.72, Math.min(1.35, 1 + ratePct / 100));
 
   const visemes = [[0, "X"]];
-  const cycle = ["B", "D", "C", "E", "D", "F", "B", "C"];
+  const pushVis = (t, c) => {
+    if (visemes[visemes.length - 1][1] !== c) visemes.push([r3(t), c]);
+  };
   let t = 0.06;
-  let sylIdx = 0;
+  const seq = extractPhonemeVisemeSequence(text);
 
-  for (const ch of text) {
-    if (/[，、；,;]/.test(ch)) {
-      if (visemes[visemes.length - 1][1] !== "X") visemes.push([r3(t), "X"]);
-      t += 0.22 / speedMul;
-    } else if (/[。！？…!?]/.test(ch)) {
-      if (visemes[visemes.length - 1][1] !== "X") visemes.push([r3(t), "X"]);
-      t += 0.28 / speedMul;
-    } else if (/[\u4e00-\u9fa5]/.test(ch)) {
-      const code = cycle[sylIdx % cycle.length];
-      sylIdx++;
-      if (visemes[visemes.length - 1][1] !== code) visemes.push([r3(t), code]);
-      t += 0.195 / speedMul;
-    } else if (/[a-zA-Z0-9]/.test(ch)) {
-      const code = cycle[sylIdx % cycle.length];
-      if (sylIdx % 3 === 0 && visemes[visemes.length - 1][1] !== code) {
-        visemes.push([r3(t), code]);
+  for (const unit of seq) {
+    if (unit.kind === "pause") {
+      pushVis(t, "X");
+      t += (0.21 * unit.durWeight) / speedMul;
+    } else if (unit.kind === "zh") {
+      const sylDur = 0.195 / speedMul;
+      if (unit.visemes.length === 2) {
+        pushVis(t, unit.visemes[0]);
+        pushVis(t + sylDur * 0.34, unit.visemes[1]);
+      } else {
+        pushVis(t, unit.visemes[0]);
       }
-      sylIdx++;
+      t += sylDur;
+    } else {
+      pushVis(t, unit.visemes[0]);
       t += 0.068 / speedMul;
     }
   }
@@ -186,119 +474,85 @@ export function estimateDraftSpeechVisemes(text, rateStr = "+0%") {
 }
 
 /**
- * Synthesizes a phase-clean stereo orchestral/ambient BGM bed using fast Int16Array typed memory.
+ * Renders a sampled SoundFont2 orchestral/ambient BGM bed (`@tonejs/midi` + `spessasynth_core`).
  */
-export function synthesizeCleanBgmMp3(outMp3Path, { durationSec = 45, style = "storybook" } = {}) {
-  const sr = 24000;
-  const totalSamples = Math.ceil((durationSec + 1.5) * sr);
-  const pcm16 = new Int16Array(totalSamples);
-
-  const chords = style === "kurzgesagt"
-    ? [
-        [261.63, 329.63, 392.00, 493.88],
-        [220.00, 261.63, 329.63, 392.00],
-        [174.61, 220.00, 261.63, 349.23],
-        [196.00, 246.94, 293.66, 392.00],
-      ]
-    : [
-        [220.00, 261.63, 329.63],
-        [174.61, 220.00, 261.63],
-        [261.63, 329.63, 392.00],
-        [196.00, 246.94, 293.66],
-      ];
-
-  const barSec = style === "kurzgesagt" ? 3.2 : 4.4;
-  const phases = [0, 0, 0, 0];
-  let arpPhase = 0;
-
-  for (let i = 0; i < totalSamples; i++) {
-    const t = i / sr;
-    const chordIdx = Math.floor(t / barSec) % chords.length;
-    const chord = chords[chordIdx];
-    const barLocal = t % barSec;
-    const barEnv = Math.min(1, barLocal / 0.35) * Math.min(1, (barSec - barLocal) / 0.35);
-
-    let pad = 0;
-    for (let v = 0; v < chord.length; v++) {
-      phases[v] += (2 * Math.PI * chord[v]) / sr;
-      if (phases[v] > Math.PI * 2) phases[v] -= Math.PI * 2;
-      pad += Math.sin(phases[v]) * 0.16 + Math.sin(phases[v] * 2) * 0.03;
-    }
-    pad *= barEnv;
-
-    const stepSec = style === "kurzgesagt" ? 0.4 : 0.55;
-    const noteIdx = Math.floor(t / stepSec) % chord.length;
-    const noteLocal = t % stepSec;
-    const pluckEnv = Math.exp(-noteLocal * (style === "kurzgesagt" ? 6.5 : 4.5));
-    const arpHz = chord[noteIdx] * 2;
-    arpPhase += (2 * Math.PI * arpHz) / sr;
-    if (arpPhase > Math.PI * 2) arpPhase -= Math.PI * 2;
-    const pluck = Math.sin(arpPhase) * pluckEnv * 0.14;
-
-    const fade = Math.min(1, t / 1.4) * Math.min(1, Math.max(0, (durationSec + 1.2 - t) / 1.8));
-    const sample = Math.max(-0.92, Math.min(0.92, (pad + pluck) * fade));
-    pcm16[i] = (sample * 32767) | 0;
-  }
-
-  const buf = Buffer.from(pcm16.buffer, pcm16.byteOffset, pcm16.byteLength);
-  fs.mkdirSync(path.dirname(outMp3Path), { recursive: true });
-  execFileSync(
-    "ffmpeg",
-    [
-      "-y", "-v", "error",
-      "-f", "s16le", "-ar", String(sr), "-ac", "1", "-i", "pipe:0",
-      "-af", "lowpass=f=3800,aecho=0.8:0.85:65:0.22",
-      "-ac", "2", "-b:a", "48k",
-      outMp3Path,
-    ],
-    { input: buf }
-  );
-  return outMp3Path;
+export function synthesizeCleanBgmMp3(outMp3Path, { durationSec = 45, style = "storybook", cacheDir = DEFAULT_VF_CACHE_DIR } = {}) {
+  return renderSimpleBgmMp3(outMp3Path, { durationSec, style, cacheDir });
 }
 
 function computeTtsHash(preset, text) {
   return crypto
     .createHash("sha256")
-    .update(`vf-tts-v1|${preset.voice}|${preset.rate}|${preset.pitch}|${text}`)
+    .update(`vf-tts-v3-trimtail|${preset.voice}|${preset.rate}|${preset.pitch}|${preset.volume || "+0%"}|${text}`)
     .digest("hex")
     .slice(0, 28);
 }
 
 /**
- * Dynamically modulates a character's base voice preset (`rate` & `pitch`) according to beat `mood` & `intensity`
- * so angry confrontations, hushed grief, ominous whispers, and joyful breakthroughs sound genuinely expressive!
+ * Dynamically directs character prosody (`rate`, `pitch`, `volume`, and dramatic breath phrasing)
+ * according to beat `mood`, `intensity`, and punctuation dynamics (whispered pleas vs furious commands)!
  */
-export function modulateVoicePresetForEmotion(basePreset, mood = "neutral", intensity = 0.6, isNarrator = false) {
+export function directDramaticProsodyText(text, mood = "neutral", intensity = 0.6) {
+  let out = String(text || "").trim();
+  if (!out) return out;
+  const m = String(mood || "").toLowerCase();
+  // Inject natural dramatic caesura breaths before high-tension adversative turns ("然而/可是/却/绝不")
+  if (intensity >= 0.72 || m.includes("sorrow") || m.includes("ominous") || m.includes("vigil")) {
+    out = out.replace(/([，；])(然而|可是|但|却|绝不|终于|原来)/g, "…… $2");
+  }
+  return out;
+}
+
+export function modulateVoicePresetForEmotion(basePreset, mood = "neutral", intensity = 0.6, isNarrator = false, rawText = "") {
   const baseRate = Number(String(basePreset.rate || "+0%").replace(/[%+]/g, "")) || 0;
   const basePitch = Number(String(basePreset.pitch || "+0Hz").replace(/Hz|\+/gi, "")) || 0;
   const m = String(mood || "neutral").toLowerCase();
-  const scale = isNarrator ? 0.45 : 1.0;
+  const txt = String(rawText || "");
+  const scale = isNarrator ? 0.48 : 1.0;
+
+  const isExclamatory = /[！!]{1,}/.test(txt);
+  const isHesitantWhisper = /……|\.\.\.|低声|轻声|哀求|颤声/.test(txt);
 
   let dRate = 0;
   let dPitch = 0;
+  let dVol = 0;
   if (m.includes("fury") || m.includes("angry") || m.includes("rage")) {
-    dRate = intensity >= 0.85 ? 8 : 5;
-    dPitch = 3;
-  } else if (m.includes("sorrow") || m.includes("vigil") || m.includes("weep")) {
-    dRate = -8;
-    dPitch = -4;
-  } else if (m.includes("ominous") || m.includes("poison") || m.includes("cold")) {
-    dRate = -5;
-    dPitch = -4;
+    dRate = intensity >= 0.85 ? 10 : 6;
+    dPitch = isExclamatory ? 5 : 3;
+    dVol = 12;
+  } else if (m.includes("sorrow") || m.includes("vigil") || m.includes("weep") || m.includes("plea")) {
+    dRate = -10;
+    dPitch = -5;
+    dVol = -8;
+  } else if (m.includes("ominous") || m.includes("poison") || m.includes("cold") || m.includes("sly")) {
+    dRate = -7;
+    dPitch = -5;
+    dVol = -4;
   } else if (m.includes("joy") || m.includes("radiant") || m.includes("dawn")) {
-    dRate = 4;
-    dPitch = 3;
-  } else if (m.includes("warm")) {
-    dRate = 1;
+    dRate = 5;
+    dPitch = 4;
+    dVol = 6;
+  } else if (m.includes("warm") || m.includes("gentle")) {
+    dRate = -1;
     dPitch = 1;
+    dVol = 0;
   }
 
-  const finalRate = Math.max(-22, Math.min(20, Math.round(baseRate + dRate * scale)));
-  const finalPitch = Math.max(-18, Math.min(14, Math.round(basePitch + dPitch * scale)));
+  if (isHesitantWhisper && !isNarrator) {
+    dRate -= 4;
+    dVol -= 6;
+  } else if (isExclamatory && !isNarrator && dVol >= 0) {
+    dVol += 4;
+  }
+
+  const finalRate = Math.max(-25, Math.min(22, Math.round(baseRate + dRate * scale)));
+  const finalPitch = Math.max(-20, Math.min(16, Math.round(basePitch + dPitch * scale)));
+  const finalVol = Math.max(-18, Math.min(18, Math.round(dVol * scale)));
   return {
     voice: basePreset.voice,
     rate: `${finalRate >= 0 ? "+" : ""}${finalRate}%`,
     pitch: `${finalPitch >= 0 ? "+" : ""}${finalPitch}Hz`,
+    volume: `${finalVol >= 0 ? "+" : ""}${finalVol}%`,
   };
 }
 
@@ -351,6 +605,7 @@ export async function synthesizeStoryAudio(
   let idx = 0;
   for (const sc of story.scenes || []) {
     for (const beat of sc.beats || []) {
+      if (beat.silent || beat.speaker === "silent") continue;
       const text = cleanTtsText(beat.text || "");
       if (!text) continue;
       idx++;
@@ -361,17 +616,21 @@ export async function synthesizeStoryAudio(
         ? narratorVoice
         : (isDisguised && castDisguiseVoiceMap.get(speaker)) || castVoiceMap.get(speaker) || "narrator_warm";
       const basePreset = VOICE_ARCHETYPES[archetypeKey] || VOICE_ARCHETYPES.narrator_warm;
+      const beatMood = beat.mood || sc.mood || "neutral";
+      const beatIntensity = Number(beat.intensity ?? 0.6);
+      const directedText = directDramaticProsodyText(text, beatMood, beatIntensity);
       const preset = modulateVoicePresetForEmotion(
         basePreset,
-        beat.mood || sc.mood || "neutral",
-        Number(beat.intensity ?? 0.6),
-        speaker === "narrator"
+        beatMood,
+        beatIntensity,
+        speaker === "narrator",
+        beat.text || ""
       );
 
       const fileName = isDraft ? null : `vo_${String(idx).padStart(2, "0")}_${beat.id}.mp3`;
       const absPath = isDraft ? null : path.join(audioOutDir, fileName);
-      const hash = computeTtsHash(preset, text);
-      tasks.push({ idx, beatId: beat.id, speaker, text, preset, fileName, absPath, hash });
+      const hash = computeTtsHash(preset, directedText);
+      tasks.push({ idx, beatId: beat.id, speaker, text: directedText, rawText: text, preset, fileName, absPath, hash });
     }
   }
 
@@ -405,6 +664,14 @@ export async function synthesizeStoryAudio(
     if (fs.existsSync(cachedMp3) && fs.existsSync(cachedVis)) {
       cacheHits++;
       const meta = JSON.parse(fs.readFileSync(cachedVis, "utf8"));
+      if (meta.algo !== VISEME_ALGO_VERSION) {
+        // Audio is still valid; if WordBoundary metadata is cached, re-align directly from neural timestamps!
+        const re = Array.isArray(meta.wordBoundaries) && meta.wordBoundaries.length > 0
+          ? alignVisemesFromWordBoundaries(meta.wordBoundaries, meta.duration, meta.leadTrimSec || 0)
+          : await extractWaveformVisemesAsync(cachedMp3, task.rawText || task.text);
+        fs.writeFileSync(cachedVis, JSON.stringify({ ...meta, ...re, algo: VISEME_ALGO_VERSION }), "utf8");
+        return { cachedMp3, duration: re.duration, visemes: re.visemes, cacheHit: true };
+      }
       return { cachedMp3, duration: meta.duration, visemes: meta.visemes, cacheHit: true };
     }
 
@@ -417,27 +684,78 @@ export async function synthesizeStoryAudio(
     const workPromise = (async () => {
       const uniq = `${process.pid}_${task.idx}_${Math.random().toString(36).slice(2, 7)}`;
       const rawTmp = path.join(ttsCacheDir, `_raw_${task.hash}_${uniq}.mp3`);
+      const wbTmp = path.join(ttsCacheDir, `_wb_${task.hash}_${uniq}.json`);
       const cleanTmp = path.join(ttsCacheDir, `_clean_${task.hash}_${uniq}.mp3`);
       const visTmp = path.join(ttsCacheDir, `_vis_${task.hash}_${uniq}.json`);
 
       try {
-        await runEdgeTtsWithRetry([
-          "--voice", task.preset.voice,
-          `--rate=${task.preset.rate}`,
-          `--pitch=${task.preset.pitch}`,
-          "--text", task.text,
-          "--write-media", rawTmp,
-        ]);
+        let wordBoundaries = null;
+        try {
+          const payload = JSON.stringify({
+            text: task.text,
+            voice: task.preset.voice,
+            rate: task.preset.rate,
+            pitch: task.preset.pitch,
+            volume: task.preset.volume || "+0%",
+            outMp3: rawTmp,
+            outWb: wbTmp,
+          });
+          await execFileBufferAsync("python", ["-c", EDGE_TTS_WORDBOUNDARY_PY, payload]);
+          if (fs.existsSync(wbTmp)) {
+            wordBoundaries = JSON.parse(fs.readFileSync(wbTmp, "utf8"));
+          }
+        } catch {
+          // Fallback to edge-tts CLI if python runtime is invoked differently
+          await runEdgeTtsWithRetry([
+            "--voice", task.preset.voice,
+            `--rate=${task.preset.rate}`,
+            `--pitch=${task.preset.pitch}`,
+            `--volume=${task.preset.volume || "+0%"}`,
+            "--text", task.text,
+            "--write-media", rawTmp,
+          ]);
+        }
 
-        await execFileBufferAsync("ffmpeg", [
-          "-y", "-v", "error", "-i", rawTmp,
-          "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB",
-          "-ar", "24000", "-ac", "1", "-b:a", "48k",
-          cleanTmp,
-        ]);
+        let leadTrimSec = 0;
+        if (Array.isArray(wordBoundaries) && wordBoundaries.length > 0) {
+          const firstStart = Number(wordBoundaries[0].startSec || 0);
+          const lastWb = wordBoundaries[wordBoundaries.length - 1];
+          const lastEnd = Number(lastWb.startSec || 0) + Math.max(0.06, Number(lastWb.durSec || 0.14));
+          leadTrimSec = Math.max(0, r3(firstStart - 0.04));
+          const trimEndSec = r3(lastEnd + 0.11);
+          await execFileBufferAsync("ffmpeg", [
+            "-y", "-v", "error",
+            "-ss", String(leadTrimSec),
+            "-to", String(trimEndSec),
+            "-i", rawTmp,
+            "-ar", "24000", "-ac", "1", "-b:a", "48k",
+            cleanTmp,
+          ]);
+        } else {
+          await execFileBufferAsync("ffmpeg", [
+            "-y", "-v", "error", "-i", rawTmp,
+            "-af", "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,apad=pad_dur=0.12",
+            "-ar", "24000", "-ac", "1", "-b:a", "48k",
+            cleanTmp,
+          ]);
+        }
 
-        const { duration, visemes } = await extractWaveformVisemesAsync(cleanTmp);
-        fs.writeFileSync(visTmp, JSON.stringify({ duration, visemes }), "utf8");
+        let duration;
+        let visemes;
+        if (Array.isArray(wordBoundaries) && wordBoundaries.length > 0) {
+          const pcm = await execFileBufferAsync("ffmpeg", [
+            "-v", "error", "-i", cleanTmp, "-f", "s16le", "-ac", "1", "-ar", "16000", "pipe:1",
+          ]);
+          const exactDur = r3(Math.floor(pcm.length / 2) / 16000);
+          const aligned = alignVisemesFromWordBoundaries(wordBoundaries, exactDur, leadTrimSec);
+          duration = aligned.duration;
+          visemes = aligned.visemes;
+        } else {
+          const extracted = await extractWaveformVisemesAsync(cleanTmp, task.rawText || task.text);
+          duration = extracted.duration;
+          visemes = extracted.visemes;
+        }
+        fs.writeFileSync(visTmp, JSON.stringify({ duration, visemes, wordBoundaries, leadTrimSec, algo: VISEME_ALGO_VERSION }), "utf8");
 
         // Atomic publish into `.vf-cache/tts/`
         try {
@@ -454,7 +772,7 @@ export async function synthesizeStoryAudio(
         synthesized++;
         return { cachedMp3, duration, visemes, cacheHit: false };
       } finally {
-        for (const tmp of [rawTmp, cleanTmp, visTmp]) {
+        for (const tmp of [rawTmp, wbTmp, cleanTmp, visTmp]) {
           if (fs.existsSync(tmp)) {
             try { fs.unlinkSync(tmp); } catch {}
           }
@@ -493,8 +811,16 @@ export async function synthesizeStoryAudio(
   await Promise.all(workers);
 
   const lineMap = new Map();
+  const tailOffenders = [];
   for (const res of resultsByIdx) {
     lineMap.set(res.beatId, res);
+    // Speech-end vs. clip-end: lips must close, and the clip must not carry > 0.45s of dead air after the last word.
+    const vis = res.visemes || [];
+    let lastOpenIdx = -1;
+    for (let i = 0; i < vis.length; i++) if (vis[i][1] !== "X") lastOpenIdx = i;
+    const closeT = lastOpenIdx >= 0 && vis[lastOpenIdx + 1] ? vis[lastOpenIdx + 1][0] : res.duration;
+    const tail = r3(res.duration - closeT);
+    if (tail > 0.45) tailOffenders.push({ beatId: res.beatId, tail });
   }
   lineMap.stats = {
     total: tasks.length,
@@ -502,6 +828,7 @@ export async function synthesizeStoryAudio(
     synthesized,
     mode: "standard",
     concurrency: workerCount,
+    tailOffenders,
   };
   return lineMap;
 }

@@ -1,0 +1,14 @@
+# sc05_mirror_thousand_fairer [loc03_queen_mirror_hall] (ominous, fade)
+> cast: evil_q@slot_left(standing, proud), mirror@pedestal_top(still, solemn)
+evil_q (commanding, proud): 魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？
+* 1.50s WS @evil_q (proud, rig=CRANE_DOWN): 哥特式柱廊夜色幽冷，镜头自高处缓缓下摇至王后与高台魔镜的对峙构图。
+* 1.50s OTS @evil_q (proud, rig=LOCKED): 越过王后肩线望向高台上的魔镜，她下颌微扬，神色傲然地发出问询。
+mirror (still, solemn): 王后啊，你在这里固然最美，可是白雪公主比你美上一千倍！
+* 1.50s MCU @mirror (solemn, rig=DRAMATIC_PUSH_CU): 镜面幽光泛起涟漪，镜头缓推至高台魔镜正中，冷光映出庄严面容缓缓宣判。
+* 1.50s TWO_SHOT @mirror (tense, rig=LOCKED): 镜台青芒骤盛照亮半座柱廊，远端王后的身形在冷硬光影中瞬间僵直。
+旁白 (enraged): 王后大吃一惊，嫉妒得脸色发黄发绿，从此一见到白雪公主，心口就像翻江倒海般痛恨她。
+* 1.50s CU @evil_q (shocked, rig=IMPACT_SHAKE): 镜光反打王后骤变的面庞，嫉妒令她脸色泛起青黄，画面随心悸剧烈一震。
+* 1.50s ECU_EYES @evil_q (enraged, rig=STUMBLE_JOLT): 王后瞳孔骤缩，眼底寒意与怒火剧烈翻涌，镜头微微一晃凸显失衡惊怒。
+evil_q (clenched, enraged): 比我美上一千倍？绝不能让她活在这世上，遮蔽我的光芒！
+* 1.50s MCU @evil_q (enraged, rig=DRAMATIC_PUSH_CU): 王后咬牙切齿，镜头迫近她冷冽扭曲的眉眼，压抑的杀意骤然凝结。
+* 1.50s ECU_HANDS @evil_q (enraged, rig=ISOLATION_PULL_OUT): 王后指节紧攥发白，镜头随后缓缓拉远，她在空旷幽暗的柱廊中被阴影吞没。

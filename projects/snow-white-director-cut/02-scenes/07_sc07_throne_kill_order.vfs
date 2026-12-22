@@ -1,0 +1,18 @@
+# sc07_throne_kill_order [loc07_throne_order_hall] (fury, ominous, cut)
+> cast: evil_q@slot_left(idle, fury, vfx=lightning), hunter@entry_right->slot_right(kneel, cold)
+
+silent (1.10s, ominous): 惊雷劈落大殿，猎人迈步入厅单膝重跪于阶下。
+  * 1.60s WS @evil_q (ominous, rig=CRANE_DOWN, vfx=lightning): 惨白雷光撕裂王座厅暗影，王后立于高台俯视阶下。
+  * 1.80s MS @hunter (cold, rig=LOCKED): 猎人自右入场停步，沉肩单膝跪地垂首候命。
+
+evil_q (gesture, fury, 0.85, vfx=lightning): 押白雪进深林除掉，别留一丝活口！
+  * 2.00s MCU @evil_q (fury, rig=DRAMATIC_PUSH_CU, vfx=lightning): 雷电映亮王后铁青侧脸，她抬臂冷指殿外方向。
+  * 2.00s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 王后双目怒睁闪过狠厉寒光，声色俱厉震慑全殿。
+
+evil_q (lean_over, ominous, 0.80): 提她的心回来见我，我要亲眼验明死证！
+  * 2.10s OTS @evil_q (ominous, rig=LATERAL_TRACK): 自王后肩后俯拍阶下猎人，压迫感如重山倾覆。
+  * 1.90s ECU_HANDS @hunter (cold, rig=LOCKED): 猎人伏在膝上的粗糙大手猛然攥紧，指节泛白。
+
+hunter (kneel, cold, 0.70): 属下领命……定将此事办妥。
+  * 2.00s CU @hunter (cold, rig=DRAMATIC_PUSH_CU): 惨烈雷光掠过猎人紧绷下颌，他沉重闭眼又睁开。
+  * 1.90s TWO_SHOT @hunter (ominous, rig=ISOLATION_PULL_OUT): 王后冷漠背影与单膝孤跪的猎人隔阶对峙，殿内死寂。

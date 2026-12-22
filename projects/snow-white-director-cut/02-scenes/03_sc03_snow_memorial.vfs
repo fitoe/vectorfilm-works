@@ -1,0 +1,15 @@
+# sc03_snow_memorial [loc03_winter_memorial] (cold, sorrow, fade)
+> cast: king@center(weep, sorrow, held_item=rose)
+旁白 (cold, 0.70): 严冬悄然而至，善良的王后终究辞世，石碑前只余孤影。
+  * 1.80s ELS @king (cold, rig=CRANE_DOWN): 鹅毛大雪笼罩冬日庭院，石碑前玄衣国王孤身伫立。
+  * 1.60s WS @king (sorrow, rig=LOCKED): 漫天雪幕中，国王怀捧一枝红玫瑰垂首凝望碑铭。
+king (weep, sorrow, 0.65, held_item=rose): 愿白雪护你安眠，往后我会独自守好我们的女儿。
+  * 1.70s MCU @king (sorrow, rig=LOCKED): 国王低垂眼帘，沙哑低沉的独白在寒风中微颤。
+  * 1.50s ECU_EYES @king (sorrow, rig=DRAMATIC_PUSH_CU): 眼眶泛红噙满泪光，目光沉痛而克制。
+  * 1.30s ECU_MOUTH @king (sorrow, rig=LOCKED): 唇角紧抿压抑悲恸，呼出的白雾消散于冷风。
+silent (0.90s, sorrow): 国王俯身将红玫瑰轻放于积雪碑前，久久垂首。
+  * 1.60s ECU_HANDS @king (sorrow, rig=LOCKED): 戴黑手套的手拂去碑台积雪，轻放下殷红玫瑰。
+  * 1.50s CU @king (sorrow, rig=DRAMATIC_PUSH_CU): 雪花落上国王苍白鬓角，红玫瑰在白雪间刺目。
+silent (1.20s, cold): 漫天落雪无声覆上花瓣，石碑与残红静立寒庭。
+  * 2.00s ENV_PILLOW @king (cold, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，庭院飞雪不止，孤碑与残红愈显凄清。
+  * 1.80s ENV_PILLOW @king (sorrow, rig=LOCKED): 寒风卷雪静落，黑衣身影与石碑融于无声冬暮。

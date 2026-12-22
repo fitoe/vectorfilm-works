@@ -1,0 +1,16 @@
+{
+  "schema": "vf-prefab.setpiece/v1",
+  "id": "v8_ebony_chair",
+  "style": "storybook",
+  "back_svg": "back.svg",
+  "front_svg": "front.svg",
+  "mount": {
+    "offset": [
+      0,
+      -8
+    ],
+    "occupant_scale": 0.96,
+    "required_posture": "seated"
+  },
+  "kitbash_version": 5
+}

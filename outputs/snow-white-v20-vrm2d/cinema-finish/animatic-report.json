@@ -1,0 +1,639 @@
+{
+  "shotCount": 70,
+  "totalDurationSec": 241.88,
+  "narrationCoverage": 0,
+  "activeTtsProvider": "edge-tts",
+  "roomAcousticProfiles": [
+    {
+      "shotId": "S00_TITLE",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S01",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S02",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S03",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S04",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S05",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S06",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S07",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S08",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S09",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S10",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S11",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S12",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S13",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S14",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S15",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S16",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S17",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S18",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S19",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S20",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S21",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S22",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S23",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S24",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S25",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S26",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S27",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S28",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S29",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S30",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S31",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S32",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S33",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S34",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S35",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S36",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S37",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S38",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S39",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S40",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S41",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S42",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S43",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S44",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S45",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S46",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S47",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S48",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S49",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S50",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S51",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S52",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S53",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S54",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S55",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S56",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S57",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S58",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S59",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S60",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S61",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S62",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S63",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S64",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S65",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S66",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S67",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S68",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    },
+    {
+      "shotId": "S99_END",
+      "profile": {
+        "id": "exterior",
+        "label": "Open Snow / Mountain Exterior",
+        "rt60Sec": 0.25,
+        "ffmpegFilter": "highpass=f=95,lowpass=f=9500"
+      }
+    }
+  ],
+  "flywheelMatches": []
+}

@@ -1,0 +1,16 @@
+# sc21_poison_comb_deception [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(idle, ominous, form=disguise, held_item=comb), snow@center(idle, gentle)
+evil_q (ominous): 好姑娘，快来看看这把象牙雕花梳，梳过乌发便像绸缎一样光亮。
+* 1.60s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 伪装老妇立在窗外高举毒梳，向窗内轻声诱哄
+* 1.45s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 枯瘦手指缓缓摩挲梳齿，幽暗光泽在日光下闪动
+snow (gentle): 窗外阳光真好，只试梳一下的话，应该不会有什么危险吧。
+* 1.50s MS @snow (gentle, rig=LOCKED): 白雪探身倚在木窗边，目光微带犹疑地望向木梳
+* 1.35s OTS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 越过老妇肩头，白雪毫无防备地微微低头凑近窗口
+silent (1.10s, ominous): 老妇将毒梳猛然插进白雪发间，白雪身形一晃骤然倒地昏迷。
+* 1.40s ECU_HANDS @evil_q (fury, rig=IMPACT_SHAKE): 枯手骤然下压，毒梳深深嵌进乌黑长发
+* 1.65s MS @snow (cold, rig=STUMBLE_JOLT): 白雪双眸轻阖无声坠落，长发散开失去意识
+> move: snow@center(lying_supine)
+> exit: evil_q
+evil_q (fury): 哈哈哈，这下看那魔镜还敢说谁是世上最美的女人！
+* 1.50s WS @snow (cold, rig=ISOLATION_PULL_OUT): 窗台空寂无声，昏迷的白雪静静卧在屋中地面
+* 1.60s ELS @evil_q (ominous, rig=LATERAL_TRACK): 黑影裹着斗篷大笑着掠出窗外，迅速隐入林荫

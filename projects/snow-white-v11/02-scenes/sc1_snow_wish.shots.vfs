@@ -1,0 +1,24 @@
+# sc1_snow_wish [window_room] (cold, gentle, fade)
+> setpiece: throne_seat=v8_ebony_chair@slot_left
+> cast: mother_q@slot_left(seated, gentle)
+
+silent (0.95s, gentle): 霜雪覆满黑乌木窗棂，冬日宫阁静谧安宁
+  * 0.95s ENV_PILLOW (empty): 结霜黑乌木窗框静立，窗外鹅毛大雪无声飘落
+
+旁白 (gentle, 0.40): 隆冬时节，鹅毛大雪静静飘落在黑乌木窗棂之外。善良的王后坐在窗边缝制绣布，目光温柔地望向雪野。
+  * 2.20s ELS @mother_q (rig=CRANE_DOWN, gentle): 镜头自高耸乌木窗棂柔缓摇下，善良王后安坐窗畔静心缝绣
+  * 1.65s MS @mother_q (gentle): 窗外雪光轻覆绣布与乌木椅背，王后停下针线抬眸望向雪野
+  * 1.40s MCU @mother_q (gentle): 温婉侧颜沐浴在澄澈冬光里，目光宁静而慈爱
+
+[insert: v8_needle_blood_snow] 旁白 (gentle, 0.56): 银针轻轻刺破指尖，三滴殷红的血珠落在窗台的积雪上——白雪、红血与乌木相映，竟美得令人屏息。
+
+mother_q (hold_light, warm, 0.62, held_item=rose): 愿我即将降生的女儿，肌肤白如瑞雪，双唇红如鲜血，乌发黑如这扇窗框。
+  * 0.48s ECU_HANDS @mother_q (hand=graceful, held_item=rose): 修长指尖轻柔拢住红玫瑰贴近胸前，姿态虔诚温雅
+  * 0.44s ECU_EYES @mother_q (gentle): 澄澈眼眸映出窗外瑞雪微光，流露温柔期许
+  * 1.90s MCU @mother_q (warm, held_item=rose): 王后轻捧玫瑰凝望乌木窗框，柔声许下对女儿的祝愿
+  * 1.50s CU @mother_q (rig=DRAMATIC_PUSH_CU, warm, held_item=rose): 镜头缓缓推近王后慈爱笑颜，白雪红玫与乌木相映成诗
+
+旁白 (sorrow, 0.48): 不久，白雪公主来到了人间，善良的王后却悄然辞世。一年后，王国迎来了容貌绝艳却心怀妒忌的新王后。
+  * 1.60s MCU @mother_q (sorrow, held_item=rose): 冬光渐暗，王后垂眸轻抚玫瑰花瓣，神色流露眷恋与哀婉
+  * 2.15s WS @mother_q (rig=ISOLATION_PULL_OUT, sorrow): 镜头缓步拉远，空旷冬阁中乌木窗畔的身影愈显寂寥
+  * 0.92s ENV_PILLOW (empty): 寒风掠过空寂的黑乌木窗台，漫天落雪无声掩去旧日余温

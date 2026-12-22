@@ -1,0 +1,118 @@
+{
+  "title": "untitled_film",
+  "totalShots": 70,
+  "totalDurationSec": 241.88,
+  "recommendedLut": "kodak_2383_warm",
+  "threeActArc": {
+    "act1_setup": {
+      "range": [
+        0,
+        0.25
+      ],
+      "targetTension": 0.42,
+      "targetAslSec": 3.4
+    },
+    "act2_confrontation": {
+      "range": [
+        0.25,
+        0.72
+      ],
+      "targetTension": 0.68,
+      "targetAslSec": 2.6
+    },
+    "act3_climax_resolution": {
+      "range": [
+        0.72,
+        1
+      ],
+      "targetTension": 0.88,
+      "targetAslSec": 2
+    }
+  },
+  "heroMomentIds": [
+    "S43",
+    "S45",
+    "S47",
+    "S51",
+    "S52",
+    "S53",
+    "S55",
+    "S59",
+    "S60",
+    "S61",
+    "S63"
+  ],
+  "heroMoments": [
+    {
+      "shotId": "S43",
+      "index": 43,
+      "score": 1.43,
+      "mood": "vigil"
+    },
+    {
+      "shotId": "S45",
+      "index": 45,
+      "score": 1.53,
+      "mood": "sorrow"
+    },
+    {
+      "shotId": "S47",
+      "index": 47,
+      "score": 1.2,
+      "mood": "radiant"
+    },
+    {
+      "shotId": "S51",
+      "index": 51,
+      "score": 1.43,
+      "mood": "vigil"
+    },
+    {
+      "shotId": "S52",
+      "index": 52,
+      "score": 1.57,
+      "mood": "ominous"
+    },
+    {
+      "shotId": "S53",
+      "index": 53,
+      "score": 1.53,
+      "mood": "sorrow"
+    },
+    {
+      "shotId": "S55",
+      "index": 55,
+      "score": 1.2,
+      "mood": "radiant"
+    },
+    {
+      "shotId": "S59",
+      "index": 59,
+      "score": 1.43,
+      "mood": "vigil"
+    },
+    {
+      "shotId": "S60",
+      "index": 60,
+      "score": 1.57,
+      "mood": "ominous"
+    },
+    {
+      "shotId": "S61",
+      "index": 61,
+      "score": 1.53,
+      "mood": "sorrow"
+    },
+    {
+      "shotId": "S63",
+      "index": 63,
+      "score": 1.2,
+      "mood": "radiant"
+    }
+  ],
+  "directives": [
+    "Concentrate close-ups, emotional TTS intensity, and VFX budget on Hero Moments: S43, S45, S47, S51, S52, S53, S55, S59, S60, S61, S63.",
+    "Maintain pacing acceleration into Act III (target ASL <= 2.2s during climax vs >= 3.0s in opening).",
+    "Primary Color Script LUT: kodak_2383_warm."
+  ]
+}

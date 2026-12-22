@@ -1,0 +1,16 @@
+# sc10_seven_peaks_dawn [loc10_seven_snow_peaks] (dawn, fade)
+> cast: snow@entry_left(walking, cold)
+snow (cold): 终于走出黑松林了……可这七座雪峰的风比夜里还割人。
+* 1.65s ELS @snow (dawn, rig=LATERAL_TRACK): 白雪拖着疲惫步伐登上左侧雪脊，晨光照亮连绵七座峰影。
+* 1.40s MCU @snow (cold, rig=LOCKED): 她裹紧破旧斗篷，冻红的鼻尖呼出层层白雾。
+> move: snow@center(kneeling, sorrow)
+silent (1.10s, dawn): 金白破晓洒过冰崖，她扶膝喘息，目光忽而停向山谷深处。
+* 1.55s MS @snow (dawn, rig=CRANE_DOWN): 白雪在中央雪坡单膝歇脚，迎着山风缓缓抬头远眺。
+* 1.45s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 疲惫眼眸瞬间亮起微光，倒映着谷底浮升的一缕青烟。
+> move: snow@slot_right(pointing, wonder)
+snow (wonder): 快看谷底！林间有一缕淡淡的炊烟，那里一定有人家。
+* 1.50s OTS @snow (wonder, rig=LOCKED): 越过白雪肩头俯瞰幽谷，松涛尽头升起笔直细弱的晨烟。
+* 1.35s CU @snow (gentle, rig=LOCKED): 她冻僵的唇角轻轻扬起，抬手拭去睫毛上的霜花。
+snow (warm): 再坚持走过这道坡，我就能找到避风歇脚的小屋了。
+* 1.60s MS @snow (warm, rig=LATERAL_TRACK): 白雪站稳在右侧山脊，迎着破晓金光迈向蜿蜒下山雪径。
+* 1.80s ELS @snow (dawn, rig=CRANE_UP_FINALE): 晨曦铺满七座雪峰，纤小身影循着炊烟向山谷缓缓行去。

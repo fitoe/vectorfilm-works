@@ -1,0 +1,102 @@
+---
+id: snow-white-v18-anime
+title: 白雪公主
+style: storybook
+rig_mode: rig3d
+theme: fairy_tale
+fps: 24
+cast:
+  - narrator | 温暖说书人 | voice=narrator | role=narrator
+  - good_queen | 善良王后 | voice=gentle_woman | palette=royal_crimson | role=queen
+  - snow_white | 白雪公主 | voice=young_heroine | palette=royal_blue | role=princess
+  - evil_queen | 继母王后 | voice=cold_queen | palette=obsidian_gold | role=queen
+  - magic_mirror | 魔镜之灵 | voice=mirror_spirit | palette=silver_mist | locomotion=none | mount_anchor=center
+  - huntsman | 猎人 | voice=stern_man | palette=forest_leather | role=huntsman
+  - dwarf_1 | 矮人长老 | voice=warm_elder | palette=crimson_wool | role=dwarf
+  - dwarf_2 | 矮人铁匠 | voice=gruff_man | palette=emerald_wool | role=dwarf
+  - dwarf_3 | 矮人矿工 | voice=cheerful_man | palette=amber_wool | role=dwarf
+  - dwarf_4 | 矮人木匠 | voice=calm_man | palette=cobalt_wool | role=dwarf
+  - dwarf_5 | 矮人药师 | voice=gentle_elder | palette=teal_wool | role=dwarf
+  - dwarf_6 | 矮人哨兵 | voice=alert_man | palette=plum_wool | role=dwarf
+  - dwarf_7 | 矮人学徒 | voice=young_boy | palette=olive_wool | role=dwarf
+  - peddler_hag | 老太婆 | voice=old_hag | palette=ashen_cloak | role=witch
+  - prince | 王子 | voice=noble_prince | palette=royal_ivory | role=prince
+locations:
+  - winter_palace_window | 冬日乌木窗前 | biome=castle_hall | palette=winter_dawn
+  - palace_mirror_hall | 王宫魔镜大殿 | biome=castle_hall | palette=silver_violet
+  - throne_hall | 阴沉王座厅 | biome=castle_hall | palette=obsidian_gold
+  - deep_dark_forest | 深邃密林 | biome=forest_woods | palette=twilight_pine
+  - dwarf_cottage_interior | 森林矮人小屋 | biome=cozy_interior | palette=hearth_amber
+  - hearth_cottage_night | 炉火木屋夜 | biome=cozy_interior | palette=warm_hearth
+  - alchemy_dungeon | 地下炼金密室 | biome=castle_hall | palette=poison_emerald
+  - cottage_porch | 木屋门廊 | biome=forest_woods | palette=autumn_amber
+  - mountain_glass_coffin | 山巅水晶棺 | biome=mountain_summit | palette=alpine_frost
+  - royal_banquet_hall | 王宫大殿婚礼 | biome=castle_hall | palette=golden_festival
+---
+
+# sc01_ebony_window [winter_palace_window] (gentle, contemplative, fade)
+> cast: good_queen@slot_left
+narrator: 大雪纷飞的冬日，王后凭靠在乌木窗前缝衣，针尖不慎刺破手指，三滴鲜红落在皑皑白雪上。
+good_queen (hold_light, gentle, 0.75): 愿我能拥有一个孩子，肌肤如雪纯白，双唇似血嫣红，秀发若乌木般漆黑。
+narrator: 不久，白雪公主降生了，却在襁褓之中失去了慈爱的母亲。
+
+# sc02_mirror_hall [palace_mirror_hall] (ominous, measured, wipe)
+> cast: evil_queen@slot_left, magic_mirror@center
+narrator: 新王后容颜绝世却心胸狭隘，每日必立于魔镜之前，听它颂扬自己的美貌。
+evil_queen (gesture, ominous, 0.85): 魔镜啊魔镜，告诉我，这世间究竟谁才是最美之人？
+magic_mirror (idle, vigil, 0.75): 王后陛下固然绝美，然而白雪公主如今已胜过您千倍万倍。
+evil_queen (recoil, fury, 0.95): 住口！我绝不允许这世上有人夺走我的光辉！
+
+# sc03_throne_order [throne_hall] (fury, brisk, cut)
+> cast: evil_queen@slot_left, huntsman@slot_right
+evil_queen (raise_high, fury, 0.95): 猎人！立刻将白雪公主带入幽暗深林，让她永远从王宫消失！
+huntsman (kneel, vigil, 0.8): 臣……谨遵王后谕令。
+
+# sc04_deep_forest [deep_dark_forest] (sorrow, measured, wipe)
+> cast: huntsman@slot_left, snow_white@slot_right
+narrator: 幽暗松林里寒风呼啸，猎人抽出猎刀，却看见公主澄澈含泪的双眼。
+snow_white (weep, sorrow, 0.9): 好心的猎人，求你放过我吧！我会逃到天涯海角，永不踏回王宫半步！
+huntsman (hold_light, gentle, 0.85): 快跑吧，可怜的孩子！愿森林庇佑你，我自会寻一只野猪回去复命。
+narrator: 白雪公主穿过荆棘与薄雾一路奔逃，直到暮色染红林梢。
+
+# sc05_cottage_discovery [dwarf_cottage_interior] (warm, measured, fade)
+> cast: snow_white@entry_left->center
+narrator: 暮色中，林间亮起一盏温暖的灯火。推开木门，屋里整整齐齐摆着七把小椅、七只小碗与七张小床。
+snow_white (hold_light, wonder, 0.75): 多么整洁温暖的小木屋，每一件器物都小巧精致。
+narrator: 筋疲力尽的公主轻尝了少许面包与清泉，便安然躺上第七张小床沉沉入睡。
+snow_white (lying_supine, gentle, 0.5): 愿今夜安宁……
+
+# sc06_dwarfs_return [hearth_cottage_night] (warm, brisk, wipe)
+> cast: snow_white@slot_left, dwarf_1@slot_right, dwarf_2@slot_right, dwarf_3@slot_right, dwarf_4@slot_right, dwarf_5@slot_right, dwarf_6@slot_right, dwarf_7@slot_right
+narrator: 夜幕降临，在群山矿脉劳作归来的七位小矮人提着铜灯推门而入。
+dwarf_1 (hold_light, wonder, 0.85): 嘘！快看小床上睡着谁——竟是一位如雪般纯洁的姑娘！
+dwarf_2 (gesture, warm, 0.8): 千万别惊醒她，今晚就让她安安心心睡到天亮吧。
+narrator: 清晨醒来后，七位小矮人听完公主的遭遇，欣然收留了她，并再三叮嘱绝不可为陌生人开门。
+
+# sc07_alchemy_poison [alchemy_dungeon] (poison, urgent, wipe)
+> cast: evil_queen@center
+narrator: 魔镜再次道出真相，怒火中烧的继母王后潜入阴冷密室，亲手炼制剧毒。
+evil_queen (lean_over, fury, 0.95): 半边雪白无害，半边猩红致命——这一次，谁也救不了她！
+
+# sc08_cottage_apple [cottage_porch] (ominous, urgent, wipe)
+> cast: peddler_hag@slot_left, snow_white@slot_right
+narrator: 继母王后化作佝偻老妇，提着果篮叩响了木屋的窗棂。
+peddler_hag (hold_light, ominous, 0.85): 善良的姑娘，尝一口这颗甜美的红苹果吧！我先吃白色这半，红润的那半留给你。
+snow_white (hold_light, wonder, 0.65): 您既已先尝过，想来定是无碍……多谢婆婆。
+narrator: 刚咬下猩红果肉，剧毒瞬间漫过心脉，白雪公主无力地倒在了地上。
+snow_white (lying_supine, poison, 0.95): 啊……
+peddler_hag (raise_high, fury, 0.9): 哈哈哈哈！这片土地上最美的人，终究只有我一个！
+
+# sc09_glass_coffin [mountain_glass_coffin] (sorrow, contemplative, fade)
+> cast: snow_white@center, dwarf_1@slot_left, dwarf_2@slot_left, dwarf_3@slot_left, dwarf_4@slot_left, dwarf_5@slot_right, dwarf_6@slot_right, dwarf_7@slot_right, prince@entry_left->slot_left
+narrator: 归来的七位小矮人痛哭失声，用晶莹剔透的水晶筑起灵棺，日夜守候在群山之巅。
+narrator: 岁序流转，一位途经山林的王子被公主的圣洁容颜深深打动，恳请矮人让他护送水晶棺回宫。
+prince (kneel, gentle, 0.85): 请将她托付于我，我愿以一生敬重与守护，绝不负此诺言。
+narrator: 抬棺前行时侍从脚下一滑，震动竟将卡在公主喉间的毒苹果震了出来！
+snow_white (seated, wonder, 0.9): 阳光……我竟然从漫长的沉睡中醒过来了！
+prince (gesture, joy, 0.95): 上天眷顾！白雪公主，请随我回到王宫，共度余生吧！
+
+# sc10_royal_wedding [royal_banquet_hall] (radiant, measured, fade)
+> cast: snow_white@slot_left, prince@slot_right, dwarf_1@slot_left, dwarf_2@slot_left, dwarf_3@slot_left, dwarf_4@slot_left, dwarf_5@slot_right, dwarf_6@slot_right, dwarf_7@slot_right
+narrator: 金碧辉煌的王宫大殿奏响欢庆乐章，七位小矮人齐聚席间，见证了这场盛大婚礼。
+narrator: 从此，白雪公主与王子幸福安宁地相伴一生，古老的格林童话在金色光芒中圆满落幕。

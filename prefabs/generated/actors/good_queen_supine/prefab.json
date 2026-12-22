@@ -15,10 +15,10 @@
     "chest_y": -36,
     "focus_x": -44,
     "mouth_box": [
-      -84,
-      -52,
-      -64,
-      -36
+      -82,
+      -63,
+      -70,
+      -53
     ]
   },
   "posture_bounds": {
@@ -30,10 +30,10 @@
       "chest_y": -36,
       "focus_x": -44,
       "mouth_box": [
-        -84,
-        -52,
-        -64,
-        -36
+        -82,
+        -63,
+        -70,
+        -53
       ]
     }
   },
@@ -46,5 +46,6 @@
     "mouth": "X",
     "eyes": "blink",
     "expression": "gentle"
-  }
+  },
+  "kitbash_version": 5
 }

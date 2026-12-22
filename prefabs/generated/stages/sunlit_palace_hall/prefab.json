@@ -4,11 +4,11 @@
   "style": "storybook",
   "layout_archetype": "grand_hall",
   "environment": "indoor",
-  "weather": "gold_dust",
+  "weather": "none",
   "background": [
-    23,
-    19,
-    43,
+    38,
+    29,
+    58,
     255
   ],
   "layouts": {
@@ -138,5 +138,6 @@
         }
       }
     }
-  }
+  },
+  "kitbash_version": 5
 }

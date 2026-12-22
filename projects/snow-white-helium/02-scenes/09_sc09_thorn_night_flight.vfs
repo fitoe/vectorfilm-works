@@ -1,0 +1,18 @@
+# sc09_thorn_night_flight [loc09_night_thorn_thicket] (ominous, fade)
+> cast: snow@entry_left->center(run, ominous)
+
+snow (ominous, 0.90): 荆棘刮破了裙摆，喘口气，我不能停在这里。
+* 1.55s WS @snow (ominous, rig=LATERAL_TRACK): 白雪从左侧林口踉跄奔入枯木与暗影松林之间。
+* 1.40s MS @snow (cold, rig=LATERAL_TRACK): 她急促喘息着拨开低垂的松枝，裙角被乱石与枯木绊住。
+
+silent (1.10s, ominous): 脚下枯根猛地一绊，白雪重重跌进落叶堆里。
+* 1.35s MS @snow (ominous, rig=STUMBLE_JOLT): 白雪脚踩暗石失去平衡，双手慌忙扑向地面落叶。
+* 1.45s ECU_EYES @snow (cold, rig=IMPACT_SHAKE): 她惊恐地抬头望向幽暗树冠，瞳孔在寒夜微光里颤抖。
+
+snow (sorrow, 0.85): 别怕，夜再黑，也要一步一步走出去。
+* 1.50s CU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 她按住发颤的胸口，在冰冷树影下慢慢收拢惊惶。
+* 1.40s ECU_HANDS @snow (vigil, rig=LOCKED): 沾着泥土与碎叶的双手撑住地面岩石，缓缓握紧。
+
+snow (vigil, 0.92): 既然回不了头，那就迎着黑夜往前走！
+* 1.50s MCU @snow (vigil, rig=CRANE_DOWN): 白雪咬紧牙关站起身，目光坚定望向右前方林间暗道。
+* 1.75s WS @snow (vigil, rig=ISOLATION_PULL_OUT): 瘦小的身影穿过黑松与荆棘乱木，义无反顾向林深处跑去。

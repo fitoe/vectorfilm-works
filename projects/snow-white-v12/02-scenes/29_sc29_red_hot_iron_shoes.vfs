@@ -1,0 +1,10 @@
+# sc29_red_hot_iron_shoes [loc21_wedding_coal_hall] (fury, fade)
+> cast: snow@slot_right(stand, calm), prince@exit_right(stand, calm)
+> enter: evil_q@entry_left->slot_left(stand)
+silent (1.10s, fear): 王后踏进大厅认出新娘竟是白雪公主，吓得呆立当场动弹不得。
+* 1.50s WS @evil_q (fear, rig=DRAMATIC_PUSH_CU): 恶毒王后跨入炭火映照的宴会大厅，隔着长桌骤然僵立在左侧锚点。
+* 1.50s TWO_SHOT @snow (calm, rig=LOCKED): 镜头切向长桌另一侧，白雪公主与王子并肩静立于婚礼主位，与王后惊恐的视线正面相撞。
+[insert: v8_red_iron_shoes] 旁白 (fury, 0.85): 炭火早已烧红一双铁鞋，铁钳夹来放在恶毒王后面前。
+silent (1.10s, fury): 她被迫穿上烧红的铁鞋不停跳起舞来，直至力竭倒地毙命。
+* 1.50s MS @evil_q (pain, rig=IMPACT_SHAKE): 恶毒王后在炙热铁鞋中剧烈踉跄起舞，火光在长桌与石柱间疯狂晃动。
+* 1.50s CU @evil_q (despair, rig=CRANE_DOWN): 镜头随她力竭的身影骤然俯落，恶毒王后重重倒地毙命于赤红余烬之中。

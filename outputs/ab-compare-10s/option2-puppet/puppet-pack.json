@@ -1,0 +1,43 @@
+{
+  "model": "sample_vrm1.vrm",
+  "width": 960,
+  "height": 540,
+  "bake_ms": 7926.0,
+  "blender_version": "5.4.0 Alpha",
+  "pivots": {
+    "root": [
+      480.0,
+      496.8
+    ],
+    "hips": [
+      480.0,
+      241.4
+    ],
+    "neck": [
+      480.0,
+      120.2
+    ],
+    "head": [
+      480.0,
+      98.0
+    ],
+    "l_shoulder": [
+      512.6,
+      131.6
+    ],
+    "r_shoulder": [
+      447.4,
+      131.6
+    ]
+  },
+  "parts": {
+    "legs": "part_legs.png",
+    "torso": "part_torso.png",
+    "arm_l": "part_arm_l.png",
+    "arm_r": "part_arm_r.png",
+    "head_neutral": "part_head_neutral.png",
+    "head_happy": "part_head_happy.png",
+    "head_happy_open": "part_head_happy_open.png",
+    "head_surprised": "part_head_surprised.png"
+  }
+}

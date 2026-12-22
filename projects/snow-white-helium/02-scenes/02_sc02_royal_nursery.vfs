@@ -1,0 +1,18 @@
+# sc02_royal_nursery [loc02_royal_nursery] (gentle, fade)
+> cast: mother_q@slot_left(idle, gentle), king@slot_right(stand, warm)
+
+mother_q (gentle): 看她睫毛轻颤，肌肤胜雪，就叫她白雪公主吧。
+* 1.60s TWO_SHOT @mother_q (gentle, rig=CRANE_DOWN): 烛光摇曳，王后与国王俯身守在皇家摇篮两侧
+* 1.45s MCU @mother_q (warm, rig=LOCKED): 王后含笑凝望摇篮中的婴孩，眼神柔和
+
+king (warm): 她生得如冬雪般纯净，我定以王冠之力护她周全。
+* 1.55s OTS @king (warm, rig=LATERAL_TRACK): 国王越过摇篮轻声起誓，神情坚定温柔
+* 1.35s ECU_HANDS @king (gentle, rig=LOCKED): 国王宽厚的手轻轻抚过摇篮雕花木沿
+
+silent (1.10s, sorrow): 王后轻咳掩口，苍白手指攥紧摇篮丝绸边缘。
+* 1.40s CU @mother_q (sorrow, rig=DRAMATIC_PUSH_CU): 烛影映出王后日渐消瘦的面颊与虚弱喘息
+* 1.50s ECU_HANDS @mother_q (sorrow, rig=LOCKED): 她颤抖的指尖慢慢滑向国王伸来的掌心
+
+mother_q (gentle): 若我先随冬风远去，请别让她独自面对寒夜。
+* 1.65s TWO_SHOT @king (sorrow, rig=ISOLATION_PULL_OUT): 国王紧握王后双手，两人静静相偎于摇篮旁
+* 1.75s ENV_PILLOW @mother_q (gentle, rig=LOCKED): 壁灯烛火微微晃动，摇篮边花束映出安静光晕

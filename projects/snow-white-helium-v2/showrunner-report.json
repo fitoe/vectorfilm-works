@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "sceneCount": 30,
+    "distinctLocationCount": 22,
+    "totalBeats": 122,
+    "dialogueBeats": 88,
+    "silentActionBeats": 30,
+    "insertBeats": 4,
+    "narrationBeats": 2,
+    "narrationRatio": 0.016,
+    "explicitShotDirectives": 236
+  }
+}

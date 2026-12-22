@@ -1,0 +1,48 @@
+{
+  "title": "Snow White — Decoupled Studio Previs",
+  "totalShots": 4,
+  "totalDurationSec": 10,
+  "recommendedLut": "teal_orange_noir",
+  "threeActArc": {
+    "act1_setup": {
+      "range": [
+        0,
+        0.25
+      ],
+      "targetTension": 0.42,
+      "targetAslSec": 3.4
+    },
+    "act2_confrontation": {
+      "range": [
+        0.25,
+        0.72
+      ],
+      "targetTension": 0.68,
+      "targetAslSec": 2.6
+    },
+    "act3_climax_resolution": {
+      "range": [
+        0.72,
+        1
+      ],
+      "targetTension": 0.88,
+      "targetAslSec": 2
+    }
+  },
+  "heroMomentIds": [
+    "S03"
+  ],
+  "heroMoments": [
+    {
+      "shotId": "S03",
+      "index": 2,
+      "score": 1.7,
+      "mood": "fury"
+    }
+  ],
+  "directives": [
+    "Concentrate close-ups, emotional TTS intensity, and VFX budget on Hero Moments: S03.",
+    "Maintain pacing acceleration into Act III (target ASL <= 2.2s during climax vs >= 3.0s in opening).",
+    "Primary Color Script LUT: teal_orange_noir."
+  ]
+}

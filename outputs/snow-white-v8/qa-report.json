@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "mode": "fast",
+  "story_id": "snow-white-v8",
+  "audited_at": "2026-12-20T03:02:03.258Z",
+  "summary": {
+    "aspects": [
+      "16:9"
+    ],
+    "framesRendered": 5,
+    "mouthChecksTotal": 2,
+    "mouthChecksPassed": 2,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "snow-white-v8.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 42.12,
+            "stdDevLuma": 40.95
+          },
+          "focal_face_roi": {
+            "meanLuma": 179.73,
+            "stdDevLuma": 63.68,
+            "samples": 400
+          },
+          "frames": [
+            "16x9_S01_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S18",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            1173.8,
+            377.57
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 33,
+            "sampledPixels": 4489,
+            "changedPixels": 1461,
+            "maxRgbDist": 321.85,
+            "meanRgbDist": 47.41
+          },
+          "frame_luma": {
+            "meanLuma": 42.59,
+            "stdDevLuma": 32.86
+          },
+          "frames": [
+            "16x9_S18_silent.png",
+            "16x9_S18_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S43",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            528.04,
+            363.09
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 33,
+            "sampledPixels": 4489,
+            "changedPixels": 4233,
+            "maxRgbDist": 339.45,
+            "meanRgbDist": 159.88
+          },
+          "frame_luma": {
+            "meanLuma": 55,
+            "stdDevLuma": 42.06
+          },
+          "frames": [
+            "16x9_S43_silent.png",
+            "16x9_S43_vowel.png"
+          ]
+        }
+      ]
+    }
+  }
+}

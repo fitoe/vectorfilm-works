@@ -1,0 +1,18 @@
+# sc17_morning_farewell [loc16_cottage_morning_yard] (warm, fade)
+> cast: snow@slot_left(idle, warm, held_item=broom), dwarf_1@center(idle, vigil, held_item=pick), dwarf_2@slot_right(idle, warm), dwarf_7@exit_right(idle, gentle)
+
+dwarf_1 (vigil): 白雪，我们得进矿山了，今天你千万要锁紧木门，别给陌生人开门。
+* 1.60s WS @dwarf_1 (warm, rig=CRANE_DOWN): 春日晨光照亮木屋门廊，小一扛起十字镐站在院心叮嘱众人。
+* 1.45s MCU @dwarf_1 (vigil, rig=DRAMATIC_PUSH_CU): 小一抬手指向身后的木屋门栓，神情严肃地压低声音提醒白雪。
+
+dwarf_2 (warm): 坏王后心思诡诈，哪怕来人笑着求水，也绝不能松开那道门栓。
+* 1.50s OTS @dwarf_2 (vigil, rig=LOCKED): 越过白雪肩头望向小二，小二双手比划着关门上锁的动作再三交代。
+* 1.35s ECU_HANDS @snow (gentle, rig=LOCKED): 白雪的手指微微收紧，稳稳攥住手里的木柄扫帚表示已经牢记。
+
+silent (1.10s, gentle): 晨风拂过春花小院，小七回头朝白雪摆手，白雪握紧扫帚轻轻点头。
+* 1.55s TWO_SHOT @dwarf_7 (warm, rig=LATERAL_TRACK): 小七与小二沿着院东小径迈步出发，小七恋恋不舍地回头挥手告别。
+* 1.40s CU @snow (gentle, rig=ISOLATION_PULL_OUT): 阳光洒在白雪肩头，她站在木屋门前目送矮人们渐行渐远。
+
+snow (gentle): 你们安心去挖矿吧，我打扫完院子就回屋，傍晚等你们平安回来。
+* 1.50s MS @snow (warm, rig=LOCKED): 白雪面带柔和笑意朝小径高高挥手，扫帚倚在身侧随动作轻晃。
+* 1.65s ELS @dwarf_1 (dawn, rig=LATERAL_TRACK): 三位矮人的背影沿着春意盎然的小路走向远山，木屋孤静地沐浴在晨光中。

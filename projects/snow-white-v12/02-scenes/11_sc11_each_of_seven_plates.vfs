@@ -1,0 +1,13 @@
+# sc11_each_of_seven_plates [loc12_seven_plates_hearth] (warm, fade)
+> cast: snow@entry_left(walk, curious)
+旁白 (curious): 屋里一切小巧洁净：铺着白布的小桌上摆着七只小盘子和七只小酒杯，靠墙并排摆着七张小床。
+* 1.50s WS @snow (curious, rig=LOCKED): 烛光映照温馨木屋，左侧石炉微光摇曳，白雪公主轻步走入并望向中右方铺着白布的小餐桌。
+* 1.50s ENV_PILLOW @snow (curious, rig=LATERAL_TRACK): 低角度横移掠过白布桌面，七只整齐精致的小盘子与七只小酒杯在暖黄烛影下依次展开。
+> move: snow@center(lean)
+snow (lean, gentle): 我不想吃光一个人的食物，就在每只小盘里吃一点蔬菜和面包吧。
+* 1.50s MS @snow (gentle, rig=LOCKED): 中景框住她俯身桌前的温柔姿态，轻声自语间仔细斟酌着桌面整整齐齐的七份餐食。
+* 1.50s ECU_HANDS @snow (gentle, rig=CRANE_DOWN): 镜头自上方俯降至桌面，白雪公主纤细指尖依次从每只小盘里轻取少许蔬菜和面包。
+> move: snow@slot_right(sip)
+旁白 (relieved): 她又从每只小杯里喝了一滴酒，终于不那么饥渴了。
+* 1.50s CU @snow (relieved, rig=DRAMATIC_PUSH_CU): 暖光近景缓推至她双手捧起小酒杯浅浅轻抿一滴的侧脸，疲惫的眉梢逐渐舒展开来。
+* 1.50s MS @snow (relieved, rig=LOCKED): 中景定格她放下最后一只小杯轻吁一口气的安然神情，炉火与烛光将她柔柔包裹。

@@ -1,0 +1,20 @@
+# sc26_prince_reads_gold_coffin [loc19_mountain_glass_coffin] (wonder, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, serene, mounted_on=crystal_coffin), dwarf_1@slot_left(vigil, watchful)
+> enter: prince@entry_left->slot_right(reverent)
+
+silent (1.10s, wonder): 一位王子走进山林，看见水晶棺里睡美人般皎洁的白雪公主，读了金字铭文。
+* 1.50s WS @prince (wonder, rig=LATERAL_TRACK): 月夜山林中王子自左侧步入水晶空地，镜头横移跟拍他停步于中央水晶棺前。
+* 1.50s OTS @snow (serene, rig=DRAMATIC_PUSH_CU): 越过王子肩头缓缓推向水晶棺内皎洁如眠的白雪公主与折射微光的金字铭文。
+
+prince (pleading, earnest, held_item=none): 把这口水晶棺让给我吧，你们要多少金子我都愿意给！
+* 1.50s MCU @prince (earnest, rig=LOCKED): 王子单膝微倾面向左侧守灵的dwarf_1，神色急切而坦诚地伸手请愿。
+* 1.50s TWO_SHOT @prince (earnest, rig=LOCKED): 双人构图将隔着水晶棺对望的prince与dwarf_1同时收入画面，气氛骤然紧绷。
+
+dwarf_1 (standing, resolute, held_item=none): 就算把全世界的金子给我们，我们也不卖！
+* 1.50s CU @dwarf_1 (resolute, rig=IMPACT_SHAKE): 镜头微震强调dwarf_1坚定的回应，他张开双臂护住水晶棺寸步不让。
+* 1.50s ECU_EYES @dwarf_1 (resolute, rig=LOCKED): 极近景锁定dwarf_1清澈倔强的目光，月光在眼底映出守护公主的决心。
+
+prince (kneeling, devoted, held_item=none): 那就当作礼物送给我吧，看不见她我活不下去，我会珍爱敬重她。
+* 1.50s MCU @prince (devoted, rig=DRAMATIC_PUSH_CU): 缓慢推近prince低垂却虔诚的面容，他双手交叠于胸前，语气哀婉而深情。
+* 1.50s MS @snow (serene, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，清冷月色下prince俯身哀求与dwarf_1动容沉思的剪影静立水晶棺两旁。

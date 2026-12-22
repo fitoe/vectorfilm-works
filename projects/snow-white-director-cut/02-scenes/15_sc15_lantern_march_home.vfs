@@ -1,0 +1,16 @@
+# sc15_lantern_march_home [loc15_forest_lantern_trail] (warm, wonder, cut)
+> cast: dwarf_1@slot_right(hold_light, warm, held_item=lantern), dwarf_3@center(hold_light, warm, held_item=lantern), dwarf_7@slot_left(idle, wonder), dwarf_2@flank_l1(idle, joy), dwarf_4@flank_l2(idle, warm), dwarf_5@flank_l3(idle, joy), dwarf_6@flank_l4(idle, warm)
+旁白 (warm): 暮色松林小径，七个小矮人提灯列队踏步归家。
+  * 1.80s WS @dwarf_1 (warm, rig=LATERAL_TRACK): 暮色松林间七矮人排成纵队前行，红灯笼暖光照亮林径
+  * 1.20s ECU_FEET @dwarf_2 (warm, rig=LOCKED): 七双小短靴踩过松针落叶，齐整踏步发出轻快沙沙声
+  * 1.20s CU @dwarf_1 (warm, rig=LATERAL_TRACK): 大矮人高举红灯笼引路，暖红光晕映亮胡须与笑意
+dwarf_1 (hold_light, warm, 0.70, held_item=lantern): 兄弟们跟紧灯笼，前面拐个弯就到咱们的木屋啦！
+  * 1.60s MS @dwarf_1 (warm, rig=LATERAL_TRACK): 领队矮人回头招呼队列，红灯笼摇曳映暖众兄弟脸庞
+  * 1.40s WS @dwarf_4 (joy, rig=LATERAL_TRACK): 后方矮人们肩扛工具哼着归途小调，迈步紧随灯火
+dwarf_3 (gesture, wonder, 0.80, held_item=lantern): 咦？快看前面！咱们木屋的烟囱怎么冒着炊烟？
+  * 1.30s MCU @dwarf_3 (wonder, rig=DRAMATIC_PUSH_CU): 矮人猛地驻足举灯前指，圆睁双眼望向林径尽头
+  * 1.40s ELS @dwarf_3 (wonder, rig=LOCKED): 远景松林深处小木屋剪影浮现，烟囱正袅袅升起白烟
+dwarf_7 (gesture, wonder, 0.85): 门缝里还透着光呢！屋里难道有人进去了？
+  * 1.30s TWO_SHOT @dwarf_7 (wonder, rig=LOCKED): 七号与三号矮人并肩探头张望，满脸惊奇又警惕
+  * 1.50s CU @dwarf_7 (wonder, rig=DRAMATIC_PUSH_CU): 门缝透出的暖黄微光映在矮人瞳孔中，众人屏息迈步
+  * 1.30s WS @dwarf_1 (wonder, rig=LOCKED): 七个小矮人压低灯笼彼此示意，悄声朝亮灯木屋走近

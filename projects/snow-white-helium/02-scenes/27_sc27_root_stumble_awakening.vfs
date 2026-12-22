@@ -1,0 +1,19 @@
+# sc27_root_stumble_awakening [loc20_spring_awakening_glade] (dawn, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), prince@slot_right(vigil), dwarf_2@slot_left(vigil)
+
+silent (1.10s, vigil): 树根绊脚剧震，白雪喉间毒苹果碎块陡然松脱滚落。
+* 1.45s WS @snow (vigil, rig=STUMBLE_JOLT): 抬棺脚步被树根绊住，水晶棺剧烈一震，花瓣纷飞。
+* 1.60s ECU_HANDS @snow (cold, rig=IMPACT_SHAKE): 仰卧的白雪颈侧微颤，毒苹果碎块自唇边滚出。
+
+snow (idle, wonder, 0.80): 我这是在哪里……
+* 1.50s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 晨光穿透林隙，白雪长睫轻颤，缓缓睁开双眸。
+* 1.65s MCU @snow (dawn, rig=LOCKED): 她在水晶棺中微微抬头，目光清澈而迷茫地环顾。
+
+prince (bow, joy, 0.85): 感谢苍天，你终于醒过来了，快让我扶你起身！
+* 1.50s MCU @prince (joy, rig=DRAMATIC_PUSH_CU): 王子惊喜俯身，双手小心托住白雪肩膀。
+* 1.70s TWO_SHOT @snow (warm, rig=LATERAL_TRACK): 两人隔着棺沿四目相对，林间晨雾渐渐散开。
+
+dwarf_2 (idle, warm, 0.85): 太好了！快告诉弟兄们，白雪公主真的复活了！
+* 1.45s MS @dwarf_2 (joy, rig=LOCKED): 小矮人捂嘴欢呼，激动得几乎原地跳起。
+* 1.85s WS @snow (dawn, rig=CRANE_UP_FINALE): 春日晨光照亮林间花丛，众人围在水晶棺旁喜极而泣。

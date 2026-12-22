@@ -1,0 +1,25 @@
+# sc2_mirror_prophecy [mirror_hall] (ominous, fade)
+> cast: evil_q@entry_left->slot_left, mirror@pedestal_top
+
+旁白 (ominous, 0.50): 新王后常在空旷幽深的大殿里对着一面神镜问话。岁岁年年，白雪公主长到七岁，容颜比晨曦更加明丽动人。
+  * 1.55s ELS @evil_q (rig=LATERAL_TRACK, ominous): 空旷幽深的大殿长廊中，新王后曳着华服长摆缓步走近神镜
+  * 0.45s ECU_FEET @evil_q (ominous): 暗金裙裾拂过冰冷石阶，脚步声在幽暗殿堂回响
+  * 1.35s TWO_SHOT @evil_q -> @mirror (ominous): 王后驻足于石座高悬的魔镜前，幽光在一人一镜之间流转
+  * 0.46s ECU_MOUTH @evil_q (ominous): 艳丽红唇微启，冷傲笑意凝成深沉执念
+
+evil_q (raise_high, fury, 0.72): 魔镜啊魔镜，高悬的魔镜，这片王国里谁才是最美的女人？
+  * 0.42s ECU_EYES @evil_q (low_angle, fury): 王后狭长双眸微眯，傲慢与妒火在眼底暗涌
+  * 1.40s OTS @evil_q -> @mirror (low_angle, fury): 越过王后高扬的肩冠仰望石台魔镜，冷冽质问回荡空殿
+  * 1.25s CU @mirror (ominous): 古老镜面泛起幽暗波纹，深邃镜光悄然凝聚
+
+mirror (gesture, ominous, 0.78, vision=snow, vfx=magic_burst): 王后陛下，殿中无人能及您，可白雪公主比您还要美上一千倍！
+  * 1.25s MS @mirror (ominous): 魔镜骤然迸发幽蓝法术光华，镜心浮现白雪公主纯净明丽的幻影
+  * 1.30s OTS @mirror -> @evil_q (ominous): 越过闪烁幻象的镜框望向阶下王后，神谕之声如惊雷落下
+  * 0.40s ECU_EYES @evil_q (fury, reaction): 王后瞳孔骤然收缩，狂暴妒火瞬间吞噬理智
+  * 1.20s CU @evil_q (high_angle, roll=-3.2, fury, reaction): 俯拍失衡构图中，王后脸色铁青、神情震怒扭曲
+
+evil_q (recoil, fury, 0.92, vfx=lightning, +hunter@entry_right->slot_right(kneel)): 绝不能容她继续活在世上！猎人，立刻押她深入黑林，取回她的肺和肝向我复命！
+  * 1.25s WS @hunter (rig=LATERAL_TRACK, ominous): 惨白电光劈亮殿门，猎人疾步入殿单膝跪伏于石阶之下
+  * 0.44s ECU_HANDS @evil_q (hand=point, low_angle): 王后颤抖的指尖如利刃般凌厉指向跪地的猎人
+  * 1.35s OTS @evil_q -> @hunter (low_angle, rig=IMPACT_SHAKE, fury): 仰拍惊雷震颤中，暴怒王后居高临下对猎人下达杀令
+  * 1.20s CU @hunter (high_angle, reaction): 俯拍猎人低垂紧绷的面容，在威压雷光下沉重领命

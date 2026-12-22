@@ -1,0 +1,6938 @@
+{
+  "schema": "vf-qa-manifest/v1",
+  "story_id": "snow-white-v7",
+  "title": "白雪公主（格林童话电影重制版）",
+  "style": "storybook",
+  "mode": "standard",
+  "built_at": "2026-12-20T01:32:02.256Z",
+  "masters": {
+    "16:9": {
+      "scene_file": "snow-white-v7.json",
+      "cover_file": "cover-16x9.png",
+      "project": "snow-white-v7",
+      "aspect": "16:9",
+      "canvas": {
+        "width": 1280,
+        "height": 720
+      },
+      "total_duration": 305.86,
+      "shots": [
+        {
+          "shot_id": "S01",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mother_q",
+          "global_start": 2.6,
+          "duration": 6.64,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              2.88
+            ],
+            "end_pos": [
+              0,
+              2.88
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.04,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "auto_seat_mother_q",
+              "prefab_id": "carved_window_bench",
+              "required_posture": "seated"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "mother_q",
+              "form": "default",
+              "prefab_id": "kind_elder",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": "auto_seat_mother_q",
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                576.16
+              ],
+              "end_pos": [
+                435,
+                576.16
+              ],
+              "world_box": {
+                "x0": 382.36,
+                "x1": 487.64,
+                "y0": 345.86,
+                "y1": 568.64,
+                "focus_x": 435,
+                "head_top_y": 345.86,
+                "chest_y": 427.64,
+                "feet_y": 568.64,
+                "mouth_center": [
+                  440.64,
+                  364.66
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S02",
+          "shot_type": "narrative_montage",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mother_q",
+          "global_start": 9.24,
+          "duration": 2.52,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              36.59
+            ],
+            "end_pos": [
+              -205,
+              36.59
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.66,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "auto_seat_mother_q",
+              "prefab_id": "carved_window_bench",
+              "required_posture": "seated"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "mother_q",
+              "form": "default",
+              "prefab_id": "kind_elder",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": "auto_seat_mother_q",
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                576.16
+              ],
+              "end_pos": [
+                435,
+                576.16
+              ],
+              "world_box": {
+                "x0": 382.36,
+                "x1": 487.64,
+                "y0": 345.86,
+                "y1": 568.64,
+                "focus_x": 435,
+                "head_top_y": 345.86,
+                "chest_y": 427.64,
+                "feet_y": 568.64,
+                "mouth_center": [
+                  440.64,
+                  364.66
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "ebony_blood_drops",
+          "global_start": 11.76,
+          "duration": 5.44,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S04",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "MCU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mother_q",
+          "global_start": 17.2,
+          "duration": 4.57,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              51.66
+            ],
+            "end_pos": [
+              -205,
+              51.66
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "auto_seat_mother_q",
+              "prefab_id": "carved_window_bench",
+              "required_posture": "seated"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "mother_q",
+              "form": "default",
+              "prefab_id": "kind_elder",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": "auto_seat_mother_q",
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                576.16
+              ],
+              "end_pos": [
+                435,
+                576.16
+              ],
+              "world_box": {
+                "x0": 382.36,
+                "x1": 487.64,
+                "y0": 345.86,
+                "y1": 568.64,
+                "focus_x": 435,
+                "head_top_y": 345.86,
+                "chest_y": 427.64,
+                "feet_y": 568.64,
+                "mouth_center": [
+                  440.64,
+                  364.66
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "shot_type": "dialogue",
+          "shot_size": "MS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mother_q",
+          "global_start": 21.77,
+          "duration": 4.01,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              51.66
+            ],
+            "end_pos": [
+              -205,
+              51.66
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "auto_seat_mother_q",
+              "prefab_id": "carved_window_bench",
+              "required_posture": "seated"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "mother_q",
+              "form": "default",
+              "prefab_id": "kind_elder",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": "auto_seat_mother_q",
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                576.16
+              ],
+              "end_pos": [
+                435,
+                576.16
+              ],
+              "world_box": {
+                "x0": 382.36,
+                "x1": 487.64,
+                "y0": 345.86,
+                "y1": 568.64,
+                "focus_x": 435,
+                "head_top_y": 345.86,
+                "chest_y": 427.64,
+                "feet_y": 568.64,
+                "mouth_center": [
+                  440.64,
+                  364.66
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S06",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mother_q",
+          "global_start": 25.78,
+          "duration": 3.5,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              51.66
+            ],
+            "end_pos": [
+              -205,
+              51.66
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "auto_seat_mother_q",
+              "prefab_id": "carved_window_bench",
+              "required_posture": "seated"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "mother_q",
+              "form": "default",
+              "prefab_id": "kind_elder",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": "auto_seat_mother_q",
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.06,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                576.16
+              ],
+              "end_pos": [
+                435,
+                576.16
+              ],
+              "world_box": {
+                "x0": 382.36,
+                "x1": 487.64,
+                "y0": 345.86,
+                "y1": 568.64,
+                "focus_x": 435,
+                "head_top_y": 345.86,
+                "chest_y": 427.64,
+                "feet_y": 568.64,
+                "mouth_center": [
+                  440.64,
+                  364.66
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S07",
+          "shot_type": "narrative_montage",
+          "shot_size": "MS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mother_q",
+          "global_start": 29.28,
+          "duration": 5.15,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              51.66
+            ],
+            "end_pos": [
+              -205,
+              51.66
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "auto_seat_mother_q",
+              "prefab_id": "carved_window_bench",
+              "required_posture": "seated"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "mother_q",
+              "form": "default",
+              "prefab_id": "kind_elder",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": "auto_seat_mother_q",
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                576.16
+              ],
+              "end_pos": [
+                435,
+                576.16
+              ],
+              "world_box": {
+                "x0": 382.36,
+                "x1": 487.64,
+                "y0": 345.86,
+                "y1": 568.64,
+                "focus_x": 435,
+                "head_top_y": 345.86,
+                "chest_y": 427.64,
+                "feet_y": 568.64,
+                "mouth_center": [
+                  440.64,
+                  364.66
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S08",
+          "shot_type": "narrative_montage",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mother_q",
+          "global_start": 34.43,
+          "duration": 4.48,
+          "ground_y": 580,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              51.66
+            ],
+            "end_pos": [
+              -205,
+              51.66
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "auto_seat_mother_q",
+              "prefab_id": "carved_window_bench",
+              "required_posture": "seated"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "mother_q",
+              "form": "default",
+              "prefab_id": "kind_elder",
+              "vitality": "awake",
+              "posture": "seated",
+              "mounted_on": "auto_seat_mother_q",
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                576.16
+              ],
+              "end_pos": [
+                435,
+                576.16
+              ],
+              "world_box": {
+                "x0": 382.36,
+                "x1": 487.64,
+                "y0": 345.86,
+                "y1": 568.64,
+                "focus_x": 435,
+                "head_top_y": 345.86,
+                "chest_y": 427.64,
+                "feet_y": 568.64,
+                "mouth_center": [
+                  440.64,
+                  364.66
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S09",
+          "shot_type": "tracking_move",
+          "shot_size": "ELS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "evil_q",
+          "global_start": 38.91,
+          "duration": 4.53,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -160.6,
+              2.88
+            ],
+            "mid_time": 1.91,
+            "mid_pos": [
+              0,
+              2.86
+            ],
+            "mid_zoom": 1.05,
+            "end_pos": [
+              0,
+              2.7
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.11,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 1.79,
+              "start_pos": [
+                175,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S10",
+          "shot_type": "arrival_reveal",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 43.44,
+          "duration": 5.43,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -91.6,
+              34.56
+            ],
+            "end_pos": [
+              -91.6,
+              34.56
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S11",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 48.87,
+          "duration": 5.69,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0.06,
+              47.5
+            ],
+            "end_pos": [
+              0.06,
+              47.5
+            ],
+            "start_zoom": 1.62,
+            "end_zoom": 1.62,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S12",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mirror",
+          "global_start": 54.56,
+          "duration": 7.07,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              86.6,
+              -63.21
+            ],
+            "end_pos": [
+              86.6,
+              -63.21
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S13",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "hunter",
+          "global_start": 61.63,
+          "duration": 5.12,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              263,
+              47.5
+            ],
+            "mid_time": 2.6,
+            "mid_pos": [
+              0.06,
+              47.48
+            ],
+            "mid_zoom": 1.21,
+            "end_pos": [
+              0.06,
+              47.34
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.28,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            },
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 2.48,
+              "start_pos": [
+                1100,
+                582
+              ],
+              "end_pos": [
+                740,
+                582
+              ],
+              "world_box": {
+                "x0": 686.24,
+                "x1": 793.76,
+                "y0": 295.92,
+                "y1": 582,
+                "focus_x": 740,
+                "head_top_y": 295.92,
+                "chest_y": 407.28,
+                "feet_y": 582,
+                "mouth_center": [
+                  734.24,
+                  360.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S14",
+          "shot_type": "arrival_reveal",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 66.75,
+          "duration": 3.12,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              14.6,
+              51.07
+            ],
+            "end_pos": [
+              14.6,
+              51.07
+            ],
+            "start_zoom": 1.59,
+            "end_zoom": 1.59,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.095,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            },
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.96,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                740,
+                582
+              ],
+              "end_pos": [
+                740,
+                582
+              ],
+              "world_box": {
+                "x0": 686.24,
+                "x1": 793.76,
+                "y0": 295.92,
+                "y1": 582,
+                "focus_x": 740,
+                "head_top_y": 295.92,
+                "chest_y": 407.28,
+                "feet_y": 582,
+                "mouth_center": [
+                  734.24,
+                  360.24
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S15",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 69.87,
+          "duration": 4.89,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              2.88
+            ],
+            "end_pos": [
+              0,
+              2.88
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.04,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S16",
+          "shot_type": "narrative_montage",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 74.76,
+          "duration": 3.18,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -93,
+              49.73
+            ],
+            "end_pos": [
+              -93,
+              49.73
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S17",
+          "shot_type": "narrative_montage",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 77.94,
+          "duration": 1.95,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              0.7
+            ],
+            "end_pos": [
+              -131.75,
+              0.7
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.66,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S18",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 79.89,
+          "duration": 3.29,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -5.98,
+              75.48
+            ],
+            "end_pos": [
+              -5.98,
+              75.48
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.2,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 338.02,
+                "y1": 578.12,
+                "focus_x": 835,
+                "head_top_y": 338.02,
+                "chest_y": 432.1,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S19",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "hunter",
+          "global_start": 83.18,
+          "duration": 4.82,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              0.7
+            ],
+            "mid_time": 0.72,
+            "mid_pos": [
+              -131.75,
+              0.69
+            ],
+            "mid_zoom": 1.67,
+            "end_pos": [
+              -131.75,
+              0.55
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.81,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.06,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 338.02,
+                "y1": 578.12,
+                "focus_x": 835,
+                "head_top_y": 338.02,
+                "chest_y": 432.1,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S20",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 88,
+          "duration": 5.57,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -93,
+              49.73
+            ],
+            "end_pos": [
+              -93,
+              49.73
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 338.02,
+                "y1": 578.12,
+                "focus_x": 835,
+                "head_top_y": 338.02,
+                "chest_y": 432.1,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S21",
+          "shot_type": "narrative_montage",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 93.57,
+          "duration": 5.88,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -5.98,
+              75.48
+            ],
+            "end_pos": [
+              -5.98,
+              75.48
+            ],
+            "start_zoom": 1.62,
+            "end_zoom": 1.62,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 338.02,
+                "y1": 578.12,
+                "focus_x": 835,
+                "head_top_y": 338.02,
+                "chest_y": 432.1,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S22",
+          "shot_type": "narrative_montage",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 99.45,
+          "duration": 2.94,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -93,
+              49.73
+            ],
+            "end_pos": [
+              -93,
+              49.73
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 338.02,
+                "y1": 578.12,
+                "focus_x": 835,
+                "head_top_y": 338.02,
+                "chest_y": 432.1,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S23",
+          "shot_type": "narrative_montage",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "hunter",
+          "global_start": 102.39,
+          "duration": 1.71,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              0.7
+            ],
+            "end_pos": [
+              -131.75,
+              0.7
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.66,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "hunter",
+              "form": "default",
+              "prefab_id": "royal_huntsman",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 291.96,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 291.96,
+                "chest_y": 405.64,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  357.62
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 338.02,
+                "y1": 578.12,
+                "focus_x": 835,
+                "head_top_y": 338.02,
+                "chest_y": 432.1,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  829.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S24",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "dwarf",
+          "global_start": 104.1,
+          "duration": 5.76,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              2.88
+            ],
+            "end_pos": [
+              0,
+              2.88
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.04,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 786,
+                "x1": 884,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  830.1,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S25",
+          "shot_type": "narrative_montage",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "dwarf",
+          "global_start": 109.86,
+          "duration": 5.1,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              195,
+              68.87
+            ],
+            "end_pos": [
+              195,
+              68.87
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.66,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 786,
+                "x1": 884,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  830.1,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S26",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "dwarf",
+          "global_start": 114.96,
+          "duration": 6.35,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              195,
+              68.87
+            ],
+            "end_pos": [
+              195,
+              68.87
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.66,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 786,
+                "x1": 884,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  830.1,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S27",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "snow",
+          "global_start": 121.31,
+          "duration": 5.37,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -263,
+              83.32
+            ],
+            "mid_time": 1.91,
+            "mid_pos": [
+              -6.96,
+              83.3
+            ],
+            "mid_zoom": 1.21,
+            "end_pos": [
+              -6.96,
+              83.16
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.28,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": true,
+              "move_dur": 1.79,
+              "start_pos": [
+                175,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 786,
+                "x1": 884,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  830.1,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S28",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "dwarf",
+          "global_start": 126.68,
+          "duration": 6.16,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              83,
+              101.32
+            ],
+            "end_pos": [
+              83,
+              101.32
+            ],
+            "start_zoom": 1.59,
+            "end_zoom": 1.59,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 786,
+                "x1": 884,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  830.1,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S29",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "dwarf",
+          "global_start": 132.84,
+          "duration": 2.84,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              83,
+              101.32
+            ],
+            "end_pos": [
+              83,
+              101.32
+            ],
+            "start_zoom": 1.59,
+            "end_zoom": 1.59,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.21,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                584
+              ],
+              "end_pos": [
+                835,
+                584
+              ],
+              "world_box": {
+                "x0": 786,
+                "x1": 884,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 835,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  830.1,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S30",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "PANORAMA_SCAN",
+          "primary_subject": "evil_q",
+          "global_start": 135.68,
+          "duration": 5.33,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -45.6,
+              2.86
+            ],
+            "end_pos": [
+              30.4,
+              2.73
+            ],
+            "start_zoom": 1.05,
+            "end_zoom": 1.1,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S31",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 141.01,
+          "duration": 4.76,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -91.6,
+              34.56
+            ],
+            "end_pos": [
+              -91.6,
+              34.56
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S32",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "mirror",
+          "global_start": 145.77,
+          "duration": 6.99,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              86.6,
+              -63.21
+            ],
+            "end_pos": [
+              86.6,
+              -63.21
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S33",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "IMPACT_SHAKE",
+          "primary_subject": "mirror",
+          "global_start": 152.76,
+          "duration": 1.86,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              126.75,
+              -88.11
+            ],
+            "end_pos": [
+              126.75,
+              -88.26
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.81,
+            "start_roll": 0,
+            "end_roll": -1.8
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.26,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S34",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "camera_rig": "IMPACT_SHAKE",
+          "primary_subject": "evil_q",
+          "global_start": 154.62,
+          "duration": 5.27,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -131.75,
+              -18.71
+            ],
+            "end_pos": [
+              -131.75,
+              -18.86
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.81,
+            "start_roll": 0,
+            "end_roll": -1.8
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "mirror",
+              "form": "default",
+              "prefab_id": "mirror_spirit",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 8,
+              "scale": 1,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                840,
+                396
+              ],
+              "end_pos": [
+                840,
+                396
+              ],
+              "world_box": {
+                "x0": 780,
+                "x1": 900,
+                "y0": 238,
+                "y1": 396,
+                "focus_x": 840,
+                "head_top_y": 238,
+                "chest_y": 318,
+                "feet_y": 396,
+                "mouth_center": [
+                  840,
+                  346
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S35",
+          "shot_type": "tracking_move",
+          "shot_size": "ELS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "evil_q",
+          "global_start": 159.89,
+          "duration": 3.86,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -160.6,
+              2.88
+            ],
+            "mid_time": 1.91,
+            "mid_pos": [
+              0,
+              2.86
+            ],
+            "mid_zoom": 1.05,
+            "end_pos": [
+              0,
+              2.7
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.11,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 1.79,
+              "start_pos": [
+                175,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S36",
+          "shot_type": "arrival_reveal",
+          "shot_size": "MCU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 163.75,
+          "duration": 2.73,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              3.79
+            ],
+            "end_pos": [
+              -205,
+              3.79
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S37",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "venom_lace_comb",
+          "global_start": 166.48,
+          "duration": 5.81,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S38",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "MCU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 172.29,
+          "duration": 3.13,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              3.79
+            ],
+            "end_pos": [
+              -205,
+              3.79
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S39",
+          "shot_type": "dialogue",
+          "shot_size": "MS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 175.42,
+          "duration": 6.13,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              3.79
+            ],
+            "end_pos": [
+              -205,
+              3.79
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S40",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "IMPACT_SHAKE",
+          "primary_subject": "evil_q",
+          "global_start": 181.55,
+          "duration": 5.63,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -205,
+              3.79
+            ],
+            "end_pos": [
+              -205,
+              -18.86
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.81,
+            "start_roll": 0,
+            "end_roll": -1.8
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "evil_q",
+              "form": "default",
+              "prefab_id": "royal_queen",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.075,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 380.12,
+                "x1": 489.88,
+                "y0": 266.44,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 266.44,
+                "chest_y": 391.88,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S41",
+          "shot_type": "tracking_move",
+          "shot_size": "ELS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "evil_q",
+          "global_start": 187.18,
+          "duration": 4.17,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              160.6,
+              2.88
+            ],
+            "mid_time": 2.22,
+            "mid_pos": [
+              0,
+              2.86
+            ],
+            "mid_zoom": 1.05,
+            "end_pos": [
+              0,
+              2.7
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.11,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 342.08,
+                "x1": 447.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 395,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  400.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 2.1,
+              "start_pos": [
+                1100,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S42",
+          "shot_type": "arrival_reveal",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 191.35,
+          "duration": 3.94,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              43,
+              82.66
+            ],
+            "end_pos": [
+              43,
+              82.66
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 342.08,
+                "x1": 447.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 395,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  400.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S43",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 195.29,
+          "duration": 5.16,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -43.53,
+              83.32
+            ],
+            "end_pos": [
+              -43.53,
+              83.32
+            ],
+            "start_zoom": 1.62,
+            "end_zoom": 1.62,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 342.08,
+                "x1": 447.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 395,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  400.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S44",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "evil_q",
+          "global_start": 200.45,
+          "duration": 8.98,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              43,
+              82.66
+            ],
+            "end_pos": [
+              43,
+              82.66
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 342.08,
+                "x1": 447.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 395,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  400.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S45",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 209.43,
+          "duration": 4.52,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -43.53,
+              83.32
+            ],
+            "end_pos": [
+              -43.53,
+              83.32
+            ],
+            "start_zoom": 1.62,
+            "end_zoom": 1.62,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 342.08,
+                "x1": 447.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 395,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  400.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S46",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "poisoned_apple_macro",
+          "global_start": 213.95,
+          "duration": 2.88,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S47",
+          "shot_type": "dialogue",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "snow",
+          "global_start": 216.83,
+          "duration": 2.2,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -171.75,
+              12.3
+            ],
+            "end_pos": [
+              -171.75,
+              12.15
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.81,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.32,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 342.08,
+                "x1": 447.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 395,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  400.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S48",
+          "shot_type": "narrative_montage",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 219.03,
+          "duration": 1.85,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -43.53,
+              83.32
+            ],
+            "end_pos": [
+              -43.53,
+              83.32
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.2,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 342.08,
+                "x1": 447.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 395,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  400.88,
+                  365.46
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S49",
+          "shot_type": "narrative_montage",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 220.88,
+          "duration": 2.54,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -164.05,
+              191.93
+            ],
+            "end_pos": [
+              -164.05,
+              191.93
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": null,
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 261.72,
+                "x1": 528.28,
+                "y0": 511.48,
+                "y1": 591.84,
+                "focus_x": 351.88,
+                "head_top_y": 511.48,
+                "chest_y": 548.72,
+                "feet_y": 591.84,
+                "mouth_center": [
+                  322.48,
+                  540.88
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S50",
+          "shot_type": "collapse_aftermath",
+          "shot_size": "WS",
+          "camera_rig": "ISOLATION_PULL_OUT",
+          "primary_subject": "snow",
+          "global_start": 223.42,
+          "duration": 4.63,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -83.71,
+              108.41
+            ],
+            "end_pos": [
+              -83.71,
+              108.8
+            ],
+            "start_zoom": 1.42,
+            "end_zoom": 1.2,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": null,
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                395,
+                584
+              ],
+              "end_pos": [
+                395,
+                584
+              ],
+              "world_box": {
+                "x0": 261.72,
+                "x1": 528.28,
+                "y0": 511.48,
+                "y1": 591.84,
+                "focus_x": 351.88,
+                "head_top_y": 511.48,
+                "chest_y": 548.72,
+                "feet_y": 591.84,
+                "mouth_center": [
+                  322.48,
+                  540.88
+                ]
+              }
+            },
+            {
+              "actor_id": "evil_q",
+              "form": "disguise",
+              "prefab_id": "peddler_hag",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                795,
+                584
+              ],
+              "end_pos": [
+                795,
+                584
+              ],
+              "world_box": {
+                "x0": 739.14,
+                "x1": 850.86,
+                "y0": 350.76,
+                "y1": 584,
+                "focus_x": 795,
+                "head_top_y": 350.76,
+                "chest_y": 438.96,
+                "feet_y": 584,
+                "mouth_center": [
+                  788.14,
+                  411.52
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S51",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 228.05,
+          "duration": 3.31,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              2.88
+            ],
+            "end_pos": [
+              0,
+              2.88
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.04,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 386,
+                "x1": 484,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  439.9,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S52",
+          "shot_type": "narrative_montage",
+          "shot_size": "MCU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 231.36,
+          "duration": 4.54,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -51.56,
+              104.37
+            ],
+            "end_pos": [
+              -51.56,
+              104.37
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 386,
+                "x1": 484,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  439.9,
+                  450.72
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S53",
+          "shot_type": "tracking_move",
+          "shot_size": "WS",
+          "camera_rig": "LATERAL_TRACK",
+          "primary_subject": "prince",
+          "global_start": 235.9,
+          "duration": 4.17,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              263,
+              77.44
+            ],
+            "mid_time": 1.67,
+            "mid_pos": [
+              16.96,
+              77.42
+            ],
+            "mid_zoom": 1.21,
+            "end_pos": [
+              16.96,
+              77.28
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.28,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 386,
+                "x1": 484,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  439.9,
+                  450.72
+                ]
+              }
+            },
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": true,
+              "move_dur": 1.55,
+              "start_pos": [
+                1100,
+                584
+              ],
+              "end_pos": [
+                875,
+                584
+              ],
+              "world_box": {
+                "x0": 822.08,
+                "x1": 927.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 875,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  869.12,
+                  353.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S54",
+          "shot_type": "arrival_reveal",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "prince",
+          "global_start": 240.07,
+          "duration": 6.14,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              157.62,
+              51.93
+            ],
+            "end_pos": [
+              157.62,
+              51.93
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 386,
+                "x1": 484,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  439.9,
+                  450.72
+                ]
+              }
+            },
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                875,
+                584
+              ],
+              "end_pos": [
+                875,
+                584
+              ],
+              "world_box": {
+                "x0": 822.08,
+                "x1": 927.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 875,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  869.12,
+                  353.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S55",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "prince",
+          "global_start": 246.21,
+          "duration": 7.5,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              16.96,
+              93.12
+            ],
+            "end_pos": [
+              16.96,
+              93.12
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.2,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 386,
+                "x1": 484,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  439.9,
+                  450.72
+                ]
+              }
+            },
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                875,
+                584
+              ],
+              "end_pos": [
+                875,
+                584
+              ],
+              "world_box": {
+                "x0": 822.08,
+                "x1": 927.92,
+                "y0": 327.24,
+                "y1": 578.12,
+                "focus_x": 875,
+                "head_top_y": 327.24,
+                "chest_y": 422.3,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  869.12,
+                  353.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S56",
+          "shot_type": "dialogue",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "dwarf",
+          "global_start": 253.71,
+          "duration": 4.96,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -159.18,
+              101.32
+            ],
+            "end_pos": [
+              -159.18,
+              101.32
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            },
+            {
+              "actor_id": "dwarf",
+              "form": "default",
+              "prefab_id": "forest_dwarf",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.375,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 386,
+                "x1": 484,
+                "y0": 384.08,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 384.08,
+                "chest_y": 474.24,
+                "feet_y": 584,
+                "mouth_center": [
+                  439.9,
+                  450.72
+                ]
+              }
+            },
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "kneeling",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                875,
+                584
+              ],
+              "end_pos": [
+                875,
+                584
+              ],
+              "world_box": {
+                "x0": 822.08,
+                "x1": 927.92,
+                "y0": 327.24,
+                "y1": 578.12,
+                "focus_x": 875,
+                "head_top_y": 327.24,
+                "chest_y": 422.3,
+                "feet_y": 578.12,
+                "mouth_center": [
+                  869.12,
+                  353.7
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S57",
+          "shot_type": "establish",
+          "shot_size": "ELS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 258.67,
+          "duration": 2.47,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              2.88
+            ],
+            "end_pos": [
+              0,
+              2.88
+            ],
+            "start_zoom": 1.04,
+            "end_zoom": 1.04,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  353.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S58",
+          "shot_type": "narrative_montage",
+          "shot_size": "OTS",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 261.14,
+          "duration": 3.37,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -87.18,
+              59.49
+            ],
+            "end_pos": [
+              -87.18,
+              59.49
+            ],
+            "start_zoom": 1.32,
+            "end_zoom": 1.32,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  353.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S59",
+          "shot_type": "narrative_montage",
+          "shot_size": "CU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 264.51,
+          "duration": 3.6,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -51.56,
+              100.94
+            ],
+            "end_pos": [
+              -51.56,
+              100.94
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.66,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  353.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "unconscious",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": "blink",
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S60",
+          "shot_type": "awaken_flutter",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "snow",
+          "global_start": 268.11,
+          "duration": 1.8,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -51.56,
+              100.94
+            ],
+            "end_pos": [
+              -51.56,
+              83.19
+            ],
+            "start_zoom": 1.66,
+            "end_zoom": 1.86,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  353.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white_supine",
+              "vitality": "awake",
+              "posture": "lying_supine",
+              "mounted_on": "altar",
+              "eyes_locked": null,
+              "locomotion": "none",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 12,
+              "scale": 0.94,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                640,
+                533.04
+              ],
+              "end_pos": [
+                640,
+                533.04
+              ],
+              "world_box": {
+                "x0": 512.16,
+                "x1": 767.84,
+                "y0": 463.48,
+                "y1": 540.56,
+                "focus_x": 598.64,
+                "head_top_y": 463.48,
+                "chest_y": 499.2,
+                "feet_y": 540.56,
+                "mouth_center": [
+                  570.44,
+                  491.68
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S61",
+          "shot_type": "dialogue",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "snow",
+          "global_start": 269.91,
+          "duration": 4.77,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              15,
+              77.44
+            ],
+            "end_pos": [
+              15,
+              77.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.2,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  353.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.43,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                875,
+                584
+              ],
+              "end_pos": [
+                875,
+                584
+              ],
+              "world_box": {
+                "x0": 822.08,
+                "x1": 927.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 875,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  869.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S62",
+          "shot_type": "dialogue",
+          "shot_size": "MCU",
+          "camera_rig": "LOCKED",
+          "primary_subject": "prince",
+          "global_start": 274.68,
+          "duration": 4.97,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -121.71,
+              23.9
+            ],
+            "end_pos": [
+              -121.71,
+              23.9
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.46,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.54,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  353.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                875,
+                584
+              ],
+              "end_pos": [
+                875,
+                584
+              ],
+              "world_box": {
+                "x0": 822.08,
+                "x1": 927.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 875,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  869.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S63",
+          "shot_type": "dialogue_punch",
+          "shot_size": "CU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "prince",
+          "global_start": 279.65,
+          "duration": 3.24,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -121.71,
+              23.9
+            ],
+            "end_pos": [
+              -131.75,
+              3.45
+            ],
+            "start_zoom": 1.46,
+            "end_zoom": 1.81,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [
+            {
+              "id": "altar",
+              "prefab_id": "crystal_coffin",
+              "required_posture": "lying_supine"
+            }
+          ],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": true,
+              "peak_speech_local_time": 0.06,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                584
+              ],
+              "end_pos": [
+                435,
+                584
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 295.88,
+                "y1": 584,
+                "focus_x": 435,
+                "head_top_y": 295.88,
+                "chest_y": 399.76,
+                "feet_y": 584,
+                "mouth_center": [
+                  440.88,
+                  353.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                875,
+                584
+              ],
+              "end_pos": [
+                875,
+                584
+              ],
+              "world_box": {
+                "x0": 822.08,
+                "x1": 927.92,
+                "y0": 307.64,
+                "y1": 584,
+                "focus_x": 875,
+                "head_top_y": 307.64,
+                "chest_y": 411.52,
+                "feet_y": 584,
+                "mouth_center": [
+                  869.12,
+                  365.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S64",
+          "shot_type": "reaction_cutaway",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "prince",
+          "global_start": 282.89,
+          "duration": 5.25,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -5,
+              75.44
+            ],
+            "end_pos": [
+              -5,
+              75.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.2,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 397.76,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 305.64,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 305.64,
+                "chest_y": 409.52,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S65",
+          "shot_type": "prop_insert",
+          "shot_size": "ECU",
+          "camera_rig": "DRAMATIC_PUSH_CU",
+          "primary_subject": "ember_iron_shoes",
+          "global_start": 288.14,
+          "duration": 5.46,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              0,
+              0
+            ],
+            "end_pos": [
+              0,
+              0
+            ],
+            "start_zoom": 1,
+            "end_zoom": 1.08,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": []
+        },
+        {
+          "shot_id": "S66",
+          "shot_type": "narrative_montage",
+          "shot_size": "TWO_SHOT",
+          "camera_rig": "LOCKED",
+          "primary_subject": "prince",
+          "global_start": 293.6,
+          "duration": 4.93,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -5,
+              75.44
+            ],
+            "end_pos": [
+              -5,
+              75.44
+            ],
+            "start_zoom": 1.2,
+            "end_zoom": 1.2,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 397.76,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 305.64,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 305.64,
+                "chest_y": 409.52,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "shot_id": "S67",
+          "shot_type": "narrative_montage",
+          "shot_size": "OTS",
+          "camera_rig": "CRANE_UP_FINALE",
+          "primary_subject": "prince",
+          "global_start": 298.53,
+          "duration": 4.71,
+          "ground_y": 576,
+          "safe_window": {
+            "top": 96,
+            "bottom": 618
+          },
+          "camera": {
+            "start_pos": [
+              -93,
+              49.68
+            ],
+            "end_pos": [
+              -93,
+              -37.35
+            ],
+            "start_zoom": 1.48,
+            "end_zoom": 1,
+            "start_roll": 0,
+            "end_roll": 0
+          },
+          "setpieces": [],
+          "actors": [
+            {
+              "actor_id": "prince",
+              "form": "default",
+              "prefab_id": "noble_prince",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "right",
+              "explicit_facing": null,
+              "z": 11.92,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                435,
+                582
+              ],
+              "end_pos": [
+                435,
+                582
+              ],
+              "world_box": {
+                "x0": 382.08,
+                "x1": 487.92,
+                "y0": 293.88,
+                "y1": 582,
+                "focus_x": 435,
+                "head_top_y": 293.88,
+                "chest_y": 397.76,
+                "feet_y": 582,
+                "mouth_center": [
+                  440.88,
+                  351.7
+                ]
+              }
+            },
+            {
+              "actor_id": "snow",
+              "form": "default",
+              "prefab_id": "snow_white",
+              "vitality": "awake",
+              "posture": "standing",
+              "mounted_on": null,
+              "eyes_locked": null,
+              "locomotion": "walk",
+              "facing": "left",
+              "explicit_facing": null,
+              "z": 12.08,
+              "scale": 0.98,
+              "is_speaking": false,
+              "peak_speech_local_time": null,
+              "is_moving": false,
+              "move_dur": 0,
+              "start_pos": [
+                835,
+                582
+              ],
+              "end_pos": [
+                835,
+                582
+              ],
+              "world_box": {
+                "x0": 782.08,
+                "x1": 887.92,
+                "y0": 305.64,
+                "y1": 582,
+                "focus_x": 835,
+                "head_top_y": 305.64,
+                "chest_y": 409.52,
+                "feet_y": 582,
+                "mouth_center": [
+                  829.12,
+                  363.46
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

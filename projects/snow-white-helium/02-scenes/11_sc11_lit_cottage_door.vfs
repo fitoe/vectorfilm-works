@@ -1,0 +1,14 @@
+# sc11_lit_cottage_door [loc11_lit_cottage_night] (warm, fade)
+> cast: snow@center(stand, wonder)
+snow (wonder): 暮色里竟藏着一扇亮灯的小木门，像在等谁归来。
+  * 1.60s WS @snow (warm, rig=LATERAL_TRACK): 暮色林间小径微亮，红灯笼映着木屋檐角，白雪缓缓走近门廊
+  * 1.45s MS @snow (wonder, rig=LOCKED): 她停在木门前仰望门缝暖光，轻轻提着裙摆稳住呼吸
+silent (1.10s, gentle): 白雪抬手轻叩温润的木门三下，门内却安静得只有灯影摇曳。
+  * 1.40s ECU_HANDS @snow (gentle, rig=LOCKED): 冻得微红的指尖轻扣松木门板，细尘在暖光里轻轻浮起
+  * 1.55s CU @snow (vigil, rig=DRAMATIC_PUSH_CU): 她侧耳贴近门框屏息聆听，眼里映出跳动的橘黄灯火
+snow (gentle): 请问有人在家吗？我是迷路的旅人，只借一方避风。
+  * 1.50s MCU @snow (gentle, rig=LOCKED): 白雪轻声朝门缝开口，呼出的白雾很快消散在灯影中
+  * 1.35s MS @snow (warm, rig=LATERAL_TRACK): 门扉未锁悄然虚掩一条缝，暖光斜洒在她的肩头与发梢
+snow (wonder): 哇，里面好整洁，七只小杯子排成一列真可爱。
+  * 1.65s OTS @snow (wonder, rig=DRAMATIC_PUSH_CU): 越过她轻推木门的肩头望去，屋内整洁温馨得像童话书页
+  * 1.75s ECU_EYES @snow (joy, rig=LOCKED): 白雪眸子里满是惊奇的微光，唇角忍不住轻轻扬起

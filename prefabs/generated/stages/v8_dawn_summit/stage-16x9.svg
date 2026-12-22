@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#24315e" />
+      <stop offset="100%" stop-color="#e59572" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#335e44" />
+      <stop offset="100%" stop-color="#234230" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#fff5bd" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#fff5bd" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="46" fill="#fff5bd" />
+  
+  <path id="cloud_sea_far" data-z="1.2" data-parallax="0.30" d="M -280,475 C 60,415 360,485 680,430 C 980,385 1260,460 1560,418 L 1560,590 L -280,590 Z" fill="#61486e" />
+  <path id="cloud_sea_near" data-z="1.4" data-parallax="0.40" d="M -280,520 C 80,468 390,532 690,482 C 990,445 1260,512 1560,472 L 1560,590 L -280,590 Z" fill="#433759" />
+  <path id="summit_arch_l" data-z="2.1" data-parallax="0.72" d="M 185,576 L 198,265 L 242,240 L 256,576 Z" fill="#433759" stroke="#ffe8ba" stroke-width="2" />
+  <path id="summit_arch_r" data-z="2.1" data-parallax="0.72" d="M 1010,576 L 1022,235 L 1068,258 L 1082,576 Z" fill="#433759" stroke="#ffe8ba" stroke-width="2" />
+  <circle id="astrolabe_ring" data-z="2.2" data-parallax="0.74" cx="1045" cy="198" r="46" fill="none" stroke="#ffd080" stroke-width="5" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <path id="ground_rim" data-z="4.08" d="M -320,568 C 120,556 540,574 960,560 C 1220,554 1440,566 1600,564 L 1600,582 L -320,582 Z" fill="rgba(255,250,220,0.08)" />
+  <path id="fg_foliage_l" data-z="32" data-parallax="1.36" data-blur="2.4" d="M -140,760 L -140,435 C -65,430 -8,472 18,528 C 52,542 78,615 84,760 Z" fill="#162b1e" />
+  <path id="fg_foliage_r" data-z="32" data-parallax="1.36" data-blur="2.4" d="M 1420,760 L 1420,425 C 1340,422 1286,468 1258,526 C 1222,545 1198,618 1192,760 Z" fill="#162b1e" />
+</svg>

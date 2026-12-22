@@ -1,0 +1,45 @@
+---
+id: snow-white-director-cut
+title: 白雪公主
+subtitle: 30-SCENE PURE-VECTOR DIRECTOR'S CUT · STUDIO EDITION
+style: storybook
+narrator_voice: solar_warm
+cast:
+  mother_q: 善良王后 | v8_winter_queen | female_gentle
+  king: 国王 | noble_prince | male_deep
+  evil_q: 恶毒王后 | royal_queen (disguise=peddler_hag) | female_regal (disguise=female_crone)
+  mirror: 魔镜 | v8_oracle_glass (locomotion=none) | male_deep
+  snow: 白雪公主 | snow_white | female_gentle
+  hunter: 猎人 | royal_huntsman | male_deep
+  dwarf_1: 矮人长老 | forest_dwarf | male_deep
+  dwarf_2: 铁匠矮人 | v8_dwarf_smith | male_bright
+  dwarf_3: 乐天矮人 | v8_dwarf_merry | solar_warm
+  dwarf_4: 腼腆矮人 | v8_dwarf_bashful | male_bright
+  dwarf_5: 瞌睡矮人 | v8_dwarf_drowsy | male_deep
+  dwarf_6: 倔强矮人 | v8_dwarf_grump | male_deep
+  dwarf_7: 小七矮人 | v8_dwarf_young | child_gentle
+  prince: 王子 | noble_prince | male_bright
+locations:
+  loc01_ebony_alcove: winter_castle_window
+  loc02_royal_nursery: winter_castle_window
+  loc03_winter_memorial: cottage_doorstep_clearing
+  loc04_coronation_corridor: royal_mirror_hall
+  loc05_mirror_sanctum: royal_mirror_hall
+  loc06_castle_courtyard: cottage_doorstep_clearing
+  loc07_throne_order_hall: royal_mirror_hall
+  loc08_ravine_bridge: dark_thorn_woods
+  loc09_night_thorn_thicket: dark_thorn_woods
+  loc10_seven_snow_peaks: dawn_kingdom_hill
+  loc11_lit_cottage_night: cottage_doorstep_clearing
+  loc12_cottage_dining_empty: dwarf_cottage_interior
+  loc13_cottage_seven_beds: dwarf_cottage_interior
+  loc14_dwarf_crystal_mine: queen_alchemy_dungeon
+  loc15_forest_lantern_trail: dark_thorn_woods
+  loc16_cottage_morning_yard: cottage_doorstep_clearing
+  loc17_cottage_window_sill: cottage_doorstep_clearing
+  loc18_alchemy_cauldron_cellar: queen_alchemy_dungeon
+  loc19_autumn_coffin_glade: moonlit_glass_glade
+  loc20_spring_awakening_glade: moonlit_glass_glade
+  loc21_royal_wedding_banquet: dawn_kingdom_hill
+  loc23_dawn_kingdom_terrace: dawn_kingdom_hill
+---

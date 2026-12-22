@@ -1,0 +1,103 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc5_dark_alchemy",
+  "index": 5,
+  "location": "poison_cellar",
+  "beat_count": 3,
+  "peak_tension": 0.88,
+  "mean_tension": 0.74,
+  "pacing_profile": "micro_montage_climax",
+  "target_asl_sec": [
+    0.48,
+    1.35
+  ],
+  "target_min_shots": 10,
+  "require_sub_second": true,
+  "require_pillow_shot": false,
+  "visual_motifs": [
+    "held:potion",
+    "prop:v8_ribbon_venom_comb",
+    "held:poison_apple"
+  ],
+  "location_spec": {
+    "id": "poison_cellar",
+    "prefab": "queen_alchemy_dungeon",
+    "stage_traits": {
+      "biome": "poison_vault",
+      "layout": "alchemy_vault",
+      "orig_prefab": "v8_poison_vault"
+    }
+  },
+  "setpieces": [],
+  "transition_in": "fade",
+  "prev_scene_hook": "sc4_seven_cottage ended on dwarf_3: \"只要你留在这里替我们持家，我们七兄弟就日夜守护你——但千万别给陌生人\" (mood=warm)",
+  "next_scene_lead": "sc6_apple_deception @ cabin_yard: 第三次，王后披上破旧斗篷乔装老妇，提着一篮鲜红饱满的苹果，悄无声息地敲响",
+  "active_cast": [
+    {
+      "id": "evil_q",
+      "name": "恶毒王后",
+      "prefab": "royal_queen",
+      "voice": "female_regal",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b17",
+      "kind": "narration",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "ominous",
+      "intensity": 0.6,
+      "text": "可魔镜再次道出了真相。暴怒的王后潜入地下暗室，在幽绿翻涌的药锅前调配致命的毒计。",
+      "actors": [
+        {
+          "id": "evil_q",
+          "anchor": "center",
+          "pose": "hold_light",
+          "mood": "poison",
+          "held_item": "potion"
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "kind": "insert",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "ominous",
+      "intensity": 0.74,
+      "text": "她先用彩带勒紧公主的束衣，又将浸满毒液的发梳藏入衣袖——幸而小矮人两度赶回，才险险救下公主性命。",
+      "prop": "v8_ribbon_venom_comb",
+      "vfx": "poison_mist",
+      "actors": []
+    },
+    {
+      "id": "b19",
+      "kind": "dialogue",
+      "speaker": "evil_q",
+      "silent": false,
+      "mood": "fury",
+      "intensity": 0.88,
+      "text": "那就尝尝这颗半红半白的毒苹果吧！白的一半香甜无害，红的一半藏着剧毒——这一次再无人能救她！",
+      "vfx": "magic_burst",
+      "actors": [
+        {
+          "id": "evil_q",
+          "anchor": "center",
+          "pose": "raise_high",
+          "mood": "fury",
+          "held_item": "poison_apple"
+        }
+      ]
+    }
+  ]
+}

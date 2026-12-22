@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-21T05:51:16.115Z",
+  "duration_sec": 10,
+  "fps": 24,
+  "total_frames": 240,
+  "option1": {
+    "name": "Option 1: 日漫有限动画 (BlenderCLI 关键帧 + 2D 运镜/口型)",
+    "keyframe_count": 9,
+    "bake_ms": 0,
+    "film_10s_render_ms": 9298,
+    "extrapolated_3min_sec": 167,
+    "asset_size_kb": 2867,
+    "frames": [
+      {
+        "id": "s1_wave_a",
+        "file": "s1_wave_a.png",
+        "shot": 1,
+        "render_ms": 1090.8,
+        "cached": false
+      },
+      {
+        "id": "s1_wave_b",
+        "file": "s1_wave_b.png",
+        "shot": 1,
+        "render_ms": 888.8,
+        "cached": true
+      },
+      {
+        "id": "s1_wave_c",
+        "file": "s1_wave_c.png",
+        "shot": 1,
+        "render_ms": 876.2,
+        "cached": true
+      },
+      {
+        "id": "s2_talk_closed",
+        "file": "s2_talk_closed.png",
+        "shot": 2,
+        "render_ms": 891,
+        "cached": true
+      },
+      {
+        "id": "s2_talk_aa",
+        "file": "s2_talk_aa.png",
+        "shot": 2,
+        "render_ms": 918.3,
+        "cached": true
+      },
+      {
+        "id": "s2_talk_oh",
+        "file": "s2_talk_oh.png",
+        "shot": 2,
+        "render_ms": 917.4,
+        "cached": true
+      },
+      {
+        "id": "s2_talk_blink",
+        "file": "s2_talk_blink.png",
+        "shot": 2,
+        "render_ms": 969.9,
+        "cached": true
+      },
+      {
+        "id": "s3_cu_a",
+        "file": "s3_cu_a.png",
+        "shot": 3,
+        "render_ms": 927.1,
+        "cached": true
+      },
+      {
+        "id": "s3_cu_b",
+        "file": "s3_cu_b.png",
+        "shot": 3,
+        "render_ms": 1267.2,
+        "cached": true
+      }
+    ]
+  },
+  "option2": {
+    "name": "Option 2: 2D 纸偶骨骼动画 (一次烘焙 + 全程 0 Blender 实时驱动)",
+    "part_count": 8,
+    "bake_ms": 8718,
+    "film_10s_render_ms": 1,
+    "extrapolated_3min_sec": 1,
+    "asset_size_kb": 1207,
+    "pivots": {
+      "root": [
+        480,
+        496.8
+      ],
+      "hips": [
+        480,
+        241.4
+      ],
+      "neck": [
+        480,
+        120.2
+      ],
+      "head": [
+        480,
+        98
+      ],
+      "l_shoulder": [
+        512.6,
+        131.6
+      ],
+      "r_shoulder": [
+        447.4,
+        131.6
+      ]
+    },
+    "parts": {
+      "legs": "part_legs.png",
+      "torso": "part_torso.png",
+      "arm_l": "part_arm_l.png",
+      "arm_r": "part_arm_r.png",
+      "head_neutral": "part_head_neutral.png",
+      "head_happy": "part_head_happy.png",
+      "head_happy_open": "part_head_happy_open.png",
+      "head_surprised": "part_head_surprised.png"
+    }
+  }
+}

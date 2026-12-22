@@ -23,6 +23,7 @@ import { VOICE_ARCHETYPES } from "../audio/audio-synthesizer.mjs";
 import { KITBASH_PALETTES } from "../kitbash/kitbash-composer.mjs";
 import { adaptTextToStoryGraph } from "../director/story-adapter.mjs";
 import { isVfsDocument, parseVfsScreenplay, stripCodeFencesAndThink } from "./vfs-parser.mjs";
+import { composeStoryWithSeriesBible, resolveAndLoadSeriesBible } from "../series/series-bible.mjs";
 
 export class VfDiagnosticError extends Error {
   constructor({ code, field, message, candidates = [], fix = "" }) {
@@ -312,13 +313,13 @@ const TRANSITION_SYNONYMS = Object.freeze({
 const SEMANTIC_CONCEPTS = [
   ["winter", "snow", "snowy", "frost", "blizzard", "icicle", "雪", "隆冬", "寒冬", "冰霜", "风雪"],
   ["window", "sill", "atelier", "ebony", "sewing", "窗", "窗框", "乌木", "绣"],
-  ["castle", "palace", "royal", "hall", "throne", "court", "王宫", "皇宫", "宫殿", "大殿", "城堡"],
+  ["castle", "palace", "royal", "hall", "throne", "court", "chamber", "sanctum", "王宫", "皇宫", "宫殿", "大殿", "城堡"],
   ["mirror", "oracle", "verdict", "spirit", "portal", "statue", "pedestal", "魔镜", "神谕", "镜灵", "雕像", "石柱"],
   ["forest", "woods", "thorn", "bramble", "ravine", "pine", "tree", "jungle", "森林", "密林", "树林", "荆棘", "深山"],
   ["cottage", "cabin", "room", "interior", "hearth", "fireplace", "木屋", "小屋", "室内", "壁炉"],
   ["door", "doorstep", "porch", "clearing", "yard", "门前", "门口", "木屋门", "院子", "空地"],
   ["street", "alley", "town", "village", "长街", "街道", "街角", "小镇", "村落"],
-  ["dungeon", "alchemy", "alchemist", "cellar", "cauldron", "poison", "地牢", "密室", "炼金", "酒窖", "毒药"],
+  ["dungeon", "alchemy", "alchemist", "cellar", "vault", "crypt", "cauldron", "poison", "地牢", "密室", "炼金", "酒窖", "地窖", "毒药"],
   ["glade", "altar", "fern", "moon", "moonlit", "vigil", "月光", "祭坛", "林间"],
   ["coffin", "bier", "barrow", "crystal", "glass", "sapphire", "水晶棺", "玻璃棺", "灵柩"],
   ["sanctuary", "vision", "dream", "圣所", "幻境"],
@@ -344,8 +345,10 @@ const SEMANTIC_CONCEPTS = [
 
 function detectEntityKind(text) {
   const s = String(text || "").toLowerCase();
-  if (/bird|owl|raven|crow|eagle|swallow|avian|鸟|鸮|鹰|鸦|燕|鹤/.test(s)) return "avian";
-  if (/fox|wolf|dog|hound|cat|deer|rabbit|horse|quadruped|狐|狼|犬|狗|猫|鹿|兔|马/.test(s)) return "quadruped";
+  const hasHumanRole = /\b(princess|queen|king|prince|scholar|elder|knight|hunter|huntsman|maiden|dwarf|doctor|student|lawyer|girl|boy|man|woman|human|humanoid)\b|公主|王后|女王|国王|王子|学者|书生|长老|老者|老妇|骑士|猎人|少女|矮人|少年|孩童/.test(s);
+  if (hasHumanRole) return "humanoid_or_stage";
+  if (/\b(bird|owl|raven|crow|eagle|swallow|phoenix|avian)\b|小鸟|飞鸟|猫头鹰|乌鸦|老鹰|燕子|凤凰|仙鹤/.test(s)) return "avian";
+  if (/\b(fox|wolf|dog|hound|cat|deer|rabbit|horse|bear|quadruped)\b|狐狸|野狼|恶狼|猎犬|小狗|猫咪|小猫|梅花鹿|小鹿|兔子|白兔|骏马|白马|战马|小马|狗熊/.test(s)) return "quadruped";
   return "humanoid_or_stage";
 }
 
@@ -508,7 +511,7 @@ function extractTokensAndConcepts(text) {
  */
 export function findClosestPrefab(queryText, registryMap, preferredStyle = null, options = {}) {
   if (!registryMap || registryMap.size === 0 || !queryText) return { bestId: null, score: 0, candidates: [] };
-  const { curatedOnly = false, excludeIds = null } = options;
+  const { curatedOnly = false, excludeIds = null, requireIndoor = false, requirePedestal = false } = options;
   const q = extractTokensAndConcepts(queryText);
   const qKind = detectEntityKind(queryText);
   const qTokenArr = [...q.rawTokens];
@@ -518,6 +521,8 @@ export function findClosestPrefab(queryText, registryMap, preferredStyle = null,
     if (curatedOnly && def?.is_generated) continue;
     if (excludeIds && excludeIds.has(candId)) continue;
     if (/_supine$/.test(candId) && !/supine|sleep|躺|卧/.test(q.lower)) continue;
+    // Spatial-Entity Compatibility Veto: never place an indoor wall/mirror scene into an outdoor stage!
+    if (requireIndoor && def?.environment === "outdoor") continue;
 
     const metaText = [
       candId,
@@ -527,9 +532,14 @@ export function findClosestPrefab(queryText, registryMap, preferredStyle = null,
       ...(Array.isArray(def?.tags) ? def.tags : []),
     ].join(" ");
 
-    // Species / Entity Kind Veto: never map an avian/quadruped animal onto a humanoid actor or vice-versa!
+    // Species / Entity Kind & Dwarf Stature Veto:
+    //  - Never map an avian/quadruped animal onto a humanoid actor or vice-versa!
+    //  - Never map a dwarf/stocky character onto an adult-height curated prefab (e.g. `kind_elder`) or vice-versa!
     const cKind = detectEntityKind(metaText);
     if (qKind !== cKind) continue;
+    const qIsDwarf = /dwarf|矮人|矿工/.test(q.lower);
+    const cIsDwarf = /dwarf|矮人|矿工/.test(metaText.toLowerCase()) || (typeof def?.scale_default === "number" && def.scale_default <= 0.80);
+    if (qIsDwarf !== cIsDwarf && def?.traits?.locomotion !== undefined) continue;
 
     const c = extractTokensAndConcepts(metaText);
     const cTokenArr = [...c.rawTokens];
@@ -569,6 +579,9 @@ export function findClosestPrefab(queryText, registryMap, preferredStyle = null,
       score = Math.min(0.98, score);
     }
 
+    if (requirePedestal && def?.layouts && !def?.layouts?.["16:9"]?.anchors?.pedestal_top) {
+      score *= 0.32;
+    }
     if (def?.is_generated) {
       score *= 0.42;
     }
@@ -604,7 +617,7 @@ export function normalizeKitbashActorRecipe(castEntry, style, index = 0) {
       : (/obsidian|witch|hag|dark|shadow|evil|恶毒|巫|魔|暗/.test(hint) ? "violet_obsidian"
         : /queen|monarch|royal|crimson|王后|国王|红/.test(hint) ? "crimson_gold"
         : /hunt|forest|wood|ranger|猎|林|游侠/.test(hint) ? "forest_ochre"
-        : /dwarf|miner|smith|矮人|矿工|铁匠/.test(hint) ? "navy_brass"
+        : /dwarf|miner|smith|矮人|矿工|铁匠/.test(hint) ? ["terracotta_sand", "emerald_copper", "amber_fox", "navy_brass", "ochre_moss", "plum_amber", "sage_linen"][index % 7]
         : /fox|child|warm|sun|狐|童|暖/.test(hint) ? "amber_fox"
         : /ice|snow|silver|moon|mirror|雪|银|冰|镜/.test(hint) ? "teal_silver"
         : sbPalettes[index % sbPalettes.length]);
@@ -618,10 +631,13 @@ export function normalizeKitbashActorRecipe(castEntry, style, index = 0) {
   if (/pedestal_statue|statue|pillar|monument|雕像|石柱/.test(hint)) {
     return { ...existing, palette, archetype: "pedestal_statue", locomotion: "none", physique: "standard", outfit: "coat", headgear: "crown" };
   }
-  if (/bird|owl|raven|crow|eagle|swallow|phoenix|avian|鸟|鹰|鸦|鸮|燕|鸽|鹤/.test(hint)) {
+  const explicitHuman =
+    existing.creature === "humanoid" ||
+    /\b(princess|queen|king|prince|scholar|elder|knight|hunter|huntsman|maiden|dwarf|doctor|student|lawyer|sage|merchant)\b|公主|王后|女王|国王|王子|学者|书生|长老|老者|老妇|骑士|猎人|少女|矮人/.test(hint);
+  if (!explicitHuman && (existing.creature === "avian" || /\b(bird|owl|raven|crow|eagle|swallow|phoenix|avian)\b|小鸟|飞鸟|猫头鹰|乌鸦|老鹰|燕子|凤凰|仙鹤/.test(hint))) {
     return { ...existing, palette, archetype: "avian", creature: "avian" };
   }
-  if (/fox|cat|rabbit|deer|wolf|dog|horse|bear|quadruped|狐|猫|兔|鹿|狼|犬|狗|马/.test(hint)) {
+  if (!explicitHuman && (existing.creature === "quadruped" || /\b(fox|cat|rabbit|deer|wolf|dog|hound|horse|bear|quadruped)\b|狐狸|野狼|恶狼|猎犬|小狗|猫咪|小猫|梅花鹿|小鹿|兔子|白兔|骏马|白马|战马|小马|狗熊/.test(hint))) {
     return { ...existing, palette, archetype: "quadruped", creature: "quadruped" };
   }
   if (/hanfu|ancient|guofeng|scholar_east|wuxia|immortal|eastern_|汉服|古风|书生|侠客|公子|仙|道长|将军/.test(hint)) {
@@ -634,15 +650,17 @@ export function normalizeKitbashActorRecipe(castEntry, style, index = 0) {
     return { ...existing, palette, archetype: "modern_casual", outfit: existing.outfit || "hoodie" };
   }
   if (/crone|hag|witch|apothecary|peddler|female_crone|female_elder|老妇|老婆婆|巫|药婆|货郎/.test(hint)) {
+    const isShadowyDisguise = /crone|hag|witch|peddler|老妇|老婆婆|巫|货郎/.test(hint);
     return {
       ...existing,
-      palette,
+      palette: existing.palette || (isShadowyDisguise ? "burgundy_slate" : palette),
       archetype: "elder",
       physique: "stooped_elder",
       hair: existing.hair || "scholar_bun",
       facial: "none",
       headgear: existing.headgear || "hood",
-      outfit: existing.outfit || "gown",
+      outfit: existing.outfit || (isShadowyDisguise ? "robe" : "gown"),
+      cloak: true,
     };
   }
   if (/queen|empress|female_regal|王后|女王|太后|王妃/.test(hint)) {
@@ -670,15 +688,18 @@ export function normalizeKitbashActorRecipe(castEntry, style, index = 0) {
     };
   }
   if (/dwarf|miner|smith|artisan|矮人|矿工|铁匠|工匠/.test(hint)) {
+    const dwarfFacials = ["glasses_beard", "braided_beard", "beard", "short_beard", "beard", "braided_beard", "glasses"];
+    const dwarfCaps = ["brimmed_hat", "pointed_cap", "pointed_cap", "pointed_cap", "hood", "pointed_cap", "feather_cap"];
+    const dwarfOutfits = ["coat", "tunic", "coat", "tunic", "coat", "tunic", "tunic"];
     return {
       ...existing,
       palette,
       archetype: "artisan",
       physique: "dwarf_stocky",
       hair: existing.hair || "short_swept",
-      facial: existing.facial || "beard",
-      headgear: existing.headgear || "hood",
-      outfit: existing.outfit || "tunic",
+      facial: existing.facial || dwarfFacials[index % dwarfFacials.length],
+      headgear: existing.headgear || dwarfCaps[index % dwarfCaps.length],
+      outfit: existing.outfit || dwarfOutfits[index % dwarfOutfits.length],
     };
   }
   if (/knight|guard|soldier|captain|warrior|hunter|huntsman|ranger|guardian|骑士|卫兵|船长|战士|猎人|游侠/.test(hint)) {
@@ -740,12 +761,12 @@ export function normalizeKitbashActorRecipe(castEntry, style, index = 0) {
   };
 }
 
-function inferKitbashStageRecipe(locEntry, sceneTextHint, needsPedestal = false, index = 0) {
+function inferKitbashStageRecipe(locEntry, sceneTextHint, { needsPedestal = false, requiresIndoor = false } = {}, index = 0) {
   const idHint = `${locEntry.id || ""} ${locEntry.prefab || ""}`.toLowerCase();
   const textHint = String(sceneTextHint || "").toLowerCase();
   const fullHint = `${idHint} ${textHint}`;
-  let biome = "forest_woods";
-  let layout = undefined;
+  let biome = requiresIndoor || needsPedestal ? "castle_hall" : "forest_woods";
+  let layout = requiresIndoor || needsPedestal ? "grand_hall" : undefined;
 
   // Match primarily on explicit location ID/prefab tokens and multi-char environmental phrases (never single-char '雪'/'水' inside character names!)
   if (/subway|metro|train|地铁|车厢|列车/.test(fullHint)) {
@@ -763,47 +784,73 @@ function inferKitbashStageRecipe(locEntry, sceneTextHint, needsPedestal = false,
   } else if (/pavilion|courtyard|pagoda|palace_east|亭|阁|楼台|庭院|江南|灯会/.test(fullHint)) {
     biome = "eastern_pavilion";
     layout = "pavilion_courtyard";
-  } else if (/window|atelier|ebony|乌木窗|窗框/.test(idHint) || (/snow|winter/.test(idHint) && !/street|alley|village/.test(idHint))) {
-    biome = "castle_hall";
-    layout = "grand_hall";
-  } else if (/street|alley|village|长街|街道|小镇/.test(idHint) || /鹅毛大雪.{0,12}街|风雪长街/.test(textHint)) {
+  } else if (/poison|venom|alchemy|alchemist|cauldron|dungeon|cellar|vault|crypt|毒药|炼金|地牢|密室|地窖/.test(idHint) || (/炼金|毒药|地牢|密室/.test(textHint) && requiresIndoor)) {
+    biome = "poison_vault";
+    layout = "alchemy_vault";
+  } else if (/window|atelier|ebony|frost_chamber|乌木窗|窗框/.test(idHint) || ((/snow|winter|frost/.test(idHint) || /乌木窗/.test(textHint)) && /chamber|room|castle|palace|hall|窗/.test(fullHint) && !/street|alley|village/.test(idHint))) {
+    biome = "winter_chamber";
+    layout = "ebony_window_chamber";
+  } else if (!requiresIndoor && (/street|alley|village|长街|街道|小镇/.test(idHint) || /鹅毛大雪.{0,12}街|风雪长街/.test(textHint))) {
     biome = "snow_village";
     layout = "village_alley";
-  } else if (/castle|palace|hall|throne|dungeon|cellar|alchemy|mirror|oracle|宫|殿|堡|密室|地牢|炼金|魔镜/.test(idHint)) {
+  } else if (/sunlit|dawn|sunrise|wedding|coronation|朝阳|黎明|婚礼|加冕/.test(idHint) && /palace|hall|castle|throne|court|殿|宫|堡/.test(idHint)) {
+    biome = "sunlit_palace";
+    layout = "grand_hall";
+  } else if (/castle|palace|hall|throne|chamber|sanctum|court|mirror|oracle|宫|殿|堡|王座|魔镜/.test(idHint)) {
     biome = "castle_hall";
     layout = "grand_hall";
-  } else if (/cottage|cabin|room|interior|hearth|木屋|小屋|室内|壁炉/.test(idHint)) {
+  } else if (/cottage|cabin|room|interior|hearth|木屋|小屋|室内|壁炉/.test(idHint) && !/doorstep|porch|clearing|woods|门前|门口|空地/.test(idHint)) {
     biome = "cozy_interior";
     layout = "study_workshop";
-  } else if (/glade|sanctuary|fern|altar|coffin|bier|moonlit|水晶棺|祭坛|林间/.test(idHint)) {
+  } else if (!requiresIndoor && /glade|sanctuary|fern|altar|coffin|bier|barrow|moonlit|moonlight|水晶棺|祭坛|林间/.test(idHint)) {
     biome = "forest_woods";
     layout = "glade_sanctuary";
-  } else if (/hill|summit|dawn|sunrise|citadel|terrace|mountain|山巅|黎明|破晓|朝阳|王城/.test(idHint)) {
+  } else if (!requiresIndoor && /hill|summit|dawn|sunrise|citadel|terrace|mountain|山巅|黎明|破晓|朝阳|王城/.test(idHint)) {
     biome = "mountain_summit";
     layout = "summit_observatory";
-  } else if (/ocean|sea|island|coast|harbor|dock|ship|大海|海洋|海面|港口|甲板/.test(idHint) || /大海|海面|港口|甲板|航行/.test(textHint)) {
+  } else if (!requiresIndoor && (/ocean|sea|island|coast|harbor|dock|ship|大海|海洋|海面|港口|甲板/.test(idHint) || /大海|海面|港口|甲板|航行/.test(textHint))) {
     biome = "ocean_horizon";
     layout = "ship_harbor";
-  } else if (/space|cosmic|galaxy|planet|宇宙|星空|太空/.test(idHint)) {
+  } else if (!requiresIndoor && /space|cosmic|galaxy|planet|宇宙|星空|太空/.test(idHint)) {
     biome = "cosmic_space";
     layout = "summit_observatory";
-  } else if (/porch|doorstep|clearing|门前|空地/.test(idHint)) {
+  } else if (!requiresIndoor && /porch|doorstep|clearing|门前|门口|空地/.test(idHint)) {
     biome = "forest_woods";
     layout = "cottage_clearing";
-  } else if (/forest|woods|bramble|thorn|ravine|pine|森林|密林|荆棘/.test(idHint)) {
+  } else if (!requiresIndoor && /forest|woods|bramble|thorn|ravine|pine|森林|密林|荆棘/.test(idHint)) {
     biome = "forest_woods";
     layout = "woodland_stream";
+  } else if (requiresIndoor || needsPedestal) {
+    biome = "castle_hall";
+    layout = "grand_hall";
   } else if (index % 4 === 1) {
     biome = "cozy_interior";
     layout = "study_workshop";
   }
 
-  const weather = /snow|winter|frost|鹅毛大雪|风雪|隆冬/.test(`${idHint} ${textHint.slice(0, 60)}`) ? "snow" : undefined;
+  // HARD SPATIAL CONTRACT: An indoor wall/mirror fixture (`needsPedestal && requiresIndoor`) can NEVER be placed outdoors!
+  const outdoorLayouts = new Set(["woodland_stream", "cottage_clearing", "glade_sanctuary", "bridge_ravine", "ship_harbor", "village_alley", "summit_observatory", "bamboo_mist"]);
+  if ((requiresIndoor || needsPedestal) && outdoorLayouts.has(layout)) {
+    biome = /poison|venom|alchemy|毒/.test(fullHint) ? "poison_vault" : "castle_hall";
+    layout = biome === "poison_vault" ? "alchemy_vault" : "grand_hall";
+  }
+
+  // Zero-default particles: ONLY enable weather particles when natural snowfall or storm rain is explicitly present!
+  let weather = "none";
+  if (layout !== "grand_hall" && layout !== "alchemy_vault" && layout !== "study_workshop") {
+    if (/snow|frost|blizzard|鹅毛大雪|大雪.{0,6}飘|暴风雪|风雪交加/.test(`${idHint} ${textHint.slice(0, 80)}`)) {
+      weather = "snow";
+    } else if (/rain|storm|downpour|暴雨|大雨倾盆/.test(`${idHint} ${textHint.slice(0, 80)}`)) {
+      weather = "rain";
+    }
+  } else if (layout === "ebony_window_chamber" && /snow|frost|大雪|雪/.test(`${idHint} ${textHint.slice(0, 80)}`)) {
+    weather = "snow";
+  }
 
   return {
     biome,
     ...(layout ? { layout } : {}),
-    ...(weather ? { weather } : {}),
+    weather,
     ...(needsPedestal ? { hasPedestal: true } : {}),
   };
 }
@@ -923,6 +970,12 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
       if (kb.palette && !KITBASH_PALETTES[kb.palette]) delete kb.palette;
       entry.kitbash = kb;
     }
+    if (obj.variant_recipes && typeof obj.variant_recipes === "object") {
+      entry.variant_recipes = { ...obj.variant_recipes };
+    }
+    if (obj.asset_hash) entry.asset_hash = obj.asset_hash;
+    if (obj.asset_version) entry.asset_version = obj.asset_version;
+    if (obj.active_default_variant) entry.active_default_variant = obj.active_default_variant;
 
     castById.set(cid, entry);
     castIdByName.set(cname, cid);
@@ -949,6 +1002,8 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
     if (obj.kitbash && typeof obj.kitbash === "object") {
       locEntry.kitbash = { ...obj.kitbash };
     }
+    if (obj.asset_hash) locEntry.asset_hash = obj.asset_hash;
+    if (obj.asset_version) locEntry.asset_version = obj.asset_version;
     locationsById.set(lid, locEntry);
   }
 
@@ -1012,8 +1067,9 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
       const beatId = String(rb.id || `b${String(globalBeatIdx).padStart(2, "0")}`).trim();
 
       let rawSpk = String(rb.speaker ?? rb.role ?? rb.who ?? rb.character ?? "narrator").trim();
+      const isSilentBeat = Boolean(rb.silent || /^(silent|默片|无声)$/i.test(rawSpk));
       let speaker = "narrator";
-      if (!/^(narrator|旁白|叙述|画外音|narration|voiceover|vo|)$/i.test(rawSpk)) {
+      if (!isSilentBeat && !/^(narrator|旁白|叙述|画外音|narration|voiceover|vo|)$/i.test(rawSpk)) {
         if (castById.has(rawSpk)) {
           speaker = rawSpk;
         } else if (castIdByName.has(rawSpk) || castIdByName.has(rawSpk.toLowerCase())) {
@@ -1108,12 +1164,16 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
             entry.anchor = "slot_right";
           }
 
-          if (aObj.form) entry.form = aObj.form;
+          if (aObj.form || aObj.variant || aObj.costume) entry.form = aObj.form || aObj.variant || aObj.costume;
+          if (aObj.revive) entry.revive = true;
           if (aObj.mounted_on || aObj.mountedOn || aObj.in) {
             entry.mounted_on = aObj.mounted_on || aObj.mountedOn || aObj.in;
           }
           if (aObj.vitality) entry.vitality = aObj.vitality;
           if (aObj.posture) entry.posture = aObj.posture;
+          if (aObj.held_item || aObj.hold || aObj.item) {
+            entry.held_item = aObj.held_item || aObj.hold || aObj.item;
+          }
 
           normActors.push(entry);
           inheritedActors.set(aid, {
@@ -1157,12 +1217,26 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
         ...(typeof intensity === "number" ? { intensity } : {}),
         text,
       };
+      if (isSilentBeat) outBeat.silent = true;
+      if (typeof rb.duration === "number" && rb.duration > 0) outBeat.duration = rb.duration;
       if (rb.pacing) outBeat.pacing = rb.pacing;
       if (detectedMover && kind === "enter") outBeat.mover = detectedMover;
       if (rb.prop) outBeat.prop = String(rb.prop).trim();
       if (rb.chart) outBeat.chart = rb.chart;
       if (rb.vfx) outBeat.vfx = String(rb.vfx).trim();
       if (rb.setpieces) outBeat.setpieces = rb.setpieces;
+      const rawMicroShots = Array.isArray(rb.shots) ? rb.shots : (Array.isArray(rb.micro_shots) ? rb.micro_shots : null);
+      if (rawMicroShots && rawMicroShots.length > 0) {
+        outBeat.shots = rawMicroShots.map((ms) => {
+          const normSubj = ms.subject ? (castIdByName.get(ms.subject) || castIdByName.get(String(ms.subject).toLowerCase()) || ms.subject) : undefined;
+          const normSec = ms.secondary_subject ? (castIdByName.get(ms.secondary_subject) || castIdByName.get(String(ms.secondary_subject).toLowerCase()) || ms.secondary_subject) : undefined;
+          return {
+            ...ms,
+            ...(normSubj ? { subject: normSubj } : {}),
+            ...(normSec ? { secondary_subject: normSec } : {}),
+          };
+        });
+      }
       const rawVision = rb.pip_vision || rb.pipVision || rb.vision;
       if (rawVision) {
         outBeat.pip_vision = typeof rawVision === "string"
@@ -1177,6 +1251,9 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
       const scOut = {
         id: scId,
         location: locRef,
+        ...(rsc.canonical_location ? { canonical_location: rsc.canonical_location } : {}),
+        ...(rsc.time_of_day ? { time_of_day: rsc.time_of_day } : {}),
+        ...(rsc.flashback ? { flashback: true } : {}),
         ...(transition ? { transition } : {}),
         ...(Array.isArray(rsc.setpieces) ? { setpieces: rsc.setpieces } : {}),
         beats: normBeats,
@@ -1187,7 +1264,8 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
 
   // 4. Tier-2 Dynamic Registry Match (Curated-First, Collision-Free) & Tier-3 Normalized Kitbash Synthesis
   if (prefabRegistry) {
-    const isCurated = (map, key) => map.has(key) && !map.get(key)?.is_generated;
+    const allowCurated = process.env.VF_NO_CURATED !== "1";
+    const isCurated = (map, key) => allowCurated && map.has(key) && !map.get(key)?.is_generated;
 
     // Rank cast by scene/beat presence so major characters claim shared curated archetypes first (e.g. main Queen vs Prologue Queen)
     const castPresence = new Map();
@@ -1216,15 +1294,22 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
 
     let castIdx = 0;
     for (const c of orderedCast) {
-      if (!isCurated(prefabRegistry.actors, c.prefab)) {
-        const match = findClosestPrefab(`${c.prefab} ${c.name}`, prefabRegistry.actors, style, {
-          curatedOnly: true,
-          excludeIds: claimedCuratedActors,
-        });
+      const hasExplicitRegisteredPrefab = prefabRegistry.actors.has(c.prefab);
+      const hasCustomKitbashTraits = c.kitbash && Object.keys(c.kitbash).length > 0;
+      if (!isCurated(prefabRegistry.actors, c.prefab) && !(hasExplicitRegisteredPrefab && hasCustomKitbashTraits)) {
+        const match = allowCurated && !hasCustomKitbashTraits
+          ? findClosestPrefab(`${c.prefab} ${c.name}`, prefabRegistry.actors, style, {
+              curatedOnly: true,
+              excludeIds: claimedCuratedActors,
+            })
+          : { bestId: null, score: 0, candidates: [] };
         if (match.bestId && match.score >= 0.45) {
           healNotes.push(`cast '${c.id}': mapped prefab '${c.prefab}' -> curated '${match.bestId}'`);
           if (c.forms?.default === c.prefab) c.forms.default = match.bestId;
           c.prefab = match.bestId;
+          if (c.kitbash) {
+            c.appearance = { ...(c.appearance || {}), ...c.kitbash };
+          }
           delete c.kitbash;
           claimedCuratedActors.add(match.bestId);
         } else if (strict && !prefabRegistry.actors.has(c.prefab)) {
@@ -1237,7 +1322,7 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
               ? `Use prefab '${match.bestId}', or omit --strict to auto-kitbash '${c.prefab}'.`
               : `Run 'node framework/cli/vf-film.mjs catalog' or omit --strict to auto-kitbash.`,
           });
-        } else {
+        } else if (!hasExplicitRegisteredPrefab) {
           c.kitbash = normalizeKitbashActorRecipe(c, style, castIdx);
           c._forceRematerialize = true;
           healNotes.push(`cast '${c.id}': synthesized kitbash recipe for '${c.prefab}' (${c.kitbash.archetype}/${c.kitbash.palette})`);
@@ -1249,10 +1334,12 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
         for (const [fKey, fPrefab] of Object.entries(c.forms)) {
           if (fKey === "default" && c.forms[fKey] === c.prefab) continue;
           if (!isCurated(prefabRegistry.actors, fPrefab)) {
-            const fm = findClosestPrefab(`${fPrefab} ${fKey}`, prefabRegistry.actors, style, {
-              curatedOnly: true,
-              excludeIds: claimedCuratedActors,
-            });
+            const fm = allowCurated
+              ? findClosestPrefab(`${fPrefab} ${fKey}`, prefabRegistry.actors, style, {
+                  curatedOnly: true,
+                  excludeIds: claimedCuratedActors,
+                })
+              : { bestId: null, score: 0, candidates: [] };
             if (fm.bestId && fm.score >= 0.52) {
               healNotes.push(`cast '${c.id}'.forms.${fKey}: mapped '${fPrefab}' -> curated '${fm.bestId}'`);
               c.forms[fKey] = fm.bestId;
@@ -1265,10 +1352,16 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
                 candidates: fm.candidates,
               });
             } else {
+              const explicitVarRecipe = c.variant_recipes?.[fKey] || null;
               c._extraKitbashForms = c._extraKitbashForms || [];
               c._extraKitbashForms.push({
                 id: fPrefab,
-                ...normalizeKitbashActorRecipe({ id: fPrefab, name: fKey, prefab: fPrefab }, style, castIdx + 3),
+                ...normalizeKitbashActorRecipe(
+                  { id: fPrefab, name: fKey, prefab: fPrefab, ...(explicitVarRecipe ? { kitbash: explicitVarRecipe } : {}) },
+                  style,
+                  castIdx + 3
+                ),
+                ...(explicitVarRecipe || {}),
               });
               healNotes.push(`cast '${c.id}'.forms.${fKey}: synthesized kitbash form '${fPrefab}'`);
             }
@@ -1276,6 +1369,49 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
         }
       }
       castIdx++;
+    }
+
+    // Derive Spatial-Entity Compatibility constraints BEFORE matching stages:
+    // Any scene hosting an indoor pedestal/mirror actor (or explicit indoor chamber/vault/hall keywords)
+    // MUST resolve to an indoor stage with a proper pedestal niche — NEVER an outdoor forest!
+    const locNeedsPedestal = new Set();
+    const locRequiresIndoor = new Set();
+    const sceneTextHintsByLoc = new Map();
+    for (const sc of scenes) {
+      const locObj = locationsById.get(sc.location);
+      const locStr = `${sc.id || ""} ${sc.location || ""} ${locObj?.prefab || ""}`.toLowerCase();
+      const isExplicitExterior = /doorstep|porch|clearing|exterior|woods|forest|glade|ridge|hill|summit|trail|street|门前|门口|林|山|野|街/.test(locStr);
+      if (!isExplicitExterior && /chamber|sanctum|vault|crypt|dungeon|cellar|hall|palace|castle|throne|atelier|interior|room|cottage|cabin|宫|殿|室|房|屋|牢|窖|斋|阁/.test(locStr)) {
+        locRequiresIndoor.add(sc.location);
+      }
+      const prevHints = sceneTextHintsByLoc.get(sc.location) || "";
+      const beatTexts = (sc.beats || []).map((b) => b.text || "").join(" ");
+      sceneTextHintsByLoc.set(sc.location, `${prevHints} ${sc.id || ""} ${beatTexts}`.trim());
+      for (const b of sc.beats || []) {
+        for (const a of b.actors || []) {
+          const aid = typeof a === "string" ? a : a.id;
+          const cEntry = castById.get(aid);
+          if (!cEntry) continue;
+          const aDef = prefabRegistry.actors.get(cEntry.prefab);
+          const kbArch = cEntry.kitbash?.archetype || "";
+          const actorHint = `${cEntry.id} ${cEntry.name || ""} ${cEntry.prefab || ""} ${kbArch}`.toLowerCase();
+          const isPedestalEntity =
+            aDef?.traits?.mount_anchor === "pedestal" ||
+            cEntry.kitbash?.locomotion === "none" ||
+            kbArch === "magic_mirror" ||
+            kbArch === "pedestal_statue" ||
+            /mirror|oracle|魔镜|镜灵/.test(actorHint);
+          const isIndoorMirrorFixture =
+            kbArch === "magic_mirror" ||
+            /mirror|oracle|魔镜|镜灵/.test(actorHint);
+          if (isPedestalEntity) {
+            locNeedsPedestal.add(sc.location);
+          }
+          if (isIndoorMirrorFixture) {
+            locRequiresIndoor.add(sc.location);
+          }
+        }
+      }
     }
 
     const claimedCuratedStages = new Set();
@@ -1287,13 +1423,20 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
 
     let locIdx = 0;
     for (const loc of locationsById.values()) {
+      const reqPedestal = locNeedsPedestal.has(loc.id);
+      const reqIndoor = locRequiresIndoor.has(loc.id);
       if (!isCurated(prefabRegistry.stages, loc.prefab)) {
-        const match = findClosestPrefab(`${loc.prefab} ${loc.id}`, prefabRegistry.stages, style, {
-          curatedOnly: true,
-          excludeIds: claimedCuratedStages,
-        });
+        const match = allowCurated
+          ? findClosestPrefab(`${loc.prefab} ${loc.id}`, prefabRegistry.stages, style, {
+              curatedOnly: true,
+              excludeIds: claimedCuratedStages,
+              requireIndoor: reqIndoor,
+              requirePedestal: reqPedestal,
+            })
+          : { bestId: null, score: 0, candidates: [] };
         if (match.bestId && match.score >= 0.44) {
           healNotes.push(`location '${loc.id}': mapped stage '${loc.prefab}' -> curated '${match.bestId}'`);
+          loc.stage_traits = { ...(loc.stage_traits || {}), ...(loc.kitbash || {}), orig_prefab: loc.prefab };
           loc.prefab = match.bestId;
           delete loc.kitbash;
           claimedCuratedStages.add(match.bestId);
@@ -1312,11 +1455,12 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
             ...inferKitbashStageRecipe(
               loc,
               sceneTextHintsByLoc.get(loc.id) || "",
-              locNeedsPedestal.has(loc.id),
+              { needsPedestal: reqPedestal, requiresIndoor: reqIndoor },
               locIdx
             ),
             ...(loc.kitbash || {}),
           };
+          if (reqPedestal) loc.kitbash.hasPedestal = true;
           loc._forceRematerialize = true;
           healNotes.push(`location '${loc.id}': synthesized kitbash stage '${loc.prefab}' (biome=${loc.kitbash.biome}, layout=${loc.kitbash.layout || "auto"})`);
         }
@@ -1336,7 +1480,9 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
       for (const sp of sc.setpieces || []) {
         const spObj = typeof sp === "string" ? { id: sp, prefab: sp } : sp;
         if (spObj.prefab && !isCurated(prefabRegistry.setpieces, spObj.prefab)) {
-          const m = findClosestPrefab(spObj.prefab, prefabRegistry.setpieces, style, { curatedOnly: true });
+          const m = allowCurated
+            ? findClosestPrefab(spObj.prefab, prefabRegistry.setpieces, style, { curatedOnly: true })
+            : { bestId: null, score: 0, candidates: [] };
           if (m.bestId && m.score >= 0.50) {
             healNotes.push(`scene '${sc.id}': mapped setpiece '${spObj.prefab}' -> curated '${m.bestId}'`);
             spObj.prefab = m.bestId;
@@ -1361,7 +1507,9 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
         }
 
         if (beat.prop && !isCurated(prefabRegistry.props, beat.prop)) {
-          const pm = findClosestPrefab(beat.prop, prefabRegistry.props, style, { curatedOnly: true });
+          const pm = allowCurated
+            ? findClosestPrefab(beat.prop, prefabRegistry.props, style, { curatedOnly: true })
+            : { bestId: null, score: 0, candidates: [] };
           if (pm.bestId && pm.score >= 0.56) {
             healNotes.push(`beat '${beat.id}': mapped prop '${beat.prop}' -> curated '${pm.bestId}'`);
             beat.prop = pm.bestId;
@@ -1386,6 +1534,13 @@ export function normalizeAndHealStoryGraph(rawStory, { prefabRegistry, strict = 
     id,
     title,
     ...(rawStory.subtitle ? { subtitle: String(rawStory.subtitle).trim() } : {}),
+    ...(rawStory.series_id ? { series_id: String(rawStory.series_id).trim() } : {}),
+    ...(rawStory.series_title ? { series_title: String(rawStory.series_title).trim() } : {}),
+    ...(rawStory.series_version ? { series_version: String(rawStory.series_version).trim() } : {}),
+    ...(rawStory.episode ? { episode: String(rawStory.episode).trim() } : {}),
+    ...(rawStory.sequence ? { sequence: String(rawStory.sequence).trim() } : {}),
+    ...(rawStory.season ? { season: String(rawStory.season).trim() } : {}),
+    ...(rawStory.prev_ledger ? { prev_ledger: String(rawStory.prev_ledger).trim() } : {}),
     style,
     narrator_voice: narratorVoice,
     cast: [...castById.values()],
@@ -1533,11 +1688,23 @@ export function loadAndNormalizeStoryInput(inputArg, { flags = {}, prefabRegistr
     });
   }
 
+  const seriesBible = resolveAndLoadSeriesBible({
+    explicitSeriesPath: flags.series || rawStoryObj?.series || null,
+    storyFilePath: filePath,
+  });
+  if (seriesBible) {
+    rawStoryObj = composeStoryWithSeriesBible(rawStoryObj, seriesBible);
+  }
+
   const { story, healNotes } = normalizeAndHealStoryGraph(rawStoryObj, {
     prefabRegistry,
     strict,
     flags,
   });
+  if (seriesBible) {
+    story._seriesBiblePath = seriesBible.biblePath;
+    story._seriesRoot = seriesBible.seriesRoot;
+  }
 
-  return { story, healNotes, sourceFormat };
+  return { story, healNotes, sourceFormat, seriesBible };
 }

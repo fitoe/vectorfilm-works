@@ -227,12 +227,27 @@ export function hotPatchCompiledOutput(outDir, shotId, patchOpts = {}) {
     }
   }
 
-  // 5. Subtitle Text Hot-Update
+  // 5. Subtitle Text Hot-Update (supports both per-shot layers and OTIO global `tracks` subtitle clips!)
   if (patchOpts.subtitle !== undefined) {
     const subLayer = (targetShot.layers || []).find((l) => l.id === `${shotId}_sub` && l.text);
     if (subLayer) {
       subLayer.text.content = String(patchOpts.subtitle);
       applied.push(`subtitle="${patchOpts.subtitle}"`);
+    } else if (Array.isArray(sceneDoc.tracks)) {
+      const midT = (targetShot.start || 0) + dur * 0.5;
+      for (const tr of sceneDoc.tracks) {
+        if (tr.kind !== "subtitle") continue;
+        for (const clip of tr.clips || []) {
+          if (midT >= clip.start && midT <= clip.start + clip.duration) {
+            const tl = (clip.layers || []).find((l) => l.text);
+            if (tl) {
+              tl.text.content = String(patchOpts.subtitle);
+              applied.push(`subtitle="${patchOpts.subtitle}"`);
+              break;
+            }
+          }
+        }
+      }
     }
   }
 

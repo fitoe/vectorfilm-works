@@ -1,0 +1,15 @@
+# sc06_first_mirror_oracle [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@entry_left->slot_left(idle, cold), mirror@pedestal_top(idle, ominous)
+silent (1.00s, ominous): 恶毒王后步入幽暗秘殿，仰视高台魔镜
+  * 1.40s WS @evil_q (ominous, rig=LATERAL_TRACK): 王后黑袍拂地步入秘殿，驻足仰望高台魔镜
+  * 1.20s CU @mirror (ominous, rig=LOCKED): 高台魔镜幽光微颤，冷冽镜面映出王后倒影
+evil_q (raise_high, cold, 0.85): 魔镜啊魔镜，世间究竟谁才是最美之人？
+  * 1.60s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 王后高昂下颌傲然发问，唇角冷笑笃定
+  * 1.20s OTS @mirror (ominous, rig=LOCKED): 自王后肩后仰拍高台魔镜，幽绿旋涡骤然亮起
+mirror (idle, ominous, 0.80, vision=snow, vfx=magic_burst): 陛下虽美，可白雪公主比您美上一千倍。
+  * 1.80s MCU @mirror (wonder, rig=DRAMATIC_PUSH_CU): 魔光迸发，镜中浮现白雪公主在花间微笑幻影
+  * 1.60s TWO_SHOT @mirror (ominous, rig=LOCKED): 魔镜宣示神谕，白雪幻影映照王后僵冷侧颜
+evil_q (recoil, fury, 0.90): 什么？！绝不容她活着，我发誓彻底除掉她！
+  * 1.20s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 王后瞳孔骤缩震怒，嫉火在眼底疯狂燃烧
+  * 1.60s CU @evil_q (fury, rig=DRAMATIC_PUSH_CU): 她猛然咬牙攥紧指节，冷声立誓除掉白雪
+  * 1.30s WS @evil_q (ominous, rig=ISOLATION_PULL_OUT): 秘殿幽光暗涌，王后孤立黑影杀意森然

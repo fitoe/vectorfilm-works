@@ -1,0 +1,21 @@
+# sc12_seven_little_bowls [loc12_cottage_dining_empty] (warm, gentle, cut)
+> cast: snow@slot_left(idle, wonder)
+
+旁白 (wonder): 白雪公主站在桌旁，惊讶地打量着整整齐齐的七只小木碗。
+  * 1.60s WS @snow (wonder, rig=CRANE_DOWN): 暖意融融的壁炉餐厅全景，白雪立于桌左惊奇环顾
+  * 1.30s MCU @snow (wonder, rig=LOCKED): 白雪轻掩唇角睁大双眼，目光落在矮木桌一排小碗上
+  * 1.20s ECU_HANDS @snow (gentle, rig=LATERAL_TRACK): 七只精致小木碗整齐排列，碗面冒着淡淡热气
+
+snow (gesture, wonder, 0.70, held_item=bowl): 哎呀，七只小木碗排得真整齐，还热腾腾的呢！
+  * 1.50s MS @snow (warm, rig=LOCKED): 白雪俯身轻声惊叹，双手小心端起第一只小木碗
+  * 1.40s CU @snow (gentle, rig=DRAMATIC_PUSH_CU): 暖黄炉火映照她温柔的眉眼，木碗热气袅袅升起
+
+旁白 (warm): 她捧起小木碗，依次在每只碗里轻轻尝了一小口热汤。
+  * 1.60s ECU_MOUTH @snow (warm, rig=LOCKED): 白雪轻吹木匙热气，小心翼翼抿了一小口鲜汤
+  * 1.50s MS @snow (joy, rig=LATERAL_TRACK): 镜头横移，她顺着七只小碗逐一轻尝，露出满足笑意
+  * 1.20s ECU_HANDS @snow (gentle, rig=LOCKED): 尝完最后一口后，她将七只小木碗重新放回原位摆正
+
+snow (lean_over, gentle, 0.65, held_item=broom): 借用了人家的热汤，我也帮屋主把炉边扫干净吧。
+  * 1.40s WS @snow (warm, rig=LOCKED): 白雪转身在壁炉旁拿起小扫帚，弯腰细心清扫地面
+  * 1.40s ECU_FEET @snow (gentle, rig=LATERAL_TRACK): 小扫帚轻柔扫过炉前木地板，带走零星木屑与灰尘
+  * 1.40s MCU @snow (warm, rig=ISOLATION_PULL_OUT): 她收起扫帚望向整洁的炉边，满意微笑后望向阁楼方向

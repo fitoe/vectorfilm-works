@@ -1,0 +1,51 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "v8_cloaked_peddler_supine",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "none",
+    "mount_anchor": "bed"
+  },
+  "bounds": {
+    "width": 268,
+    "height": 80,
+    "head_top_y": -72,
+    "bottom_y": 8,
+    "chest_y": -36,
+    "focus_x": -44,
+    "mouth_box": [
+      -82,
+      -63,
+      -70,
+      -53
+    ]
+  },
+  "posture_bounds": {
+    "lying_supine": {
+      "width": 268,
+      "height": 80,
+      "head_top_y": -72,
+      "bottom_y": 8,
+      "chest_y": -36,
+      "focus_x": -44,
+      "mouth_box": [
+        -82,
+        -63,
+        -70,
+        -53
+      ]
+    }
+  },
+  "poses": [
+    "lying_supine",
+    "idle"
+  ],
+  "default_slots": {
+    "pose": "lying_supine",
+    "mouth": "X",
+    "eyes": "blink",
+    "expression": "gentle"
+  },
+  "kitbash_version": 5
+}

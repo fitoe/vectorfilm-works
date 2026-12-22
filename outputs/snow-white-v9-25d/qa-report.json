@@ -1,0 +1,606 @@
+{
+  "ok": true,
+  "mode": "strict",
+  "story_id": "snow-white-v9-25d",
+  "audited_at": "2026-12-20T04:34:53.992Z",
+  "summary": {
+    "aspects": [
+      "16:9"
+    ],
+    "framesRendered": 51,
+    "mouthChecksTotal": 23,
+    "mouthChecksPassed": 23,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "snow-white-v9-25d.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": [
+        {
+          "shot_id": "S01",
+          "frame_luma": {
+            "meanLuma": 48.99,
+            "stdDevLuma": 47.83
+          },
+          "frames": [
+            "16x9_S01_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S03",
+          "frame_luma": {
+            "meanLuma": 31.29,
+            "stdDevLuma": 47.7
+          },
+          "frames": [
+            "16x9_S03_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S05",
+          "speaker": "mother_q",
+          "mouth_screen_px": [
+            655.2,
+            319.86
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 27,
+            "sampledPixels": 3025,
+            "changedPixels": 529,
+            "maxRgbDist": 335.39,
+            "meanRgbDist": 27.29
+          },
+          "frame_luma": {
+            "meanLuma": 58.16,
+            "stdDevLuma": 56.91
+          },
+          "frames": [
+            "16x9_S05_silent.png",
+            "16x9_S05_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S10",
+          "speaker": "evil_q",
+          "mouth_screen_px": [
+            327.05,
+            206.04
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 32,
+            "sampledPixels": 4225,
+            "changedPixels": 374,
+            "maxRgbDist": 321.9,
+            "meanRgbDist": 13.14
+          },
+          "frame_luma": {
+            "meanLuma": 48.79,
+            "stdDevLuma": 43.3
+          },
+          "frames": [
+            "16x9_S10_silent.png",
+            "16x9_S10_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S11",
+          "speaker": "mirror",
+          "mouth_screen_px": [
+            789.69,
+            424.96
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 26,
+            "sampledPixels": 2809,
+            "changedPixels": 2405,
+            "maxRgbDist": 197.05,
+            "meanRgbDist": 82.35
+          },
+          "frame_luma": {
+            "meanLuma": 39.37,
+            "stdDevLuma": 30.09
+          },
+          "frames": [
+            "16x9_S11_silent.png",
+            "16x9_S11_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S12",
+          "speaker": "evil_q",
+          "mouth_screen_px": [
+            209.1,
+            245.61
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 24,
+            "sampledPixels": 2401,
+            "changedPixels": 1243,
+            "maxRgbDist": 341.79,
+            "meanRgbDist": 57.01
+          },
+          "frame_luma": {
+            "meanLuma": 45.03,
+            "stdDevLuma": 38.55
+          },
+          "frames": [
+            "16x9_S12_silent.png",
+            "16x9_S12_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S13",
+          "speaker": "evil_q",
+          "mouth_screen_px": [
+            309.73,
+            203.21
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 31,
+            "sampledPixels": 3969,
+            "changedPixels": 3871,
+            "maxRgbDist": 263.32,
+            "meanRgbDist": 100.44
+          },
+          "frame_luma": {
+            "meanLuma": 44.27,
+            "stdDevLuma": 38.69
+          },
+          "frames": [
+            "16x9_S13_silent.png",
+            "16x9_S13_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S17",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            866.97,
+            288.84
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 24,
+            "sampledPixels": 2401,
+            "changedPixels": 498,
+            "maxRgbDist": 338.41,
+            "meanRgbDist": 30.16
+          },
+          "frame_luma": {
+            "meanLuma": 35.1,
+            "stdDevLuma": 30.05
+          },
+          "frames": [
+            "16x9_S17_silent.png",
+            "16x9_S17_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S18",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            1163.89,
+            385.76
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 33,
+            "sampledPixels": 4489,
+            "changedPixels": 1582,
+            "maxRgbDist": 300,
+            "meanRgbDist": 57.32
+          },
+          "frame_luma": {
+            "meanLuma": 34.3,
+            "stdDevLuma": 26.66
+          },
+          "frames": [
+            "16x9_S18_silent.png",
+            "16x9_S18_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S19",
+          "speaker": "hunter",
+          "mouth_screen_px": [
+            507.63,
+            262.12
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 26,
+            "sampledPixels": 2809,
+            "changedPixels": 523,
+            "maxRgbDist": 329.75,
+            "meanRgbDist": 23.93
+          },
+          "frame_luma": {
+            "meanLuma": 34.19,
+            "stdDevLuma": 25.78
+          },
+          "frames": [
+            "16x9_S19_silent.png",
+            "16x9_S19_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S24",
+          "speaker": "dwarf_1",
+          "mouth_screen_px": [
+            754.74,
+            367.86
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 21,
+            "sampledPixels": 1849,
+            "changedPixels": 1279,
+            "maxRgbDist": 354.04,
+            "meanRgbDist": 112.45
+          },
+          "frame_luma": {
+            "meanLuma": 53.43,
+            "stdDevLuma": 36.4
+          },
+          "frames": [
+            "16x9_S24_silent.png",
+            "16x9_S24_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S25",
+          "speaker": "dwarf_1",
+          "mouth_screen_px": [
+            601.47,
+            391.67
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 25,
+            "sampledPixels": 2601,
+            "changedPixels": 685,
+            "maxRgbDist": 309.23,
+            "meanRgbDist": 26.71
+          },
+          "frame_luma": {
+            "meanLuma": 55.93,
+            "stdDevLuma": 38.71
+          },
+          "frames": [
+            "16x9_S25_silent.png",
+            "16x9_S25_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S26",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            180.17,
+            292.91
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 19,
+            "sampledPixels": 1521,
+            "changedPixels": 1145,
+            "maxRgbDist": 336.84,
+            "meanRgbDist": 125.15
+          },
+          "frame_luma": {
+            "meanLuma": 55.38,
+            "stdDevLuma": 39.28
+          },
+          "frames": [
+            "16x9_S26_silent.png",
+            "16x9_S26_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S27",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            486.67,
+            307.69
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 25,
+            "sampledPixels": 2601,
+            "changedPixels": 1373,
+            "maxRgbDist": 362.33,
+            "meanRgbDist": 109.31
+          },
+          "frame_luma": {
+            "meanLuma": 55.72,
+            "stdDevLuma": 38.86
+          },
+          "frames": [
+            "16x9_S27_silent.png",
+            "16x9_S27_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S28",
+          "speaker": "dwarf_3",
+          "mouth_screen_px": [
+            702.98,
+            354.58
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 19,
+            "sampledPixels": 1521,
+            "changedPixels": 724,
+            "maxRgbDist": 359.54,
+            "meanRgbDist": 59.58
+          },
+          "frame_luma": {
+            "meanLuma": 55.33,
+            "stdDevLuma": 39.25
+          },
+          "frames": [
+            "16x9_S28_silent.png",
+            "16x9_S28_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S33",
+          "frame_luma": {
+            "meanLuma": 22.26,
+            "stdDevLuma": 25.05
+          },
+          "frames": [
+            "16x9_S33_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S35",
+          "speaker": "evil_q",
+          "mouth_screen_px": [
+            657.34,
+            285.06
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 29,
+            "sampledPixels": 3481,
+            "changedPixels": 853,
+            "maxRgbDist": 362.35,
+            "meanRgbDist": 39.55
+          },
+          "frame_luma": {
+            "meanLuma": 33.1,
+            "stdDevLuma": 30.38
+          },
+          "frames": [
+            "16x9_S35_silent.png",
+            "16x9_S35_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S36",
+          "speaker": "evil_q",
+          "mouth_screen_px": [
+            657.34,
+            285.06
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 29,
+            "sampledPixels": 3481,
+            "changedPixels": 3456,
+            "maxRgbDist": 249.55,
+            "meanRgbDist": 157.43
+          },
+          "frame_luma": {
+            "meanLuma": 32.94,
+            "stdDevLuma": 29.96
+          },
+          "frames": [
+            "16x9_S36_silent.png",
+            "16x9_S36_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S39",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            332.8,
+            211.32
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 32,
+            "sampledPixels": 4225,
+            "changedPixels": 1721,
+            "maxRgbDist": 346.59,
+            "meanRgbDist": 56.26
+          },
+          "frame_luma": {
+            "meanLuma": 65.16,
+            "stdDevLuma": 44.92
+          },
+          "frames": [
+            "16x9_S39_silent.png",
+            "16x9_S39_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S40",
+          "speaker": "evil_q",
+          "mouth_screen_px": [
+            773.72,
+            289.23
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 26,
+            "sampledPixels": 2809,
+            "changedPixels": 806,
+            "maxRgbDist": 345.31,
+            "meanRgbDist": 31.86
+          },
+          "frame_luma": {
+            "meanLuma": 50.76,
+            "stdDevLuma": 32.37
+          },
+          "frames": [
+            "16x9_S40_silent.png",
+            "16x9_S40_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S42",
+          "frame_luma": {
+            "meanLuma": 44.08,
+            "stdDevLuma": 24.64
+          },
+          "frames": [
+            "16x9_S42_mid.png"
+          ]
+        },
+        {
+          "shot_id": "S43",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            537.95,
+            325.5
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 33,
+            "sampledPixels": 4489,
+            "changedPixels": 2722,
+            "maxRgbDist": 353.17,
+            "meanRgbDist": 83.03
+          },
+          "frame_luma": {
+            "meanLuma": 66.53,
+            "stdDevLuma": 44.72
+          },
+          "frames": [
+            "16x9_S43_silent.png",
+            "16x9_S43_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S51",
+          "speaker": "prince",
+          "mouth_screen_px": [
+            839.52,
+            278.79
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 20,
+            "sampledPixels": 1681,
+            "changedPixels": 531,
+            "maxRgbDist": 338.97,
+            "meanRgbDist": 58.44
+          },
+          "frame_luma": {
+            "meanLuma": 56.01,
+            "stdDevLuma": 39.93
+          },
+          "frames": [
+            "16x9_S51_silent.png",
+            "16x9_S51_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S52",
+          "speaker": "dwarf_1",
+          "mouth_screen_px": [
+            588.96,
+            392.59
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 26,
+            "sampledPixels": 2809,
+            "changedPixels": 1231,
+            "maxRgbDist": 352.05,
+            "meanRgbDist": 62.4
+          },
+          "frame_luma": {
+            "meanLuma": 56.63,
+            "stdDevLuma": 41.19
+          },
+          "frames": [
+            "16x9_S52_silent.png",
+            "16x9_S52_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S57",
+          "speaker": "snow",
+          "mouth_screen_px": [
+            835.79,
+            256.92
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 24,
+            "sampledPixels": 2401,
+            "changedPixels": 2401,
+            "maxRgbDist": 269.31,
+            "meanRgbDist": 148.58
+          },
+          "frame_luma": {
+            "meanLuma": 56.42,
+            "stdDevLuma": 40.51
+          },
+          "frames": [
+            "16x9_S57_silent.png",
+            "16x9_S57_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S58",
+          "speaker": "prince",
+          "mouth_screen_px": [
+            535.27,
+            294.33
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 29,
+            "sampledPixels": 3481,
+            "changedPixels": 557,
+            "maxRgbDist": 337.82,
+            "meanRgbDist": 22.25
+          },
+          "frame_luma": {
+            "meanLuma": 52.91,
+            "stdDevLuma": 40.31
+          },
+          "frames": [
+            "16x9_S58_silent.png",
+            "16x9_S58_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S59",
+          "speaker": "prince",
+          "mouth_screen_px": [
+            535.27,
+            294.33
+          ],
+          "mouth_diff": {
+            "roiHalfRadius": 29,
+            "sampledPixels": 3481,
+            "changedPixels": 3258,
+            "maxRgbDist": 320.45,
+            "meanRgbDist": 155.87
+          },
+          "frame_luma": {
+            "meanLuma": 52.95,
+            "stdDevLuma": 40.45
+          },
+          "frames": [
+            "16x9_S59_silent.png",
+            "16x9_S59_vowel.png"
+          ]
+        },
+        {
+          "shot_id": "S61",
+          "frame_luma": {
+            "meanLuma": 49.39,
+            "stdDevLuma": 29.14
+          },
+          "frames": [
+            "16x9_S61_mid.png"
+          ]
+        }
+      ]
+    }
+  }
+}

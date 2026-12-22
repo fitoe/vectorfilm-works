@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "sceneCount": 30,
+    "distinctLocationCount": 20,
+    "totalBeats": 108,
+    "dialogueBeats": 64,
+    "silentActionBeats": 40,
+    "insertBeats": 4,
+    "narrationBeats": 2,
+    "narrationRatio": 0.019,
+    "explicitShotDirectives": 208,
+    "canon": {
+      "scenesAudited": 30,
+      "motifsMatched": "14/14",
+      "verbatimsMatched": "8/8"
+    }
+  }
+}

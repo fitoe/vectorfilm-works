@@ -1,0 +1,162 @@
+{
+  "version": "vectorfilm.art_manifest/v1",
+  "stylePreset": "storybook",
+  "stages": [
+    { "stageId": "window_room", "aliases": ["winter_castle_window", "ebony_window"], "source": "./assets/art/bg_winter_kingdom.png", "colors": 42, "maxDim": 520 },
+    { "stageId": "mirror_hall", "aliases": ["royal_mirror_hall"], "source": "./assets/art/bg_mirror_hall.png", "colors": 42, "maxDim": 520 },
+    { "stageId": "thorn_woods", "aliases": ["dark_thorn_woods", "deep_forest"], "source": "./assets/art/bg_dark_forest.png", "colors": 42, "maxDim": 520 },
+    { "stageId": "poison_cellar", "aliases": ["queen_alchemy_dungeon", "alchemy_cellar"], "source": "./assets/art/bg_dark_alchemy.jpg", "colors": 42, "maxDim": 520 },
+    { "stageId": "dwarf_hearth", "aliases": ["dwarf_cottage_interior", "dwarf_cottage"], "source": "./assets/art/bg_cottage_interior.png", "colors": 42, "maxDim": 520 },
+    { "stageId": "cabin_yard", "aliases": ["cottage_doorstep_clearing"], "source": "./assets/art/bg_dwarf_cottage.png", "colors": 42, "maxDim": 520 },
+    { "stageId": "coffin_glade", "aliases": ["moonlit_glass_glade"], "source": "./assets/art/bg_starlit_summit.png", "colors": 42, "maxDim": 520 },
+    { "stageId": "dawn_ridge", "aliases": ["dawn_kingdom_hill"], "source": "./assets/art/bg_royal_cathedral.png", "colors": 42, "maxDim": 520 }
+  ],
+  "props": [
+    { "propId": "v8_needle_blood_snow", "aliases": ["needle_blood_snow"], "source": "./assets/art/prop_needle_blood_snow.jpg", "fullBleed": true, "colors": 42, "maxDim": 500 },
+    { "propId": "v8_ribbon_venom_comb", "aliases": ["ribbon_venom_comb", "poison_comb"], "source": "./assets/art/prop_poison_comb_ribbon.jpg", "fullBleed": true, "colors": 42, "maxDim": 500 },
+    { "propId": "v8_half_red_apple", "aliases": ["fallen_apple_macro", "poison_apple_macro"], "source": "./assets/art/prop_poison_apple.jpg", "fullBleed": true, "colors": 42, "maxDim": 500 },
+    { "propId": "v8_red_iron_shoes", "aliases": ["red_iron_shoes"], "source": "./assets/art/prop_red_iron_shoes.jpg", "fullBleed": true, "colors": 42, "maxDim": 500 }
+  ],
+  "setpieces": [
+    {
+      "setpieceId": "crystal_coffin",
+      "aliases": ["v8_glass_bier", "bier"],
+      "source": "./assets/art/char_goodqueen_and_coffin.jpg",
+      "cropNorm": [0.43, 0.28, 0.96, 0.93],
+      "targetHeight": 176,
+      "translucentFrontGlass": true
+    }
+  ],
+  "actors": [
+    {
+      "actorId": "mother_q",
+      "form": "default",
+      "targetHeight": 234,
+      "poses": [
+        { "pose": "seated", "source": "./assets/art/char_goodqueen_and_coffin.jpg", "cropNorm": [0.04, 0.06, 0.42, 0.95] },
+        { "pose": "idle", "source": "./assets/art/char_goodqueen_and_coffin.jpg", "cropNorm": [0.04, 0.06, 0.42, 0.95] }
+      ]
+    },
+    {
+      "actorId": "evil_q",
+      "form": "default",
+      "targetHeight": 266,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_monarch_and_peddler.jpg", "cropNorm": [0.08, 0.04, 0.48, 0.97] },
+        { "pose": "gesture", "source": "./assets/art/char_monarch_and_peddler.jpg", "cropNorm": [0.08, 0.04, 0.48, 0.97] }
+      ]
+    },
+    {
+      "actorId": "evil_q",
+      "form": "disguise",
+      "targetHeight": 222,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_monarch_and_peddler.jpg", "cropNorm": [0.54, 0.14, 0.90, 0.97], "flipHorizontal": true },
+        { "pose": "gesture", "source": "./assets/art/char_monarch_and_peddler.jpg", "cropNorm": [0.54, 0.14, 0.90, 0.97], "flipHorizontal": true }
+      ]
+    },
+    {
+      "actorId": "mirror",
+      "form": "default",
+      "targetHeight": 162,
+      "faceAnchorNorm": [0.50, 0.64],
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/prop_magic_mirror_face.jpg", "cropNorm": [0.422, 0.405, 0.578, 0.720] }
+      ]
+    },
+    {
+      "actorId": "snow",
+      "form": "default",
+      "targetHeight": 242,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_heroine_poses.jpg", "cropNorm": [0.15, 0.06, 0.44, 0.97] },
+        { "pose": "gesture", "source": "./assets/art/char_heroine_poses.jpg", "cropNorm": [0.53, 0.06, 0.84, 0.97], "flipHorizontal": true },
+        {
+          "pose": "lying_supine",
+          "source": "./assets/art/char_heroine_poses.jpg",
+          "cropNorm": [0.15, 0.06, 0.44, 0.97],
+          "rotateDeg": -90,
+          "autoCloseEyesBeforeRotate": true
+        }
+      ]
+    },
+    {
+      "actorId": "hunter",
+      "form": "default",
+      "targetHeight": 264,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_huntsman_poses.jpg", "cropNorm": [0.08, 0.04, 0.44, 0.97] },
+        { "pose": "kneel", "source": "./assets/art/char_huntsman_poses.jpg", "cropNorm": [0.54, 0.24, 0.94, 0.96], "flipHorizontal": true }
+      ]
+    },
+    {
+      "actorId": "prince",
+      "form": "default",
+      "targetHeight": 260,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_prince_poses.jpg", "cropNorm": [0.10, 0.04, 0.43, 0.96] },
+        { "pose": "kneel", "source": "./assets/art/char_prince_poses.jpg", "cropNorm": [0.49, 0.20, 0.96, 0.96], "flipHorizontal": true },
+        { "pose": "gesture", "source": "./assets/art/char_prince_poses.jpg", "cropNorm": [0.10, 0.04, 0.43, 0.96] }
+      ]
+    },
+    {
+      "actorId": "dwarf_1",
+      "form": "default",
+      "targetHeight": 172,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_dwarfs_sheet.jpg", "cropNorm": [0.02, 0.18, 0.275, 0.94] }
+      ]
+    },
+    {
+      "actorId": "dwarf_2",
+      "form": "default",
+      "targetHeight": 176,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_dwarfs_sheet.jpg", "cropNorm": [0.275, 0.13, 0.535, 0.94] }
+      ]
+    },
+    {
+      "actorId": "dwarf_3",
+      "form": "default",
+      "targetHeight": 174,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_dwarfs_sheet.jpg", "cropNorm": [0.535, 0.17, 0.802, 0.94] }
+      ]
+    },
+    {
+      "actorId": "dwarf_4",
+      "form": "default",
+      "targetHeight": 168,
+      "modulate": { "hue": 45, "saturation": 1.04 },
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_dwarfs_sheet.jpg", "cropNorm": [0.802, 0.20, 0.985, 0.94] }
+      ]
+    },
+    {
+      "actorId": "dwarf_5",
+      "form": "default",
+      "targetHeight": 170,
+      "modulate": { "hue": -36, "brightness": 0.96 },
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_dwarfs_sheet.jpg", "cropNorm": [0.02, 0.18, 0.275, 0.94] }
+      ]
+    },
+    {
+      "actorId": "dwarf_6",
+      "form": "default",
+      "targetHeight": 173,
+      "modulate": { "hue": -18, "brightness": 0.92 },
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_dwarfs_sheet.jpg", "cropNorm": [0.275, 0.13, 0.535, 0.94] }
+      ]
+    },
+    {
+      "actorId": "dwarf_7",
+      "form": "default",
+      "targetHeight": 166,
+      "poses": [
+        { "pose": "idle", "source": "./assets/art/char_dwarfs_sheet.jpg", "cropNorm": [0.802, 0.20, 0.985, 0.94] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0b1d2c" />
+      <stop offset="100%" stop-color="#214b52" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#163326" />
+      <stop offset="100%" stop-color="#0f241b" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#fff5cc" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="46" fill="#fff5cc" />
+  
+  <path id="far_ridge" data-z="1.25" data-parallax="0.36" d="M -280,505 C 80,335 420,445 760,325 C 1060,245 1320,425 1580,335 L 1580,580 L -280,580 Z" fill="#15353c" />
+  <path id="mid_ridge" data-z="1.45" data-parallax="0.48" d="M -280,542 C 140,455 480,505 840,432 C 1110,382 1340,475 1580,435 L 1580,580 L -280,580 Z" fill="#112c27" />
+  
+  <path id="wd_pine_bg1_trunk" data-z="1.7" data-parallax="0.58" d="M 336,568 L 343,426 L 367,426 L 374,568 Z" fill="#261914" />
+  <path id="wd_pine_bg1_t0" data-z="1.72" data-parallax="0.58" d="M 355,253 C 369,297 386,325 395,341 C 373,351 337,351 315,341 C 324,325 341,297 355,253 Z" fill="#15353c" />
+  <path id="wd_pine_bg1_s0" data-z="1.73" data-parallax="0.58" d="M 355,253 L 395,341 C 376,349 361,347 355,345 Z" fill="#071310" />
+  <path id="wd_pine_bg1_t1" data-z="1.74" data-parallax="0.58" d="M 355,307 C 375,359 399,395 411,411 C 380,421 330,421 299,411 C 311,395 335,359 355,307 Z" fill="#15353c" />
+  <path id="wd_pine_bg1_s1" data-z="1.75" data-parallax="0.58" d="M 355,307 L 411,411 C 384,419 361,417 355,415 Z" fill="#071310" />
+  <path id="wd_pine_bg1_t2" data-z="1.76" data-parallax="0.58" d="M 355,360 C 381,423 411,470 427,486 C 387,496 323,496 283,486 C 299,470 329,423 355,360 Z" fill="#15353c" />
+  <path id="wd_pine_bg1_s2" data-z="1.77" data-parallax="0.58" d="M 355,360 L 427,486 C 392,494 361,492 355,490 Z" fill="#071310" />
+  <path id="wd_pine_bg1_t3" data-z="1.78" data-parallax="0.58" d="M 355,414 C 387,482 424,533 444,549 C 395,559 315,559 266,549 C 286,533 323,482 355,414 Z" fill="#15353c" />
+  <path id="wd_pine_bg1_s3" data-z="1.79" data-parallax="0.58" d="M 355,414 L 444,549 C 401,557 361,555 355,553 Z" fill="#071310" />
+  
+  <path id="wd_pine_bg2_trunk" data-z="1.7" data-parallax="0.58" d="M 895,568 L 902,417 L 928,417 L 935,568 Z" fill="#261914" />
+  <path id="wd_pine_bg2_t0" data-z="1.72" data-parallax="0.58" d="M 915,233 C 930,280 948,311 957,327 C 934,337 896,337 873,327 C 882,311 900,280 915,233 Z" fill="#15353c" />
+  <path id="wd_pine_bg2_s0" data-z="1.73" data-parallax="0.58" d="M 915,233 L 957,327 C 937,335 921,333 915,331 Z" fill="#071310" />
+  <path id="wd_pine_bg2_t1" data-z="1.74" data-parallax="0.58" d="M 915,290 C 937,346 962,385 975,401 C 942,411 888,411 855,401 C 868,385 893,346 915,290 Z" fill="#15353c" />
+  <path id="wd_pine_bg2_s1" data-z="1.75" data-parallax="0.58" d="M 915,290 L 975,401 C 946,409 921,407 915,405 Z" fill="#071310" />
+  <path id="wd_pine_bg2_t2" data-z="1.76" data-parallax="0.58" d="M 915,347 C 943,414 975,465 992,481 C 950,491 880,491 838,481 C 855,465 887,414 915,347 Z" fill="#15353c" />
+  <path id="wd_pine_bg2_s2" data-z="1.77" data-parallax="0.58" d="M 915,347 L 992,481 C 955,489 921,487 915,485 Z" fill="#071310" />
+  <path id="wd_pine_bg2_t3" data-z="1.78" data-parallax="0.58" d="M 915,404 C 949,476 989,532 1010,548 C 958,558 872,558 820,548 C 841,532 881,476 915,404 Z" fill="#15353c" />
+  <path id="wd_pine_bg2_s3" data-z="1.79" data-parallax="0.58" d="M 915,404 L 1010,548 C 964,556 921,554 915,552 Z" fill="#071310" />
+  
+  <path id="wd_oak_l_tr" data-z="2.1" data-parallax="0.74" d="M 123,574 C 137,529 143,369 146,329 L 107,295 L 122,287 L 164,321 L 176,319 L 222,283 L 235,293 L 191,333 C 194,373 199,532 215,574 Z" fill="#291b14" />
+  <path id="wd_oak_l_tr_hi" data-z="2.11" data-parallax="0.74" d="M 131,574 C 146,514 151,359 156,329 L 166,337 C 162,394 158,519 156,574 Z" fill="rgba(255,235,195,0.10)" />
+  <circle id="wd_oak_l_cr_back" data-z="2.13" data-parallax="0.74" cx="212" cy="314" r="105" fill="#15353c" />
+  <circle id="wd_oak_l_cr_l" data-z="2.14" data-parallax="0.74" cx="114" cy="319" r="97" fill="#112c27" />
+  <circle id="wd_oak_l_cr_top" data-z="2.15" data-parallax="0.74" cx="164" cy="270" r="110" fill="#112c27" />
+  <path id="wd_oak_l_cr_rim" data-z="2.16" data-parallax="0.74" d="M 68,260 C 114,165 214,168 250,250 C 196,206 122,209 68,260 Z" fill="#7cc4a8" />
+  
+  <path id="wd_oak_r_tr" data-z="2.1" data-parallax="0.76" d="M 1048,574 C 1062,529 1069,349 1072,309 L 1030,275 L 1046,267 L 1091,301 L 1103,299 L 1152,263 L 1166,273 L 1120,313 C 1123,353 1128,532 1144,574 Z" fill="#291b14" />
+  <path id="wd_oak_r_tr_hi" data-z="2.11" data-parallax="0.76" d="M 1056,574 C 1072,514 1077,339 1082,309 L 1093,317 C 1089,374 1085,519 1083,574 Z" fill="rgba(255,235,195,0.10)" />
+  <circle id="wd_oak_r_cr_back" data-z="2.13" data-parallax="0.76" cx="1141" cy="293" r="112" fill="#15353c" />
+  <circle id="wd_oak_r_cr_l" data-z="2.14" data-parallax="0.76" cx="1038" cy="298" r="103" fill="#112c27" />
+  <circle id="wd_oak_r_cr_top" data-z="2.15" data-parallax="0.76" cx="1091" cy="246" r="117" fill="#112c27" />
+  <path id="wd_oak_r_cr_rim" data-z="2.16" data-parallax="0.76" d="M 989,236 C 1038,135 1144,138 1182,225 C 1125,178 1046,181 989,236 Z" fill="#7cc4a8" />
+  <ellipse id="moss_boulder_l" data-z="2.4" data-parallax="0.80" cx="275" cy="568" rx="56" ry="22" fill="#233d33" />
+  <path id="winding_creek" data-z="4.2" d="M 530,566 C 595,596 495,646 612,720 L 768,720 C 645,646 712,596 622,566 Z" fill="#3b826e" />
+  <path id="creek_glint" data-z="4.25" d="M 565,576 C 612,604 548,648 652,716 L 682,716 C 584,648 640,604 585,576 Z" fill="rgba(224,248,255,0.28)" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <path id="ground_rim" data-z="4.08" d="M -320,568 C 120,556 540,574 960,560 C 1220,554 1440,566 1600,564 L 1600,582 L -320,582 Z" fill="rgba(255,250,220,0.08)" />
+  <path id="fg_foliage_l" data-z="32" data-parallax="1.36" data-blur="2.4" d="M -140,760 L -140,435 C -65,430 -8,472 18,528 C 52,542 78,615 84,760 Z" fill="#071310" />
+  <path id="fg_foliage_r" data-z="32" data-parallax="1.36" data-blur="2.4" d="M 1420,760 L 1420,425 C 1340,422 1286,468 1258,526 C 1222,545 1198,618 1192,760 Z" fill="#071310" />
+</svg>

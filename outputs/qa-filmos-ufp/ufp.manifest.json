@@ -1,0 +1,24 @@
+{
+  "ufp_version": "1.0",
+  "ir_version": "cfir/2.0",
+  "film_id": "snow_white_ufp_demo",
+  "title": "Snow White — Decoupled Studio Previs",
+  "fps": 24,
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "shot_count": 4,
+  "total_duration_sec": 10,
+  "target_renderer": "external-2d-stage-engine",
+  "files": {
+    "film_ir": "film.cfir.json",
+    "cast": "cast.json",
+    "stages": "stages.json",
+    "otio": "timeline.otio",
+    "fcpxml": "timeline.fcpxml",
+    "lut": "storybook_gouache.cube",
+    "master_audio": null,
+    "renders_dir": "renders"
+  }
+}

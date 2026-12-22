@@ -1,0 +1,143 @@
+{
+  "schema": "vf-prefab.stage/v1",
+  "id": "v8_thorn_ravine",
+  "style": "storybook",
+  "layout_archetype": "bridge_ravine",
+  "environment": "outdoor",
+  "weather": "none",
+  "background": [
+    11,
+    29,
+    44,
+    255
+  ],
+  "layouts": {
+    "16:9": {
+      "width": 1280,
+      "height": 720,
+      "ground_y": 576,
+      "svg": "stage-16x9.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            175,
+            582
+          ],
+          "scale": 0.94,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            435,
+            582
+          ],
+          "scale": 0.98,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            640,
+            582
+          ],
+          "scale": 0.98,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            835,
+            582
+          ],
+          "scale": 0.98,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            1100,
+            582
+          ],
+          "scale": 0.94,
+          "z": 10,
+          "facing": "left"
+        },
+        "focal_prop": {
+          "pos": [
+            640,
+            360
+          ],
+          "size": [
+            300,
+            260
+          ]
+        }
+      }
+    },
+    "9:16": {
+      "width": 720,
+      "height": 1280,
+      "ground_y": 960,
+      "svg": "stage-9x16.svg",
+      "anchors": {
+        "entry_left": {
+          "pos": [
+            115,
+            968
+          ],
+          "scale": 0.9,
+          "z": 10,
+          "facing": "right"
+        },
+        "slot_left": {
+          "pos": [
+            235,
+            968
+          ],
+          "scale": 0.95,
+          "z": 12,
+          "facing": "right"
+        },
+        "center": {
+          "pos": [
+            360,
+            968
+          ],
+          "scale": 0.96,
+          "z": 12,
+          "facing": "right"
+        },
+        "slot_right": {
+          "pos": [
+            495,
+            968
+          ],
+          "scale": 0.95,
+          "z": 12,
+          "facing": "left"
+        },
+        "exit_right": {
+          "pos": [
+            605,
+            968
+          ],
+          "scale": 0.9,
+          "z": 10,
+          "facing": "left"
+        },
+        "focal_prop": {
+          "pos": [
+            360,
+            620
+          ],
+          "size": [
+            260,
+            260
+          ]
+        }
+      }
+    }
+  },
+  "kitbash_version": 5
+}

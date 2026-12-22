@@ -1,0 +1,18 @@
+# sc11_lit_cottage_door [loc11_lit_cottage_night] (warm, wonder, fade)
+> cast: snow@entry_right(idle, wonder)
+
+silent (0.80s, wonder): 夜林深处小木屋窗棂透出暖黄微光，白雪悄然走近。
+  * 1.60s ELS @snow (wonder, rig=CRANE_DOWN): 幽蓝夜林衬出暖灯木屋，白雪自右侧林缘小心步向门前
+  * 1.80s WS @snow (warm, rig=LATERAL_TRACK): 白雪沿林间石径移至左侧门阶，仰望檐下昏黄灯火
+
+silent (0.60s, gentle): 白雪在木门前驻足屏息，抬起指节轻叩厚实木门。
+  * 1.20s MS @snow (gentle, rig=LOCKED): 白雪立于门前微倾身，抬手犹豫片刻后轻抬手臂
+  * 1.30s ECU_HANDS @snow (warm, rig=LOCKED): 纤细指节轻叩雕花门板三声，暖光映亮木门微颤
+
+snow (gesture, gentle, 0.70): 请问屋里有人吗？我只是想避一避风雪。
+  * 1.60s MCU @snow (gentle, rig=DRAMATIC_PUSH_CU): 白雪贴近门缝轻声呼唤，眼眸映出窗棂溢出的暖黄光
+  * 1.40s CU @snow (wonder, rig=LOCKED): 她侧耳细听片刻，门内静谧无声始终无人应答
+
+silent (0.80s, warm): 门扉虚掩着轻轻推开，白雪循着暖光迈步入屋。
+  * 1.20s ECU_HANDS @snow (warm, rig=LOCKED): 指尖轻推虚掩木门，一束琥珀暖光顺门缝倾泻而出
+  * 1.80s MS @snow (warm, rig=DRAMATIC_PUSH_CU): 白雪轻步迈入温暖木屋，身影缓缓融入室内炉火光影

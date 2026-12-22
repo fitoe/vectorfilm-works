@@ -72,8 +72,12 @@
     <path id="hbg_r" d="M 9,-202 C 13,-206 17,-207 20,-203" fill="none" stroke="#59535e" stroke-width="2.3" />
   </g>
   <g data-slot="expression" data-variant="sorrow" data-role="brows">
-    <path id="hbs_l" d="M -8,-206 L 4,-200" fill="none" stroke="#59535e" stroke-width="2.5" />
-    <path id="hbs_r" d="M 9,-200 L 20,-206" fill="none" stroke="#59535e" stroke-width="2.5" />
+    <path id="hbs_l" d="M -8,-200 L 4,-206" fill="none" stroke="#59535e" stroke-width="2.3" />
+    <path id="hbs_r" d="M 9,-206 L 20,-200" fill="none" stroke="#59535e" stroke-width="2.3" />
+  </g>
+  <g data-slot="expression" data-variant="fury" data-role="brows">
+    <path id="hbf_l" d="M -8,-208 L 4,-199" fill="none" stroke="#59535e" stroke-width="2.7" />
+    <path id="hbf_r" d="M 9,-199 L 20,-208" fill="none" stroke="#59535e" stroke-width="2.7" />
   </g>
   <g data-slot="expression" data-variant="joy" data-role="brows">
     <path id="hbj_l" d="M -8,-204 C -3,-208 2,-208 4,-203" fill="none" stroke="#59535e" stroke-width="2.3" />

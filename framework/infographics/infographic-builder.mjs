@@ -12,7 +12,11 @@
  *   `[chart: flow | 海洋蒸发 -> 云层凝结 -> 山巅降雪 -> 溪流汇海] 旁白: ...`
  *   `[chart: cutaway | 表层大气 -> 对流云带 -> 高压核心] 旁白: ...`
  */
-import { ellipseToBezierD, rectToBezierD } from "../prefab-loader/svg-prefab-compiler.mjs";
+import { scaleBand, scaleLinear } from "d3-scale";
+import { arc as d3Arc, line as d3Line } from "d3-shape";
+import dagre from "@dagrejs/dagre";
+import { normalizeAndTransformSvgPath } from "../core/svg-geometry-core.mjs";
+import { rectToBezierD } from "../prefab-loader/svg-prefab-compiler.mjs";
 
 const r2 = (n) => Number(Number(n).toFixed(2));
 
@@ -130,12 +134,18 @@ export function buildAnimatedInfographicLayers(shotId, chartSpec, shotDur, W, H)
     const maxVal = Math.max(1, ...items.map((it) => Math.abs(it.value || 1)));
     const baseLineY = r2(y0 + cardH - 76);
     const maxBarH = cardH - 150;
-    const slotW = (cardW - 110) / Math.max(1, items.length);
-    const barW = Math.min(96, slotW * 0.54);
+    const xScale = scaleBand()
+      .domain(items.map((_, i) => String(i)))
+      .range([x0 + 55, x0 + cardW - 55])
+      .paddingInner(0.38)
+      .paddingOuter(0.24);
+    const yScale = scaleLinear().domain([0, maxVal]).range([0, maxBarH]);
+    const barW = Math.min(96, xScale.bandwidth());
+    const slotW = xScale.step();
 
-    // Subtle horizontal grid lines
+    // Subtle horizontal grid lines using D3 linear scale ticks
     for (let g = 0; g <= 3; g++) {
-      const gy = r2(baseLineY - (maxBarH * g) / 3);
+      const gy = r2(baseLineY - yScale((maxVal * g) / 3));
       layers.push({
         id: `${shotId}_ig_grid_${g}`,
         vector_shape: {
@@ -148,8 +158,8 @@ export function buildAnimatedInfographicLayers(shotId, chartSpec, shotDur, W, H)
 
     items.forEach((it, idx) => {
       const col = CHART_COLORS[idx % CHART_COLORS.length];
-      const barCenterX = r2(x0 + 55 + slotW * (idx + 0.5));
-      const targetH = Math.max(18, (Math.abs(it.value) / maxVal) * maxBarH);
+      const barCenterX = r2((xScale(String(idx)) ?? (x0 + 55)) + xScale.bandwidth() * 0.5);
+      const targetH = Math.max(18, yScale(Math.abs(it.value)));
       const delay = r2(0.18 + idx * 0.22);
       const endGrow = r2(Math.min(shotDur - 0.15, delay + 0.68));
 
@@ -234,18 +244,23 @@ export function buildAnimatedInfographicLayers(shotId, chartSpec, shotDur, W, H)
     const nodes = spec.nodes || [];
     const maxR = Math.min(cardW, cardH) * 0.36;
     const center = [r2(cx - (isPortrait ? 0 : cardW * 0.14)), r2(cy)];
+    const rScale = scaleLinear().domain([0, Math.max(1, nodes.length)]).range([maxR, 26]);
+    const calloutYScale = scaleLinear()
+      .domain([0, Math.max(1, nodes.length - 1)])
+      .range([y0 + 78, y0 + cardH - 62]);
 
     nodes.forEach((label, idx) => {
-      const ratio = 1 - idx / Math.max(1.3, nodes.length);
-      const r = r2(Math.max(26, maxR * ratio));
+      const r = r2(Math.max(26, rScale(idx)));
       const col = CHART_COLORS[idx % CHART_COLORS.length];
       const delay = r2(0.15 + idx * 0.28);
       const settle = r2(Math.min(shotDur - 0.1, delay + 0.45));
+      const rawRingD = d3Arc().innerRadius(0).outerRadius(r).startAngle(0).endAngle(Math.PI * 2)();
+      const ringCubicD = normalizeAndTransformSvgPath(rawRingD).d;
 
       layers.push({
         id: `${shotId}_ig_ring_${idx}`,
         vector_shape: {
-          d: ellipseToBezierD(0, 0, r, r),
+          d: ringCubicD,
           fill: { kind: "solid", color: [col[0], col[1], col[2], idx === nodes.length - 1 ? 245 : 175] },
           stroke: { color: [255, 255, 255, 190], width: 2.2, ink: false },
         },
@@ -265,13 +280,17 @@ export function buildAnimatedInfographicLayers(shotId, chartSpec, shotDur, W, H)
         },
       });
 
-      const calloutY = r2(y0 + 78 + idx * ((cardH - 140) / Math.max(1, nodes.length - 1 || 1)));
+      const calloutY = r2(calloutYScale(idx));
       const calloutX = isPortrait ? r2(cx + maxR * 0.65) : r2(cx + cardW * 0.18);
+      const leaderD = d3Line()([
+        [r2(center[0] + r * 0.55), r2(center[1] - r * 0.25)],
+        [r2(calloutX - 68), calloutY],
+      ]);
       layers.push(
         {
           id: `${shotId}_ig_line_${idx}`,
           vector_shape: {
-            d: `M ${r2(center[0] + r * 0.55)},${r2(center[1] - r * 0.25)} L ${r2(calloutX - 68)},${calloutY}`,
+            d: leaderD,
             stroke: { color: [255, 255, 255, 150], width: 1.8, ink: false },
           },
           transform: {
@@ -306,7 +325,7 @@ export function buildAnimatedInfographicLayers(shotId, chartSpec, shotDur, W, H)
     return layers;
   }
 
-  // Default: `flow_cycle` — Staggered process nodes + sequential animated arrows!
+  // Default: `flow_cycle` — Automatic `@dagrejs/dagre` directed graph layout + `d3-shape` edge routing!
   const nodes = spec.nodes || [];
   const count = nodes.length;
   const spanW = cardW - 96;
@@ -314,10 +333,28 @@ export function buildAnimatedInfographicLayers(shotId, chartSpec, shotDur, W, H)
   const pillW = Math.min(168, stepX * 0.76);
   const pillH = 76;
 
+  const g = new dagre.graphlib.Graph();
+  g.setGraph({
+    rankdir: isPortrait ? "TB" : "LR",
+    nodesep: 28,
+    ranksep: isPortrait ? Math.max(30, (cardH - 120 - count * pillH) / Math.max(1, count - 1)) : Math.max(28, (spanW - count * pillW) / Math.max(1, count - 1)),
+    marginx: 16,
+    marginy: 16,
+  });
+  g.setDefaultEdgeLabel(() => ({}));
+  nodes.forEach((label, idx) => g.setNode(`n${idx}`, { label, width: pillW, height: pillH }));
+  for (let idx = 0; idx < count - 1; idx++) g.setEdge(`n${idx}`, `n${idx + 1}`);
+  dagre.layout(g);
+
+  const gInfo = g.graph();
+  const offX = cx - (gInfo.width || 0) * 0.5;
+  const offY = cy - (gInfo.height || 0) * 0.5;
+
   nodes.forEach((label, idx) => {
     const col = CHART_COLORS[idx % CHART_COLORS.length];
-    const nx = isPortrait ? cx : r2(x0 + 48 + stepX * (idx + 0.5));
-    const ny = isPortrait ? r2(y0 + 78 + idx * ((cardH - 140) / Math.max(1, count - 1))) : cy;
+    const nd = g.node(`n${idx}`);
+    const nx = r2(offX + nd.x);
+    const ny = r2(offY + nd.y);
     const delay = r2(0.16 + idx * 0.34);
     const popEnd = r2(Math.min(shotDur - 0.12, delay + 0.38));
 
@@ -366,13 +403,15 @@ export function buildAnimatedInfographicLayers(shotId, chartSpec, shotDur, W, H)
     );
 
     if (idx < count - 1) {
-      const nextX = isPortrait ? cx : r2(x0 + 48 + stepX * (idx + 1.5));
-      const nextY = isPortrait ? r2(y0 + 78 + (idx + 1) * ((cardH - 140) / Math.max(1, count - 1))) : cy;
+      const edge = g.edge(`n${idx}`, `n${idx + 1}`);
+      const pts = (edge?.points || []).map((p) => [r2(offX + p.x), r2(offY + p.y)]);
+      const last = pts[pts.length - 1] || [nx, ny];
       const arrowDelay = r2(delay + 0.20);
       const arrowEnd = r2(Math.min(shotDur - 0.1, arrowDelay + 0.28));
-      const arrowD = isPortrait
-        ? `M ${nx},${r2(ny + pillH * 0.5 + 8)} L ${nx},${r2(nextY - pillH * 0.5 - 10)} M ${r2(nx - 8)},${r2(nextY - pillH * 0.5 - 18)} L ${nx},${r2(nextY - pillH * 0.5 - 8)} L ${r2(nx + 8)},${r2(nextY - pillH * 0.5 - 18)}`
-        : `M ${r2(nx + pillW * 0.5 + 8)},${ny} L ${r2(nextX - pillW * 0.5 - 10)},${ny} M ${r2(nextX - pillW * 0.5 - 18)},${r2(ny - 8)} L ${r2(nextX - pillW * 0.5 - 8)},${ny} L ${r2(nextX - pillW * 0.5 - 18)},${r2(ny + 8)}`;
+      const head = isPortrait
+        ? `M ${r2(last[0] - 8)},${r2(last[1] - 10)} L ${last[0]},${last[1]} L ${r2(last[0] + 8)},${r2(last[1] - 10)}`
+        : `M ${r2(last[0] - 10)},${r2(last[1] - 8)} L ${last[0]},${last[1]} L ${r2(last[0] - 10)},${r2(last[1] + 8)}`;
+      const arrowD = `${d3Line()(pts)} ${head}`;
 
       layers.push({
         id: `${shotId}_ig_arr_${idx}`,

@@ -1,0 +1,14 @@
+# sc16_awakening_pact [loc12_cottage_dining_hearth] (warm, fade)
+> cast: snow@center(sit, gentle), dwarf_1@slot_left(idle, warm), dwarf_3@entry_left(idle, joy), dwarf_6@slot_right(idle, warm), dwarf_7@exit_right(idle, gentle)
+dwarf_1 (warm): 炉火正暖，孩子别怕，先喝口热汤压压惊。
+  * 1.50s WS @dwarf_1 (warm, rig=CRANE_DOWN): 壁炉烛光映亮木屋餐桌，矮人们围拢在白雪公主身旁递汤。
+  * 1.35s TWO_SHOT @snow (gentle, rig=LOCKED): 矮人笑着把木勺递到桌前，白雪公主双手轻接碗沿。
+snow (sorrow): 王后派猎人来害我，我实在无处可去了。
+  * 1.65s MCU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪公主垂下眼眸，指尖微微发抖地讲述王后的毒计。
+  * 1.40s OTS @dwarf_3 (vigil, rig=LOCKED): 越过白雪肩头，矮人们敛去笑意，神情凝重地倾听。
+silent (1.10s, warm): 矮人们互看一眼，默默握紧她的双手，围炉筑起守护。
+  * 1.30s ECU_HANDS @snow (gentle, rig=LOCKED): 几双粗糙温暖的手轻覆在白雪微凉的掌背上。
+  * 1.55s MS @dwarf_6 (warm, rig=LATERAL_TRACK): 矮人们依次点头，站到炉火与木门之间悄然护住她。
+dwarf_7 (joy): 那就安心住下吧，以后我们就是你的一家人！
+  * 1.45s CU @dwarf_7 (joy, rig=LOCKED): 小矮人咧嘴露出真诚笑容，郑重拍了拍胸口立下约定。
+  * 1.80s WS @snow (warm, rig=ISOLATION_PULL_OUT): 烛火与炉光柔和拥住餐桌，众人相视而笑宛如至亲。

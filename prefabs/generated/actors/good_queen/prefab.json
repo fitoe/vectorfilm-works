@@ -7,15 +7,19 @@
     "locomotion": "walk",
     "mount_anchor": "ground"
   },
-  "scale_default": 1.04,
+  "scale_default": 1,
   "posture_forms": {
     "lying_supine": "good_queen_supine"
   },
   "bounds": {
-    "width": 141,
+    "width": 92,
     "height": 294,
     "head_top_y": -294,
     "chest_y": -180,
+    "neck_x": 0,
+    "neck_y": -206,
+    "shoulder_x": 17,
+    "shoulder_y": -190,
     "mouth_box": [
       -6,
       -234,
@@ -25,7 +29,7 @@
   },
   "posture_bounds": {
     "kneeling": {
-      "width": 141,
+      "width": 92,
       "height": 256,
       "head_top_y": -260,
       "bottom_y": -6,
@@ -38,7 +42,7 @@
       ]
     },
     "seated": {
-      "width": 141,
+      "width": 92,
       "height": 250,
       "head_top_y": -256,
       "bottom_y": -10,
@@ -69,5 +73,6 @@
     "mouth": "X",
     "eyes": "open",
     "expression": "gentle"
-  }
+  },
+  "kitbash_version": 5
 }

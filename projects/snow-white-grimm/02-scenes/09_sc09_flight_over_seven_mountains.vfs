@@ -1,0 +1,13 @@
+# sc09_flight_over_seven_mountains [loc09_thorn_beast_woods] (tense, fade)
+> cast: snow@entry_left(run, fear)
+silent (1.10s, fear): 白雪公主独自在密林中奔逃，尖石和荆棘划破衣裙，脚步不敢停歇。
+* 1.50s WS @snow (fear, rig=LATERAL_TRACK): 夜晚松林深处，横移镜头贴地追踪白雪公主自左侧仓皇穿行荆棘与尖石，冷月剪影拉长树影。
+* 1.50s ECU_HANDS @snow (fear, rig=STUMBLE_JOLT): 低机位急切特写她被荆棘勾裂的裙摆与踉跄前冲的双手，画面伴随踩过碎石的颠簸轻震。
+> move: snow@center(run)
+silent (1.10s, tense): 凶猛的野兽从她身旁飞快跑过，却没有伤害这位孤苦无助的孩子。
+* 1.50s MS @snow (tense, rig=IMPACT_SHAKE): 中景掠过黑夜林隙，野兽低伏黑影高速擦过她身侧带起风尘，画面骤然微震而她紧捂胸口僵立瞬息。
+* 1.50s CU @snow (fear, rig=LOCKED): 固定近景凝视她惊悸回望的侧脸，林风吹动碎发，野兽身影退入右侧暗影未伤她分毫。
+> move: snow@slot_right(pant)
+snow (kneel, exhausted): 好累啊……可我必须继续往前跑，翻过七座山，才能躲开王后。
+* 1.50s MCU @snow (exhausted, rig=DRAMATIC_PUSH_CU): 中近景缓慢推进至白雪公主苍白喘息的面庞，月色照亮额角冷汗与不肯屈服的眼神。
+* 1.50s ELS @snow (determined, rig=ISOLATION_PULL_OUT): 大远景缓缓拉远，她瘦小的身影越过重重松林奔向右侧高处，远处七座山脊轮廓层叠没入夜色。

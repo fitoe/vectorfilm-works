@@ -1,0 +1,16 @@
+# sc01_winter_wish [loc01_ebony_alcove] (gentle, fade)
+> cast: mother_q@slot_right(seated, gentle, held_item=rose)
+
+silent (1.10s, gentle): 窗外飞雪无声，王后静坐乌木窗畔低头缝纫素锦。
+* 1.60s WS @mother_q (gentle, rig=CRANE_DOWN): 冬日王后倚坐乌木窗畔，细针轻引素白锦缎，窗外飞雪无声。
+* 1.45s MCU @mother_q (gentle, rig=LOCKED): 烛影轻摇映过王后温润侧颜，指尖随针脚缓缓起落。
+
+[insert: v8_needle_blood_snow] 旁白 (wonder, 0.75): 寒针忽刺指尖，三滴殷红鲜血坠落在窗台积雪上。
+
+mother_q (gentle): 血色落雪多么分明，乌木窗棂又映出沉静寒意。
+* 1.55s ECU_HANDS @mother_q (gentle, rig=LOCKED): 王后轻捧窗台红玫瑰，指尖一点微红与花瓣相映。
+* 1.50s CU @mother_q (warm, rig=DRAMATIC_PUSH_CU): 王后凝视窗外雪景与手中玫瑰，眼底浮起温柔希冀。
+
+mother_q (warm): 愿我有位女儿，肤白如雪，唇红如血，发黑似乌木。
+* 1.65s MCU @mother_q (warm, rig=DRAMATIC_PUSH_CU): 王后将红玫瑰轻贴胸前，低声向冬日天光许下心愿。
+* 1.80s WS @mother_q (wonder, rig=ISOLATION_PULL_OUT): 乌木窗边雪光温柔笼罩王后身影，宫室寂静而神圣。

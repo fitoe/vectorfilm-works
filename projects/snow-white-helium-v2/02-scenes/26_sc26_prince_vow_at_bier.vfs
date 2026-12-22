@@ -1,0 +1,15 @@
+# sc26_prince_vow_at_bier [loc19_moonlit_coffin_glade] (sorrow, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), dwarf_1@slot_left(sorrow), prince@entry_right->slot_right(sorrow)
+prince (wonder): 竟然是她，那位在城墙边宛如晨光的公主！
+* 1.50s WS @prince (vigil, rig=LATERAL_TRACK): 王子自右侧林间缓缓走近，月光勾勒出他停驻在水晶棺前的身影。
+* 1.45s CU @snow (gentle, rig=LOCKED): 水晶棺内白雪公主依旧安然仰卧，苍白面庞在银辉下安静如初。
+prince (sorrow): 请把她交给我吧，我愿用整座王国换她回到身边。
+* 1.60s OTS @prince (sorrow, rig=DRAMATIC_PUSH_CU): 王子单膝微屈，手掌轻贴晶壁，望向棺对面沉默守望的老大。
+* 1.50s MCU @dwarf_1 (sorrow, rig=LOCKED): 老大低头凝视王子泛红的双眼，握紧的拳头渐渐松开几分。
+silent (1.10s, sorrow): 夜风停驻在松梢之间，水晶棺面映出王子低垂的眉眼与微颤的呼吸。
+* 1.40s ECU_HANDS @prince (sorrow, rig=LOCKED): 王子的指尖轻轻隔着水晶描摹她的轮廓，仿佛生怕惊碎这场长梦。
+* 1.65s TWO_SHOT @snow (vigil, rig=CRANE_DOWN): 镜头自上方缓降，两人隔着水晶棺静默相对，哀伤在月色中沉淀。
+dwarf_1 (gentle): 你的眼泪没有虚伪，带她回家吧，愿你好好珍重她。
+* 1.55s MS @dwarf_1 (warm, rig=LOCKED): 老大缓缓抬手示意，眼中既有不舍，也有将托付交给命运的释然。
+* 1.75s WS @snow (gentle, rig=ISOLATION_PULL_OUT): 镜头轻轻拉远，王子伏在棺沿立下誓言，银白林地静待天明启程。

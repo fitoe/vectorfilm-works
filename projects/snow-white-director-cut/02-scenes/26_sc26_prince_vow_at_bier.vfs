@@ -1,0 +1,20 @@
+# sc26_prince_vow_at_bier [loc19_autumn_coffin_glade] (wonder, gentle, fade)
+> setpiece: bier=crystal_coffin@center
+> cast: snow@center(lying_supine, vigil), prince@entry_right(idle, wonder), dwarf_1@flank_l1(weep, vigil), dwarf_2@flank_r1(idle, sorrow), dwarf_3@flank_l2(weep, vigil), dwarf_4@flank_r2(weep, vigil), dwarf_5@flank_l3(idle, vigil), dwarf_6@flank_r3(weep, vigil), dwarf_7@flank_l4(weep, vigil)
+
+旁白 (wonder): 王子自林间右径缓步走近水晶棺，凝望棺中安睡的容颜惊叹不已。
+  * 1.80s WS @center (wonder, rig=LATERAL_TRACK): 秋林微光中，王子自右径步入棺旁，小矮人静默守候。
+  * 1.60s MCU @prince (wonder, rig=LOCKED): 王子驻足于右侧，视线越过晶壁凝注白雪公主的睡颜。
+  * 1.50s CU @snow (gentle, rig=DRAMATIC_PUSH_CU): 晶莹棺盖下，白雪公主安然仰卧，容颜仍似微温。
+
+prince (kneel, gentle, 0.70): 若世间真有永恒的沉睡，请允许我将她带回王城，用余生昼夜守护。
+  * 1.80s MS @prince (gentle, rig=CRANE_DOWN): 王子在棺旁单膝跪地，向守夜的小矮人诚恳请愿。
+  * 1.65s TWO_SHOT @prince (vigil, rig=LOCKED): 王子俯首恳切相求，小矮人立于左畔微怔相望。
+
+dwarf_1 (gesture, warm, 0.65): 你的眼神与我们一样真挚，若能给她安宁与敬重，便请你护送她吧。
+  * 1.75s MCU @dwarf_1 (warm, rig=LOCKED): 大矮人轻拭眼角，神色动容，微微颔首应允王子的恳求。
+  * 1.50s OTS @dwarf_1 (gentle, rig=LOCKED): 越过小矮人肩头望去，王子眸光坚定，晶棺映着秋辉。
+
+旁白 (warm): 王子郑重俯首致谢，轻扶水晶棺沿，小矮人们静立目送托付。
+  * 1.45s ECU_HANDS @prince (warm, rig=LOCKED): 王子指尖轻触冰润的晶棺边缘，动作慎重而温柔。
+  * 1.85s WS @center (gentle, rig=ISOLATION_PULL_OUT): 秋林微光笼罩林间空地，众人围护晶棺准备启程。

@@ -1,0 +1,15 @@
+# sc25_crystal_coffin_vigil [loc19_moonlit_coffin_glade] (vigil, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), dwarf_1@slot_left(sorrow, held_item=lantern), dwarf_7@slot_right(weep)
+dwarf_1 (sorrow): 月光落满水晶棺，她的面容还是那么安详。
+* 1.60s WS @snow (vigil, rig=CRANE_DOWN): 月色倾泻在林间空地，水晶棺静立中央，两名小矮人分立两侧守灵。
+* 1.45s MCU @dwarf_1 (sorrow, rig=LOCKED): 老大高举微黄提灯，暖光映亮他满是哀伤与皱纹的脸庞。
+dwarf_7 (sorrow): 我们不能把她埋进冰冷的土里，让她一直留在光里吧。
+* 1.55s MS @dwarf_7 (sorrow, rig=DRAMATIC_PUSH_CU): 老七伏在棺沿低声啜泣，颤抖的双手轻轻抚过冰凉晶壁。
+* 1.40s CU @snow (gentle, rig=LOCKED): 白雪公主安然仰卧于水晶棺内，长发铺散如墨，唇色仍带微红。
+silent (1.10s, vigil): 林间松风拂过水晶棺盖，提灯微光在夜露间轻轻摇曳。
+* 1.50s ECU_HANDS @dwarf_1 (sorrow, rig=LOCKED): 老大紧握提灯铁环的指节发白，一滴热泪落在石台边缘。
+* 1.75s TWO_SHOT @dwarf_7 (vigil, rig=LATERAL_TRACK): 镜头横移扫过水晶棺身，两侧守灵身影被拉长在银白苔地上。
+dwarf_1 (vigil): 今夜我们轮流守着她，直到奇迹重新敲响这片森林。
+* 1.65s ECU_EYES @snow (gentle, rig=DRAMATIC_PUSH_CU): 微光掠过白雪公主轻阖的眼睫，仿佛她只是陷入一场沉静的梦。
+* 1.90s ELS @snow (vigil, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，松林深处的月光林地宛如一座静谧的透明圣殿。

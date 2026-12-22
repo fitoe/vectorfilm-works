@@ -1,0 +1,14 @@
+# sc17_morning_farewell [loc16_cottage_morning_yard] (warm, fade)
+> cast: snow@slot_left(stand, warm), dwarf_1@center(stand, vigil), dwarf_2@slot_right(stand, warm), dwarf_7@exit_right(stand, vigil)
+dwarf_1 (vigil): 天亮了，我们去矿山干活，你在家千万别给陌生人开门。
+* 1.60s WS @dwarf_1 (dawn, rig=CRANE_DOWN): 晨光洒满小屋前院郁金香，矮人一号扛起矿镐站定。
+* 1.45s MCU @dwarf_1 (vigil, rig=DRAMATIC_PUSH_CU): 矮人一号皱紧眉头抬手叮嘱，神情格外郑重。
+dwarf_2 (warm): 后母心肠毒辣，不管谁来敲门，都得把门闩紧紧扣好。
+* 1.50s TWO_SHOT @dwarf_2 (warm, rig=LOCKED): 矮人二号与七号并肩上前，轻拍行囊叮嘱白雪。
+* 1.35s ECU_HANDS @snow (vigil, rig=DRAMATIC_PUSH_CU): 白雪双手攥紧木柄扫帚，指节微微发白。
+snow (gentle): 你们放心去吧，我一定守好木门，绝不放陌生人进来。
+* 1.55s OTS @snow (gentle, rig=LOCKED): 越过门廊木柱，白雪站在门前用力点头应允。
+* 1.40s CU @dwarf_7 (vigil, rig=LATERAL_TRACK): 矮人七号回头望了一眼紧闭木门，脚步微顿。
+silent (1.10s, warm): 三位矮人挥手踏出前院，白雪握紧扫帚目送他们远去。
+* 1.75s TWO_SHOT @dwarf_1 (warm, rig=LATERAL_TRACK): 矮人一号领头迈向右侧山路，同伴回头挥手道别。
+* 1.85s ELS @snow (gentle, rig=ISOLATION_PULL_OUT): 镜头缓拉，白雪立在小屋门廊下静静守望院门。

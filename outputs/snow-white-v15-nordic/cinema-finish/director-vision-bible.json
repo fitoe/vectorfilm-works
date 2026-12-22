@@ -1,0 +1,111 @@
+{
+  "title": "untitled_film",
+  "totalShots": 69,
+  "totalDurationSec": 254.33,
+  "recommendedLut": "moonlit_cobalt",
+  "threeActArc": {
+    "act1_setup": {
+      "range": [
+        0,
+        0.25
+      ],
+      "targetTension": 0.42,
+      "targetAslSec": 3.4
+    },
+    "act2_confrontation": {
+      "range": [
+        0.25,
+        0.72
+      ],
+      "targetTension": 0.68,
+      "targetAslSec": 2.6
+    },
+    "act3_climax_resolution": {
+      "range": [
+        0.72,
+        1
+      ],
+      "targetTension": 0.88,
+      "targetAslSec": 2
+    }
+  },
+  "heroMomentIds": [
+    "S43",
+    "S44",
+    "S45",
+    "S47",
+    "S51",
+    "S52",
+    "S53",
+    "S55",
+    "S60",
+    "S61"
+  ],
+  "heroMoments": [
+    {
+      "shotId": "S43",
+      "index": 43,
+      "score": 1.57,
+      "mood": "ominous"
+    },
+    {
+      "shotId": "S44",
+      "index": 44,
+      "score": 1.07,
+      "mood": "ominous"
+    },
+    {
+      "shotId": "S45",
+      "index": 45,
+      "score": 1.03,
+      "mood": "sorrow"
+    },
+    {
+      "shotId": "S47",
+      "index": 47,
+      "score": 1.57,
+      "mood": "ominous"
+    },
+    {
+      "shotId": "S51",
+      "index": 51,
+      "score": 1.2,
+      "mood": "poison"
+    },
+    {
+      "shotId": "S52",
+      "index": 52,
+      "score": 1.7,
+      "mood": "fury"
+    },
+    {
+      "shotId": "S53",
+      "index": 53,
+      "score": 1.53,
+      "mood": "sorrow"
+    },
+    {
+      "shotId": "S55",
+      "index": 55,
+      "score": 1.53,
+      "mood": "sorrow"
+    },
+    {
+      "shotId": "S60",
+      "index": 60,
+      "score": 1.07,
+      "mood": "ominous"
+    },
+    {
+      "shotId": "S61",
+      "index": 61,
+      "score": 1.47,
+      "mood": "wonder"
+    }
+  ],
+  "directives": [
+    "Concentrate close-ups, emotional TTS intensity, and VFX budget on Hero Moments: S43, S44, S45, S47, S51, S52, S53, S55, S60, S61.",
+    "Maintain pacing acceleration into Act III (target ASL <= 2.2s during climax vs >= 3.0s in opening).",
+    "Primary Color Script LUT: moonlit_cobalt."
+  ]
+}

@@ -1,0 +1,15 @@
+# sc24_half_apple_bite [loc17_cottage_window_ext] (ominous, fade)
+> cast: evil_q@slot_left(idle, ominous, form=disguise, held_item=poison_apple), snow@center(idle, gentle, held_item=apple)
+evil_q (ominous): 别怕，我吃这白的一半，把这最甜的红苹果留给善良的姑娘。
+* 1.55s TWO_SHOT @evil_q (ominous, rig=LATERAL_TRACK): 伪装老妇隔窗递出半红苹果，眼底藏着阴冷算计
+* 1.45s ECU_HANDS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 干枯指尖将绯红果面朝向白雪，稳稳停在窗台边缘
+snow (gentle): 既然婆婆自己也肯吃一口，那我就安心尝尝这半颗红苹果吧。
+* 1.50s MS @snow (gentle, rig=LOCKED): 白雪轻声应下接过苹果，毫无防备地举到唇边
+* 1.40s OTS @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 越过老妇低垂的帽檐，白雪轻轻低头准备咬下
+silent (1.10s, cold): 白雪只咬下一口红皮果肉，脸色瞬间惨白，苹果滑落倒地不动。
+* 1.45s ECU_EYES @snow (sorrow, rig=STUMBLE_JOLT): 明亮双眸骤然失神轻阖，红润双颊瞬间褪去血色
+* 1.70s WS @snow (cold, rig=IMPACT_SHAKE): 苹果滚落木窗边，白雪如断线人偶般仰面倒在地面
+> move: snow@center(lying_supine)
+evil_q (fury): 白得像雪，红得像血，这一次谁也别想把你从长眠里唤醒了！
+* 1.50s CU @evil_q (ominous, rig=DRAMATIC_PUSH_CU): 老妇缓缓直起腰身露出狰狞冷笑，阴影笼罩窗棂
+* 1.65s ELS @snow (cold, rig=ISOLATION_PULL_OUT): 晨光骤暗的木屋外，唯余黑影得意离去与寂静长眠

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -145 420 160">
+  <path id="canopy_glass" data-z="2" d="M -164,-46 L -140,-112 L 140,-112 L 164,-46 Z" fill="rgba(206,240,255,0.20)" stroke="#e6c36e" stroke-width="2.8" />
+  <line id="glass_rib_l" data-z="2.2" x1="-76" y1="-112" x2="-86" y2="-46" stroke="rgba(230,195,110,0.65)" stroke-width="2" />
+  <line id="glass_rib_r" data-z="2.2" x1="76" y1="-112" x2="86" y2="-46" stroke="rgba(230,195,110,0.65)" stroke-width="2" />
+  <polygon id="glass_spec" data-z="2.3" points="-48,-108 -22,-108 18,-48 -8,-48" fill="rgba(255,255,255,0.14)" />
+</svg>

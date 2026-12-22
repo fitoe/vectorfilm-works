@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "engine": "mock-standalone-engine",
+  "shots_rendered": 4,
+  "rendered": [
+    {
+      "shot_id": "S01",
+      "clip": "S01.mp4",
+      "visemes": 15
+    },
+    {
+      "shot_id": "S02",
+      "clip": "S02.mp4",
+      "visemes": 0
+    },
+    {
+      "shot_id": "S03",
+      "clip": "S03.mp4",
+      "visemes": 15
+    },
+    {
+      "shot_id": "S04",
+      "clip": "S04.mp4",
+      "visemes": 0
+    }
+  ]
+}

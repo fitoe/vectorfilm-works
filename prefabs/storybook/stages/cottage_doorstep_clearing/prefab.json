@@ -3,7 +3,7 @@
   "id": "cottage_doorstep_clearing",
   "style": "storybook",
   "environment": "outdoor",
-  "weather": "gold_dust",
+  "weather": "none",
   "post_process": {
     "warmth": 0.14,
     "vignette": 0.28,

@@ -2,7 +2,7 @@
   "schema": "vf-prefab.stage/v1",
   "id": "enchanted_pine_forest",
   "style": "storybook",
-  "weather": "gold_dust",
+  "weather": "none",
   "background": [
     15,
     37,

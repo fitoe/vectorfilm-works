@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "mode": "vector",
+  "story_id": "snow-white-grimm",
+  "audited_at": "2026-12-20T15:16:16.998Z",
+  "summary": {
+    "aspects": [
+      "16:9"
+    ],
+    "framesRendered": 0,
+    "mouthChecksTotal": 0,
+    "mouthChecksPassed": 0,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "snow-white-grimm.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": []
+    }
+  }
+}

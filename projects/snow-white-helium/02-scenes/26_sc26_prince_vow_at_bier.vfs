@@ -1,0 +1,15 @@
+# sc26_prince_vow_at_bier [loc19_moonlit_coffin_glade] (sorrow, fade)
+> setpiece: crystal_coffin@center
+> cast: snow@center(lying_supine, mounted_on=crystal_coffin), dwarf_1@slot_left(sorrow), prince@entry_right->slot_right(sorrow)
+silent (1.10s, sorrow): 月色洒满水晶棺林间空地，王子放缓脚步停在棺前屏息凝望。
+* 1.45s WS @prince (sorrow, rig=LATERAL_TRACK): 王子自右侧林影步入月光空地，目光直落中央水晶棺。
+* 1.55s CU @snow (cold, rig=CRANE_DOWN): 棺中白雪静卧仰面如生，冷白月色掠过她合上的双眸。
+prince (sorrow): 难道世上真有如此纯净的容颜，连沉睡都让人不忍移开眼？
+* 1.50s MCU @prince (wonder, rig=DRAMATIC_PUSH_CU): 王子轻俯身望向棺盖内侧，眼神从惊愕渐渐化作心痛。
+* 1.60s OTS @prince (sorrow, rig=LOCKED): 越过王子肩头望去，矮人低首守在棺侧，玫瑰静卧苔地。
+prince (sorrow): 请把水晶棺交给我带回王宫，没有她我寸步也无法离开。
+* 1.55s TWO_SHOT @prince (sorrow, rig=DRAMATIC_PUSH_CU): 王子隔棺望向矮人，双手微举恳切倾诉，语气颤抖而坚定。
+* 1.40s ECU_HANDS @prince (sorrow, rig=LOCKED): 王子指尖轻触冰凉水晶棺沿，随即克制地收拢成祈求姿态。
+dwarf_1 (vigil): 她是我们发誓守护的姑娘，绝不能轻易交给陌生人带走。
+* 1.65s MCU @dwarf_1 (vigil, rig=LOCKED): 矮人扶住棺侧石沿抬眼迎视王子，神情悲痛却寸步不让。
+* 1.75s WS @snow (sorrow, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，两人隔着中央水晶棺对峙于清冷月下林地。

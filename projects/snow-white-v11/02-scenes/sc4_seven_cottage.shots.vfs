@@ -1,0 +1,20 @@
+# sc4_seven_cottage [dwarf_hearth] (warm, gentle, wipe)
+> cast: snow, dwarf_1, dwarf_2, dwarf_3, dwarf_4, dwarf_5, dwarf_6, dwarf_7
+silent (0.90s, gentle): 木屋暖灯与壁炉微火静谧呼吸留白
+  * 0.90s ENV_PILLOW (empty): 木屋梁椽下跳动的橙红炉火与长桌上整齐排列的七只小木碗
+旁白 (+snow@entry_left->slot_far_left(gentle), +dwarf_1@entry_right->slot_inner_left(gentle), +dwarf_2@entry_right->slot_center_left(gentle), +dwarf_3@entry_right->slot_center_right(gentle), +dwarf_4@entry_right->slot_inner_right(gentle), +dwarf_5@entry_right->slot_mid_right(gentle), +dwarf_6@entry_right->slot_far_right(gentle), +dwarf_7@entry_right->slot_mid_left(gentle), gentle, 0.44): 夜幕降临前，她在林间找到一座点着暖灯的小木屋。炉火轻轻跃动，七位采矿归来的小矮人排成一列推门而入。
+  * 1.85s ELS @dwarf_1 (rig=LATERAL_TRACK): 暖色炉火映照全屋，七位采矿归来的小矮人列队推门步入并与屋角的白雪公主同框
+  * 0.48s ECU_FEET @dwarf_1: 沾着些许矿砂的小皮靴整齐踏入温暖的木屋门槛
+  * 1.45s WS @snow: 少女在跃动的金色炉光中安静回眸望向推门而入的七位小主人
+dwarf_1 (@slot_inner_left, gesture, wonder, 0.60): 咦？是谁来到我们的木屋里？这孩子生得真像一朵纯净的雪花！
+  * 1.45s OTS @dwarf_1 -> @snow: 矮人长老惊讶驻足，越过肩头望向炉火映照下的白雪公主
+  * 0.45s ECU_EYES @snow (wonder, reaction): 少女清澈眼眸里映出跳跃的温暖火光，神情纯真柔和
+  * 1.30s TWO_SHOT @dwarf_1 -> @dwarf_7: 长老与身旁的小七矮人欣喜对视、轻声赞叹
+snow (@slot_far_left, kneel, gentle, 0.56): 七位善良的主人，请收留我吧，我愿意替你们洗衣、生火、照料这座小屋。
+  * 1.50s MCU @snow (pose=kneel, gentle): 平视镜头下白雪公主温婉屈膝行礼，语气诚恳轻柔
+  * 0.46s ECU_HANDS @snow (hand=graceful): 纤细双手优雅轻拢胸前表达谦逊与善意
+  * 1.25s CU @dwarf_2 (joy, reaction): 铁匠矮人露出憨厚温暖的笑容连连点头接纳
+dwarf_3 (@slot_center_right, gesture, warm, 0.58): 只要你留在这里替我们持家，我们七兄弟就日夜守护你——但千万别给陌生人开门！
+  * 1.45s OTS @dwarf_3 -> @snow: 乐天矮人热忱张开双手欢迎，随即又郑重抬手叮嘱
+  * 0.52s CU @snow (gentle, reaction): 少女眼含暖意微笑颔首，将叮嘱谨记在心
+  * 1.75s ELS @dwarf_3: 七兄弟围拢在跃动炉火旁守护白雪公主的温馨木屋全景收束

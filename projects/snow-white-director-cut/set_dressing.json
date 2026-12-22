@@ -1,0 +1,886 @@
+{
+  "locations": {
+    "loc01_ebony_alcove": {
+      "focal_elements": [
+        "ebony_window"
+      ],
+      "foreground": "curtains",
+      "props": [
+        {
+          "count": 1,
+          "icon": "candle",
+          "plane": "mid",
+          "size": 76,
+          "x": 0.13,
+          "y_off": 0
+        },
+        {
+          "count": 1,
+          "icon": "basket",
+          "plane": "ground",
+          "size": 68,
+          "x": 0.22,
+          "y_off": 0
+        },
+        {
+          "count": 1,
+          "icon": "rose",
+          "plane": "mid",
+          "size": 46,
+          "x": 0.26,
+          "y_off": -48
+        }
+      ],
+      "shell": "palace_chamber",
+      "time_of_day": "winter_day",
+      "weather": "snow"
+    },
+    "loc02_royal_nursery": {
+      "focal_elements": [
+        "royal_cradle"
+      ],
+      "foreground": "curtains",
+      "props": [
+        {
+          "count": 2,
+          "icon": "candle",
+          "plane": "mid",
+          "size": 78,
+          "spacing": 56,
+          "x": 0.12,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "rose",
+          "plane": "ground",
+          "size": 56,
+          "spacing": 44,
+          "x": 0.25,
+          "y_off": 0
+        }
+      ],
+      "shell": "palace_chamber",
+      "time_of_day": "candlelit",
+      "weather": "none"
+    },
+    "loc03_winter_memorial": {
+      "focal_elements": [
+        "memorial_arch"
+      ],
+      "foreground": "pines",
+      "props": [
+        {
+          "count": 2,
+          "icon": "dove",
+          "plane": "bg",
+          "size": 56,
+          "spacing": 68,
+          "x": 0.21,
+          "y_off": -115
+        },
+        {
+          "count": 2,
+          "icon": "wilted-flower",
+          "plane": "ground",
+          "size": 54,
+          "spacing": 44,
+          "x": 0.19,
+          "y_off": 0
+        }
+      ],
+      "shell": "courtyard_garden",
+      "time_of_day": "winter_day",
+      "weather": "snow"
+    },
+    "loc04_coronation_corridor": {
+      "focal_elements": [
+        "throne_dais"
+      ],
+      "foreground": "curtains",
+      "props": [
+        {
+          "count": 2,
+          "icon": "candle",
+          "plane": "mid",
+          "size": 86,
+          "spacing": 58,
+          "x": 0.12,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "candle",
+          "plane": "mid",
+          "size": 86,
+          "spacing": 58,
+          "x": 0.81,
+          "y_off": 0
+        }
+      ],
+      "shell": "royal_corridor",
+      "time_of_day": "dusk",
+      "weather": "none"
+    },
+    "loc05_mirror_sanctum": {
+      "focal_elements": [
+        "pedestal_dais"
+      ],
+      "foreground": "pillars",
+      "props": [
+        {
+          "count": 2,
+          "icon": "candle",
+          "plane": "mid",
+          "size": 82,
+          "spacing": 54,
+          "x": 0.13,
+          "y_off": 0
+        },
+        {
+          "count": 1,
+          "icon": "alembic",
+          "plane": "ground",
+          "size": 64,
+          "x": 0.24,
+          "y_off": 0,
+          "mount": "table"
+        },
+        {
+          "count": 1,
+          "icon": "open-book",
+          "plane": "ground",
+          "size": 60,
+          "x": 0.77,
+          "y_off": 0,
+          "mount": "table"
+        }
+      ],
+      "shell": "gothic_colonnade",
+      "time_of_day": "night",
+      "weather": "none"
+    },
+    "loc07_throne_order_hall": {
+      "focal_elements": [
+        "throne_dais"
+      ],
+      "foreground": "pillars",
+      "props": [
+        {
+          "count": 1,
+          "icon": "shield",
+          "plane": "bg",
+          "size": 84,
+          "x": 0.15,
+          "y_off": -98
+        },
+        {
+          "count": 1,
+          "icon": "shield",
+          "plane": "bg",
+          "size": 84,
+          "x": 0.85,
+          "y_off": -98
+        }
+      ],
+      "shell": "gothic_colonnade",
+      "time_of_day": "night",
+      "weather": "none"
+    },
+    "loc06_castle_courtyard": {
+      "focal_elements": [
+        "sunlit_fountain",
+        "rose_trellis",
+        "garden_hedges"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "icon": "rose",
+          "plane": "ground",
+          "size": 56,
+          "x": 0.14,
+          "y_off": 0
+        },
+        {
+          "icon": "dove",
+          "plane": "mid",
+          "size": 52,
+          "x": 0.22,
+          "y_off": -105
+        },
+        {
+          "icon": "butterfly",
+          "plane": "ground",
+          "size": 40,
+          "x": 0.72,
+          "y_off": -85
+        },
+        {
+          "icon": "deer",
+          "plane": "mid",
+          "size": 112,
+          "x": 0.8,
+          "y_off": 0
+        },
+        {
+          "icon": "blossom",
+          "plane": "ground",
+          "size": 48,
+          "x": 0.88,
+          "y_off": 0
+        }
+      ],
+      "shell": "courtyard_garden",
+      "time_of_day": "day",
+      "weather": "none"
+    },
+    "loc08_ravine_bridge": {
+      "focal_elements": [
+        "stone_bridge",
+        "chasm_ravine",
+        "cold_moonlight"
+      ],
+      "foreground": "pines",
+      "props": [
+        {
+          "icon": "rock",
+          "plane": "ground",
+          "size": 96,
+          "x": 0.13,
+          "y_off": 0
+        },
+        {
+          "icon": "fallen-leaf",
+          "plane": "ground",
+          "size": 38,
+          "x": 0.23,
+          "y_off": 0
+        },
+        {
+          "icon": "fallen-leaf",
+          "plane": "mid",
+          "size": 34,
+          "x": 0.74,
+          "y_off": -55
+        },
+        {
+          "icon": "rock",
+          "plane": "mid",
+          "size": 84,
+          "x": 0.86,
+          "y_off": 0
+        }
+      ],
+      "shell": "pine_forest",
+      "time_of_day": "night",
+      "weather": "none"
+    },
+    "loc09_night_thorn_thicket": {
+      "focal_elements": [
+        "twisted_thorns",
+        "shadow_thicket",
+        "gnarled_roots"
+      ],
+      "foreground": "thorn_boughs",
+      "props": [
+        {
+          "icon": "mushroom",
+          "plane": "ground",
+          "size": 46,
+          "x": 0.12,
+          "y_off": 0
+        },
+        {
+          "icon": "owl",
+          "plane": "mid",
+          "size": 68,
+          "x": 0.18,
+          "y_off": -120
+        },
+        {
+          "icon": "rock",
+          "plane": "bg",
+          "size": 72,
+          "x": 0.27,
+          "y_off": 0
+        },
+        {
+          "icon": "wilted-flower",
+          "plane": "ground",
+          "size": 44,
+          "x": 0.75,
+          "y_off": 0
+        },
+        {
+          "icon": "rock",
+          "plane": "ground",
+          "size": 108,
+          "x": 0.85,
+          "y_off": 0
+        }
+      ],
+      "shell": "pine_forest",
+      "time_of_day": "night",
+      "weather": "none"
+    },
+    "loc10_seven_snow_peaks": {
+      "focal_elements": [
+        "seven_snow_peaks",
+        "alpine_ridge",
+        "dusk_horizon"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "icon": "rock",
+          "plane": "ground",
+          "size": 120,
+          "x": 0.12,
+          "y_off": 0
+        },
+        {
+          "icon": "rock",
+          "plane": "mid",
+          "size": 104,
+          "x": 0.87,
+          "y_off": 0
+        }
+      ],
+      "shell": "mountain_ridge",
+      "time_of_day": "dusk",
+      "weather": "snow"
+    },
+    "loc15_forest_lantern_trail": {
+      "focal_elements": [
+        "winding_forest_path",
+        "warm_dusk_canopy",
+        "homeward_glow"
+      ],
+      "foreground": "pines",
+      "props": [
+        {
+          "icon": "red-paper-lantern",
+          "plane": "mid",
+          "size": 54,
+          "x": 0.11,
+          "y_off": -75
+        },
+        {
+          "icon": "mushroom",
+          "plane": "ground",
+          "size": 48,
+          "x": 0.16,
+          "y_off": 0
+        },
+        {
+          "icon": "herb",
+          "plane": "mid",
+          "size": 52,
+          "x": 0.24,
+          "y_off": 0
+        },
+        {
+          "icon": "rabbit",
+          "plane": "ground",
+          "size": 64,
+          "x": 0.78,
+          "y_off": 0
+        },
+        {
+          "icon": "seedling",
+          "plane": "ground",
+          "size": 44,
+          "x": 0.87,
+          "y_off": 0
+        }
+      ],
+      "shell": "pine_forest",
+      "time_of_day": "dusk",
+      "weather": "none"
+    },
+    "loc11_lit_cottage_night": {
+      "focal_elements": [
+        "cottage_window_ext"
+      ],
+      "foreground": "pines",
+      "props": [
+        {
+          "icon": "red-paper-lantern",
+          "plane": "mid",
+          "size": 54,
+          "x": 0.24,
+          "y_off": -90
+        },
+        {
+          "count": 2,
+          "icon": "rabbit",
+          "plane": "ground",
+          "size": 48,
+          "spacing": 46,
+          "x": 0.78,
+          "y_off": 0
+        },
+        {
+          "count": 3,
+          "icon": "mushroom",
+          "plane": "ground",
+          "size": 38,
+          "spacing": 28,
+          "x": 0.14,
+          "y_off": 0
+        },
+        {
+          "icon": "owl",
+          "plane": "mid",
+          "size": 46,
+          "x": 0.86,
+          "y_off": -105
+        }
+      ],
+      "shell": "cottage_exterior",
+      "time_of_day": "night",
+      "weather": "none"
+    },
+    "loc12_cottage_dining_empty": {
+      "focal_elements": [
+        "stone_hearth",
+        "seven_bowls_table"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "icon": "teapot",
+          "plane": "mid",
+          "size": 46,
+          "x": 0.22,
+          "y_off": -45
+        },
+        {
+          "count": 2,
+          "icon": "bread",
+          "plane": "mid",
+          "size": 44,
+          "spacing": 36,
+          "x": 0.14,
+          "y_off": -42
+        },
+        {
+          "icon": "pot-of-food",
+          "plane": "ground",
+          "size": 56,
+          "x": 0.8,
+          "y_off": 0,
+          "mount": "table"
+        },
+        {
+          "icon": "wood",
+          "plane": "ground",
+          "size": 52,
+          "x": 0.88,
+          "y_off": 0
+        },
+        {
+          "icon": "broom",
+          "plane": "mid",
+          "size": 68,
+          "x": 0.1,
+          "y_off": 0
+        }
+      ],
+      "shell": "timber_cottage",
+      "time_of_day": "candlelit",
+      "weather": "none"
+    },
+    "loc13_cottage_seven_beds": {
+      "focal_elements": [
+        "seven_beds_row"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "icon": "candle",
+          "plane": "mid",
+          "size": 46,
+          "x": 0.16,
+          "y_off": -55
+        },
+        {
+          "icon": "open-book",
+          "plane": "mid",
+          "size": 42,
+          "x": 0.24,
+          "y_off": -42,
+          "mount": "table"
+        },
+        {
+          "count": 2,
+          "icon": "closed-book",
+          "plane": "ground",
+          "size": 40,
+          "spacing": 26,
+          "x": 0.82,
+          "y_off": 0,
+          "mount": "table"
+        },
+        {
+          "icon": "candle",
+          "plane": "mid",
+          "size": 44,
+          "x": 0.86,
+          "y_off": -60
+        }
+      ],
+      "shell": "attic_bedroom",
+      "time_of_day": "candlelit",
+      "weather": "none"
+    },
+    "loc14_dwarf_crystal_mine": {
+      "focal_elements": [
+        "gem_veins"
+      ],
+      "foreground": "stalactites",
+      "props": [
+        {
+          "icon": "red-paper-lantern",
+          "plane": "mid",
+          "size": 58,
+          "x": 0.18,
+          "y_off": -110
+        },
+        {
+          "icon": "pick",
+          "plane": "ground",
+          "size": 64,
+          "x": 0.84,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "rock",
+          "plane": "ground",
+          "size": 58,
+          "spacing": 48,
+          "x": 0.13,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "gem-stone",
+          "plane": "ground",
+          "size": 46,
+          "spacing": 36,
+          "x": 0.76,
+          "y_off": 0
+        }
+      ],
+      "shell": "crystal_cave",
+      "time_of_day": "night",
+      "weather": "none"
+    },
+    "loc16_cottage_morning_yard": {
+      "focal_elements": [
+        "cottage_porch"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "icon": "basket",
+          "plane": "ground",
+          "size": 50,
+          "x": 0.22,
+          "y_off": 0
+        },
+        {
+          "count": 3,
+          "icon": "tulip",
+          "plane": "ground",
+          "size": 44,
+          "spacing": 30,
+          "x": 0.13,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "bird",
+          "plane": "mid",
+          "size": 40,
+          "spacing": 42,
+          "x": 0.78,
+          "y_off": -65
+        },
+        {
+          "icon": "butterfly",
+          "plane": "mid",
+          "size": 36,
+          "x": 0.26,
+          "y_off": -95
+        }
+      ],
+      "shell": "cottage_exterior",
+      "time_of_day": "day",
+      "weather": "none"
+    },
+    "loc17_cottage_window_sill": {
+      "focal_elements": [
+        "cottage_window_ext"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "icon": "basket",
+          "plane": "ground",
+          "size": 52,
+          "x": 0.76,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "red-apple",
+          "plane": "ground",
+          "size": 34,
+          "spacing": 26,
+          "x": 0.83,
+          "y_off": 0
+        },
+        {
+          "count": 3,
+          "icon": "blossom",
+          "plane": "ground",
+          "size": 42,
+          "spacing": 34,
+          "x": 0.14,
+          "y_off": 0
+        },
+        {
+          "icon": "bouquet",
+          "plane": "mid",
+          "size": 44,
+          "x": 0.28,
+          "y_off": -55
+        },
+        {
+          "icon": "butterfly",
+          "plane": "mid",
+          "size": 36,
+          "x": 0.85,
+          "y_off": -85
+        }
+      ],
+      "shell": "cottage_exterior",
+      "time_of_day": "day",
+      "weather": "none"
+    },
+    "loc18_alchemy_cauldron_cellar": {
+      "focal_elements": [
+        "cauldron_hearth"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "icon": "alembic",
+          "plane": "mid",
+          "size": 82,
+          "x": 0.14,
+          "y_off": 0,
+          "mount": "table"
+        },
+        {
+          "count": 3,
+          "icon": "herb",
+          "plane": "ground",
+          "size": 48,
+          "spacing": 34,
+          "x": 0.24,
+          "y_off": 0
+        },
+        {
+          "icon": "open-book",
+          "plane": "mid",
+          "size": 66,
+          "x": 0.76,
+          "y_off": 0,
+          "mount": "table"
+        },
+        {
+          "count": 2,
+          "icon": "closed-book",
+          "plane": "ground",
+          "size": 54,
+          "spacing": 30,
+          "x": 0.85,
+          "y_off": 0,
+          "mount": "table"
+        },
+        {
+          "count": 2,
+          "icon": "candle",
+          "plane": "bg",
+          "size": 46,
+          "spacing": 54,
+          "x": 0.18,
+          "y_off": -85
+        }
+      ],
+      "shell": "stone_dungeon",
+      "time_of_day": "emerald_alchemy",
+      "weather": "poison_mist"
+    },
+    "loc19_autumn_coffin_glade": {
+      "focal_elements": [
+        "crystal_glade"
+      ],
+      "foreground": "pines",
+      "props": [
+        {
+          "icon": "deer",
+          "plane": "mid",
+          "size": 115,
+          "x": 0.14,
+          "y_off": 0
+        },
+        {
+          "count": 3,
+          "icon": "rose",
+          "plane": "ground",
+          "size": 46,
+          "spacing": 34,
+          "x": 0.26,
+          "y_off": 0
+        },
+        {
+          "count": 4,
+          "icon": "fallen-leaf",
+          "plane": "ground",
+          "size": 42,
+          "spacing": 40,
+          "x": 0.74,
+          "y_off": 0
+        },
+        {
+          "icon": "owl",
+          "plane": "bg",
+          "size": 54,
+          "x": 0.86,
+          "y_off": -75
+        }
+      ],
+      "shell": "pine_forest",
+      "time_of_day": "moonlit",
+      "weather": "none"
+    },
+    "loc20_spring_awakening_glade": {
+      "focal_elements": [
+        "crystal_glade"
+      ],
+      "foreground": "none",
+      "props": [
+        {
+          "count": 3,
+          "icon": "cherry-blossom",
+          "plane": "mid",
+          "size": 68,
+          "spacing": 46,
+          "x": 0.14,
+          "y_off": -80
+        },
+        {
+          "count": 2,
+          "icon": "dove",
+          "plane": "mid",
+          "size": 58,
+          "spacing": 50,
+          "x": 0.22,
+          "y_off": -60
+        },
+        {
+          "count": 3,
+          "icon": "butterfly",
+          "plane": "mid",
+          "size": 40,
+          "spacing": 44,
+          "x": 0.76,
+          "y_off": -45
+        },
+        {
+          "count": 3,
+          "icon": "tulip",
+          "plane": "ground",
+          "size": 48,
+          "spacing": 36,
+          "x": 0.82,
+          "y_off": 0
+        }
+      ],
+      "shell": "pine_forest",
+      "time_of_day": "spring",
+      "weather": "none"
+    },
+    "loc21_royal_wedding_banquet": {
+      "focal_elements": [
+        "banquet_table"
+      ],
+      "foreground": "curtains",
+      "props": [
+        {
+          "count": 2,
+          "icon": "bouquet",
+          "plane": "ground",
+          "size": 68,
+          "spacing": 46,
+          "x": 0.16,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "clinking-glasses",
+          "plane": "mid",
+          "size": 54,
+          "spacing": 48,
+          "x": 0.25,
+          "y_off": 0,
+          "mount": "table"
+        },
+        {
+          "count": 2,
+          "icon": "candle",
+          "plane": "mid",
+          "size": 54,
+          "spacing": 44,
+          "x": 0.84,
+          "y_off": -50
+        }
+      ],
+      "shell": "cathedral_banquet",
+      "time_of_day": "dawn",
+      "weather": "none"
+    },
+    "loc23_dawn_kingdom_terrace": {
+      "focal_elements": [],
+      "foreground": "none",
+      "props": [
+        {
+          "count": 3,
+          "icon": "rose",
+          "plane": "ground",
+          "size": 48,
+          "spacing": 36,
+          "x": 0.15,
+          "y_off": 0
+        },
+        {
+          "count": 2,
+          "icon": "dove",
+          "plane": "mid",
+          "size": 62,
+          "spacing": 54,
+          "x": 0.22,
+          "y_off": -75
+        }
+      ],
+      "shell": "castle_terrace",
+      "time_of_day": "dawn",
+      "weather": "none"
+    }
+  }
+}

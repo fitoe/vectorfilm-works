@@ -1,0 +1,34 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "silver_oracle_glass",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "none",
+    "mount_anchor": "pedestal"
+  },
+  "bounds": {
+    "width": 148,
+    "height": 196,
+    "head_top_y": -196,
+    "chest_y": -88,
+    "focus_x": 0,
+    "mouth_box": [
+      -16,
+      -80,
+      16,
+      -54
+    ]
+  },
+  "poses": [
+    "idle",
+    "gesture"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "neutral"
+  },
+  "kitbash_version": 3
+}

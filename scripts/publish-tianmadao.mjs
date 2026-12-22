@@ -25,14 +25,22 @@ const getArg = (flag, fallback) => {
 
 const channel = getArg("--channel", "fairy_tale");
 const endpoint = getArg("--endpoint", "https://tianmadao.com").replace(/\/+$/, "");
+const seriesId = getArg("--series", "");
+const seasonNum = getArg("--season", "");
+const episodeNum = getArg("--episode", "");
+const sharedPackArg = getArg("--pack", "");
 const token = process.env.TIANMADAO_TOKEN || "";
 
 const absDir = path.resolve(prodDir);
 const slug = path.basename(absDir);
 const manifestPath = path.join(absDir, "qa-manifest.json");
-const masterPath = fs.existsSync(path.join(absDir, `${slug}.json`))
-  ? path.join(absDir, `${slug}.json`)
-  : path.join(absDir, "05-master", `${slug}.json`);
+const manifestPre = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : null;
+const manifestSceneFile = manifestPre?.masters?.["16:9"]?.scene_file || manifestPre?.masters?.["9:16"]?.scene_file || null;
+const masterPath = manifestSceneFile && fs.existsSync(path.join(absDir, manifestSceneFile))
+  ? path.join(absDir, manifestSceneFile)
+  : fs.existsSync(path.join(absDir, `${slug}.json`))
+    ? path.join(absDir, `${slug}.json`)
+    : path.join(absDir, "05-master", `${slug}.json`);
 const vfPath = path.join(path.dirname(masterPath), `${slug}.vf`);
 
 if (!fs.existsSync(masterPath)) {
@@ -40,10 +48,24 @@ if (!fs.existsSync(masterPath)) {
   process.exit(1);
 }
 
+// Media integrity guard: never upload a film whose referenced audio/image files are missing (e.g. silent voices).
+{
+  const docForCheck = JSON.parse(fs.readFileSync(masterPath, "utf8"));
+  const refs = [...(docForCheck.audio || []), ...(docForCheck.assets || [])].map((a) => a.source).filter(Boolean);
+  const missing = [...new Set(refs)].filter((src) => !/^(https?:|data:)/.test(src) && !fs.existsSync(path.resolve(path.dirname(masterPath), src)));
+  if (missing.length > 0) {
+    console.error(`[publish-tianmadao] ABORT: ${missing.length} referenced media file(s) missing, e.g. ${missing.slice(0, 5).join(", ")}. Rebuild before publishing.`);
+    process.exit(1);
+  }
+  console.log(`[publish-tianmadao] Media integrity OK: ${new Set(refs).size} referenced media file(s) present.`);
+}
+
 const VF_STUDIO_BIN = resolveEngineBinary();
-console.log(`[publish-tianmadao] Exporting VF02 binary -> ${vfPath} ...`);
-const exp = spawnSync(VF_STUDIO_BIN, ["export", masterPath, "--out", vfPath], {
+const exportFps = getArg("--fps", "24");
+console.log(`[publish-tianmadao] Exporting VF02 binary (${exportFps} fps, real poster cover) -> ${vfPath} ...`);
+const exp = spawnSync(VF_STUDIO_BIN, ["export", masterPath, "--fps", exportFps, "--out", vfPath], {
   cwd: WORKS_ROOT,
+  env: { ...process.env, VECTORFILM_VF_COVER: "0" },
   stdio: "inherit",
 });
 if (exp.status !== 0 || !fs.existsSync(vfPath)) {
@@ -65,7 +87,7 @@ if (coverPath && vfBytes.length >= 20 && vfBytes[0] === 0x56 && vfBytes[1] === 0
 
   // Try compact WebP transcode via ffmpeg (max 720px wide, ~12-30KB)
   if (mime === "image/png") {
-    const tmpWebp = path.join(absDir, "05-master", "_cover_tmp.webp");
+    const tmpWebp = path.join(path.dirname(masterPath), "_cover_tmp.webp");
     const ff = spawnSync("ffmpeg", ["-y", "-i", coverPath, "-vf", "scale=720:-1", "-c:v", "libwebp", "-quality", "78", tmpWebp], { stdio: "ignore" });
     if (ff.status === 0 && fs.existsSync(tmpWebp)) {
       coverBuf = fs.readFileSync(tmpWebp);
@@ -93,10 +115,44 @@ if (coverPath && vfBytes.length >= 20 && vfBytes[0] === 0x56 && vfBytes[1] === 0
   console.log(`[publish-tianmadao] Embedded built-in ${mime} cover (${(coverBuf.length / 1024).toFixed(1)} KB) into VF02 header.`);
 }
 
+// Mandatory Pre-Publish Physical Quality Gate (blocks white-blob gradients, extreme zoom, frozen cutouts, blank covers)
+const qualityGateScript = path.resolve(WORKS_ROOT, "../cinevec-remotion/scripts/vf-quality-gate.mjs");
+if (fs.existsSync(qualityGateScript)) {
+  const qg = spawnSync("node", [qualityGateScript, vfPath], { stdio: "inherit" });
+  if (qg.status !== 0) {
+    console.error(`[publish-tianmadao] ABORT: Physical VF Quality Gate BLOCKED upload of ${vfPath}.`);
+    process.exit(1);
+  }
+}
+
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
 const project = JSON.parse(fs.readFileSync(masterPath, "utf8"));
 const title = manifest.title || project.title || slug;
 const summary = project.description || `${title} — VF-Framework v5 纯矢量动画电影`;
+
+let uploadedPackId = "";
+if (sharedPackArg) {
+  const absPack = path.resolve(sharedPackArg);
+  if (fs.existsSync(absPack)) {
+    console.log(`[publish-tianmadao] Syncing shared series pack ${path.basename(absPack)} -> ${endpoint}/api/packs ...`);
+    const packUp = spawnSync(
+      "curl.exe",
+      [
+        "-sS", "-X", "POST", `${endpoint}/api/packs`,
+        "-H", "Content-Type: application/json",
+        ...(token ? ["-H", `Authorization: Bearer ${token}`] : []),
+        "--data-binary", `@${absPack}`,
+      ],
+      { encoding: "utf8" }
+    );
+    if (packUp.status === 0) {
+      try {
+        const parsedPack = JSON.parse(packUp.stdout);
+        if (parsedPack?.id) uploadedPackId = parsedPack.id;
+      } catch {}
+    }
+  }
+}
 
 console.log(`[publish-tianmadao] Uploading "${title}" as pure .vf (${(vfBytes.length / 1024 / 1024).toFixed(2)} MB, ${project.shots?.length || 0} shots)...`);
 
@@ -108,6 +164,10 @@ const curlArgs = [
   "-H", `X-Film-Channel: ${channel}`,
   "-H", `X-Film-Duration: ${Number(project.duration || 12)}`,
   "-H", `X-Film-Shots: ${project.shots?.length || 1}`,
+  ...(seriesId ? ["-H", `X-Series-Id: ${encodeURIComponent(seriesId)}`] : []),
+  ...(seasonNum ? ["-H", `X-Season-Num: ${seasonNum}`] : []),
+  ...(episodeNum ? ["-H", `X-Episode-Num: ${episodeNum}`] : []),
+  ...(uploadedPackId ? ["-H", `X-Pack-Ids: ${uploadedPackId}`] : []),
   ...(token ? ["-H", `Authorization: Bearer ${token}`] : []),
   "--data-binary", `@${vfPath}`,
 ];

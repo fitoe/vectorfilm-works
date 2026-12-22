@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="kbSky" x1="0" y1="0" x2="0" y2="580">
+      <stop offset="0%" stop-color="#0b1d2c" />
+      <stop offset="100%" stop-color="#214b52" />
+    </linearGradient>
+    <linearGradient id="kbGround" x1="0" y1="566" x2="0" y2="740">
+      <stop offset="0%" stop-color="#163326" />
+      <stop offset="100%" stop-color="#0f241b" />
+    </linearGradient>
+    <radialGradient id="kbHalo" cx="920" cy="148" r="220">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#fff5cc" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect id="sky" data-z="0" data-parallax="0.15" x="-320" y="-100" width="1920" height="700" fill="url(#kbSky)" />
+  <circle id="celestial_halo" data-z="0.7" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" cx="920" cy="148" r="215" fill="url(#kbHalo)" />
+  <polygon id="celestial_beam" data-z="0.8" data-parallax="0.22" data-parent="celestial_disc" data-light-beam="true" points="875,162 965,162 780,600 500,600" fill="rgba(255,248,225,0.10)" />
+  <circle id="celestial_disc" data-z="0.9" data-parallax="0.22" cx="920" cy="148" r="46" fill="#fff5cc" />
+  
+  <path id="pine_ridge_far" data-z="1.2" data-parallax="0.32" d="M -260,495 C 40,330 380,420 740,305 C 1050,225 1320,390 1580,315 L 1580,580 L -260,580 Z" fill="#15353c" />
+  <path id="pine_ridge_mid" data-z="1.4" data-parallax="0.44" d="M -260,532 C 120,435 460,488 820,412 C 1080,362 1320,455 1580,408 L 1580,580 L -260,580 Z" fill="#112c27" />
+  <rect id="cabin_chimney" data-z="1.82" data-parallax="0.68" x="372" y="138" width="46" height="145" rx="4" fill="#4f433d" />
+  <path id="cabin_roof" data-z="1.9" data-parallax="0.68" d="M 10,322 C 95,255 185,185 262,126 C 340,185 430,255 514,322 Z" fill="#542e1d" stroke="#361b10" stroke-width="6" />
+  <rect id="cabin_wall" data-z="2.0" data-parallax="0.68" x="62" y="316" width="398" height="260" fill="#8c5a3c" />
+  <rect id="cabin_beam_h" data-z="2.04" data-parallax="0.68" x="62" y="316" width="398" height="14" fill="#422617" />
+  <rect id="cabin_beam_l" data-z="2.04" data-parallax="0.68" x="62" y="316" width="16" height="260" fill="#422617" />
+  <rect id="cabin_beam_m" data-z="2.04" data-parallax="0.68" x="252" y="316" width="14" height="260" fill="#422617" />
+  <rect id="cabin_beam_r" data-z="2.04" data-parallax="0.68" x="444" y="316" width="16" height="260" fill="#422617" />
+  <path id="cabin_door" data-z="2.1" data-parallax="0.68" d="M 294,576 L 294,418 C 294,378 388,378 388,418 L 388,576 Z" fill="#422617" stroke="#29160d" stroke-width="5" />
+  <circle id="cabin_knob" data-z="2.14" data-parallax="0.68" cx="372" cy="488" r="5" fill="#f0c869" />
+  <rect id="cabin_win" data-z="2.1" data-parallax="0.68" x="118" y="378" width="102" height="88" rx="8" fill="#ffd27d" stroke="#422617" stroke-width="7" />
+  <rect id="cabin_win_cr1" data-z="2.14" data-parallax="0.68" x="166" y="382" width="6" height="80" fill="#422617" />
+  <rect id="cabin_win_cr2" data-z="2.14" data-parallax="0.68" x="122" y="419" width="94" height="6" fill="#422617" />
+  
+  <path id="cot_pine_1_trunk" data-z="2.2" data-parallax="0.76" d="M 989,572 L 998,394 L 1032,394 L 1041,572 Z" fill="#261914" />
+  <path id="cot_pine_1_t0" data-z="2.22" data-parallax="0.76" d="M 1015,177 C 1034,233 1057,272 1069,288 C 1039,298 991,298 961,288 C 973,272 996,233 1015,177 Z" fill="#112c27" />
+  <path id="cot_pine_1_s0" data-z="2.23" data-parallax="0.76" d="M 1015,177 L 1069,288 C 1043,296 1021,294 1015,292 Z" fill="#071310" />
+  <path id="cot_pine_1_t1" data-z="2.24" data-parallax="0.76" d="M 1015,244 C 1043,310 1075,359 1092,375 C 1050,385 980,385 938,375 C 955,359 987,310 1015,244 Z" fill="#112c27" />
+  <path id="cot_pine_1_s1" data-z="2.25" data-parallax="0.76" d="M 1015,244 L 1092,375 C 1055,383 1021,381 1015,379 Z" fill="#071310" />
+  <path id="cot_pine_1_t2" data-z="2.26" data-parallax="0.76" d="M 1015,311 C 1051,390 1092,453 1114,469 C 1060,479 970,479 916,469 C 938,453 979,390 1015,311 Z" fill="#112c27" />
+  <path id="cot_pine_1_s2" data-z="2.27" data-parallax="0.76" d="M 1015,311 L 1114,469 C 1066,477 1021,475 1015,473 Z" fill="#071310" />
+  <path id="cot_pine_1_t3" data-z="2.28" data-parallax="0.76" d="M 1015,378 C 1059,463 1110,532 1137,548 C 1070,558 960,558 893,548 C 920,532 971,463 1015,378 Z" fill="#112c27" />
+  <path id="cot_pine_1_s3" data-z="2.29" data-parallax="0.76" d="M 1015,378 L 1137,548 C 1078,556 1021,554 1015,552 Z" fill="#071310" />
+  
+  <path id="cot_pine_2_trunk" data-z="2.1" data-parallax="0.72" d="M 1143,572 L 1151,419 L 1179,419 L 1187,572 Z" fill="#261914" />
+  <path id="cot_pine_2_t0" data-z="2.12" data-parallax="0.72" d="M 1165,232 C 1182,280 1202,311 1212,327 C 1186,337 1144,337 1118,327 C 1128,311 1148,280 1165,232 Z" fill="#15353c" />
+  <path id="cot_pine_2_s0" data-z="2.13" data-parallax="0.72" d="M 1165,232 L 1212,327 C 1189,335 1171,333 1165,331 Z" fill="#071310" />
+  <path id="cot_pine_2_t1" data-z="2.14" data-parallax="0.72" d="M 1165,290 C 1189,346 1216,386 1231,402 C 1195,412 1135,412 1099,402 C 1114,386 1141,346 1165,290 Z" fill="#15353c" />
+  <path id="cot_pine_2_s1" data-z="2.15" data-parallax="0.72" d="M 1165,290 L 1231,402 C 1199,410 1171,408 1165,406 Z" fill="#071310" />
+  <path id="cot_pine_2_t2" data-z="2.16" data-parallax="0.72" d="M 1165,348 C 1196,416 1232,468 1251,484 C 1204,494 1126,494 1079,484 C 1098,468 1134,416 1165,348 Z" fill="#15353c" />
+  <path id="cot_pine_2_s2" data-z="2.17" data-parallax="0.72" d="M 1165,348 L 1251,484 C 1210,492 1171,490 1165,488 Z" fill="#071310" />
+  <path id="cot_pine_2_t3" data-z="2.18" data-parallax="0.72" d="M 1165,405 C 1203,479 1247,536 1270,552 C 1212,562 1118,562 1060,552 C 1083,536 1127,479 1165,405 Z" fill="#15353c" />
+  <path id="cot_pine_2_s3" data-z="2.19" data-parallax="0.72" d="M 1165,405 L 1270,552 C 1220,560 1171,558 1165,556 Z" fill="#071310" />
+  <rect id="ground" data-z="4" x="-320" y="566" width="1920" height="220" fill="url(#kbGround)" />
+  <path id="ground_rim" data-z="4.08" d="M -320,568 C 120,556 540,574 960,560 C 1220,554 1440,566 1600,564 L 1600,582 L -320,582 Z" fill="rgba(255,250,220,0.08)" />
+  <path id="fg_foliage_l" data-z="32" data-parallax="1.36" data-blur="2.4" d="M -140,760 L -140,435 C -65,430 -8,472 18,528 C 52,542 78,615 84,760 Z" fill="#071310" />
+  <path id="fg_foliage_r" data-z="32" data-parallax="1.36" data-blur="2.4" d="M 1420,760 L 1420,425 C 1340,422 1286,468 1258,526 C 1222,545 1198,618 1192,760 Z" fill="#071310" />
+</svg>

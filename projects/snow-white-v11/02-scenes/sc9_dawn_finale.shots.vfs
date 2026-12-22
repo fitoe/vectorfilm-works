@@ -1,0 +1,8 @@
+# sc9_dawn_finale [dawn_ridge] (dawn, joy, fade)
+> cast: prince@slot_left(gesture, joy, held_item=goblet), snow@slot_right(gesture, joy, held_item=rose)
+[insert: v8_red_iron_shoes] 旁白 (fury, 0.78, vfx=fire_sparks): 恶毒王后受邀赴宴，骇然认出新王后正是白雪公主——在格林原版结局里，嫉妒化作烧红的铁鞋，令她自食恶果。
+[finale] 旁白 (dawn, 0.72, +prince(gesture, joy, held_item=goblet), +snow(gesture, joy, held_item=rose)): 从此，善良的白雪公主与王子并肩治理着王国，破晓的曙光永远照耀着这片宁静自由的土地。
+  * 0.48s ECU_HANDS @prince (hand=cup, held_item=goblet): 举起庆典金杯
+  * 0.48s ECU_HANDS @snow (hand=graceful, held_item=rose): 捧起破晓红玫瑰
+  * 1.60s TWO_SHOT @prince -> @snow: 新王与王后并肩俯瞰山河
+  * 2.80s ELS @prince (rig=CRANE_UP_FINALE): 破晓曙光照耀王国的宏大升摇收尾

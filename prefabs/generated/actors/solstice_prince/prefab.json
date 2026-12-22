@@ -1,0 +1,78 @@
+{
+  "schema": "vf-prefab.actor/v1",
+  "id": "solstice_prince",
+  "style": "storybook",
+  "svg": "actor.svg",
+  "traits": {
+    "locomotion": "walk",
+    "mount_anchor": "ground"
+  },
+  "scale_default": 1,
+  "posture_forms": {
+    "lying_supine": "solstice_prince_supine"
+  },
+  "bounds": {
+    "width": 106,
+    "height": 294,
+    "head_top_y": -294,
+    "chest_y": -180,
+    "neck_x": 0,
+    "neck_y": -206,
+    "shoulder_x": 19,
+    "shoulder_y": -190,
+    "mouth_box": [
+      -6,
+      -234,
+      18,
+      -212
+    ]
+  },
+  "posture_bounds": {
+    "kneeling": {
+      "width": 106,
+      "height": 256,
+      "head_top_y": -260,
+      "bottom_y": -6,
+      "chest_y": -156,
+      "mouth_box": [
+        -6,
+        -234,
+        18,
+        -212
+      ]
+    },
+    "seated": {
+      "width": 106,
+      "height": 250,
+      "head_top_y": -256,
+      "bottom_y": -10,
+      "chest_y": -154,
+      "mouth_box": [
+        -6,
+        -234,
+        18,
+        -212
+      ]
+    }
+  },
+  "poses": [
+    "idle",
+    "walk_a",
+    "walk_b",
+    "gesture",
+    "hold_light",
+    "kneel",
+    "seated",
+    "recoil",
+    "weep",
+    "lean_over",
+    "raise_high"
+  ],
+  "default_slots": {
+    "pose": "idle",
+    "mouth": "X",
+    "eyes": "open",
+    "expression": "gentle"
+  },
+  "kitbash_version": 3
+}

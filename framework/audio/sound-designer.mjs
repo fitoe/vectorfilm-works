@@ -16,146 +16,20 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { DEFAULT_VF_CACHE_DIR } from "./audio-synthesizer.mjs";
+import { renderOrchestralScoreMp3, ensureSf2FoleyAssets } from "./sf2-orchestra-renderer.mjs";
 
 const r2 = (n) => Number(Number(n).toFixed(2));
 
-const SCORE_MODES = Object.freeze({
-  winter_frost: {
-    chords: [
-      [220.00, 261.63, 329.63, 493.88], // Am9
-      [174.61, 220.00, 261.63, 329.63], // Fmaj7
-      [261.63, 329.63, 392.00, 493.88], // Cmaj7
-      [196.00, 246.94, 293.66, 392.00], // G6
-    ],
-    stepSec: 0.72,
-    padGain: 0.14,
-    pluckGain: 0.13,
-    bassGain: 0.08,
-    arpOctave: 2.0,
-  },
-  royal_omen: {
-    chords: [
-      [146.83, 174.61, 220.00, 261.63], // Dm7
-      [116.54, 174.61, 220.00, 293.66], // Bbmaj7
-      [196.00, 233.08, 293.66, 349.23], // Gm7
-      [110.00, 164.81, 207.65, 277.18], // A7
-    ],
-    stepSec: 0.62,
-    padGain: 0.16,
-    pluckGain: 0.08,
-    bassGain: 0.15,
-    arpOctave: 1.0,
-  },
-  poison_dungeon: {
-    chords: [
-      [130.81, 155.56, 196.00, 246.94], // Cm(maj7)
-      [103.83, 155.56, 196.00, 261.63], // Abmaj7
-      [123.47, 146.83, 185.00, 220.00], // Bm7b5
-      [98.00,  146.83, 185.00, 246.94], // G7
-    ],
-    stepSec: 0.68,
-    padGain: 0.15,
-    pluckGain: 0.06,
-    bassGain: 0.17,
-    arpOctave: 1.0,
-  },
-  deep_woods: {
-    chords: [
-      [164.81, 196.00, 246.94, 329.63], // Em
-      [130.81, 196.00, 246.94, 329.63], // Cmaj7
-      [110.00, 164.81, 220.00, 261.63], // Am
-      [123.47, 185.00, 246.94, 293.66], // Bm
-    ],
-    stepSec: 0.36, // Driving urgent pulse!
-    padGain: 0.15,
-    pluckGain: 0.12,
-    bassGain: 0.14,
-    arpOctave: 1.5,
-  },
-  hearth_sanctuary: {
-    chords: [
-      [174.61, 220.00, 261.63, 349.23], // Fmaj7
-      [261.63, 329.63, 392.00, 587.33], // Cadd9
-      [146.83, 220.00, 261.63, 329.63], // Dm7
-      [233.08, 293.66, 349.23, 440.00], // Bbmaj7
-    ],
-    stepSec: 0.52,
-    padGain: 0.16,
-    pluckGain: 0.14,
-    bassGain: 0.10,
-    arpOctave: 2.0,
-  },
-  moonlit_vigil: {
-    chords: [
-      [220.00, 261.63, 329.63, 392.00], // Am7
-      [174.61, 220.00, 261.63, 329.63], // Fmaj7
-      [130.81, 196.00, 261.63, 329.63], // C
-      [164.81, 246.94, 329.63, 392.00], // Em
-    ],
-    stepSec: 0.85,
-    padGain: 0.17,
-    pluckGain: 0.10,
-    bassGain: 0.11,
-    arpOctave: 2.0,
-  },
-  golden_dawn: {
-    chords: [
-      [261.63, 329.63, 392.00, 523.25], // C
-      [196.00, 246.94, 293.66, 493.88], // G
-      [220.00, 261.63, 329.63, 523.25], // Am7
-      [174.61, 261.63, 349.23, 523.25], // Fadd9
-    ],
-    stepSec: 0.46,
-    padGain: 0.20,
-    pluckGain: 0.15,
-    bassGain: 0.14,
-    arpOctave: 2.0,
-  },
-  kurzgesagt_vibrant: {
-    chords: [
-      [261.63, 329.63, 392.00, 493.88],
-      [220.00, 261.63, 329.63, 392.00],
-      [174.61, 220.00, 261.63, 349.23],
-      [196.00, 246.94, 293.66, 392.00],
-    ],
-    stepSec: 0.40,
-    padGain: 0.15,
-    pluckGain: 0.15,
-    bassGain: 0.11,
-    arpOctave: 2.0,
-  },
-});
-
-function encodeMonoPcmToMp3(buf, sr, outPath, filterGraph = "lowpass=f=3600,aecho=0.8:0.86:60:0.20") {
-  fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  execFileSync(
-    "ffmpeg",
-    [
-      "-y", "-v", "error",
-      "-f", "s16le", "-ar", String(sr), "-ac", "1", "-i", "pipe:0",
-      "-af", filterGraph,
-      "-ac", "2", "-b:a", "48k",
-      outPath,
-    ],
-    { input: buf }
-  );
-  return outPath;
-}
-
 /**
- * Synthesizes a full-length, multi-act adaptive film score synced to every shot's Color Script & dramatic intensity!
+ * Synthesizes a full-length, multi-act sampled SF2 orchestral film score (`@tonejs/midi` + `spessasynth_core`)
+ * synced to every shot's Color Script, dramatic intensity & dialogue sidechain ducking!
  */
 export function synthesizeAdaptiveFilmScoreMp3(
   outMp3Path,
   { solvedShots = [], totalDuration = 45, style = "storybook", cacheDir = DEFAULT_VF_CACHE_DIR } = {}
 ) {
-  const sr = 24000;
-  const totalSamples = Math.ceil((totalDuration + 1.2) * sr);
-
-  // Build lookup segments: [{ start, end, modeKey, intensity }] AND active speech intervals for Sidechain Ducking!
   const segments = [];
   const speechIntervals = [];
   let cursor = 2.6; // Title card [0..2.6]
@@ -188,260 +62,38 @@ export function synthesizeAdaptiveFilmScoreMp3(
     intensity: 0.65,
   });
 
-  // Content-addressable score cache (includes speech ducking intervals!)
-  const scoreSig = segments.map((s) => `${s.modeKey}:${s.end.toFixed(2)}:${s.intensity.toFixed(2)}`).join("|");
-  const duckSig = speechIntervals.map(([a, b]) => `${a}-${b}`).join(",");
-  const scoreHash = crypto
-    .createHash("sha256")
-    .update(`vf-score-v2|${style}|${totalDuration.toFixed(2)}|${scoreSig}|${duckSig}`)
-    .digest("hex")
-    .slice(0, 24);
-  const scoreCacheDir = path.join(cacheDir, "score");
-  fs.mkdirSync(scoreCacheDir, { recursive: true });
-  const cachedScoreMp3 = path.join(scoreCacheDir, `${scoreHash}.mp3`);
-  if (fs.existsSync(cachedScoreMp3)) {
-    fs.mkdirSync(path.dirname(outMp3Path), { recursive: true });
-    fs.copyFileSync(cachedScoreMp3, outMp3Path);
-    return outMp3Path;
-  }
-
-  const pcm16 = new Int16Array(totalSamples);
-  let segIdx = 0;
-  const phases = [0, 0, 0, 0];
-  let bassPhase = 0;
-  let arpPhase = 0;
-  let smoothPadGain = 0.14;
-  let smoothPluckGain = 0.12;
-  let smoothBassGain = 0.10;
-  let smoothDuckGain = 1.24; // Swelled up on silent opening title card!
-  let speechIdx = 0;
-  let arpTimer = 0;
-  let arpNoteIdx = 0;
-
-  for (let i = 0; i < totalSamples; i++) {
-    const t = i / sr;
-    while (segIdx + 1 < segments.length && t >= segments[segIdx].end) {
-      segIdx++;
-    }
-    while (speechIdx < speechIntervals.length && t > speechIntervals[speechIdx][1]) {
-      speechIdx++;
-    }
-    const isSpeakingNow =
-      speechIdx < speechIntervals.length &&
-      t >= speechIntervals[speechIdx][0] &&
-      t <= speechIntervals[speechIdx][1];
-    // Sidechain ducking target: 0.56 under active dialogue, swelling up to 1.26 during silent breaths/transitions!
-    const targetDuck = isSpeakingNow ? 0.56 : 1.26;
-    const duckAlpha = targetDuck < smoothDuckGain ? 1 / (sr * 0.14) : 1 / (sr * 0.68);
-    smoothDuckGain += (targetDuck - smoothDuckGain) * duckAlpha;
-    const seg = segments[segIdx];
-    const mode = SCORE_MODES[seg.modeKey] || SCORE_MODES.hearth_sanctuary;
-    const dynBoost = 0.85 + seg.intensity * 0.32;
-
-    // Smooth parameter glide across scene cuts (zero pops!)
-    const alpha = 1 / (sr * 0.85);
-    smoothPadGain += (mode.padGain * dynBoost - smoothPadGain) * alpha;
-    smoothPluckGain += (mode.pluckGain * dynBoost - smoothPluckGain) * alpha;
-    smoothBassGain += (mode.bassGain * dynBoost - smoothBassGain) * alpha;
-
-    const barSec = 4.2;
-    const chordIdx = Math.floor(t / barSec) % mode.chords.length;
-    const chord = mode.chords[chordIdx];
-    const barLocal = t % barSec;
-    const barEnv = Math.min(1, barLocal / 0.45) * Math.min(1, (barSec - barLocal) / 0.45);
-
-    // 1. Warm String/Choir Harmonic Pad
-    let pad = 0;
-    for (let v = 0; v < chord.length; v++) {
-      phases[v] += (2 * Math.PI * chord[v]) / sr;
-      if (phases[v] > Math.PI * 2) phases[v] -= Math.PI * 2;
-      pad += Math.sin(phases[v]) * 0.78 + Math.sin(phases[v] * 2) * 0.16;
-    }
-    pad = (pad / chord.length) * smoothPadGain * (0.45 + 0.55 * barEnv);
-
-    // 2. Deep Contrabass Pedal Root
-    const rootHz = chord[0] * 0.5;
-    bassPhase += (2 * Math.PI * rootHz) / sr;
-    if (bassPhase > Math.PI * 2) bassPhase -= Math.PI * 2;
-    const bass = Math.sin(bassPhase) * smoothBassGain * (0.5 + 0.5 * barEnv);
-
-    // 3. Adaptive Tempo Celesta / Harp Arpeggio
-    arpTimer += 1 / sr;
-    if (arpTimer >= mode.stepSec) {
-      arpTimer -= mode.stepSec;
-      arpNoteIdx = (arpNoteIdx + 1) % chord.length;
-    }
-    const pluckEnv = Math.exp(-arpTimer * 5.2);
-    const arpHz = chord[arpNoteIdx] * (mode.arpOctave === 1.5 ? (arpNoteIdx % 2 === 0 ? 1 : 2) : mode.arpOctave);
-    arpPhase += (2 * Math.PI * arpHz) / sr;
-    if (arpPhase > Math.PI * 2) arpPhase -= Math.PI * 2;
-    const pluck = (Math.sin(arpPhase) * 0.85 + Math.sin(arpPhase * 2) * 0.15) * pluckEnv * smoothPluckGain;
-
-    const masterFade = Math.min(1, t / 1.4) * Math.min(1, Math.max(0, (totalDuration + 0.9 - t) / 1.8));
-    const sample = Math.max(-0.90, Math.min(0.90, (pad + bass + pluck) * smoothDuckGain * masterFade));
-    pcm16[i] = (sample * 32767) | 0;
-  }
-
-  const buf = Buffer.from(pcm16.buffer, pcm16.byteOffset, pcm16.byteLength);
-  encodeMonoPcmToMp3(buf, sr, cachedScoreMp3, "lowpass=f=3400,aecho=0.8:0.86:72:0.24");
-  fs.mkdirSync(path.dirname(outMp3Path), { recursive: true });
-  fs.copyFileSync(cachedScoreMp3, outMp3Path);
-  return outMp3Path;
+  return renderOrchestralScoreMp3(outMp3Path, {
+    segments,
+    speechIntervals,
+    totalDuration,
+    style,
+    cacheDir,
+  });
 }
 
 /**
- * Deterministically synthesizes (and caches) 6 organic, non-intrusive acoustic SFX & ambience files.
+ * Deterministically renders (and caches) 18 organic acoustic SFX & ambience files via SoundFont2 + FFmpeg lavfi.
  */
 export function ensureSfxAssets(sfxDir, cacheDir = DEFAULT_VF_CACHE_DIR) {
-  fs.mkdirSync(sfxDir, { recursive: true });
-  const globalSfxDir = path.join(cacheDir, "sfx");
-  fs.mkdirSync(globalSfxDir, { recursive: true });
-  const sr = 24000;
-  let rng = 1337;
-  const nextRand = () => {
-    rng = (rng * 1664525 + 1013904223) >>> 0;
-    return (rng / 4294967296) * 2 - 1;
-  };
-
-  // 1. Soft Winter Breeze Ambience (`amb_wind_snow.mp3`, 7.0s)
-  const windCache = path.join(globalSfxDir, "amb_wind_snow.mp3");
-  if (!fs.existsSync(windCache)) {
-    const n = sr * 7;
-    const p = new Int16Array(n);
-    let lp1 = 0;
-    let lp2 = 0;
-    for (let i = 0; i < n; i++) {
-      const t = i / sr;
-      const swell = 0.55 + 0.45 * Math.sin(t * 1.15);
-      const cut = 0.032 + 0.018 * Math.sin(t * 0.85);
-      lp1 += (nextRand() - lp1) * cut;
-      lp2 += (lp1 - lp2) * cut;
-      const env = Math.min(1, t / 1.2) * Math.min(1, (7 - t) / 1.4);
-      p[i] = (Math.max(-0.8, Math.min(0.8, lp2 * 1.8 * swell * env)) * 32767) | 0;
-    }
-    encodeMonoPcmToMp3(Buffer.from(p.buffer), sr, windCache, "lowpass=f=950,highpass=f=110");
-  }
-
-  // 2. Warm Fireplace Hearth Ambience (`amb_hearth_warm.mp3`, 7.0s)
-  const hearthCache = path.join(globalSfxDir, "amb_hearth_warm.mp3");
-  if (!fs.existsSync(hearthCache)) {
-    const n = sr * 7;
-    const p = new Int16Array(n);
-    let rumble = 0;
-    let crackleEnv = 0;
-    for (let i = 0; i < n; i++) {
-      const t = i / sr;
-      rumble += (nextRand() - rumble) * 0.018;
-      if (Math.abs(nextRand()) > 0.9992) crackleEnv = 0.28;
-      crackleEnv *= 0.988;
-      const crackle = nextRand() * crackleEnv;
-      const env = Math.min(1, t / 1.0) * Math.min(1, (7 - t) / 1.2);
-      const val = (rumble * 1.1 + crackle * 0.5) * env;
-      p[i] = (Math.max(-0.8, Math.min(0.8, val)) * 32767) | 0;
-    }
-    encodeMonoPcmToMp3(Buffer.from(p.buffer), sr, hearthCache, "lowpass=f=1800");
-  }
-
-  // 3. Soft Muted Footstep Cadence (`sfx_footsteps.mp3`, 2.2s, 4 gentle steps at 0.48s spacing)
-  const stepCache = path.join(globalSfxDir, "sfx_footsteps.mp3");
-  if (!fs.existsSync(stepCache)) {
-    const n = Math.floor(sr * 2.2);
-    const p = new Int16Array(n);
-    let lp = 0;
-    for (let i = 0; i < n; i++) {
-      const t = i / sr;
-      let hit = 0;
-      for (const st of [0.12, 0.58, 1.04, 1.50]) {
-        const dt = t - st;
-        if (dt >= 0 && dt < 0.18) {
-          hit += Math.exp(-dt * 32) * (Math.sin(2 * Math.PI * 82 * dt) * 0.5 + nextRand() * 0.35);
-        }
-      }
-      lp += (hit - lp) * 0.14;
-      p[i] = (Math.max(-0.8, Math.min(0.8, lp)) * 32767) | 0;
-    }
-    encodeMonoPcmToMp3(Buffer.from(p.buffer), sr, stepCache, "lowpass=f=620");
-  }
-
-  // 4. Crystalline Harp/Chime Awakening & Vision Shimmer (`sfx_magic_shimmer.mp3`, 2.5s)
-  const magicCache = path.join(globalSfxDir, "sfx_magic_shimmer.mp3");
-  if (!fs.existsSync(magicCache)) {
-    const n = Math.floor(sr * 2.5);
-    const p = new Int16Array(n);
-    const notes = [
-      [0.05, 523.25],
-      [0.18, 659.25],
-      [0.31, 783.99],
-      [0.44, 987.77],
-      [0.58, 1046.5],
-    ];
-    for (let i = 0; i < n; i++) {
-      const t = i / sr;
-      let sum = 0;
-      for (const [nt, hz] of notes) {
-        const dt = t - nt;
-        if (dt >= 0) {
-          sum += Math.sin(2 * Math.PI * hz * dt) * Math.exp(-dt * 2.4) * 0.18;
-        }
-      }
-      p[i] = (Math.max(-0.85, Math.min(0.85, sum)) * 32767) | 0;
-    }
-    encodeMonoPcmToMp3(Buffer.from(p.buffer), sr, magicCache, "lowpass=f=4200,aecho=0.8:0.85:90:0.28");
-  }
-
-  // 5. Deep Timpani / Low Cello Dramatic Omen Swell (`sfx_omen_swell.mp3`, 2.4s)
-  const omenCache = path.join(globalSfxDir, "sfx_omen_swell.mp3");
-  if (!fs.existsSync(omenCache)) {
-    const n = Math.floor(sr * 2.4);
-    const p = new Int16Array(n);
-    let ph = 0;
-    for (let i = 0; i < n; i++) {
-      const t = i / sr;
-      const hz = 65.41 - t * 4.5;
-      ph += (2 * Math.PI * hz) / sr;
-      const env = Math.min(1, t / 0.22) * Math.exp(-Math.max(0, t - 0.22) * 1.45);
-      const val = (Math.sin(ph) * 0.72 + Math.sin(ph * 2) * 0.22) * env * 0.55;
-      p[i] = (Math.max(-0.85, Math.min(0.85, val)) * 32767) | 0;
-    }
-    encodeMonoPcmToMp3(Buffer.from(p.buffer), sr, omenCache, "lowpass=f=380");
-  }
-
-  const names = [
-    "amb_wind_snow.mp3",
-    "amb_hearth_warm.mp3",
-    "sfx_footsteps.mp3",
-    "sfx_magic_shimmer.mp3",
-    "sfx_omen_swell.mp3",
-  ];
-  for (const fn of names) {
-    const dst = path.join(sfxDir, fn);
-    if (!fs.existsSync(dst)) {
-      fs.copyFileSync(path.join(globalSfxDir, fn), dst);
-    }
-  }
-
-  return {
-    wind: "amb_wind_snow.mp3",
-    hearth: "amb_hearth_warm.mp3",
-    footsteps: "sfx_footsteps.mp3",
-    magic: "sfx_magic_shimmer.mp3",
-    omen: "sfx_omen_swell.mp3",
-  };
+  return ensureSf2FoleyAssets(sfxDir, cacheDir);
 }
 
 /**
- * Generates sparse, motivated ambience & Foley `AudioTrack` entries across compiled shots.
+ * Generates sparse, motivated ambience & Foley `AudioTrack` entries across compiled shots
+ * with strict `>= 1.25s` anti-collision spacing across all beds and punctual cues!
  */
 export function buildSoundDesignTracks(solvedShots, sfxFiles, sfxRelPrefix = "./audio/sfx", titleOffset = 2.6) {
   const tracks = [];
   let tCursor = titleOffset;
   let prevSceneId = null;
   let lastPunctualSfxTime = -10;
+  let lastAnySfxStart = -10;
 
   for (const sh of solvedShots) {
     const shotStart = r2(tCursor);
     const dur = r2(sh.duration);
     const paletteId = sh.color_script?.id || "";
+    const sub = String(sh.subtitle || "");
 
     // 1. Scene-Opening Atmospheric Ambience Bed (at most 1 gentle bed per scene entrance!)
     if (sh.scene_id !== prevSceneId) {
@@ -455,6 +107,7 @@ export function buildSoundDesignTracks(solvedShots, sfxFiles, sfxRelPrefix = "./
           volume: 0.11,
           stop_at: r2(shotStart + Math.min(7.0, dur + 2.5)),
         });
+        lastAnySfxStart = shotStart;
       } else if (paletteId === "hearth_sanctuary") {
         tracks.push({
           id: `amb_${sh.id}_hearth`,
@@ -464,53 +117,202 @@ export function buildSoundDesignTracks(solvedShots, sfxFiles, sfxRelPrefix = "./
           volume: 0.12,
           stop_at: r2(shotStart + Math.min(7.0, dur + 2.5)),
         });
+        lastAnySfxStart = shotStart;
+      } else if (paletteId === "deep_woods" && sfxFiles.forest) {
+        tracks.push({
+          id: `amb_${sh.id}_forest`,
+          kind: "sfx",
+          source: `${sfxRelPrefix}/${sfxFiles.forest}`,
+          start: shotStart,
+          volume: 0.11,
+          stop_at: r2(shotStart + Math.min(7.0, dur + 2.5)),
+        });
+        lastAnySfxStart = shotStart;
+      } else if ((paletteId === "royal_omen" || paletteId === "poison_dungeon") && sfxFiles.cathedral) {
+        tracks.push({
+          id: `amb_${sh.id}_hall`,
+          kind: "sfx",
+          source: `${sfxRelPrefix}/${sfxFiles.cathedral}`,
+          start: shotStart,
+          volume: 0.10,
+          stop_at: r2(shotStart + Math.min(7.0, dur + 2.5)),
+        });
+        lastAnySfxStart = shotStart;
       }
     }
 
-    // 2. Motivated Punctual Foley / Cinema Cues (strictly rate-limited >= 4.5s apart so NEVER choppy!)
-    if (shotStart - lastPunctualSfxTime >= 4.5) {
-      const hasMover = (sh.placed_actors || []).some((a) => a.is_moving && a.dist_px > 95 && a.locomotion === "walk");
-      if (
-        sh.shot_type === "awaken_flutter" ||
-        sh.placed_pip_vision ||
-        sh.transition?.kind === "iris_circle" ||
-        sh.vfx === "magic_burst" ||
-        sh.vfx === "shatter_burst" ||
-        sh.vfx === "petal_wind"
-      ) {
-        tracks.push({
-          id: `sfx_${sh.id}_magic`,
-          kind: "sfx",
-          source: `${sfxRelPrefix}/${sfxFiles.magic}`,
-          start: r2(shotStart + 0.15),
-          volume: 0.16,
-        });
-        lastPunctualSfxTime = shotStart;
-      } else if (
-        sh.shot_type === "collapse_aftermath" ||
-        sh.camera_rig === "IMPACT_SHAKE" ||
-        paletteId === "poison_dungeon" ||
-        sh.vfx === "lightning" ||
-        sh.vfx === "shockwave"
-      ) {
-        tracks.push({
-          id: `sfx_${sh.id}_omen`,
-          kind: "sfx",
-          source: `${sfxRelPrefix}/${sfxFiles.omen}`,
-          start: r2(shotStart + 0.08),
-          volume: 0.17,
-        });
-        lastPunctualSfxTime = shotStart;
-      } else if (hasMover) {
-        tracks.push({
-          id: `sfx_${sh.id}_steps`,
-          kind: "sfx",
-          source: `${sfxRelPrefix}/${sfxFiles.footsteps}`,
-          start: r2(shotStart + 0.10),
-          volume: 0.13,
-          stop_at: r2(shotStart + Math.min(2.1, dur - 0.1)),
-        });
-        lastPunctualSfxTime = shotStart;
+    // 2. Motivated Punctual Physical Foley & Dramatic Cues (rate-limited >= 3.6s apart, >= 1.25s clear of beds!)
+    if (shotStart - lastPunctualSfxTime >= 3.6) {
+      const cueStart = r2(Math.max(shotStart + 0.10, lastAnySfxStart + 1.25));
+      if (cueStart < shotStart + dur - 0.35) {
+        const moverActor = (sh.placed_actors || []).find((a) => a.is_moving && a.dist_px > 85 && a.locomotion === "walk");
+        const collapseActor = (sh.placed_actors || []).find((a) => a.posture_transition === "collapse_to_supine");
+        const clothTurnActor = (sh.placed_actors || []).find(
+          (a) => a.posture_transition === "sit_up_to_standing" || a.pose_requested === "recoil" || a.pose_requested === "raise_high"
+        );
+        if (sh.vfx === "lightning") {
+          tracks.push({
+            id: `sfx_${sh.id}_thunder`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.thunder}`,
+            start: cueStart,
+            volume: 0.18,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (
+          sh.vfx === "fire_sparks" ||
+          /烧红|铁鞋|炉火|烈焰|火苗/.test(sub)
+        ) {
+          tracks.push({
+            id: `sfx_${sh.id}_fire`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.fire}`,
+            start: cueStart,
+            volume: 0.15,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (
+          collapseActor ||
+          sh.shot_type === "collapse_aftermath" ||
+          sh.vfx === "shockwave" ||
+          sh.vfx === "shatter_burst" ||
+          /绊倒|倒下|倒在地上|摔落/.test(sub)
+        ) {
+          // Frame-accurate skeletal landing time when a 3D actor collapses (`pelvisRot.z -> 89°` at ~76% of shot)!
+          const landOffset = collapseActor ? Math.min(dur * 0.72, 1.38) : 0.12;
+          const impactTime = r2(Math.min(shotStart + dur - 0.25, Math.max(cueStart, shotStart + landOffset)));
+          tracks.push({
+            id: `sfx_${sh.id}_impact`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.impact}`,
+            start: impactTime,
+            volume: 0.18,
+          });
+          lastPunctualSfxTime = impactTime;
+          lastAnySfxStart = impactTime;
+        } else if (
+          sh.vfx === "teardrops" ||
+          (sh.shot_type === "prop_insert" && /血珠|血滴|泪|水滴/.test(sub))
+        ) {
+          tracks.push({
+            id: `sfx_${sh.id}_droplet`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.droplet}`,
+            start: cueStart,
+            volume: 0.15,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (
+          sh.shot_type === "awaken_flutter" ||
+          sh.placed_pip_vision ||
+          sh.transition?.kind === "iris_circle" ||
+          sh.vfx === "magic_burst" ||
+          sh.vfx === "petal_wind"
+        ) {
+          tracks.push({
+            id: `sfx_${sh.id}_magic`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.magic}`,
+            start: cueStart,
+            volume: 0.16,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (sh.camera_rig === "IMPACT_SHAKE" || paletteId === "poison_dungeon") {
+          tracks.push({
+            id: `sfx_${sh.id}_omen`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.omen}`,
+            start: cueStart,
+            volume: 0.16,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (sfxFiles.biteCrunch && /咬下|咬了一口|尝一口|吃下/.test(sub)) {
+          tracks.push({
+            id: `sfx_${sh.id}_bite`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.biteCrunch}`,
+            start: cueStart,
+            volume: 0.17,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (sfxFiles.doorCreak && /敲门|推开门|开门|窗户前叫卖/.test(sub)) {
+          tracks.push({
+            id: `sfx_${sh.id}_door`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.doorCreak}`,
+            start: cueStart,
+            volume: 0.16,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (sfxFiles.glassSnip && /剪断|剪开|拔出毒梳|碎裂/.test(sub)) {
+          tracks.push({
+            id: `sfx_${sh.id}_snip`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.glassSnip}`,
+            start: cueStart,
+            volume: 0.15,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (moverActor) {
+          // Surface-matched footsteps (snow crunch / stone hall echo / warm timber & earth)
+          const stageBiome = String(sh.stage_prefab?.biome || "").toLowerCase();
+          const stepFile =
+            (paletteId === "winter_frost" || sh.stage_prefab?.weather === "snow") && sfxFiles.footstepsSnow
+              ? sfxFiles.footstepsSnow
+              : (/castle|cathedral|dungeon|vault|stone|palace/.test(stageBiome) ||
+                  paletteId === "royal_omen" ||
+                  paletteId === "poison_dungeon") &&
+                sfxFiles.footstepsStone
+              ? sfxFiles.footstepsStone
+              : sfxFiles.footsteps;
+          // Frame-accurate skeletal stride cutoff: footsteps stop right as `moverActor.move_dur` finishes!
+          const stepStart = r2(Math.max(shotStart + 0.06, lastAnySfxStart + 0.9));
+          const stepStop = r2(Math.min(stepStart + 2.1, shotStart + Math.max(0.45, moverActor.move_dur || 1.4)));
+          if (stepStop > stepStart + 0.25) {
+            tracks.push({
+              id: `sfx_${sh.id}_steps`,
+              kind: "sfx",
+              source: `${sfxRelPrefix}/${stepFile}`,
+              start: stepStart,
+              volume: 0.13,
+              stop_at: stepStop,
+            });
+            lastPunctualSfxTime = stepStart;
+            lastAnySfxStart = stepStart;
+          }
+        } else if (
+          sfxFiles.propClink &&
+          (sh.shot_type === "prop_insert" ||
+            (sh.placed_actors || []).some((a) => a.held_item && a.pose_requested === "offer_hand"))
+        ) {
+          tracks.push({
+            id: `sfx_${sh.id}_prop`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.propClink}`,
+            start: cueStart,
+            volume: 0.12,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        } else if (clothTurnActor && sfxFiles.cloth) {
+          tracks.push({
+            id: `sfx_${sh.id}_cloth`,
+            kind: "sfx",
+            source: `${sfxRelPrefix}/${sfxFiles.cloth}`,
+            start: cueStart,
+            volume: 0.11,
+          });
+          lastPunctualSfxTime = cueStart;
+          lastAnySfxStart = cueStart;
+        }
       }
     }
 
@@ -521,10 +323,45 @@ export function buildSoundDesignTracks(solvedShots, sfxFiles, sfxRelPrefix = "./
 }
 
 /**
- * Mixes all multi-bus project `AudioTrack`s (`voice`, sidechain-ducked `bgm`, and `sfx` with exact `stop_at` fades)
- * into a single `-16 LUFS` broadcast-normalized stereo master soundtrack (`master_mix.mp3`) for `.mp4` delivery!
+ * Resolves spatial stereo pan (`-0.42 .. +0.42`) and room acoustic early-reflections (`aecho`)
+ * for a voice or Foley cue at timestamp `startSec` directly from the compiled shot stage & actor screen X!
  */
-export function mixBroadcastMasterAudioMp3(sceneDoc, baseDir, outMasterMp3Path) {
+export function resolveSpatialAudioAcousticsAt(sceneDoc, qaShots, startSec, speakerId = null) {
+  const shots = Array.isArray(qaShots) && qaShots.length > 0 ? qaShots : (sceneDoc.shots || []);
+  const hit =
+    shots.find((s) => {
+      const st = Number(s.global_start ?? s.start ?? 0);
+      const du = Number(s.duration ?? 2.0);
+      return startSec >= st - 0.35 && startSec <= st + du + 0.15;
+    }) || null;
+
+  let pan = 0;
+  const W = Number(sceneDoc.canvas?.width || 1280);
+  if (hit && speakerId && speakerId !== "narrator" && Array.isArray(hit.actors)) {
+    const act = hit.actors.find((a) => a.actor_id === speakerId);
+    const wx = Number(act?.end_pos?.[0] ?? act?.start_pos?.[0] ?? W * 0.5);
+    // Keep dialogue intelligible near center phantom image (`-0.38 .. +0.38`) while giving real stereo stage width!
+    pan = Math.max(-0.38, Math.min(0.38, ((wx / Math.max(1, W)) - 0.5) * 0.85));
+  }
+
+  const hint = `${hit?.scene_id || ""} ${hit?.location_id || ""} ${hit?.shot_id || ""}`.toLowerCase();
+  let roomEcho = null;
+  if (/hall|mirror|palace|cathedral|dungeon|cave|vault|throne|banquet/.test(hint)) {
+    roomEcho = "aecho=0.88:0.84:38|74:0.14|0.08"; // Stone palace / cavern reflection
+  } else if (/woods|forest|mountain|ridge|peak|valley|glade|winter|snow|outdoor|escape/.test(hint)) {
+    roomEcho = "aecho=0.90:0.82:95:0.10"; // Open forest / valley exterior slapback
+  } else if (/cottage|room|attic|hearth|window/.test(hint)) {
+    roomEcho = "aecho=0.92:0.78:18:0.08"; // Intimate warm timber room
+  }
+  return { pan: r2(pan), roomEcho };
+}
+
+/**
+ * Mixes all multi-bus project `AudioTrack`s (`voice` with stereo screen-space pan + room acoustics,
+ * `bgm` + `sfx` sub-bus sidechain-compressed against the dialogue bus via FFmpeg `sidechaincompress`,
+ * and broadcast-normalized to EBU R128 `-16 LUFS / -1.5 dBTP`) into `master_mix.mp3`!
+ */
+export function mixBroadcastMasterAudioMp3(sceneDoc, baseDir, outMasterMp3Path, { qaShots = null } = {}) {
   const validTracks = (sceneDoc.audio || []).filter((t) => {
     if (t.kind === "master" || !t.source) return false;
     return fs.existsSync(path.resolve(baseDir, t.source));
@@ -533,31 +370,72 @@ export function mixBroadcastMasterAudioMp3(sceneDoc, baseDir, outMasterMp3Path) 
 
   const args = ["-y", "-v", "error"];
   const filterParts = [];
-  const mixLabels = [];
+  const voiceLabels = [];
+  const bedLabels = [];
+  const totalDur = Number(sceneDoc.duration || 10).toFixed(2);
 
   validTracks.forEach((tr, idx) => {
     args.push("-i", path.resolve(baseDir, tr.source));
     const delayMs = Math.max(0, Math.round((Number(tr.start) || 0) * 1000));
     const vol = Number(tr.volume ?? 1.0);
-    const chain = [];
+    const isVoice = tr.kind === "voice";
+    const chain = ["aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"];
+
     if (typeof tr.stop_at === "number" && tr.stop_at > (tr.start || 0) + 0.15) {
       const clipDur = r2(tr.stop_at - (tr.start || 0));
       const fadeOutStart = r2(Math.max(0.05, clipDur - 0.35));
       chain.push(`atrim=0:${clipDur}`, `afade=t=out:st=${fadeOutStart}:d=0.35`);
+    } else if (typeof tr.fade_out === "number" && tr.fade_out > 0.04 && typeof tr.duration === "number") {
+      const foStart = r2(Math.max(0.04, tr.duration - tr.fade_out));
+      chain.push(`afade=t=out:st=${foStart}:d=${r2(tr.fade_out)}`);
     }
+    if (typeof tr.fade_in === "number" && tr.fade_in > 0.02) {
+      chain.push(`afade=t=in:st=0:d=${r2(tr.fade_in)}`);
+    }
+
+    if (isVoice) {
+      const { pan, roomEcho } = resolveSpatialAudioAcousticsAt(sceneDoc, qaShots, Number(tr.start || 0), tr.speaker || null);
+      // Equal-power stereo balance pan matching actor's horizontal screen placement
+      const gL = r2(Math.cos(((pan + 1) * Math.PI) / 4) * 1.414);
+      const gR = r2(Math.sin(((pan + 1) * Math.PI) / 4) * 1.414);
+      chain.push(`highpass=f=85`, `pan=stereo|c0=${gL}*c0|c1=${gR}*c1`);
+      if (roomEcho && tr.speaker && tr.speaker !== "narrator") {
+        chain.push(roomEcho);
+      }
+    }
+
     chain.push(`volume=${vol.toFixed(3)}`);
     if (delayMs > 0) {
       chain.push(`adelay=${delayMs}|${delayMs}`);
     }
+    chain.push(`apad=whole_dur=${totalDur}`, `atrim=0:${totalDur}`);
+
     const lbl = `a${idx}`;
     filterParts.push(`[${idx}:a]${chain.join(",")}[${lbl}]`);
-    mixLabels.push(`[${lbl}]`);
+    if (isVoice) voiceLabels.push(`[${lbl}]`);
+    else bedLabels.push(`[${lbl}]`);
   });
 
-  const totalDur = Number(sceneDoc.duration || 10).toFixed(2);
-  filterParts.push(
-    `${mixLabels.join("")}amix=inputs=${validTracks.length}:duration=longest:dropout_transition=0:normalize=0,apad=whole_dur=${totalDur},atrim=0:${totalDur},loudnorm=I=-16:TP=-1.5:LRA=11[aout]`
-  );
+  if (voiceLabels.length > 0 && bedLabels.length > 0) {
+    // True Hollywood Stem Mixing: Dialogue Stem triggers hardware FFmpeg `sidechaincompress` on Music+Effects (M&E) Stem!
+    filterParts.push(
+      `${voiceLabels.join("")}amix=inputs=${voiceLabels.length}:duration=first:dropout_transition=0:normalize=0,asplit=2[vo_main][vo_sc]`
+    );
+    filterParts.push(
+      `${bedLabels.join("")}amix=inputs=${bedLabels.length}:duration=first:dropout_transition=0:normalize=0[me_bus]`
+    );
+    filterParts.push(
+      `[me_bus][vo_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=35:release=380:makeup=1.0[me_ducked]`
+    );
+    filterParts.push(
+      `[vo_main][me_ducked]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`
+    );
+  } else {
+    const allLabels = [...voiceLabels, ...bedLabels];
+    filterParts.push(
+      `${allLabels.join("")}amix=inputs=${allLabels.length}:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`
+    );
+  }
 
   fs.mkdirSync(path.dirname(outMasterMp3Path), { recursive: true });
   args.push(

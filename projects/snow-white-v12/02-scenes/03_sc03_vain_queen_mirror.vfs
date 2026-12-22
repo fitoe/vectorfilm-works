@@ -1,0 +1,12 @@
+# sc03_vain_queen_mirror [loc03_queen_mirror_hall] (ominous, fade)
+> cast: evil_q@center(standing_proud, arrogant), mirror@pedestal_top(immobile, eerie)
+旁白 (ominous): 过了一年，国王另娶了一位妻子。新王后容貌美丽，却骄傲自负，容不得任何人比她更美。
+* 1.50s ELS @evil_q (ominous, rig=CRANE_DOWN): 幽暗哥特廊柱大厅内，镜头自高耸穹顶下摇至石台前的骄傲新王后与魔镜。
+* 1.50s MS @evil_q (arrogant, rig=LATERAL_TRACK): 镜头横向平推，新王后昂首挺胸缓步立于中央，披风掠过冷清石地。
+evil_q (commanding, arrogant, held_item=none): 魔镜，魔镜，墙上的魔镜，全国上下谁最美丽？
+* 1.50s OTS @mirror (arrogant, rig=LOCKED): 越过王后高傲的肩背仰拍高台上的魔镜，镜面暗光微微流转。
+* 1.50s ECU_EYES @evil_q (arrogant, rig=DRAMATIC_PUSH_CU): 极近特写骤推王后锐利的双眸，眼底满是自负与不容置疑的渴求。
+mirror (immobile, eerie, held_item=none): 王后啊，全国上下数你最美丽。
+* 1.50s CU @mirror (eerie, rig=LOCKED): 近景定格石台顶端的魔镜，幽绿微光在古老镜框中荡漾并低声作答。
+* 1.50s MCU @evil_q (pleased, rig=ISOLATION_PULL_OUT): 镜头微微拉远，王后听罢唇角扬起得意冷笑，孤影映照于空旷大殿。
+旁白 (ominous): 她有一面神奇的魔镜，魔镜从不说谎，王后听了才心满意足。

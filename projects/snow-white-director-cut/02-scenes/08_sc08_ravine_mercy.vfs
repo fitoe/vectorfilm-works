@@ -1,0 +1,21 @@
+# sc08_ravine_mercy [loc08_ravine_bridge] (cold, sorrow, fade)
+> cast: hunter@slot_left(idle, cold, held_item=dagger), snow@slot_right(recoil, sorrow)
+
+旁白 (cold): 寒风掠过断桥，猎人拔出匕首步步逼近，白雪惊恐后退跌跪雪地。
+  * 1.40s WS @hunter (cold, rig=LATERAL_TRACK): 断桥寒雾弥漫，猎人持匕逼近，白雪退向桥栏。
+  * 1.20s ECU_HANDS @hunter (ominous, rig=LOCKED): 猎人紧握寒光匕首，指节因犹豫微微发白。
+  * 1.30s CU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪跌跪桥面，瞳孔震颤，泪水滚落脸颊。
+
+snow (kneel, sorrow, 0.70, vfx=teardrops): 求你别杀我！我发誓远逃深山，永不回宫！
+  * 1.60s MCU @snow (sorrow, rig=DRAMATIC_PUSH_CU): 白雪跪地合十哀求，泪滴在寒风中滑落。
+  * 1.40s OTS @hunter (cold, rig=LOCKED): 越过猎人持匕肩头，见白雪颤抖仰望。
+  * 1.20s ECU_EYES @snow (sorrow, rig=LOCKED): 清澈双眸含泪乞怜，毫无一丝恶念。
+
+silent (1.30s, sorrow): 猎人握匕的手剧烈颤抖，神色动容，缓缓垂臂收起匕首。
+  * 1.30s ECU_HANDS @hunter (sorrow, rig=STUMBLE_JOLT): 匕首在颤抖中垂落，寒刃缓缓归鞘。
+  * 1.40s MCU @hunter (sorrow, rig=LOCKED): 猎人紧锁的眉头松动，闭目轻叹一声。
+
+hunter (gesture, gentle, 0.65): 快逃进深山去吧，永远别再回来！
+  * 1.50s TWO_SHOT @hunter (gentle, rig=ISOLATION_PULL_OUT): 猎人抬手指向幽暗深林，示意白雪快逃。
+  * 1.30s MCU @snow (sorrow, rig=LOCKED): 白雪怔住一瞬，含泪起身望向暗林方向。
+  * 1.40s WS @snow (cold, rig=LATERAL_TRACK): 白雪转身奔向断桥尽头，猎人孤立风雪中目送。

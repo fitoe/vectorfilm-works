@@ -1,0 +1,14 @@
+# sc12_seven_little_bowls [loc12_cottage_dining_hearth] (warm, fade)
+> cast: snow@center(stand, warm)
+snow (wonder): 哇，七只小木碗排得整整齐齐，还有热汤和面包呢！
+  * 1.65s WS @snow (warm, rig=CRANE_DOWN): 烛光映亮木屋壁炉，雪白站在长桌前惊叹地望着七只小碗。
+  * 1.45s MCU @snow (wonder, rig=DRAMATIC_PUSH_CU): 雪白俯身凑近桌面，眼眸弯弯地轻数着整齐排列的餐具。
+snow (warm): 每只碗我只尝一小口，再掰一点松软的白面包吧。
+  * 1.55s MS @snow (gentle, rig=LOCKED): 雪白捧起小木碗(held_item=bowl)轻吹热气，浅尝一口鲜美热汤。
+  * 1.35s ECU_HANDS @snow (warm, rig=LOCKED): 纤细手指掰下小小一块面包，放回木盘时动作格外轻柔。
+silent (1.10s, gentle): 她拾起墙角扫帚，细心扫净壁炉旁的木屑与灰尘。
+  * 1.60s MS @snow (gentle, rig=LATERAL_TRACK): 雪白握着扫帚(held_item=broom)沿石炉旁轻快清扫地面碎屑。
+  * 1.40s ENV_PILLOW @snow (warm, rig=LOCKED): 烛火在壁炉台上跳动，整洁的木桌与暖光交织出安宁气息。
+snow (joy): 屋子扫得干干净净，主人回来一定会觉得暖心极了。
+  * 1.50s MCU @snow (joy, rig=DRAMATIC_PUSH_CU): 雪白倚着扫帚微微喘气，脸颊被炉火映得红扑扑的。
+  * 1.75s WS @snow (warm, rig=ISOLATION_PULL_OUT): 温暖烛光笼罩整座木屋餐厅，雪白满意地环顾焕然一新的家。

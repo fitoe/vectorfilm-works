@@ -3,7 +3,7 @@
   "id": "crystal_coffin_glade",
   "style": "storybook",
   "environment": "outdoor",
-  "weather": "snow",
+  "weather": "none",
   "post_process": {
     "warmth": -0.22,
     "vignette": 0.34,

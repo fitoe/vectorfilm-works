@@ -7,6 +7,7 @@
     "locomotion": "walk",
     "mount_anchor": "ground"
   },
+  "scale_default": 0.75,
   "bounds": {
     "width": 100,
     "height": 204,

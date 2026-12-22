@@ -1,0 +1,19 @@
+# sc01_winter_wish [loc01_ebony_alcove] (cold, gentle, fade)
+> cast: mother_q@slot_left(seated, gentle)
+
+silent (0.90s, cold): 善良王后静坐乌木窗畔，指尖执针轻缓刺绣，窗外飞雪漫天。
+  * 2.00s WS @mother_q (cold, rig=CRANE_DOWN): 乌木窗棂框住漫天飞雪，王后静坐左侧柔光中刺绣
+  * 1.80s MS @mother_q (gentle, rig=LOCKED): 丝线穿梭绷架，她神色安宁地垂眸缝制冬日襁褓
+
+[insert: v8_needle_blood_snow] 旁白 (cold, 0.75): 银针轻刺指尖，三滴鲜红落入窗台白雪，晕开寒梅般微光。
+  * 1.80s ECU_HANDS @mother_q (cold, rig=LOCKED): 银针微颤刺破指腹，一抹殷红映亮素白绣布
+  * 2.20s CU @mother_q (gentle, rig=DRAMATIC_PUSH_CU): 三滴红血依次落上乌木窗沿白雪，鲜红与纯白相映
+
+mother_q (seated, gentle, 0.70, held_item=rose): 愿我能有个女儿，肤白如这初雪，唇红如血，发黑如乌木。
+  * 2.00s MCU @mother_q (gentle, rig=DRAMATIC_PUSH_CU): 王后手捧红玫瑰轻抚花瓣，望向窗外飘雪温柔许愿
+  * 1.60s ECU_EYES @mother_q (warm, rig=LOCKED): 她眼底涌动柔和母爱，玫瑰红影映亮微湿双眸
+  * 1.50s CU @mother_q (gentle, rig=LOCKED): 红玫瑰轻贴心口，她唇角含笑寄托满怀期盼
+
+silent (1.00s, warm): 窗外风雪渐柔，王后低头轻吻玫瑰花瓣，静候新生命降临。
+  * 1.60s MS @mother_q (warm, rig=LOCKED): 王后抱着红玫瑰微微俯首，肩头落满暖意微光
+  * 1.80s ENV_PILLOW @mother_q (gentle, rig=ISOLATION_PULL_OUT): 镜头缓退，乌木窗棂、红玫瑰与窗外白雪同入静谧冬景

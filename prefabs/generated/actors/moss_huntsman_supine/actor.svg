@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -100 320 120">
+  <defs>
+    <linearGradient id="supSkirt" x1="-10" y1="-48" x2="128" y2="-2">
+      <stop offset="0%" stop-color="#d99b4e" />
+      <stop offset="100%" stop-color="#996527" />
+    </linearGradient>
+    <linearGradient id="supBodice" x1="-64" y1="-46" x2="-4" y2="-4">
+      <stop offset="0%" stop-color="#356649" />
+      <stop offset="100%" stop-color="#1d3b29" />
+    </linearGradient>
+  </defs>
+  <ellipse id="sup_sh" data-role="shadow" cx="0" cy="4" rx="136" ry="10" fill="rgba(8,10,22,0.42)" />
+  <path id="sup_bh" data-role="back_hair" d="M -134,-22 C -138,-56 -110,-72 -82,-64 L -66,-10 L -128,-10 Z" fill="#523724" />
+  <path id="sup_shoes" data-role="legs" d="M 124,-22 C 134,-22 138,-12 134,-3 L 120,-3 Z" fill="#2b1b13" />
+  <path id="sup_low" data-role="lower_garment" d="M -6,-44 C 46,-52 96,-42 128,-20 L 128,-2 L -10,-4 Z" fill="url(#supSkirt)" />
+  <path id="sup_fold1" data-role="lower_garment" d="M 2,-32 C 46,-36 88,-28 122,-12 L 120,-6 C 84,-20 44,-26 0,-24 Z" fill="rgba(20,14,32,0.16)" />
+  <path id="sup_nk" data-role="neck" d="M -74,-38 L -56,-36 L -56,-20 L -74,-22 Z" fill="#dfb99d" />
+  <path id="sup_tor" data-role="torso_garment" d="M -62,-45 C -42,-48 -20,-46 -4,-44 L -6,-4 L -62,-6 Z" fill="url(#supBodice)" />
+  <path id="sup_col" data-role="collar_front" d="M -62,-42 C -54,-32 -54,-16 -62,-8 L -55,-8 C -48,-18 -48,-32 -55,-42 Z" fill="#d99b4e" />
+  <path id="sup_hd" data-role="head_base" d="M -115,-44 C -115,-65 -95,-72 -78,-62 C -72,-59 -68,-55 -65,-52 L -68,-47 C -64,-40 -65,-30 -74,-22 C -88,-13 -113,-22 -115,-44 Z" fill="#fae7d7" />
+  <ellipse id="sup_blush" data-role="face_shading" cx="-84" cy="-36" rx="4.2" ry="5.5" fill="rgba(236,118,136,0.26)" />
+  <g data-slot="eyes" data-variant="blink" data-role="eyes">
+    <path id="sl_1" d="M -98,-51 C -93,-46 -87,-46 -82,-50" fill="none" stroke="#18121f" stroke-width="2.3" />
+    <path id="sl_2" d="M -96,-40 C -91,-36 -85,-36 -81,-39" fill="none" stroke="#18121f" stroke-width="2.1" />
+  </g>
+  <g data-slot="eyes" data-variant="open" data-role="eyes">
+    <circle id="so_1" cx="-90" cy="-50" r="3.2" fill="#2f4f3a" />
+    <circle id="so_2" cx="-88" cy="-40" r="3.0" fill="#2f4f3a" />
+  </g>
+  
+  <g transform="translate(-74,-44)">
+    <path id="mouth_X" data-slot="mouth" data-variant="X" data-role="mouth" d="M -4.42,0.2 C -1.36,0.61 2.04,0.61 5.1,0.2" fill="none" stroke="#c43654" stroke-width="1.5" />
+    <path id="mouth_A" data-slot="mouth" data-variant="A" data-role="mouth" d="M -4.42,0.27 L 5.1,0.27" fill="none" stroke="#c43654" stroke-width="1.77" />
+    <g data-slot="mouth" data-variant="B" data-role="mouth">
+      <path id="mouth_B_in" d="M -4.76,-1.02 C -1.36,-2.18 2.04,-2.18 5.44,-1.02 C 4.76,3.26 -4.08,3.26 -4.76,-1.02 Z" fill="#521024" stroke="#c43654" stroke-width="1.36" />
+      <rect id="mouth_B_t" x="-3.4" y="-0.88" width="7.48" height="1.56" fill="#fffaf5" />
+    </g>
+    <g data-slot="mouth" data-variant="C" data-role="mouth">
+      <path id="mouth_C_in" d="M -5.44,-1.56 C -1.36,-3.13 2.72,-3.13 6.12,-1.56 C 5.44,5.58 -4.76,5.58 -5.44,-1.56 Z" fill="#470c1f" stroke="#c43654" stroke-width="1.43" />
+      <rect id="mouth_C_t" x="-3.74" y="-1.43" width="8.16" height="1.97" fill="#ffffff" />
+    </g>
+    <g data-slot="mouth" data-variant="D" data-role="mouth">
+      <path id="mouth_D_in" d="M -6.12,-2.11 C -1.36,-4.22 2.72,-4.22 6.8,-2.11 C 6.39,8.3 -5.71,8.3 -6.12,-2.11 Z" fill="#3b0818" stroke="#c43654" stroke-width="1.56" />
+      <rect id="mouth_D_t" x="-4.08" y="-1.97" width="8.84" height="2.24" fill="#ffffff" />
+      <ellipse id="mouth_D_tg" cx="0.34" cy="5.17" rx="3.54" ry="1.97" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="E" data-role="mouth">
+      <ellipse id="mouth_E_in" cx="0.34" cy="1.77" rx="3.81" ry="4.22" fill="#400a1b" stroke="#c43654" stroke-width="1.5" />
+      <ellipse id="mouth_E_tg" cx="0.34" cy="3.94" rx="2.38" ry="1.43" fill="#e86f88" />
+    </g>
+    <g data-slot="mouth" data-variant="F" data-role="mouth">
+      <path id="mouth_F_in" d="M -5.1,-0.82 L 5.78,-0.82 C 4.76,2.72 -4.08,2.72 -5.1,-0.82 Z" fill="#4a0d21" stroke="#c43654" stroke-width="1.29" />
+      <rect id="mouth_F_t" x="-3.74" y="-0.68" width="8.16" height="1.77" fill="#ffffff" />
+    </g>
+  </g>
+  <path id="sup_fh" data-role="front_hair" d="M -117,-44 C -118,-68 -95,-73 -82,-64 C -95,-59 -104,-50 -106,-34 Z" fill="#523724" />
+  <path id="sup_arm" data-role="arm_front" d="M -54,-18 C -44,-22 -34,-28 -28,-36 L -22,-31 C -30,-20 -42,-12 -54,-10 Z" fill="#356649" />
+  <ellipse id="sup_hds" data-role="arm_front" cx="-26" cy="-35" rx="7.5" ry="5" fill="#fae7d7" />
+</svg>

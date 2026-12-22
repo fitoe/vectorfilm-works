@@ -1,0 +1,14 @@
+# sc22_dwarfs_pull_comb [loc16_cottage_morning_yard] (vigil, fade)
+> cast: snow@center(lying_supine, sorrow), dwarf_1@entry_right->slot_right(vigil, vigil), dwarf_3@entry_left->slot_left(vigil, vigil)
+dwarf_1 (vigil): 快看！雪儿倒在院子里，发间竟插着这把毒梳！
+  * 1.45s WS @dwarf_1 (vigil, rig=LATERAL_TRACK): 矮人一与矮人三从两侧急冲入庭院，围向躺倒的白雪。
+  * 1.55s MCU @dwarf_1 (vigil, rig=DRAMATIC_PUSH_CU): 矮人一俯身拨开黑发，目光死死盯住发间毒梳。
+silent (1.10s, sorrow): 矮人三颤抖着拔出毒梳，白雪胸口微颤缓缓睁眼。
+  * 1.60s ECU_HANDS @dwarf_3 (vigil, rig=LOCKED): 矮人三双手发颤，咬牙将染毒的银梳从发丝间拔出。
+  * 1.50s ECU_EYES @snow (gentle, rig=CRANE_DOWN): 白雪长睫轻颤，缓缓睁开双眸，泪光在眼眶凝聚。
+snow (joy): 谢谢你们又救了我，刚才那位老妇人硬把梳子插在我头上！
+  * 1.65s MS @snow (gentle, rig=LOCKED): 白雪撑地坐起，泪水顺着脸颊滑落，紧紧握住矮人的手。
+  * 1.50s TWO_SHOT @snow (warm, rig=DRAMATIC_PUSH_CU): 白雪感激哭泣，矮人一与矮人三守在身旁轻声宽慰。
+dwarf_3 (vigil): 那必是恶毒王后伪装！今后绝不可再给陌生人开门！
+  * 1.55s CU @dwarf_3 (vigil, rig=IMPACT_SHAKE): 矮人三狠狠攥紧拳头，神色冷峻地向白雪立下誓言。
+  * 1.80s WS @dwarf_1 (vigil, rig=CRANE_UP_FINALE): 春日庭院郁金香轻摇，两名矮人挺立在白雪两侧戒备守护。

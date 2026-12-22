@@ -1,0 +1,18 @@
+# sc28_mirror_wedding_shock [loc05_mirror_sanctum] (ominous, fade)
+> cast: evil_q@slot_left(idle, cold), mirror@pedestal_top(idle, ominous)
+
+evil_q (cold): "魔镜，如今世上再无对手，最美的人可是我？"
+* 1.45s WS @evil_q (ominous, rig=CRANE_DOWN): 幽暗石柱回廊间烛火摇曳，王后昂首立于台前。
+* 1.55s MCU @evil_q (cold, rig=DRAMATIC_PUSH_CU): 王后唇角冷笑，指尖轻抚披风俯视镜面。
+
+mirror (ominous): "王后，你固然很美，但那位年轻新娘美你千倍。"
+* 1.60s OTS @mirror (ominous, rig=LOCKED): 越过王后肩头，石台魔镜泛起冰冷幽光。
+* 1.75s CU @mirror (cold, rig=DRAMATIC_PUSH_CU): 镜面涟漪层层扩散，浮现年轻王妃的模糊轮廓。
+
+silent (1.10s, fury): 王后脸色骤变，攥紧披风的手指剧烈颤抖，踉跄退后半步。
+* 1.35s ECU_EYES @evil_q (fury, rig=IMPACT_SHAKE): 王后瞳孔猛地收缩，眼底浮现骇人的阴翳。
+* 1.50s ECU_HANDS @evil_q (fury, rig=STUMBLE_JOLT): 她指节发白死死扣住披风，肩背剧烈起伏。
+
+evil_q (fury): "不可能！她早就死了，绝不能让她活过今夜！"
+* 1.45s TWO_SHOT @evil_q (fury, rig=IMPACT_SHAKE): 王后暴怒指向魔镜，烛火随声波骤然矮了半寸。
+* 1.85s CU @evil_q (fury, rig=ISOLATION_PULL_OUT): 镜头缓缓拉远，王后在空旷回廊中面容扭曲。

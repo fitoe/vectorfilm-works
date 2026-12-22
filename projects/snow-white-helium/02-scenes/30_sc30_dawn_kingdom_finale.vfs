@@ -1,0 +1,14 @@
+# sc30_dawn_kingdom_finale [loc22_dawn_kingdom_terrace] (dawn, fade)
+> cast: snow@center(stand, joy, held_item=bouquet), prince@slot_left(stand, joy), king@slot_right(stand, warm), dwarf_1@depth_far_left(wave, joy), dwarf_7@depth_far_right(wave, joy)
+king (warm): 破晓的钟声响起了，愿这片土地从此永沐和平与光明。
+  * 1.50s WS @king (dawn, rig=CRANE_DOWN): 金色晨曦洒满城堡露台，国王微笑张开双臂迎接黎明。
+  * 1.45s MCU @king (warm, rig=LOCKED): 国王眼神温和而坚定，望向身旁重聚的亲人与朋友。
+prince (joy): 白雪，你的善良唤醒了每个人，也让整座王国重获新生。
+  * 1.55s TWO_SHOT @prince (joy, rig=LATERAL_TRACK): 王子含笑望向白雪，两人并肩立于晨风拂过的石栏前。
+  * 1.40s ECU_HANDS @snow (gentle, rig=LOCKED): 白雪轻捧鲜艳花束，指尖泛着柔和的金色晨光。
+snow (joy): 谢谢你们一直守在身旁，往后每个清晨都会充满欢笑。
+  * 1.50s MCU @snow (joy, rig=DRAMATIC_PUSH_CU): 白雪笑容明朗动人，抬眼望向远方闪耀的金色王国。
+  * 1.45s MS @dwarf_1 (joy, rig=LATERAL_TRACK): 远侧的矮人们挥舞双臂欢呼，露台洋溢着喜悦气氛。
+silent (1.10s, joy): 众人相视微笑，白雪高举花束，晨光照亮金色露台与远方群山。
+  * 1.50s WS @snow (wonder, rig=LOCKED): 五人齐聚晨光之中，花束与玫瑰在微风里轻轻摇曳。
+  * 1.95s ELS @snow (dawn, rig=CRANE_UP_FINALE): 镜头自露台徐徐升空，金色王国与破晓天际尽收眼底。

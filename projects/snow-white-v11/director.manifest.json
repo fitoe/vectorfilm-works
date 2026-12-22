@@ -1,0 +1,183 @@
+{
+  "schema": "vf-director-room/v1",
+  "id": "snow-white-v11",
+  "title": "白雪公主（导演组精编版）",
+  "subtitle": "DIRECTOR-ROOM MICRO-MONTAGE · HERORIG V2 · SETDRESSER",
+  "style": "storybook",
+  "narrator_voice": "solar_warm",
+  "cast": [
+    {
+      "id": "mother_q",
+      "name": "善良王后",
+      "prefab": "v8_winter_queen",
+      "voice": "female_gentle"
+    },
+    {
+      "id": "evil_q",
+      "name": "恶毒王后",
+      "prefab": "royal_queen",
+      "voice": "female_regal",
+      "forms": {
+        "default": "royal_queen",
+        "disguise": "peddler_hag"
+      },
+      "disguise_voice": "female_crone"
+    },
+    {
+      "id": "mirror",
+      "name": "魔镜",
+      "prefab": "v8_oracle_glass",
+      "voice": "male_deep",
+      "kitbash": {
+        "locomotion": "none"
+      }
+    },
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle"
+    },
+    {
+      "id": "hunter",
+      "name": "猎人",
+      "prefab": "royal_huntsman",
+      "voice": "male_deep"
+    },
+    {
+      "id": "dwarf_1",
+      "name": "矮人长老",
+      "prefab": "forest_dwarf",
+      "voice": "male_deep"
+    },
+    {
+      "id": "dwarf_2",
+      "name": "铁匠矮人",
+      "prefab": "v8_dwarf_smith",
+      "voice": "male_bright"
+    },
+    {
+      "id": "dwarf_3",
+      "name": "乐天矮人",
+      "prefab": "v8_dwarf_merry",
+      "voice": "solar_warm"
+    },
+    {
+      "id": "dwarf_4",
+      "name": "腼腆矮人",
+      "prefab": "v8_dwarf_bashful",
+      "voice": "male_bright"
+    },
+    {
+      "id": "dwarf_5",
+      "name": "瞌睡矮人",
+      "prefab": "v8_dwarf_drowsy",
+      "voice": "male_deep"
+    },
+    {
+      "id": "dwarf_6",
+      "name": "倔强矮人",
+      "prefab": "v8_dwarf_grump",
+      "voice": "male_deep"
+    },
+    {
+      "id": "dwarf_7",
+      "name": "小七矮人",
+      "prefab": "v8_dwarf_young",
+      "voice": "child_gentle"
+    },
+    {
+      "id": "prince",
+      "name": "王子",
+      "prefab": "noble_prince",
+      "voice": "male_bright"
+    }
+  ],
+  "locations": [
+    {
+      "id": "window_room",
+      "prefab": "winter_castle_window",
+      "stage_traits": {
+        "biome": "winter_chamber",
+        "layout": "ebony_window_chamber",
+        "orig_prefab": "v8_ebony_window"
+      }
+    },
+    {
+      "id": "mirror_hall",
+      "prefab": "royal_mirror_hall",
+      "stage_traits": {
+        "biome": "castle_hall",
+        "layout": "grand_hall",
+        "hasPedestal": true,
+        "orig_prefab": "v8_oracle_chamber"
+      }
+    },
+    {
+      "id": "thorn_woods",
+      "prefab": "dark_thorn_woods",
+      "stage_traits": {
+        "biome": "forest_woods",
+        "layout": "bridge_ravine",
+        "orig_prefab": "v8_thorn_ravine"
+      }
+    },
+    {
+      "id": "poison_cellar",
+      "prefab": "queen_alchemy_dungeon",
+      "stage_traits": {
+        "biome": "poison_vault",
+        "layout": "alchemy_vault",
+        "orig_prefab": "v8_poison_vault"
+      }
+    },
+    {
+      "id": "dwarf_hearth",
+      "prefab": "dwarf_cottage_interior",
+      "stage_traits": {
+        "biome": "cozy_interior",
+        "layout": "study_workshop",
+        "orig_prefab": "v8_hearth_cottage"
+      }
+    },
+    {
+      "id": "cabin_yard",
+      "prefab": "cottage_doorstep_clearing",
+      "stage_traits": {
+        "biome": "forest_woods",
+        "layout": "cottage_clearing",
+        "orig_prefab": "v8_cabin_doorstep"
+      }
+    },
+    {
+      "id": "coffin_glade",
+      "prefab": "moonlit_glass_glade",
+      "stage_traits": {
+        "biome": "forest_woods",
+        "layout": "glade_sanctuary",
+        "weather": "none",
+        "orig_prefab": "v8_silver_glade"
+      }
+    },
+    {
+      "id": "dawn_ridge",
+      "prefab": "dawn_kingdom_hill",
+      "stage_traits": {
+        "biome": "mountain_summit",
+        "layout": "summit_observatory",
+        "orig_prefab": "v8_dawn_summit"
+      }
+    }
+  ],
+  "scene_order": [
+    "sc1_snow_wish",
+    "sc2_mirror_prophecy",
+    "sc3_deep_ravine",
+    "sc4_seven_cottage",
+    "sc5_dark_alchemy",
+    "sc6_apple_deception",
+    "sc7_glass_vigil",
+    "sc8_awakening_glade",
+    "sc9_dawn_finale"
+  ]
+}

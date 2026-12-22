@@ -1,0 +1,154 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc8_awakening_glade",
+  "index": 8,
+  "location": "coffin_glade",
+  "beat_count": 3,
+  "peak_tension": 0.88,
+  "mean_tension": 0.83,
+  "pacing_profile": "micro_montage_climax",
+  "target_asl_sec": [
+    0.48,
+    1.35
+  ],
+  "target_min_shots": 10,
+  "require_sub_second": true,
+  "require_pillow_shot": false,
+  "visual_motifs": [],
+  "location_spec": {
+    "id": "coffin_glade",
+    "prefab": "moonlit_glass_glade",
+    "stage_traits": {
+      "biome": "forest_woods",
+      "layout": "glade_sanctuary",
+      "weather": "none",
+      "orig_prefab": "v8_silver_glade"
+    }
+  },
+  "setpieces": [
+    {
+      "id": "bier",
+      "prefab": "crystal_coffin",
+      "anchor": "center"
+    }
+  ],
+  "transition_in": "iris",
+  "prev_scene_hook": "sc7_glass_vigil ended on dwarf_1: \"见您如此赤诚，我们七兄弟就把公主托付给您吧。\" (mood=sorrow)",
+  "next_scene_lead": "sc9_dawn_finale @ dawn_ridge: 恶毒王后受邀赴宴，骇然认出新王后正是白雪公主——在格林原版结局里，嫉妒化",
+  "active_cast": [
+    {
+      "id": "prince",
+      "name": "王子",
+      "prefab": "noble_prince",
+      "voice": "male_bright",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "kneeling",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle",
+      "entry_state": {
+        "vitality": "unconscious",
+        "posture": "lying_supine",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b30",
+      "kind": "enter",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "wonder",
+      "intensity": 0.76,
+      "text": "随从抬起水晶棺前行时，不小心被树根绊倒。剧烈一晃，卡在公主喉间的毒苹果碎片竟滑落出来！",
+      "vfx": "shatter_burst",
+      "actors": [
+        {
+          "id": "prince",
+          "from": "entry_left",
+          "move_to": "slot_left",
+          "pose": "gesture",
+          "mood": "wonder"
+        },
+        {
+          "id": "snow",
+          "anchor": "center",
+          "pose": "lying_supine",
+          "mood": "sorrow",
+          "posture": "lying_supine",
+          "vitality": "unconscious",
+          "mounted_on": "bier"
+        }
+      ]
+    },
+    {
+      "id": "b31",
+      "kind": "dialogue",
+      "speaker": "snow",
+      "silent": false,
+      "mood": "wonder",
+      "intensity": 0.84,
+      "text": "天啊……我睡了多久？这里是什么地方？",
+      "vfx": "magic_burst",
+      "state_transitions": [
+        {
+          "actor_id": "snow",
+          "kind": "awaken",
+          "from_vitality": "awake",
+          "was_lying": false,
+          "from_prefab_id": "snow_white_supine",
+          "from_mounted_on": null
+        }
+      ],
+      "actors": [
+        {
+          "id": "prince",
+          "anchor": "slot_left",
+          "pose": "idle",
+          "mood": "wonder"
+        },
+        {
+          "id": "snow",
+          "anchor": "slot_right",
+          "pose": "raise_high",
+          "mood": "wonder"
+        }
+      ]
+    },
+    {
+      "id": "b32",
+      "kind": "dialogue",
+      "speaker": "prince",
+      "silent": false,
+      "mood": "joy",
+      "intensity": 0.88,
+      "text": "你已经平安地回到我身边了！请随我登上黎明之国，成为我的新王后吧！",
+      "actors": [
+        {
+          "id": "prince",
+          "anchor": "slot_left",
+          "pose": "gesture",
+          "mood": "joy"
+        },
+        {
+          "id": "snow",
+          "anchor": "slot_right",
+          "pose": "idle",
+          "mood": "wonder"
+        }
+      ]
+    }
+  ]
+}

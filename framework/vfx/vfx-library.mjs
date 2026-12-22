@@ -372,3 +372,203 @@ export function buildShotVfxLayers(shot, W, H, seedNum = 1) {
 
   return layers;
 }
+
+/**
+ * Automatic Secondary Contact & Environmental Interaction VFX (powered by Rust GPU `ParticleEmitter` + `curl_noise_2d`):
+ *  1. Footstep Contact Snow/Dust Puffs (`_cvfx_steps_`): emitted along moving actor's ground contact stride!
+ *  2. Cold Winter Breath Vapor (`_cvfx_breath_`): soft curl-noise condensation puff when speaking outdoors in frost/snow!
+ *  3. Ground Collapse / Stumble Dust Ring (`_cvfx_impact_`): expanding contact dust burst when an actor collapses or stumbles!
+ *  4. Held Torch / Lantern Micro-Embers (`_cvfx_torch_`): warm curl-noise sparks rising from held lanterns/flames!
+ */
+export function buildContactInteractiveVfxLayers(shot, W, H, { setSpec = null, seedNum = 1 } = {}) {
+  const out = [];
+  const dur = r2(shot.duration || 2.0);
+  if (dur < 0.65 || String(shot.shot_size || "").startsWith("ECU")) return out;
+
+  const indoorShells = new Set([
+    "palace_chamber",
+    "gothic_colonnade",
+    "royal_corridor",
+    "timber_cottage",
+    "attic_bedroom",
+    "stone_dungeon",
+    "crystal_cave",
+    "cathedral_banquet",
+  ]);
+  const shell = String(setSpec?.shell || "").toLowerCase();
+  const isIndoor = shell ? indoorShells.has(shell) : shot.stage_prefab?.environment === "indoor";
+  const isColdOutdoor =
+    !isIndoor &&
+    (setSpec?.weather === "snow" ||
+      setSpec?.time_of_day === "winter_day" ||
+      shot.stage_prefab?.weather === "snow" ||
+      shot.color_script?.id === "winter_frost" ||
+      /winter|snow|frost|寒冬|风雪|雪地/.test(`${shot.location_id || ""} ${shot.stage_prefab?.id || ""}`.toLowerCase()));
+
+  for (let i = 0; i < (shot.placed_actors || []).length; i++) {
+    const pa = shot.placed_actors[i];
+    const zBase = Number(pa.z ?? 12);
+
+    // 1. Footstep Contact Snow / Earth Dust Puffs on Walking Actors (outdoor or stone dungeon)
+    if (!isIndoor && pa.is_moving && pa.move_dur > 0.35 && pa.locomotion !== "none") {
+      const md = r2(Math.min(dur - 0.08, pa.move_dur));
+      const puffCol = isColdOutdoor ? [242, 248, 255, 165] : [188, 172, 148, 125];
+      const backDir = pa.facing === "left" ? 26 : -26;
+      out.push({
+        id: `${shot.id}_cvfx_steps_${pa.actor_id}`,
+        ...(isColdOutdoor ? { blend_mode: "screen" } : {}),
+        visibility: { from: 0, to: r2(Math.min(dur, md + 0.35)) },
+        vector_shape: {
+          d: ellipseToBezierD(0, 0, 5.5, 3.8),
+          fill: { kind: "solid", color: puffCol },
+        },
+        particles: {
+          seed: 910 + seedNum * 13 + i,
+          rate: 9,
+          lifetime: 0.55,
+          spread: [18, 4],
+          velocity: [backDir, -18],
+          velocity_jitter: [14, 10],
+          gravity: [0, 14],
+          scale_range: [0.45, 1.15],
+          rotation_speed: 25,
+          turbulence_strength: 18,
+          turbulence_scale: 0.014,
+        },
+        transform: {
+          position: {
+            keyframes: [
+              [0, [r2(pa.start_pos[0]), r2(pa.start_pos[1] - 2)]],
+              [md, [r2(pa.end_pos[0]), r2(pa.end_pos[1] - 2)], "ease_out"],
+            ],
+          },
+          scale: [1, 1],
+          rotation: 0,
+          opacity: {
+            keyframes: [
+              [0, 0.85],
+              [md, 0.75],
+              [r2(Math.min(dur, md + 0.32)), 0, "ease_out"],
+            ],
+          },
+          z: r2(zBase - 0.08),
+        },
+      });
+    }
+
+    // 2. Cold Winter Breath Vapor Condensation when Speaking Outdoors in Frost/Snow!
+    if (
+      isColdOutdoor &&
+      pa.vitality === "awake" &&
+      shot.audio_ref &&
+      shot.speaker === pa.actor_id &&
+      pa.world_box?.mouth_center
+    ) {
+      const faceSgn = pa.facing === "left" ? -1 : 1;
+      const mx = r2(pa.world_box.mouth_center[0] + faceSgn * 10);
+      const my = r2(pa.world_box.mouth_center[1] + 2);
+      out.push({
+        id: `${shot.id}_cvfx_breath_${pa.actor_id}`,
+        blend_mode: "screen",
+        vector_shape: {
+          d: ellipseToBezierD(0, 0, 7.5, 5.5),
+          fill: { kind: "solid", color: [236, 246, 255, 84] },
+        },
+        particles: {
+          seed: 1210 + seedNum * 17 + i,
+          rate: 4.5,
+          lifetime: 0.95,
+          spread: [5, 4],
+          velocity: [faceSgn * 24, -16],
+          velocity_jitter: [8, 7],
+          gravity: [0, -8],
+          scale_range: [0.4, 1.45],
+          rotation_speed: 12,
+          turbulence_strength: 22,
+          turbulence_scale: 0.012,
+        },
+        transform: {
+          position: [mx, my],
+          scale: [1, 1],
+          rotation: 0,
+          opacity: 0.72,
+          z: r2(zBase + 0.35),
+        },
+      });
+    }
+
+    // 3. Ground Collapse / Stumble Impact Dust Ring
+    const isCollapsingNow =
+      pa.posture_transition === "collapse_to_supine" ||
+      (pa.actor_id === shot.primary_subject && shot.camera_rig === "STUMBLE_JOLT");
+    if (isCollapsingNow && dur >= 0.85) {
+      const hitT = pa.posture_transition === "collapse_to_supine" ? r2(Math.min(dur - 0.35, dur * 0.55)) : 0.08;
+      const endT = r2(Math.min(dur, hitT + 0.55));
+      const gx = r2(pa.end_pos[0]);
+      const gy = r2(pa.end_pos[1] - 2);
+      out.push({
+        id: `${shot.id}_cvfx_impact_${pa.actor_id}`,
+        vector_shape: {
+          d: ellipseToBezierD(0, 0, 46, 9),
+          fill: { kind: "solid", color: isColdOutdoor ? [236, 245, 255, 130] : [196, 180, 156, 115] },
+        },
+        transform: {
+          position: [gx, gy],
+          scale: {
+            keyframes: [
+              [0, [0.2, 0.2]],
+              [hitT, [0.25, 0.25]],
+              [endT, [1.65, 1.25], "ease_out"],
+            ],
+          },
+          rotation: 0,
+          opacity: {
+            keyframes: [
+              [0, 0],
+              [hitT, 0.85],
+              [endT, 0, "ease_out"],
+            ],
+          },
+          z: r2(zBase - 0.1),
+        },
+      });
+    }
+
+    // 4. Held Lantern / Torch Micro-Ember Curl-Noise Trail
+    if (pa.held_item && /lantern|lamp|torch|candle|fire|flame|灯|火把|烛/i.test(String(pa.held_item)) && pa.vitality === "awake") {
+      const faceSgn = pa.facing === "left" ? -1 : 1;
+      const tx = r2(pa.end_pos[0] + faceSgn * 38 * (pa.scale || 1));
+      const ty = r2(pa.end_pos[1] - 135 * (pa.scale || 1));
+      out.push({
+        id: `${shot.id}_cvfx_torch_${pa.actor_id}`,
+        blend_mode: "screen",
+        vector_shape: {
+          d: ellipseToBezierD(0, 0, 2.8, 2.8),
+          fill: { kind: "solid", color: [255, 206, 96, 215] },
+        },
+        particles: {
+          seed: 1510 + seedNum * 19 + i,
+          rate: 7,
+          lifetime: 0.85,
+          spread: [8, 6],
+          velocity: [-faceSgn * 8, -36],
+          velocity_jitter: [12, 10],
+          gravity: [0, -10],
+          scale_range: [0.35, 0.95],
+          rotation_speed: 20,
+          turbulence_strength: 24,
+          turbulence_scale: 0.015,
+        },
+        transform: {
+          position: [tx, ty],
+          scale: [1, 1],
+          rotation: 0,
+          opacity: 0.85,
+          z: r2(zBase + 0.38),
+        },
+      });
+    }
+  }
+
+  return out;
+}

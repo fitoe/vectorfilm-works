@@ -1,0 +1,13 @@
+# sc10_cottage_beyond_peaks [loc10_seven_mountains_ridge] (hopeful, fade)
+> cast: snow@entry_left(walk, exhausted)
+silent (1.10s, exhausted): 傍晚夕阳西沉，精疲力竭的白雪公主终于翻越了第七座山岭。
+* 1.50s ELS @snow (exhausted, rig=CRANE_DOWN): 暮色斜照层峦叠嶂，镜头自橙红天际缓缓摇落至第七座山脊，剪影般的白雪公主扶膝登上高坡。
+* 1.50s MS @snow (exhausted, rig=LOCKED): 中景定格她停步喘息的背侧身影，晚风拂动破损衣袂，远处谷地沉入温柔蓝紫暮霭。
+> move: snow@center(point)
+snow (point, hopeful): 瞧，山谷下面竟有一间小小木屋，也许有人能收留我过夜！
+* 1.50s ECU_EYES @snow (hopeful, rig=DRAMATIC_PUSH_CU): 极近特写推进至她黯淡却骤然亮起的双眸，瞳孔里映出谷底一点暖黄微光。
+* 1.50s WS @snow (hopeful, rig=ISOLATION_PULL_OUT): 广角镜头从她肩后拉远，山脊下整齐精致的小小木屋静卧林间，袅袅暮烟升起。
+> move: snow@slot_right(run)
+silent (1.10s, hopeful): 她眼里燃起一丝希望，提起破损的裙摆，急匆匆朝小木屋奔去。
+* 1.50s MCU @snow (hopeful, rig=LATERAL_TRACK): 侧向跟拍她重新露出浅笑，双手轻轻提起破损裙摆迈开脚步奔向山坡下方。
+* 1.50s WS @snow (hopeful, rig=STUMBLE_JOLT): 远景追踪她沿陡峭山径朝右侧出口急奔下坡，夕阳余晖将她的身影拉成一道金色长线。

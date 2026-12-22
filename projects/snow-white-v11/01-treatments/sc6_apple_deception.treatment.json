@@ -1,0 +1,230 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc6_apple_deception",
+  "index": 6,
+  "location": "cabin_yard",
+  "beat_count": 6,
+  "peak_tension": 0.92,
+  "mean_tension": 0.76,
+  "pacing_profile": "micro_montage_climax",
+  "target_asl_sec": [
+    0.48,
+    1.35
+  ],
+  "target_min_shots": 20,
+  "require_sub_second": true,
+  "require_pillow_shot": false,
+  "visual_motifs": [
+    "held:poison_apple",
+    "prop:fallen_apple_macro"
+  ],
+  "location_spec": {
+    "id": "cabin_yard",
+    "prefab": "cottage_doorstep_clearing",
+    "stage_traits": {
+      "biome": "forest_woods",
+      "layout": "cottage_clearing",
+      "orig_prefab": "v8_cabin_doorstep"
+    }
+  },
+  "setpieces": [],
+  "transition_in": "fade",
+  "prev_scene_hook": "sc5_dark_alchemy ended on evil_q: \"那就尝尝这颗半红半白的毒苹果吧！白的一半香甜无害，红的一半藏着剧毒—\" (mood=fury)",
+  "next_scene_lead": "sc7_glass_vigil @ coffin_glade: 七个小矮人不忍将她葬入冰冷泥土，便打造了一口透明水晶棺，围在银月照耀的林",
+  "active_cast": [
+    {
+      "id": "snow",
+      "name": "白雪公主",
+      "prefab": "snow_white",
+      "voice": "female_gentle",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "kneeling",
+        "form": "default",
+        "held_item": null
+      }
+    },
+    {
+      "id": "evil_q",
+      "name": "恶毒王后",
+      "prefab": "royal_queen",
+      "voice": "female_regal",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": "poison_apple"
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b20",
+      "kind": "enter",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "ominous",
+      "intensity": 0.58,
+      "text": "第三次，王后披上破旧斗篷乔装老妇，提着一篮鲜红饱满的苹果，悄无声息地敲响了木屋门扉。",
+      "state_transitions": [
+        {
+          "actor_id": "evil_q",
+          "kind": "form_change",
+          "from": "default",
+          "to": "disguise"
+        }
+      ],
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_left",
+          "pose": "idle",
+          "mood": "gentle"
+        },
+        {
+          "id": "evil_q",
+          "from": "entry_right",
+          "move_to": "slot_right",
+          "pose": "hold_light",
+          "mood": "poison",
+          "form": "disguise",
+          "held_item": "poison_apple"
+        }
+      ]
+    },
+    {
+      "id": "b21",
+      "kind": "dialogue",
+      "speaker": "snow",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.58,
+      "text": "不行啊，小矮人们反复叮嘱我，绝对不能放陌生人进屋。",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_left",
+          "pose": "gesture",
+          "mood": "sorrow"
+        },
+        {
+          "id": "evil_q",
+          "anchor": "slot_right",
+          "pose": "hold_light",
+          "mood": "poison",
+          "form": "disguise",
+          "held_item": "poison_apple"
+        }
+      ]
+    },
+    {
+      "id": "b22",
+      "kind": "dialogue",
+      "speaker": "evil_q",
+      "silent": false,
+      "mood": "poison",
+      "intensity": 0.82,
+      "text": "那我就不进屋啦。来，我先当面咬下白色这一半，最甜最红的半边留给你尝尝！",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_left",
+          "pose": "idle",
+          "mood": "sorrow"
+        },
+        {
+          "id": "evil_q",
+          "anchor": "slot_right",
+          "pose": "lean_over",
+          "mood": "poison",
+          "form": "disguise",
+          "held_item": "poison_apple"
+        }
+      ]
+    },
+    {
+      "id": "b23",
+      "kind": "insert",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "poison",
+      "intensity": 0.86,
+      "text": "见老妇果真吃下白苹果，白雪公主终于放下戒心，伸手接过红苹果轻轻咬了一口。",
+      "prop": "fallen_apple_macro",
+      "vfx": "poison_mist",
+      "state_transitions": [
+        {
+          "kind": "handoff",
+          "from": "evil_q",
+          "to": "snow",
+          "item": "poison_apple"
+        }
+      ],
+      "actors": []
+    },
+    {
+      "id": "b24",
+      "kind": "dialogue",
+      "speaker": "snow",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.92,
+      "text": "啊——！",
+      "vfx": "shockwave",
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_left",
+          "pose": "recoil",
+          "mood": "sorrow",
+          "held_item": "poison_apple"
+        },
+        {
+          "id": "evil_q",
+          "anchor": "slot_right",
+          "pose": "idle",
+          "mood": "poison",
+          "form": "disguise"
+        }
+      ]
+    },
+    {
+      "id": "b25",
+      "kind": "narration",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.78,
+      "text": "毒果刚沾唇边，她便失去生机缓缓倒下。这一次，小矮人们用尽办法也无法将她唤醒。",
+      "vfx": "teardrops",
+      "state_transitions": [
+        {
+          "actor_id": "snow",
+          "kind": "collapse",
+          "to_vitality": "unconscious",
+          "from_prefab_id": "snow_white"
+        }
+      ],
+      "actors": [
+        {
+          "id": "snow",
+          "anchor": "slot_left",
+          "pose": "lying_supine",
+          "mood": "sorrow",
+          "posture": "lying_supine",
+          "vitality": "unconscious"
+        },
+        {
+          "id": "evil_q",
+          "anchor": "slot_right",
+          "pose": "idle",
+          "mood": "sorrow",
+          "form": "disguise"
+        }
+      ]
+    }
+  ]
+}

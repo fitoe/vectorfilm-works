@@ -1,0 +1,73 @@
+{
+  "name": "Option 1: 日漫有限动画 (BlenderCLI 关键帧 + 2D 运镜/口型)",
+  "keyframe_count": 9,
+  "bake_ms": 0,
+  "film_10s_render_ms": 9298,
+  "extrapolated_3min_sec": 167,
+  "asset_size_kb": 2867,
+  "frames": [
+    {
+      "id": "s1_wave_a",
+      "file": "s1_wave_a.png",
+      "shot": 1,
+      "render_ms": 1090.8,
+      "cached": false
+    },
+    {
+      "id": "s1_wave_b",
+      "file": "s1_wave_b.png",
+      "shot": 1,
+      "render_ms": 888.8,
+      "cached": true
+    },
+    {
+      "id": "s1_wave_c",
+      "file": "s1_wave_c.png",
+      "shot": 1,
+      "render_ms": 876.2,
+      "cached": true
+    },
+    {
+      "id": "s2_talk_closed",
+      "file": "s2_talk_closed.png",
+      "shot": 2,
+      "render_ms": 891,
+      "cached": true
+    },
+    {
+      "id": "s2_talk_aa",
+      "file": "s2_talk_aa.png",
+      "shot": 2,
+      "render_ms": 918.3,
+      "cached": true
+    },
+    {
+      "id": "s2_talk_oh",
+      "file": "s2_talk_oh.png",
+      "shot": 2,
+      "render_ms": 917.4,
+      "cached": true
+    },
+    {
+      "id": "s2_talk_blink",
+      "file": "s2_talk_blink.png",
+      "shot": 2,
+      "render_ms": 969.9,
+      "cached": true
+    },
+    {
+      "id": "s3_cu_a",
+      "file": "s3_cu_a.png",
+      "shot": 3,
+      "render_ms": 927.1,
+      "cached": true
+    },
+    {
+      "id": "s3_cu_b",
+      "file": "s3_cu_b.png",
+      "shot": 3,
+      "render_ms": 1267.2,
+      "cached": true
+    }
+  ]
+}

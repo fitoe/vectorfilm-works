@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "mode": "vector",
+  "story_id": "snow-white-helium-v2",
+  "audited_at": "2026-12-20T15:02:09.581Z",
+  "summary": {
+    "aspects": [
+      "16:9"
+    ],
+    "framesRendered": 0,
+    "mouthChecksTotal": 0,
+    "mouthChecksPassed": 0,
+    "errorCount": 0
+  },
+  "errors": [],
+  "aspects": {
+    "16:9": {
+      "scene_file": "snow-white-helium-v2.json",
+      "canvas": [
+        1280,
+        720
+      ],
+      "shots_audited": []
+    }
+  }
+}

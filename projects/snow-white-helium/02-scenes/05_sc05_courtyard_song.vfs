@@ -1,0 +1,15 @@
+# sc05_courtyard_song [loc06_castle_courtyard] (warm, fade)
+> cast: snow@slot_left(idle, joy, held_item=bouquet)
+snow (joy): 春日的玫瑰开得真好，轻轻哼着歌，采下一束带回窗边。
+* 1.60s WS @snow (joy, rig=CRANE_DOWN): 庭院春花盛开，白雪立于左侧花圃前捧着花束轻晃哼唱
+* 1.45s ECU_HANDS @snow (gentle, rig=LOCKED): 白雪轻拢玫瑰与郁金香花束，指尖拂过花篮边缘的花瓣
+> enter: prince@entry_right->slot_right(warm)
+silent (1.10s, gentle): 门廊外脚步轻响，白雪抬眼回望，王子驻足致意。
+* 1.40s TWO_SHOT @prince (warm, rig=LATERAL_TRACK): 王子自右侧缓步停在花丛旁，白雪自左侧回身与他目光相接
+* 1.30s ECU_EYES @snow (wonder, rig=DRAMATIC_PUSH_CU): 白雪眸光微微发亮，嘴角带着腼腆又清澈的笑意望向来人
+prince (warm): 抱歉打扰了，你的歌声像春风一样，让整座庭院都亮了起来。
+* 1.65s OTS @prince (warm, rig=LOCKED): 越过白雪肩头，王子手按胸口礼貌颔首，语气温和诚挚
+* 1.50s MCU @prince (gentle, rig=DRAMATIC_PUSH_CU): 春日暖光洒在王子肩上，他注视花束与白雪，笑意渐深
+snow (gentle): 殿下过奖啦，这束花刚沾着晨露，愿它带给你好心情。
+* 1.55s MCU @snow (joy, rig=LOCKED): 白雪怀抱花束微微前倾，脸颊泛起暖意，柔声回应王子
+* 1.75s TWO_SHOT @snow (warm, rig=ISOLATION_PULL_OUT): 两人隔着盛放的玫瑰与郁金香相对微笑，庭院静谧明亮

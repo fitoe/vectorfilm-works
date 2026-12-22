@@ -1,0 +1,15 @@
+# sc05_courtyard_song [loc06_castle_courtyard] (warm, fade)
+> cast: snow@center(stand, joy, held_item=bouquet)
+snow (joy): 春天的露水真甜呀，连白蔷薇都跟着我轻轻唱起歌来。
+* 1.50s WS @snow (joy, rig=CRANE_DOWN): 庭院春光洒满花圃，白雪捧着花束轻盈转身照料蔷薇
+* 1.35s ECU_HANDS @snow (gentle, rig=LOCKED): 白雪指尖轻拂花瓣，晨露顺着绿叶悄然滑落
+> enter: prince@entry_right->slot_right(warm)
+silent (1.10s, wonder): 王子循着歌声自右侧石廊缓步走入，驻足凝望花丛间的少女。
+* 1.45s MS @prince (wonder, rig=LATERAL_TRACK): 王子放轻脚步走近石阶，目光被花丛中的白雪吸引
+* 1.30s OTS @snow (warm, rig=LOCKED): 从白雪肩头望去，王子礼貌停在几步之外微笑致意
+prince (warm): 抱歉打扰了，你的歌声比春日庭院里的风声还要动听。
+* 1.55s MCU @prince (warm, rig=DRAMATIC_PUSH_CU): 王子右手抚胸微微欠身，眼神温润而真诚
+* 1.40s CU @snow (gentle, rig=LOCKED): 白雪略带羞涩地回眸，怀中花束被轻轻抱紧
+snow (gentle): 谢谢你的夸奖，远道而来的旅人，愿这束花带给你好心情。
+* 1.60s TWO_SHOT @snow (gentle, rig=LOCKED): 两人隔着花畦相视而笑，春风卷起几片白色花瓣
+* 1.50s ELS @prince (warm, rig=ISOLATION_PULL_OUT): 庭院远景拉阔，暖阳将两人的身影温柔笼罩

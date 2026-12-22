@@ -1,0 +1,93 @@
+---
+id: snow-white-v11
+title: 白雪公主（导演组精编版）
+subtitle: DIRECTOR-ROOM MICRO-MONTAGE · HERORIG V2 · SETDRESSER
+style: storybook
+cast:
+  mother_q: 善良王后 | v8_winter_queen | female_gentle
+  evil_q: 恶毒王后 | v8_jealous_monarch (disguise=v8_cloaked_peddler) | female_regal (disguise=female_crone)
+  mirror: 魔镜 | v8_oracle_glass (locomotion=none) | male_deep
+  snow: 白雪公主 | v8_fair_maiden | female_gentle
+  hunter: 猎人 | v8_forest_tracker | male_deep
+  dwarf_1: 矮人长老 | v8_dwarf_elder | male_deep
+  dwarf_2: 铁匠矮人 | v8_dwarf_smith | male_bright
+  dwarf_3: 乐天矮人 | v8_dwarf_merry | solar_warm
+  dwarf_4: 腼腆矮人 | v8_dwarf_bashful | male_bright
+  dwarf_5: 瞌睡矮人 | v8_dwarf_drowsy | male_deep
+  dwarf_6: 倔强矮人 | v8_dwarf_grump | male_deep
+  dwarf_7: 小七矮人 | v8_dwarf_young | child_gentle
+  prince: 王子 | v8_dawn_prince | male_bright
+locations:
+  window_room: v8_ebony_window | biome=winter_chamber layout=ebony_window_chamber
+  mirror_hall: v8_oracle_chamber | biome=castle_hall layout=grand_hall hasPedestal=true
+  thorn_woods: v8_thorn_ravine | biome=forest_woods layout=bridge_ravine
+  poison_cellar: v8_poison_vault | biome=poison_vault layout=alchemy_vault
+  dwarf_hearth: v8_hearth_cottage | biome=cozy_interior layout=study_workshop
+  cabin_yard: v8_cabin_doorstep | biome=forest_woods layout=cottage_clearing
+  coffin_glade: v8_silver_glade | biome=forest_woods layout=glade_sanctuary weather=none
+  dawn_ridge: v8_dawn_summit | biome=mountain_summit layout=summit_observatory
+---
+
+# sc1_snow_wish [window_room] (cold, gentle, fade)
+> setpiece: throne_seat=v8_ebony_chair@slot_left
+> cast: mother_q@slot_left(seated, gentle)
+旁白 (0.40): 隆冬时节，鹅毛大雪静静飘落在黑乌木窗棂之外。善良的王后坐在窗边缝制绣布，目光温柔地望向雪野。
+[insert: v8_needle_blood_snow] 旁白 (gentle, 0.56): 银针轻轻刺破指尖，三滴殷红的血珠落在窗台的积雪上——白雪、红血与乌木相映，竟美得令人屏息。
+mother_q (hold_light, warm, 0.62, held_item=rose): 愿我即将降生的女儿，肌肤白如瑞雪，双唇红如鲜血，乌发黑如这扇窗框。
+旁白 (sorrow, 0.48): 不久，白雪公主来到了人间，善良的王后却悄然辞世。一年后，王国迎来了容貌绝艳却心怀妒忌的新王后。
+
+# sc2_mirror_prophecy [mirror_hall] (ominous, fade)
+> cast: evil_q@entry_left->slot_left, mirror@slot_right
+旁白 (0.50): 新王后常在空旷幽深的大殿里对着一面神镜问话。岁岁年年，白雪公主长到七岁，容颜比晨曦更加明丽动人。
+evil_q (raise_high, fury, 0.72): 魔镜啊魔镜，高悬的魔镜，这片王国里谁才是最美的女人？
+mirror (gesture, ominous, 0.78, vision=snow, vfx=magic_burst): 王后陛下，殿中无人能及您，可白雪公主比您还要美上一千倍！
+evil_q (recoil, fury, 0.92, vfx=lightning, +hunter@entry_right->slot_right(kneel)): 绝不能容她继续活在世上！猎人，立刻押她深入黑林，取回她的肺和肝向我复命！
+
+# sc3_deep_ravine [thorn_woods] (cold, sorrow, fade)
+> cast: hunter@slot_left(lean_over, ominous, held_item=dagger), snow@slot_right(recoil, sorrow)
+旁白 (0.60): 寒风呼啸着穿过险峻的石桥与松林，猎人缓缓拔出腰间利刃。白雪公主惊恐地连连后退，泪水盈满眼眶。
+snow (kneel, weep, 0.84, vfx=teardrops): 好心的猎人，求你放过我吧！我发誓远远逃进深山，永不再踏回王宫半步。
+hunter (gesture, gentle, 0.64): 可怜的孩子，快往山的另一边逃吧……我实在下不了手。
+旁白 (0.48): 猎人不忍加害无辜，只猎回一头野猪复命；而白雪公主翻越七座雪峰，一路向暮色深处奔去。
+
+# sc4_seven_cottage [dwarf_hearth] (warm, gentle, wipe)
+> cast: snow@entry_left->slot_far_left(gentle), dwarf_1@entry_right->slot_inner_left(gentle), dwarf_2@entry_right->slot_center_left(gentle), dwarf_3@entry_right->slot_center_right(gentle), dwarf_4@entry_right->slot_inner_right(gentle), dwarf_5@entry_right->slot_mid_right(gentle), dwarf_6@entry_right->slot_far_right(gentle), dwarf_7@entry_right->slot_mid_left(gentle)
+旁白 (0.44): 夜幕降临前，她在林间找到一座点着暖灯的小木屋。炉火轻轻跃动，七位采矿归来的小矮人排成一列推门而入。
+dwarf_1 (gesture, wonder, 0.60): 咦？是谁来到我们的木屋里？这孩子生得真像一朵纯净的雪花！
+snow (kneel, gentle, 0.56): 七位善良的主人，请收留我吧，我愿意替你们洗衣、生火、照料这座小屋。
+dwarf_3 (gesture, warm, 0.58): 只要你留在这里替我们持家，我们七兄弟就日夜守护你——但千万别给陌生人开门！
+
+# sc5_dark_alchemy [poison_cellar] (poison, ominous, fade)
+> cast: evil_q@center(hold_light, poison, held_item=potion)
+旁白 (0.60): 可魔镜再次道出了真相。暴怒的王后潜入地下暗室，在幽绿翻涌的药锅前调配致命的毒计。
+[insert: v8_ribbon_venom_comb] 旁白 (ominous, 0.74, vfx=poison_mist): 她先用彩带勒紧公主的束衣，又将浸满毒液的发梳藏入衣袖——幸而小矮人两度赶回，才险险救下公主性命。
+evil_q (raise_high, fury, 0.88, vfx=magic_burst, held_item=poison_apple): 那就尝尝这颗半红半白的毒苹果吧！白的一半香甜无害，红的一半藏着剧毒——这一次再无人能救她！
+
+# sc6_apple_deception [cabin_yard] (ominous, fade)
+> cast: snow@slot_left(idle, gentle), evil_q@entry_right->slot_right(hold_light, poison, form=disguise, held_item=poison_apple)
+旁白 (0.58): 第三次，王后披上破旧斗篷乔装老妇，提着一篮鲜红饱满的苹果，悄无声息地敲响了木屋门扉。
+snow (gesture, sorrow, 0.58): 不行啊，小矮人们反复叮嘱我，绝对不能放陌生人进屋。
+evil_q (lean_over, poison, 0.82, form=disguise, held_item=poison_apple): 那我就不进屋啦。来，我先当面咬下白色这一半，最甜最红的半边留给你尝尝！
+[insert: v8_half_red_apple] 旁白 (poison, 0.86, vfx=poison_mist): 见老妇果真吃下白苹果，白雪公主终于放下戒心，伸手接过红苹果轻轻咬了一口。
+snow (recoil, sorrow, 0.92, vfx=shockwave): 啊——！
+旁白 (sorrow, 0.78, vfx=teardrops): 毒果刚沾唇边，她便失去生机缓缓倒下。这一次，小矮人们用尽办法也无法将她唤醒。
+
+# sc7_glass_vigil [coffin_glade] (vigil, cold, fade)
+> setpiece: bier=v8_glass_bier@center
+> cast: snow@center(lying_supine, sorrow), dwarf_1@flank_l1(weep, sorrow), dwarf_2@flank_l2(weep, sorrow), dwarf_3@flank_l3(weep, sorrow), dwarf_4@flank_l4(weep, sorrow), dwarf_5@flank_r2(weep, sorrow), dwarf_6@flank_r3(weep, sorrow), dwarf_7@flank_r4(weep, sorrow), prince@entry_right->flank_r1(gentle)
+旁白 (0.44): 七个小矮人不忍将她葬入冰冷泥土，便打造了一口透明水晶棺，围在银月照耀的林间空地日夜守望。
+旁白 (wonder, 0.54): 四季流转，公主的容颜依旧洁白红润，宛如静静安睡。直到一位王子路过山林，被她的纯美深深打动。
+prince (kneel, gentle, 0.70): 没有她我无法活下去，请将水晶棺托付给我，我愿用一生珍爱并守护她！
+dwarf_1 (gesture, sorrow, 0.58): 见您如此赤诚，我们七兄弟就把公主托付给您吧。
+
+# sc8_awakening_glade [coffin_glade] (radiant, wonder, iris)
+> setpiece: bier=v8_glass_bier@center
+> cast: prince@entry_left->slot_left(gesture, wonder), snow@center(lying_supine, sorrow)
+旁白 (0.76, vfx=shatter_burst): 随从抬起水晶棺前行时，不小心被树根绊倒。剧烈一晃，卡在公主喉间的毒苹果碎片竟滑落出来！
+snow (@slot_right, raise_high, wonder, 0.84, vfx=magic_burst, revive=true): 天啊……我睡了多久？这里是什么地方？
+prince (gesture, joy, 0.88): 你已经平安地回到我身边了！请随我登上黎明之国，成为我的新王后吧！
+
+# sc9_dawn_finale [dawn_ridge] (dawn, joy, fade)
+> cast: prince@slot_left(gesture, joy, held_item=goblet), snow@slot_right(gesture, joy, held_item=rose)
+[insert: v8_red_iron_shoes] 旁白 (fury, 0.78, vfx=fire_sparks): 恶毒王后受邀赴宴，骇然认出新王后正是白雪公主——在格林原版结局里，嫉妒化作烧红的铁鞋，令她自食恶果。
+[finale] 旁白 (dawn, 0.72): 从此，善良的白雪公主与王子并肩治理着王国，破晓的曙光永远照耀着这片宁静自由的土地。

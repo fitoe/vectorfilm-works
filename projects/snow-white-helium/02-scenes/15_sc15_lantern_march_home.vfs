@@ -1,0 +1,18 @@
+# sc15_lantern_march_home [loc15_forest_lantern_trail] (warm, fade)
+> cast: dwarf_1@slot_right(walk, warm, held_item=lantern), dwarf_2@center(walk, joy), dwarf_4@slot_left(walk, warm), dwarf_7@entry_left(walk, joy)
+
+dwarf_1 (joy): 提稳这盏红灯笼，月光下松林小路可好走多啦。
+* 1.60s WS @dwarf_1 (warm, rig=LATERAL_TRACK): 四名矮人踏着月色松针小路排成一队欢快前行
+* 1.45s MCU @dwarf_1 (joy, rig=LOCKED): dwarf_1高举发光的红灯笼，暖光照亮林间岩石与蘑菇
+
+dwarf_2 (joy): 今天矿脉收获真不错，回去喝碗热汤最舒服。
+* 1.50s TWO_SHOT @dwarf_2 (joy, rig=LATERAL_TRACK): dwarf_2与dwarf_4并肩轻快迈步，彼此笑语不断
+* 1.40s MCU @dwarf_4 (warm, rig=LOCKED): dwarf_4摸了摸鼓囊囊的背囊，点头赞同并加快脚步
+
+silent (1.10s, wonder): 领头矮人忽然驻足，抬手指向林间远方那缕袅袅炊烟。
+* 1.55s CU @dwarf_1 (wonder, rig=DRAMATIC_PUSH_CU): dwarf_1眼睛微亮，提灯的手停在半空望向林梢
+* 1.65s ELS @dwarf_7 (wonder, rig=CRANE_UP_FINALE): 月夜松林尽头的小屋烟囱升起一缕轻盈白烟
+
+dwarf_7 (wonder): 怪了，家里没人呀，烟囱怎么自己冒起烟来？
+* 1.45s MS @dwarf_7 (wonder, rig=LOCKED): dwarf_7踮起脚尖向前张望，脸上露出又惊又喜的神情
+* 1.50s WS @dwarf_1 (warm, rig=LATERAL_TRACK): 四人彼此对视一眼，提着灯笼朝小屋方向加快脚步

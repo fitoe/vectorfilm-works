@@ -1,0 +1,14 @@
+# sc23_crafting_poison_apple [loc18_alchemy_cauldron_cellar] (poison, fury, wipe)
+> cast: evil_q@center(gesture, fury, held_item=potion)
+silent (1.60s, ominous): 恶毒王后手执魔药瓶倾入沸釜，幽绿毒雾瞬间翻涌弥漫。
+  * 1.60s WS @evil_q (ominous, rig=CRANE_DOWN): 炼金暗室幽火摇曳，王后立于沸腾毒釜前。
+  * 1.70s ECU_HANDS @evil_q (poison, rig=LOCKED): 魔药瓶倾泻紫黑毒液，釜内炸开刺目绿烟。
+evil_q (lean_over, poison, 0.70, held_item=potion): 沸腾吧，把所有怨毒都炼进这颗夺命果实！
+  * 1.80s MCU @evil_q (poison, rig=DRAMATIC_PUSH_CU): 绿雾缭绕面庞，王后俯身低嘶催动魔药。
+  * 1.50s ECU_MOUTH @evil_q (fury, rig=LOCKED): 嘴角勾起残忍弧度，吐出冰冷毒咒。
+evil_q (raise_high, fury, 0.80, held_item=poison_apple, vfx=magic_burst): 哈哈哈！白面清甜无害，红面一咬毙命！
+  * 1.90s MS @evil_q (fury, rig=IMPACT_SHAKE): 王后猛然高举半红半白毒苹果，魔光爆裂四散。
+  * 1.80s CU @evil_q (poison, rig=DRAMATIC_PUSH_CU): 半红半白毒果特写，红面泛着诡异血光。
+evil_q (gesture, ominous, 0.75, held_item=poison_apple): 白雪公主，这一次神仙也救不了你！
+  * 1.90s CU @evil_q (fury, rig=LOCKED): 王后仰首狂笑，眼中燃烧着彻底的杀意。
+  * 2.00s ECU_EYES @evil_q (ominous, rig=ISOLATION_PULL_OUT): 瞳孔映出红白毒果倒影，暗室归于死寂。

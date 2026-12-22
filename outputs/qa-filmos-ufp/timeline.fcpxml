@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat720p24" frameDuration="1/24s" width="1280" height="720"/>
+    <asset id="v1" name="S01" src="file://./S01.mp4" start="0s" duration="60/24s" hasVideo="1"/>
+    <asset id="v2" name="S02" src="file://./S02.mp4" start="0s" duration="60/24s" hasVideo="1"/>
+    <asset id="v3" name="S03" src="file://./S03.mp4" start="0s" duration="60/24s" hasVideo="1"/>
+    <asset id="v4" name="S04" src="file://./S04.mp4" start="0s" duration="60/24s" hasVideo="1"/>
+  </resources>
+  <library>
+    <event name="vectorfilm_project">
+      <project name="vectorfilm_project">
+        <sequence format="r1" duration="24/24s" tcStart="0s" tcFormat="NDF">
+          <spine>
+            <asset-clip name="S01" ref="v1" offset="0/24s" duration="60/24s" start="0s"/>
+            <asset-clip name="S02" ref="v2" offset="60/24s" duration="60/24s" start="0s"/>
+            <asset-clip name="S03" ref="v3" offset="120/24s" duration="60/24s" start="0s"/>
+            <asset-clip name="S04" ref="v4" offset="180/24s" duration="60/24s" start="0s"/>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

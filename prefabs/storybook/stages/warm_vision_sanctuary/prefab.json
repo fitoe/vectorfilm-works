@@ -2,7 +2,7 @@
   "schema": "vf-prefab.stage/v1",
   "id": "warm_vision_sanctuary",
   "style": "storybook",
-  "weather": "gold_dust",
+  "weather": "none",
   "background": [
     58,
     31,

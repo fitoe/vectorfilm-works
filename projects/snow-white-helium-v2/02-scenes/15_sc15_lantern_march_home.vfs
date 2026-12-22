@@ -1,0 +1,14 @@
+# sc15_lantern_march_home [loc15_forest_lantern_trail] (warm, fade)
+> cast: dwarf_1@slot_left(walking, joy, held_item=lantern), dwarf_2@center(walking, joy), dwarf_4@slot_right(walking, warm), dwarf_7@entry_left(walking, gentle)
+dwarf_1 (joy): 跟紧灯火别掉队啦，月光把松林小路照得真亮堂。
+* 1.50s WS @dwarf_1 (warm, rig=LATERAL_TRACK): 银白月光洒满松林小径，dwarf_1提着灯笼领着同伴轻快前行。
+* 1.35s MCU @dwarf_1 (joy, rig=LOCKED): 暖黄灯影晃过他红润的脸庞，脚步节奏欢快而稳健。
+dwarf_2 (joy): 忙了一整天可算能喝口热汤，我走着走着都闻到香味了。
+* 1.40s TWO_SHOT @dwarf_2 (joy, rig=LATERAL_TRACK): dwarf_2一边哼着小调一边摆手，身旁的dwarf_7笑着点头附和。
+* 1.30s MS @dwarf_7 (gentle, rig=LOCKED): dwarf_7擦了擦肩头的松针，抬头望向前方透亮的林梢。
+dwarf_4 (wonder): 哎呀，你们快看前面，我们家小屋的烟囱居然冒着白烟呢。
+* 1.45s MCU @dwarf_4 (wonder, rig=DRAMATIC_PUSH_CU): dwarf_4猛地停住脚步指向树梢远方，脸上写满惊讶与好奇。
+* 1.35s OTS @dwarf_4 (warm, rig=LOCKED): 越过松枝间的月色剪影，远处小屋烟囱正飘起一缕袅袅炊烟。
+silent (1.10s, wonder): 四人齐刷刷停在松林小道上，灯笼微光映着他们既惊讶又警觉的眼神。
+* 1.55s MS @dwarf_1 (vigil, rig=LOCKED): dwarf_1微微抬高灯笼望向林外，原本欢快的笑意缓缓收敛。
+* 1.80s ELS @dwarf_1 (warm, rig=ISOLATION_PULL_OUT): 月光下的松林小径静谧绵长，四道微小身影在灯火中凝望小屋方向。

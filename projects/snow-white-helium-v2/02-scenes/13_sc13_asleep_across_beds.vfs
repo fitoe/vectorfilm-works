@@ -1,0 +1,15 @@
+# sc13_asleep_across_beds [loc13_cottage_attic_beds] (warm, fade)
+> cast: snow@slot_left(standing, gentle)
+snow (warm): 七张小床排得真整齐，每一张都铺着暖呼呼的棉被。
+* 1.50s WS @snow (warm, rig=LATERAL_TRACK): 烛光映着阁楼木梁，雪儿在七张小床旁缓缓停步环顾。
+* 1.35s MCU @snow (gentle, rig=LOCKED): 她轻轻揉着困倦的眼角，嘴角浮现柔和笑意。
+snow (gentle): 走了一整天真是太累了，眼皮都快抬不起来了。
+* 1.40s MS @snow (gentle, rig=LATERAL_TRACK): 雪儿掩嘴打了个长长的哈欠，脚步轻缓地走向床边。
+* 1.30s CU @snow (warm, rig=LOCKED): 昏黄的烛光照亮她泛着倦意的侧脸，呼吸渐渐放缓。
+snow (gentle): 晚安，七张温暖的小床，今晚就借我安心歇息吧。
+* 1.45s MCU @snow (gentle, rig=DRAMATIC_PUSH_CU): 雪儿轻轻掀开被角，微笑着低声道过晚安。
+* 1.35s ECU_HANDS @snow (warm, rig=LOCKED): 纤细的双手抚平柔软的棉被褶皱，动作轻柔而安心。
+> move: snow@center(lying_supine)
+silent (1.10s, gentle): 烛火轻轻摇曳，雪儿仰卧在床铺上呼吸均匀，安然沉入梦乡。
+* 1.60s ENV_PILLOW @snow (gentle, rig=CRANE_DOWN): 镜头自阁楼木梁缓缓下移，落在雪儿枕着软枕安睡的脸庞上。
+* 1.85s WS @snow (warm, rig=ISOLATION_PULL_OUT): 暖色烛光笼罩整排七张小床，整间阁楼归于静谧与温柔。

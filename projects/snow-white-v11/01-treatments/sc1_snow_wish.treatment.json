@@ -1,0 +1,129 @@
+{
+  "schema": "vf-scene-treatment/v1",
+  "story_id": "snow-white-v11",
+  "story_title": "白雪公主（导演组精编版）",
+  "style": "storybook",
+  "scene_id": "sc1_snow_wish",
+  "index": 1,
+  "location": "window_room",
+  "beat_count": 4,
+  "peak_tension": 0.62,
+  "mean_tension": 0.52,
+  "pacing_profile": "lyrical_pillow",
+  "target_asl_sec": [
+    1.45,
+    2.95
+  ],
+  "target_min_shots": 9,
+  "require_sub_second": false,
+  "require_pillow_shot": true,
+  "visual_motifs": [
+    "prop:v8_needle_blood_snow",
+    "held:rose"
+  ],
+  "location_spec": {
+    "id": "window_room",
+    "prefab": "winter_castle_window",
+    "stage_traits": {
+      "biome": "winter_chamber",
+      "layout": "ebony_window_chamber",
+      "orig_prefab": "v8_ebony_window"
+    }
+  },
+  "setpieces": [
+    {
+      "id": "throne_seat",
+      "prefab": "v8_ebony_chair",
+      "anchor": "slot_left"
+    }
+  ],
+  "transition_in": "fade",
+  "prev_scene_hook": null,
+  "next_scene_lead": "sc2_mirror_prophecy @ mirror_hall: 新王后常在空旷幽深的大殿里对着一面神镜问话。岁岁年年，白雪公主长到七岁，",
+  "active_cast": [
+    {
+      "id": "mother_q",
+      "name": "善良王后",
+      "prefab": "v8_winter_queen",
+      "voice": "female_gentle",
+      "entry_state": {
+        "vitality": "awake",
+        "posture": "standing",
+        "form": "default",
+        "held_item": null
+      }
+    }
+  ],
+  "coarse_beats": [
+    {
+      "id": "b01",
+      "kind": "narration",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "gentle",
+      "intensity": 0.4,
+      "text": "隆冬时节，鹅毛大雪静静飘落在黑乌木窗棂之外。善良的王后坐在窗边缝制绣布，目光温柔地望向雪野。",
+      "actors": [
+        {
+          "id": "mother_q",
+          "anchor": "slot_left",
+          "pose": "seated",
+          "mood": "gentle",
+          "posture": "seated",
+          "mounted_on": "throne_seat"
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "kind": "insert",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "gentle",
+      "intensity": 0.56,
+      "text": "银针轻轻刺破指尖，三滴殷红的血珠落在窗台的积雪上——白雪、红血与乌木相映，竟美得令人屏息。",
+      "prop": "v8_needle_blood_snow",
+      "actors": []
+    },
+    {
+      "id": "b03",
+      "kind": "dialogue",
+      "speaker": "mother_q",
+      "silent": false,
+      "mood": "warm",
+      "intensity": 0.62,
+      "text": "愿我即将降生的女儿，肌肤白如瑞雪，双唇红如鲜血，乌发黑如这扇窗框。",
+      "actors": [
+        {
+          "id": "mother_q",
+          "anchor": "slot_left",
+          "pose": "seated",
+          "mood": "warm",
+          "posture": "seated",
+          "mounted_on": "throne_seat",
+          "held_item": "rose"
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "kind": "narration",
+      "speaker": "narrator",
+      "silent": false,
+      "mood": "sorrow",
+      "intensity": 0.48,
+      "text": "不久，白雪公主来到了人间，善良的王后却悄然辞世。一年后，王国迎来了容貌绝艳却心怀妒忌的新王后。",
+      "actors": [
+        {
+          "id": "mother_q",
+          "anchor": "slot_left",
+          "pose": "seated",
+          "mood": "sorrow",
+          "posture": "seated",
+          "mounted_on": "throne_seat",
+          "held_item": "rose"
+        }
+      ]
+    }
+  ]
+}

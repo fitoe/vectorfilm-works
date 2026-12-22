@@ -1,0 +1,19 @@
+# sc13_asleep_across_beds [loc13_cottage_seven_beds] (warm, gentle, fade)
+> cast: snow@entry_left(idle, gentle)
+
+silent (0.90s, warm): 白雪公主疲惫地走入阁楼，掩口轻打哈欠，望见一排小木床。
+  * 1.80s WS @snow (warm, rig=LATERAL_TRACK): 阁楼暖光柔和，白雪公主从左侧步入，扶着木栏打哈欠。
+  * 1.50s MCU @snow (gentle): 她半垂眼帘揉了揉肩，望向面前整齐排列的七张小床。
+
+snow (gesture, wonder, 0.75): 一张、两张……整整七张小木床，全都铺着干净的碎花被。
+  * 1.60s MS @snow (wonder, rig=LATERAL_TRACK): 白雪公主沿床沿走向中央，指尖轻点床尾木柱仔细数过。
+  * 1.40s ECU_HANDS @snow (warm): 她的手指轻轻抚过碎花床单，布面在微光里显得格外温暖。
+  * 1.20s ENV_PILLOW @snow (gentle): 暖色余晖斜穿过阁楼小窗，将七张小木床照得宁静安详。
+
+snow (idle, gentle, 0.70): 每张小床都做得这么精巧，我实在困得睁不开眼啦。
+  * 1.50s MCU @snow (gentle, rig=DRAMATIC_PUSH_CU): 白雪公主在中央小床边停步，轻声感叹间眼皮渐渐沉重。
+  * 1.30s ECU_EYES @snow (warm): 长睫毛微微颤动，眼底满是长途跋涉后的困倦与安心。
+
+silent (1.00s, gentle): 白雪公主轻轻仰卧在拼起的小床上，闭上双眼安然沉睡。
+  * 1.70s MS @snow (gentle, rig=CRANE_DOWN): 镜头缓缓下移，她轻轻褪鞋，在中央小床上静静仰卧。
+  * 1.90s WS @snow (warm, rig=LOCKED): 阁楼归于沉静，白雪公主安详沉睡在暖光笼罩的小木床间。

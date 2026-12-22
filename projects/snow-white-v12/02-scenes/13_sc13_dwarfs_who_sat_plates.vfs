@@ -1,0 +1,15 @@
+# sc13_dwarfs_who_sat_plates [loc12_seven_plates_hearth] (suspicious, fade)
+> cast: dwarf_1@slot_far_left(idle, vigil), dwarf_2@slot_mid_left(idle, vigil), dwarf_3@slot_center_left(idle, vigil), dwarf_4@center(idle, vigil), dwarf_5@slot_center_right(idle, vigil), dwarf_6@slot_mid_right(idle, vigil), dwarf_7@slot_far_right(idle, vigil)
+旁白 (suspicious): 天黑透后，木屋的主人回来了——他们是在山里挖矿淘金的七个小矮人。他们点亮七盏小灯，立刻发觉有人来过。
+dwarf_1 (inspecting, curious, held_item=lantern): 奇怪，谁坐过我的小椅子？
+* 1.50s WS @dwarf_1 (curious, rig=LATERAL_TRACK): 烛光木屋全景缓缓横移，扫过炉火旁的石壁与七只小碗排开的餐桌，矿工们提着灯笼聚在桌边。
+* 1.50s MCU @dwarf_1 (curious, rig=DRAMATIC_PUSH_CU): 镜头推向老大微微蹙眉的神情，他俯身凑近歪斜的小木椅，灯笼火光晃过椅面。
+dwarf_2 (inspecting, worried, held_item=lantern): 唉，谁吃过我小盘子里的东西？
+* 1.50s ECU_HANDS @dwarf_2 (worried, rig=LOCKED): 特写老二颤抖着指尖掠过空了一半的小木盘边缘，烛影在盘底拉长。
+* 1.50s OTS @dwarf_2 (worried, rig=LATERAL_TRACK): 越过老二肩头望向排开的餐具，桌面上残余的面包屑与凌乱勺具暴露出异样。
+dwarf_3 (pointing, tense, held_item=lantern): 快看，谁掰过我的小面包？
+* 1.50s TWO_SHOT @dwarf_3 (tense, rig=STUMBLE_JOLT): 双人镜头随老三猛然俯身微震，他高举灯笼照向被掰成两半的小面包，身旁同伴纷纷转头。
+* 1.50s CU @dwarf_3 (tense, rig=DRAMATIC_PUSH_CU): 紧切老三紧盯面包的惊疑面庞，橙红炉火在他瞳孔里跳动。
+dwarf_4 (raising_cup, alarmed, held_item=lantern): 糟了，谁喝过我小杯子里的酒？
+* 1.50s ECU_EYES @dwarf_4 (alarmed, rig=IMPACT_SHAKE): 瞬间切入老四睁大的双眼，画面轻震，烛光映出强烈的不安与警觉。
+* 1.50s ISOLATION_PULL_OUT @dwarf_4 (alarmed, rig=ISOLATION_PULL_OUT): 镜头自餐桌空杯向后缓缓拉远，四个提灯身影在幽暗木屋中央愈显孤立紧张。

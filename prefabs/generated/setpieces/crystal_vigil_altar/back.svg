@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -145 420 160">
+  <rect id="bed_step" data-z="0" x="-182" y="-12" width="364" height="14" rx="4" fill="#2e273d" stroke="#b58d3d" stroke-width="2" />
+  <path id="bed_plinth" data-z="0.4" d="M -170,-46 L 170,-46 L 162,-10 L -162,-10 Z" fill="#433857" stroke="#d4a853" stroke-width="2.4" />
+  <rect id="bed_mattress" data-z="1" x="-156" y="-56" width="312" height="14" rx="6" fill="#f3ecf8" />
+  <ellipse id="bed_pillow" data-z="1.2" cx="-112" cy="-58" rx="34" ry="10" fill="#ffffff" />
+</svg>
