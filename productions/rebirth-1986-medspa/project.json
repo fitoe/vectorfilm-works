@@ -7,12 +7,12 @@
   "pilotScope": "prologue_01_02_plus_test_10_38_54",
   "totalActs": 8,
   "totalShots": 65,
-  "aspect": "2.39:1 (1280x720 letterboxed)",
+  "aspect": "16:9 (1280x720 full-bleed)",
   "fps": 24,
   "pipeline": {
     "brain": "C:\\Users\\imjzq\\Projects\\vectorfilm-works\\productions\\rebirth-1986-medspa",
     "renderer": "C:\\Users\\imjzq\\Projects\\cinevec-remotion",
     "previewPort": 7879
   },
-  "status": "L3_L4_L45_manifest_locked"
+  "status": "pilot_lookdev_ready_on_7879"
 }
