@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "cine3d-director-plan/v2",
+  "productionSlug": "rebirth-3d-ep01",
+  "title": "重生之回到40年前做医美（3D 电影版）· L4 导演分镜与连续性总控表",
+  "rules": {
+    "emptyEstablishBeforeEntry": true,
+    "phoneEarRequiresOffHook": true,
+    "noAirSittingWithoutBench": true,
+    "noTreadmillWalk": true,
+    "facingListener180DegContinuity": true
+  },
+  "shots": [
+    { "id": "s01a", "act": "ACT00_2009", "coverage": "ECU_INSERT", "stage": "stage_2009_clinic", "note": "2am empty reception desk; black landline rings alone (offHook=false)" },
+    { "id": "s01b", "act": "ACT00_2009", "coverage": "MCU_3Q", "stage": "stage_2009_clinic", "note": "A-Kun answers with 3D handset at right ear (phoneEarPose=true, offHook=true)" },
+    { "id": "s02a", "act": "ACT00_2009", "coverage": "TWO_SHOT_DEPTH", "stage": "stage_2009_clinic", "note": "Finance rushes in from right; A-Kun turns and lowers phone" },
+    { "id": "s02b", "act": "ACT00_2009", "coverage": "CU_MIRROR", "stage": "stage_2009_clinic", "note": "Tight close-up looking toward wall mirror, shocked realization" },
+    { "id": "s02c", "act": "ACT00_2009", "coverage": "ECU_WATCH", "stage": null, "note": "Pocket watch 3 ticks + main title" },
+    { "id": "s03", "act": "ACT01_2026", "coverage": "WS_ESTABLISH", "stage": "stage_2026_office", "note": "Hangzhou 11:30pm office establishing shot over dual monitors" },
+    { "id": "s04", "act": "ACT01_2026", "coverage": "MCU_OVER_DESK", "stage": "stage_2026_office", "note": "WeChat industry group popups + A-Kun wry smile" },
+    { "id": "s05", "act": "ACT01_2026", "coverage": "OTS_SCREEN", "stage": "stage_2026_office", "note": "Side profile staring at screens, voiceover contemplation" },
+    { "id": "s06", "act": "ACT01_2026", "coverage": "ECU_WATCH", "stage": null, "note": "Unknown bronze watch opens on desk, floating 5 era years" },
+    { "id": "s07", "act": "ACT01_2026", "coverage": "CU_REACTION", "stage": "stage_2026_office", "note": "A-Kun excitedly presses watch: 1987!" },
+    { "id": "s08", "act": "ACT01_2026", "coverage": "WS_PULL_OUT", "stage": "stage_2026_office->stage_1987_street", "note": "Fast pull-out + bicycle bell transition into 1987" },
+    { "id": "s09", "act": "ACT02_1987", "coverage": "HIGH_FS_TRACK", "stage": "stage_1987_street", "note": "High-angle 1987 morning street; A-Kun walks with folded plan (holdNotebook=true)" },
+    { "id": "s10a", "act": "ACT02_1987", "coverage": "TWO_SHOT_FS", "stage": "stage_1987_street", "note": "A-Kun pitches Auntie with plan; Auntie turns and walks away" },
+    { "id": "s10b", "act": "ACT02_1987", "coverage": "OTS_STREET", "stage": "stage_1987_street", "note": "A-Kun pitches young girl; girl walks off confused" },
+    { "id": "s11", "act": "ACT02_1987", "coverage": "OTS_DIALOGUE", "stage": "stage_1987_street", "note": "Outside/at barbershop counter facing barber; barber rejects 2-yuan vs hundreds" },
+    { "id": "s12", "act": "ACT02_1987", "coverage": "TWO_SHOT_MS", "stage": "stage_2009_clinic", "note": "Hospital corridor dialogue facing Doctor" },
+    { "id": "s13", "act": "ACT02_1987", "coverage": "CU_REACTION", "stage": "stage_2009_clinic", "note": "Tight Doctor close-up: This is medicine" },
+    { "id": "s14", "act": "ACT02_1987", "coverage": "ECU_DESK", "stage": null, "note": "Night rental desk close-up with prop_office_desk + notebook" },
+    { "id": "s15", "act": "ACT02_1987", "coverage": "FS_CROWD", "stage": "stage_1987_street", "note": "Bystanders question A-Kun on street" },
+    { "id": "s16", "act": "ACT02_1987", "coverage": "ECU_WATCH", "stage": null, "note": "Streetlamp night watch: +7 years to 1994" },
+    { "id": "s17", "act": "ACT03_1994", "coverage": "FS_ARRIVE", "stage": "stage_1987_street", "note": "1994 warm golden street arrival, excited discovery" },
+    { "id": "s18", "act": "ACT03_1994", "coverage": "MS_DINNER", "stage": "stage_1994_teahouse", "note": "Family dinner table 3-shot with Father & Mother" },
+    { "id": "s19", "act": "ACT03_1994", "coverage": "CU_PARENTS", "stage": "stage_1994_teahouse", "note": "Tight Father/Mother reaction shots" },
+    { "id": "s20", "act": "ACT03_1994", "coverage": "OTS_TEAHOUSE", "stage": "stage_1994_teahouse", "note": "Teahouse investor pitch with holdNotebook=true" },
+    { "id": "s21", "act": "ACT03_1994", "coverage": "ECU_DOCS", "stage": null, "note": "Desk policy documents & cost breakdown insert" },
+    { "id": "s22", "act": "ACT03_1994", "coverage": "FS_ROADSIDE", "stage": "stage_1987_street", "note": "Standing despondently holding plan (idle, grounded)" },
+    { "id": "s23", "act": "ACT03_1994", "coverage": "ECU_NOTE", "stage": null, "note": "Quiet dark tabletop with Father's handwritten note" },
+    { "id": "s24", "act": "ACT03_1994", "coverage": "ECU_WATCH", "stage": null, "note": "Watch +3 years & startup capital cliffhanger" }
+  ]
+}
